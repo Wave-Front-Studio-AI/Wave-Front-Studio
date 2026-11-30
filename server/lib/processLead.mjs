@@ -1,10 +1,10 @@
 import { saveLead } from './base44.mjs'
-import { emailLead } from './leadEmail.mjs'
+import { emailLead, notifyLead } from './leadEmail.mjs'
 import { normalizeLead } from './normalizeLead.mjs'
 
 // saveLead merges a repeat enquiry into the existing record rather than
 // creating a duplicate; either way the lead is stored.
-export async function processLead(body, config, saveLeadImpl = saveLead, emailLeadImpl = emailLead) {
+export async function processLead(body, config, saveLeadImpl = saveLead, emailLeadImpl = emailLead, notifyLeadImpl = notifyLead) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return { status: 400, payload: { ok: false, error: 'Invalid request.' } }
   }
@@ -18,15 +18,20 @@ export async function processLead(body, config, saveLeadImpl = saveLead, emailLe
     return { status: 400, payload: { ok: false, error: 'An email address or phone number is required.' } }
   }
 
+  // The client's own copy goes out whether or not the CRM took the lead.
+  const notified = notifyLeadImpl(lead, config).catch(() => false)
+
   try {
     const saved = await saveLeadImpl(lead, config)
+    await notified
     const payload = { ok: true, stored: true, id: saved?.id || null }
     if (saved?.merged) payload.merged = true
     return { status: saved?.merged ? 200 : 201, payload }
   } catch (error) {
     console.error(JSON.stringify({ at: new Date().toISOString(), event: 'base44_lead_failed', message: error.message }))
+    const clientGotIt = await notified
     // The CRM could not take it. Email it to the studio, so the enquiry still arrives.
-    if (await emailLeadImpl(lead, config)) {
+    if ((await emailLeadImpl(lead, config)) || clientGotIt) {
       console.error(JSON.stringify({ at: new Date().toISOString(), event: 'lead_emailed_instead' }))
       return { status: 201, payload: { ok: true, stored: true, delivered: 'email' } }
     }
