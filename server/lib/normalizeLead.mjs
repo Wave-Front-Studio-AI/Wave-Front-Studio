@@ -1,4 +1,4 @@
-import { consentWording } from '../../src/data/smsConsent.js'
+import { consentWording, emailConsentWording } from '../../src/data/smsConsent.js'
 import { attributionFrom } from './attribution.mjs'
 
 const text = (value) => (typeof value === 'string' ? value.trim() : value == null ? '' : String(value))
@@ -53,6 +53,11 @@ export function normalizeLead(body = {}) {
   // Marketing permission is a separate box, kept separate all the way through:
   // the Campaign Registry requires marketing consent to stand on its own.
   const marketing = consent('sms_marketing_consent', 'sms_marketing_consent_version', 'sms_marketing_consent_text')
+  // Email permission: its own box, recorded with the wording the site holds for
+  // the version the form names.
+  const emailBox = truthy(pick('email_marketing_consent', 'newsletter'))
+  const emailWording = emailBox ? emailConsentWording(pick('email_marketing_consent_version')) : null
+  const emailMarketingConsent = emailWording ? true : undefined
   const smsConsent = service.given
   const smsMarketingConsent = marketing.given
   const pageUrl = page ? `https://wavefrontstudiollc.com${page}` : undefined
@@ -81,6 +86,9 @@ export function normalizeLead(body = {}) {
     smsMarketingConsentAt: smsMarketingConsent ? submittedAt : undefined,
     smsMarketingConsentUrl: smsMarketingConsent ? pageUrl : undefined,
     smsMarketingConsentText: marketing.wording,
+    emailMarketingConsent,
+    // consent_text_shown in the CRM is the email wording the person agreed to.
+    consentTextShown: emailWording || undefined,
     consentUrl: pageUrl,
     consentCapturedAt: submittedAt,
     // The ad or email that brought them: UTM fields, first and last touch, and a Lead source when one fits.

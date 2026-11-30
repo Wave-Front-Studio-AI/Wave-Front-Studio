@@ -142,7 +142,9 @@
       sms_consent: smsOn,
       email_marketing_consent: false,
       terms_accepted: false,
+      // The words the person saw, as shown next to the box (the CRM keeps them as proof).
       consent_text_shown: consentLabel ? consentLabel.textContent.replace(/\s+/g, " ").trim() : "",
+      sms_consent_text: consentLabel && smsOn ? consentLabel.textContent.replace(/\s+/g, " ").trim() : "",
       consent_url: window.location.href.split("#")[0],
       consent_captured_at: now,
     };

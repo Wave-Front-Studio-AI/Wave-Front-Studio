@@ -15,6 +15,8 @@ export const LEAD_FIELD_MAP = {
   smsMarketingConsentAt: 'sms_marketing_consent_at',
   smsMarketingConsentUrl: 'sms_marketing_consent_url',
   smsMarketingConsentText: 'sms_marketing_consent_text',
+  emailMarketingConsent: 'email_marketing_consent',
+  consentTextShown: 'consent_text_shown',
   consentUrl: 'consent_url',
   consentCapturedAt: 'consent_captured_at',
   utmSource: 'utm_source',

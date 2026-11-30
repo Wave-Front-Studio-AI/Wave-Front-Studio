@@ -18,6 +18,18 @@ export const SMS_CONSENT_VERSIONS = {
     'Send me offers too. I agree to receive marketing texts from Wavefront Studio LLC at this number, such as promotions, webinar invitations and company news, some sent automatically. Not a condition of buying anything. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.',
 }
 
+// Plain email permission, a separate box from the text boxes and unticked by
+// default. Same rule as above: forms send the id, the server records the words.
+export const EMAIL_CONSENT_VERSIONS = {
+  'newsletter-2026-11':
+    'Yes, subscribe me to the Wavefront Studio newsletter for tips, updates, and offers by email. You can unsubscribe from any email at any time. See our Privacy Policy (/privacy-policy/).',
+}
+export const EMAIL_CONSENT_CURRENT = 'newsletter-2026-11'
+
+export function emailConsentWording(version) {
+  return version && Object.hasOwn(EMAIL_CONSENT_VERSIONS, version) ? EMAIL_CONSENT_VERSIONS[version] : null
+}
+
 export const SMS_CONSENT_CURRENT = 'service-2026-09'
 export const SMS_MARKETING_CONSENT_CURRENT = 'marketing-2026-09'
 
