@@ -3,6 +3,7 @@ import { ArrowIcon } from './Icons.jsx'
 import { Honeypot, SmsConsentField } from './shared.jsx'
 import { contact } from '../data/site.js'
 import { deliverLead } from '../formSubmission.js'
+import { EMAIL_CONSENT_CURRENT } from '../data/smsConsent.js'
 import { useCurrentPath } from '../routeContext.js'
 import { HOLIDAY_WINDOW, holidayDayPhase, holidayDealActive } from '../holidayWindow.js'
 
@@ -116,7 +117,7 @@ function AuditPopup({ open, onClose }) {
           ['Email', 'email'],
           ['Phone', 'phone'],
           ['Website URL', 'website'],
-          ['Newsletter', 'newsletter'],
+          ['Newsletter', 'email_marketing_consent'],
         ],
       })
       setStatus('Thanks, your audit request is in.')
@@ -179,9 +180,13 @@ function AuditPopup({ open, onClose }) {
           />
         </label>
         <label className="audit-check">
-          <input type="checkbox" name="newsletter" value="Yes" />
-          <span>Yes, subscribe me to the Wavefront Studio newsletter for tips, updates, and offers.</span>
+          <input type="checkbox" name="email_marketing_consent" value="yes" />
+          <span>
+            Yes, subscribe me to the Wavefront Studio newsletter for tips, updates, and offers by email. You can unsubscribe
+            from any email at any time. See our <a href="/privacy-policy/">Privacy Policy</a>.
+          </span>
         </label>
+        <input type="hidden" name="email_marketing_consent_version" value={EMAIL_CONSENT_CURRENT} />
         <SmsConsentField />
         {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
         <button className="kinetic-button group" type="submit" aria-disabled={sending || undefined}>

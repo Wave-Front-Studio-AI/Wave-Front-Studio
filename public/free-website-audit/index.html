@@ -97,6 +97,11 @@ section{padding:56px 0}
 .card .fine{font-size:13px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.45}
 .msg{display:none;background:#FDF0EE;color:#8a1f1a;border:1px solid #F3C9C4;border-radius:6px;padding:10px 12px;font-size:14px;margin-top:12px}
 .msg.on{display:block}
+.sms-consent{margin:14px 0 4px}
+.sms-consent-label{display:flex;align-items:flex-start;gap:11px;font-size:12.5px;line-height:1.5;font-weight:400;color:var(--muted);cursor:pointer}
+.sms-consent-label input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--accent)}
+.sms-consent-label a{color:var(--accent);text-decoration:underline}
+.sms-consent-label b{color:var(--ink);font-weight:600}
 .hp{position:absolute;left:-9999px;top:-9999px;height:0;width:0;opacity:0}
 .done{display:none;padding:8px 0 4px}
 .done.on{display:block}
@@ -290,6 +295,12 @@ section{padding:56px 0}
               <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="jane@yourbusiness.com" required>
               <div class="err" id="e-email">Please enter a valid email address</div>
             </div>
+          </div>
+          <div class="sms-consent">
+            <label class="sms-consent-label" for="f-sms">
+              <input type="checkbox" id="f-sms" name="sms_consent" value="yes">
+              <span><b>Text me about my enquiry.</b> I agree to receive texts from Wavefront Studio LLC at this number about my enquiry, quote and project, including appointment reminders, some sent automatically. Not a condition of buying anything. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/sms-policy/" target="_blank" rel="noopener">SMS Policy</a> and <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>. Optional: leave it unticked and we will only call or email you.</span>
+            </label>
           </div>
           <input class="hp" id="hp" name="website_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
           <input type="hidden" id="h-source"   name="utm_source">
@@ -675,6 +686,12 @@ form.addEventListener('submit', function(ev){
     labelled:labelled,
     website_url:document.getElementById('hp').value
   };
+  // Optional text permission. The server records the wording it holds for this
+  // version id (src/data/smsConsent.js), never text sent by the browser.
+  if(document.getElementById('f-sms').checked){
+    payload.sms_consent='yes';
+    payload.sms_consent_version='service-2026-09';
+  }
 
   // Disabling the button dropped keyboard focus to the top of the page, so it goes back to the button.
   function fail(t){ btn.disabled=false; btn.innerHTML=BTN_HTML; msg.textContent=t; msg.classList.add('on'); btn.focus(); }

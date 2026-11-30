@@ -3,7 +3,7 @@ import { ArrowIcon, ChatIcon, CloseIcon, MailIcon, PhoneIcon, SendIcon, WaveGlyp
 import { contact, customWorkLinks, serviceLinks } from '../data/site.js'
 import { deliverLead } from '../formSubmission.js'
 import { CHIPS, HANDOFF_PHRASES, SUPPORTED_LANGUAGES, strings } from '../chatLocale.js'
-import { Honeypot } from './shared.jsx'
+import { Honeypot, SmsConsentField } from './shared.jsx'
 
 const STORAGE_KEY = 'wavefront-chat-session'
 const MAX_TRANSCRIPT_LENGTH = 5_000
@@ -497,6 +497,8 @@ export default function ChatAgent() {
                   <span>{copy.message}</span>
                   <textarea required name="message" rows="3" placeholder={copy.messagePlaceholder} maxLength={1200} />
                 </label>
+                {/* Optional and unticked: texting needs its own permission (wording in src/data/smsConsent.js). */}
+                <SmsConsentField />
                 <input type="hidden" name="page" value={typeof window === 'undefined' ? '' : window.location.pathname} />
                 <input type="hidden" name="language" value={language} />
                 <input type="hidden" name="transcript" value={transcriptOf(messages) || 'No chat before this request.'} />
