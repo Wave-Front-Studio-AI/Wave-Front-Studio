@@ -436,3 +436,26 @@ test('emailLead sends through the configured provider and reports whether it was
   assert.equal(await emailLead(lead, { emailProvider: 'resend', resendKey: 'k' }, ok), false)
   assert.equal(await emailLead(lead, { ...base, emailProvider: 'smoke-signals' }, ok), false)
 })
+
+test('a lead from a client site is also emailed to that client, without blocking the CRM save', async () => {
+  const { processLead } = await import('../lib/processLead.mjs')
+  const { notifyLead } = await import('../lib/leadEmail.mjs')
+  const config = { leadNotify: { 'smith-land-management': 'service@smithlandmanagement.com' }, emailProvider: 'resend', resendKey: 'k', emailFrom: 'Wavefront <hi@example.com>' }
+  const sent = []
+  const ok = async (url, opts) => { sent.push(JSON.parse(opts.body)); return new Response('{}', { status: 200 }) }
+  const lead = { name: 'Ada', phone: '7155551212', email: '', source: 'smith-land-management', notes: 'Form answers:\nKind of job: Driveway' }
+  assert.equal(await notifyLead(lead, config, ok), true)
+  assert.deepEqual(sent[0].to, ['service@smithlandmanagement.com'])
+  assert.match(sent[0].text, /Kind of job: Driveway/)
+  assert.equal(await notifyLead({ ...lead, source: 'website' }, config, ok), false)
+  assert.equal(sent.length, 1)
+
+  const calls = []
+  const result = await processLead({ source: 'smith-land-management', phone: '7155551212' }, config,
+    async () => ({ id: 'abc' }), async () => false, async () => { calls.push('notify'); return true })
+  assert.equal(result.status, 201)
+  assert.deepEqual(calls, ['notify'])
+  const crmDown = await processLead({ source: 'smith-land-management', phone: '7155551212' }, config,
+    async () => { throw Object.assign(new Error('down'), { status: 502 }) }, async () => false, async () => true)
+  assert.equal(crmDown.status, 201)
+})

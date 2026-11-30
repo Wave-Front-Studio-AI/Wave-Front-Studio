@@ -23,6 +23,8 @@ export function loadConfig(env = process.env) {
     port: number(env.LEAD_SERVICE_PORT, 8787),
     allowedOrigins: (env.LEAD_ALLOWED_ORIGINS || 'http://localhost:5173,http://127.0.0.1:5173')
       .split(',').map((value) => value.trim()).filter(Boolean),
+    // Client sites that want each of their leads in their own inbox as well as the CRM.
+    leadNotify: { 'smith-land-management': 'service@smithlandmanagement.com' },
     base44ApiUrl: normalizeApiUrl(env.BASE44_API_URL || 'https://divergent-nexus-growth-hub.base44.app/api'),
     base44AppId: env.BASE44_APP_ID || '',
     base44Key: env.BASE44_API_KEY || '',
