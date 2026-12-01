@@ -3,6 +3,7 @@ import Layout from '../components/Layout.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
 import { FaqAccordion, Honeypot, SmsConsentField } from '../components/shared.jsx'
 import { NewYearCountdown, useNewYearEnded } from '../components/NewYearDeal.jsx'
+import ServiceVideo from '../components/ServiceVideo.jsx'
 import { contact } from '../data/site.js'
 import { NEW_YEAR_COVERS, NEW_YEAR_FAQ, NEW_YEAR_GROUPS, NEW_YEAR_MONTHS, NEW_YEAR_SOURCE, NEW_YEAR_STEPS } from '../data/newYearPage.js'
 import { newYearSeo } from '../data/newYearSeo.js'
@@ -126,6 +127,8 @@ function Money({ line, ended, unit = '' }) {
 }
 
 function Prices({ ended }) {
+  // One clip open at a time. After the deadline there are no clips: their end card says Book by December 31.
+  const [openId, setOpenId] = useState('')
   return (
     <section className="ny-prices chapter" id="prices">
       <div className="page-frame">
@@ -137,9 +140,19 @@ function Prices({ ended }) {
         </p>
         <div className="ny-groups">
           {NEW_YEAR_GROUPS.map((group) => (
-            <article key={group.id} className="ny-group">
+            <article key={group.id} id={`ny-${group.id}`} className={`ny-group ${!ended && openId === group.id ? 'is-open' : ''}`}>
               <h3>{group.title}</h3>
               <p className="ny-group-note">{group.note}</p>
+              {!ended && group.video ? (
+                <button type="button" className="up-what ny-what" aria-expanded={openId === group.id} aria-controls={`ny-clip-${group.id}`} onClick={() => setOpenId((now) => (now === group.id ? '' : group.id))}>
+                  {openId === group.id ? 'Hide the clip' : 'What\u2019s this?'}
+                </button>
+              ) : null}
+              {!ended && group.video && openId === group.id ? (
+                <div id={`ny-clip-${group.id}`} className="ny-clip">
+                  <ServiceVideo {...group.video} />
+                </div>
+              ) : null}
               <ul>
                 {group.rows.map((row) => (
                   <li key={row.tier}>
