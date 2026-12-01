@@ -91,8 +91,8 @@ function PackageVideo({ onEnded }) {
   }, [])
   const video = packageVideos[brand]
   return (
-    <section className="chapter wu-package" id="your-package">
-      <div className="page-frame">
+    <div className="wu-package" id="your-package">
+      <div>
         <div className="wu-package-head">
           <h2>What your package includes</h2>
           <div className="wu-switch" role="group" aria-label="Which package">
@@ -105,7 +105,7 @@ function PackageVideo({ onEnded }) {
         </div>
         <ServiceVideo key={brand} {...video} bakedPoster onEnded={onEnded} />
       </div>
-    </section>
+    </div>
   )
 }
 
@@ -153,12 +153,15 @@ function UpgradePage() {
       <DealBar />
       <section className="wu-hero">
         <div className="page-frame wu-hero-grid">
-          <div>
+          <div className="wu-hero-intro">
             <h1>Your package website, and what you can add to it</h1>
             <p className="wu-lead">
               Your package came with a finished website built for your business. Here is what it already has, and what you can add if you
               want more.
             </p>
+          </div>
+          <PackageVideo onEnded={packageEnded} />
+          <div className="wu-hero-details">
             <h2 className="wu-small-heading">Already part of your site</h2>
             <ul className="tick-list">
               {standardIncludes.map((item) => (
@@ -170,18 +173,27 @@ function UpgradePage() {
               <AskButton onClick={() => ask()}>Ask about an upgrade</AskButton>
             </div>
           </div>
-          <figure className="wu-shot">
-            <a href={basicDemo.href}>
-              <img src={basicDemo.phone} alt={basicDemo.alt} width="780" height="1688" loading="eager" />
-            </a>
-            <figcaption>
-              {basicDemo.caption} <a className="text-link" href={basicDemo.href}>See the demo</a>
-            </figcaption>
-          </figure>
         </div>
       </section>
 
-      <PackageVideo onEnded={packageEnded} />
+      <section className="chapter wu-basic">
+        <div className="page-frame wu-basic-grid">
+          <figure className="wu-shot">
+            <a href={basicDemo.href}>
+              <img src={basicDemo.phone} alt={basicDemo.alt} width="780" height="1688" loading="lazy" />
+            </a>
+          </figure>
+          <div>
+            <h2>Your basic site</h2>
+            <p>{basicDemo.caption}</p>
+            <p className="wu-example">
+              <a className="text-link" href={basicDemo.href}>
+                See the demo <ArrowIcon />
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
 
       <section className="chapter wu-adds">
         <div className="page-frame">

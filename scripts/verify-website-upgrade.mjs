@@ -161,7 +161,7 @@ check('thank-you says the quote holds 7 days only with the deal', picker.include
 // The basic package site as Daniel described it, and the custom design shown as its end result.
 check('basic site list is exactly five pages, up to 12 town pages and the quote form', standardIncludes.join('|') === 'Five pages: Home, Services, Projects, FAQ and Contact|Up to 12 town pages, one for each town you serve|A quote form that sends leads to you')
 check('old basic-site claims are gone from the page', !/About, |Three service pages|What is resin bound|Colors and patterns|Color visualizer|Care and maintenance|Service area page/.test(text) && !/Michigan/i.test(text.replace(/resinboundofnorthernmichigan\.com/g, '')))
-check('hero shows the basic demo phone screenshot, linked to the demo', html.includes(basicDemo.phone) && html.includes(`href="${basicDemo.href}"`) && basicDemo.phone.endsWith('basic-site-phone.jpg') && html.includes('A demo of the basic package site on a phone. Yours has your own logo, photos, words and towns.'))
+check('basic demo phone screenshot is used and linked to the demo', html.includes(basicDemo.phone) && html.includes(`href="${basicDemo.href}"`) && basicDemo.phone.endsWith('basic-site-phone.jpg') && html.includes('A demo of the basic package site on a phone. Yours has your own logo, photos, words and towns.'))
 for (const [label, rel] of [['phone', basicDemo.phone], ['desktop', basicDemo.desktop]]) {
   const info = await stat(resolve(root, 'public' + rel)).catch(() => null)
   if (!info) console.log(`WAIT  basic demo ${label} screenshot ${rel} is not in this branch yet (it comes with the demo PR)`)
@@ -176,7 +176,9 @@ const packageFacts = {
   resin_rubber: ['ResinRock Pro', 'approved installers near them', 'VideoWave login', 'branded videos with your logo', 'Five pages, plus up to twelve town pages', '$99 a month', 'first month is free from launch', 'six month minimum', 'billed by Wavefront Studio'],
 }
 const sectionStart = html.indexOf('id="your-package"')
-check('package section sits right under the hero and above the upgrades', sectionStart > 0 && sectionStart < html.indexOf('What an upgrade adds') && html.includes('What your package includes'))
+const heroEnd = html.indexOf('wu-basic')
+check('package video is in the hero (right column, under the hero text on phones), id your-package kept, above the upgrades', sectionStart > 0 && sectionStart < heroEnd && heroEnd < html.indexOf('What an upgrade adds') && html.includes('What your package includes') && html.indexOf('wu-hero-intro') < sectionStart && sectionStart < html.indexOf('wu-hero-details'))
+check('basic site phone demo moved to its own compact block below the hero, with the caption and See the demo link', html.indexOf('Your basic site') > heroEnd - 40 && html.indexOf(basicDemo.phone) > sectionStart && html.includes('A demo of the basic package site on a phone. Yours has your own logo, photos, words and towns.') && html.includes('See the demo'))
 check('package switch and ?brand= param (Rock by default)', /aria-pressed/.test(html) && /get\('brand'\)/.test(page) && /useState\('resin_rock'\)/.test(page) && html.includes('Resin Rock') && html.includes('Resin Rubber'))
 for (const [brand, v] of Object.entries(packageVideos)) {
   const mp4 = await stat(resolve(root, 'public' + v.src)).catch(() => null)
