@@ -2,7 +2,7 @@
 import { readFile, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
-import { packageVideos, basicDemo, customDesignExample, standardIncludes, upgradeGroups, upgradeServices, upgradeVideos } from '../src/data/websiteUpgrade.js'
+import { packageVideos, seoPlans, basicDemo, customDesignExample, standardIncludes, upgradeGroups, upgradeServices, upgradeVideos } from '../src/data/websiteUpgrade.js'
 import { videoTranscripts } from '../src/data/videoTranscripts.js'
 import { SERVICES } from '../src/data/generated/packages.js'
 import { money } from '../src/packageQuote.js'
@@ -172,9 +172,8 @@ check('See a custom design links to the Northern Michigan site in the section an
 
 // "What your package includes": a Rock and a Rubber video under the hero, chosen by ?brand=, with a switch.
 const packageFacts = {
-  resin_rock: ['training for four people', 'Baron F120 mixer', 'power trowel', 'ResinRock Pro', 'certified installers', 'VideoWave login', 'Five pages: Home, Services, Projects, FAQ and Contact', 'twelve town pages', '$99 a month', 'first month is free from launch', 'six month minimum', 'Wavefront Studio bills it', 'dedicated account manager'],
-  // From the Resin Rubber Contractor Edition 2026 sheet, Starter Kit ($10,000) column.
-  resin_rubber: ['one bag mixer', 'a spare mixer', 'four spare buckets', 'six hand trowels', 'two lutes', 'color display stand', 'fifteen sample booklets', 'unlimited seats', 'two days of sales and marketing training', 'We launch with you and keep supporting you', 'five percent off retail', 'ResinRock Pro', 'approved installers', 'VideoWave login', 'twelve town pages', '$99 a month', 'six month minimum', 'billed by Wavefront Studio'],
+  resin_rock: ['ResinRock Pro', 'certified installers near them', 'VideoWave login', 'branded videos with your logo', 'Five pages: Home, Services, Projects, FAQ and Contact', 'twelve town pages', '$99 a month', 'first month is free from launch', 'six month minimum', 'Wavefront Studio bills it'],
+  resin_rubber: ['ResinRock Pro', 'approved installers near them', 'VideoWave login', 'branded videos with your logo', 'Five pages, plus up to twelve town pages', '$99 a month', 'first month is free from launch', 'six month minimum', 'billed by Wavefront Studio'],
 }
 const sectionStart = html.indexOf('id="your-package"')
 check('package section sits right under the hero and above the upgrades', sectionStart > 0 && sectionStart < html.indexOf('What an upgrade adds') && html.includes('What your package includes'))
@@ -189,7 +188,7 @@ for (const [brand, v] of Object.entries(packageVideos)) {
     const info = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_name,width,height:format=duration', '-of', 'json', resolve(root, 'public' + v.src)]).toString())
     const dur = Number(info.format.duration)
     const vs = info.streams.find((x) => x.codec_name === 'h264')
-    check(`${brand}: H.264 1920x1080 with AAC audio, 50 to 65 seconds`, !!vs && vs.width === 1920 && vs.height === 1080 && info.streams.some((x) => x.codec_name === 'aac') && dur >= 50 && dur <= 65, `${dur.toFixed(1)} s`)
+    check(`${brand}: H.264 1920x1080 with AAC audio, 33 to 46 seconds`, !!vs && vs.width === 1920 && vs.height === 1080 && info.streams.some((x) => x.codec_name === 'aac') && dur >= 33 && dur <= 46, `${dur.toFixed(1)} s`)
     const pj = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'json', resolve(root, 'public' + v.poster)]).toString())
     check(`${brand}: poster is 1200x675`, pj.streams[0].width === 1200 && pj.streams[0].height === 675)
   } catch {
@@ -197,8 +196,15 @@ for (const [brand, v] of Object.entries(packageVideos)) {
   }
   const words = (videoTranscripts[v.src] ?? []).map((line) => line[1]).join(' ')
   check(`${brand}: transcript has every listed fact and nothing else priced`, packageFacts[brand].every((f) => words.includes(f)) && (words.match(/\$[\d,]+/g) ?? []).every((p) => p === '$99'))
+  check(`${brand}: voice is about the website and marketing, with only one silent line about training and tools`, !/training|tool ?kit|mixer|trowel|account manager|lutes|booklets/i.test((videoTranscripts[v.src] ?? [])[0]?.[1] ?? '') && (videoTranscripts[v.src] ?? [])[1]?.[1].includes('Plus training and the full tool kit'))
   check(`${brand}: no warranty or lead counts, ends with Upgrade your site today.`, !/warrant|guarantee|years?\b|\d+ leads/i.test(words) && (videoTranscripts[v.src] ?? [])[0]?.[1].endsWith('Upgrade your site today.'))
 }
+
+
+// Recommended badge, hash anchors and the pop-up when the package video ends.
+check('Grow (the middle SEO plan) is marked Recommended on the SEO card, the section and the pick list, with a plain badge', seoPlans[1].name === 'Grow' && seoPlans.filter((p) => p.recommended).length === 1 && seoPlans[1].recommended && (html.match(/class="wu-badge"[^>]*>Recommended</g) ?? []).length === 1 && upgradeServices.find((x) => x.id === 'seo').badge === 'Recommended: Grow plan' && /item\.badge/.test(picker) && !/most popular|best value|best seller/i.test(text + picker))
+check('SEO, AI chatbot and More pages have stable anchors that open the picker with that service ticked and its clip expanded', html.includes('id="upgrade-seo"') && html.includes('id="upgrade-more-pages"') && html.includes('id="upgrade-chatbot"') && /'#upgrade-seo': 'seo'/.test(page) && /'#upgrade-chatbot': 'bot'/.test(page) && /'#upgrade-more-pages': 'pages'/.test(page) && /ask\(\[id\], \{ expand: id \}\)/.test(page) && /hashchange/.test(page) && /setShown\(expand\)/.test(picker))
+check('pop-up when the package video ends: once, only for the package video, never after the picker was opened, heading Upgrade your site', /onEnded=\{packageEnded\}/.test(page) && /everOpened\.current \|\| endShown\.current/.test(page) && /heading: 'Upgrade your site'/.test(page) && /heading \|\| 'What would you like to add\?'/.test(picker) && !/onEnded/.test(picker) && /onEnded=\{onEnded\}/.test(component) && /prefers-reduced-motion: reduce\) \{ \.up-scrim, \.up-panel \{ animation: none/.test(styles))
 
 // Screenshots the Wavefront email uses.
 for (const file of ['standard-site-desktop.jpg', 'standard-site-phone.jpg']) {

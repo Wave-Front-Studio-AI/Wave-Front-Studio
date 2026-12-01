@@ -9,6 +9,9 @@ import { contact } from '../data/site.js'
 import { customDesign, extraPages, basicDemo, customDesignExample, hostingNote, moreUpgrades, packageVideos, seoPlans, standardIncludes, upgradeSeo, upgradeVideos } from '../data/websiteUpgrade.js'
 
 // A price that shows the 25% deal (regular price slashed in red, then the deal price) while the deal is live.
+// Hash links other pages and emails use to land on an upgrade.
+const ANCHORS = { '#upgrade-seo': 'seo', '#upgrade-chatbot': 'bot', '#upgrade-more-pages': 'pages' }
+
 function PlanPrice({ plan, per = '' }) {
   const { live } = useDeal()
   if (live) {
@@ -30,8 +33,11 @@ function PlanRows({ plans, per = '' }) {
   return (
     <div className="wu-plans">
       {plans.map((plan) => (
-        <article key={plan.name} className="wu-plan">
-          <h4>{plan.name}</h4>
+        <article key={plan.name} className={`wu-plan ${plan.recommended ? 'is-recommended' : ''}`}>
+          <h4>
+            {plan.name}
+            {plan.recommended ? <span className="wu-badge">Recommended</span> : null}
+          </h4>
           <PlanPrice plan={plan} per={per} />
           <p className="wu-plan-note">{plan.note}</p>
           <ul>
@@ -56,7 +62,7 @@ function MoreCard({ item, onAsk }) {
     if (!open) requestAnimationFrame(() => card.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }))
   }
   return (
-    <article ref={card} className={`wu-more-card ${open ? 'is-open' : ''}`}>
+    <article ref={card} id={`upgrade-${item.id === 'bot' ? 'chatbot' : item.id}`} className={`wu-more-card ${open ? 'is-open' : ''}`}>
       <h3>{item.name}</h3>
       <p>{item.line}</p>
       <p className="wu-more-price">{live ? <DealPrice amounts={item.amounts} /> : item.price}</p>
@@ -77,7 +83,7 @@ function MoreCard({ item, onAsk }) {
 
 // "What your package includes": the Rock or the Rubber video. ?brand=resin_rubber (from the email link) picks Rubber,
 // anything else is Rock, and the switch changes it.
-function PackageVideo() {
+function PackageVideo({ onEnded }) {
   const [brand, setBrand] = useState('resin_rock')
   useEffect(() => {
     const wanted = new URLSearchParams(window.location.search).get('brand')
@@ -97,7 +103,7 @@ function PackageVideo() {
             ))}
           </div>
         </div>
-        <ServiceVideo key={brand} {...video} bakedPoster />
+        <ServiceVideo key={brand} {...video} bakedPoster onEnded={onEnded} />
       </div>
     </section>
   )
@@ -116,8 +122,31 @@ function AskButton({ onClick, children, className = 'kinetic-button group' }) {
 
 function UpgradePage() {
   // The pop-up opens with nothing ticked from the top of the page, or with one service ticked from its own section.
-  const [picker, setPicker] = useState({ open: false, initial: [] })
-  const ask = (initial = []) => setPicker({ open: true, initial })
+  const [picker, setPicker] = useState({ open: false, initial: [], heading: '', expand: '' })
+  const everOpened = useRef(false)
+  const endShown = useRef(false)
+  const ask = (initial = [], extra = {}) => {
+    everOpened.current = true
+    setPicker({ open: true, initial, heading: extra.heading ?? '', expand: extra.expand ?? '' })
+  }
+  // When the package video plays to the end, open the picker once per visit, unless the visitor already opened it.
+  const packageEnded = () => {
+    if (everOpened.current || endShown.current) return
+    endShown.current = true
+    ask([], { heading: 'Upgrade your site' })
+  }
+  // Links from emails and the Pro form: #upgrade-seo, #upgrade-chatbot and #upgrade-more-pages open the picker with that
+  // upgrade ticked and its clip showing.
+  useEffect(() => {
+    const open = () => {
+      const id = ANCHORS[window.location.hash]
+      if (id) ask([id], { expand: id })
+    }
+    open()
+    window.addEventListener('hashchange', open)
+    return () => window.removeEventListener('hashchange', open)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const close = useCallback(() => setPicker((now) => ({ ...now, open: false })), [])
   return (
     <Layout className="wu-page" seo={upgradeSeo}>
@@ -152,7 +181,7 @@ function UpgradePage() {
         </div>
       </section>
 
-      <PackageVideo />
+      <PackageVideo onEnded={packageEnded} />
 
       <section className="chapter wu-adds">
         <div className="page-frame">
@@ -173,7 +202,7 @@ function UpgradePage() {
             <ServiceVideo {...upgradeVideos.design} />
           </div>
 
-          <div className="wu-block">
+          <div className="wu-block" id="upgrade-more-pages">
             <div>
               <h3>More pages</h3>
               <p>Add pages for a service, a place, a project type or anything else you want people to find.</p>
@@ -187,7 +216,7 @@ function UpgradePage() {
             <ServiceVideo {...upgradeVideos.pages} />
           </div>
 
-          <div className="wu-block">
+          <div className="wu-block" id="upgrade-seo">
             <div>
               <h3>Monthly SEO</h3>
               <p>Ongoing work to get your site found on Google. Prices are per month.</p>
@@ -232,7 +261,7 @@ function UpgradePage() {
           </ul>
         </div>
       </section>
-      <UpgradePicker open={picker.open} initial={picker.initial} onClose={close} />
+      <UpgradePicker open={picker.open} initial={picker.initial} heading={picker.heading} expand={picker.expand} onClose={close} />
     </Layout>
   )
 }

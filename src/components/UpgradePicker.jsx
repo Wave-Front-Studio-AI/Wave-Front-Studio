@@ -12,7 +12,7 @@ const FOCUSABLE = 'a[href], button, input, select, textarea'
 
 // "Ask about an upgrade": step 1 ticks any number of services (each can show its clip); step 2 takes the contact details
 // and sends them through deliverLead with every chosen service in the request.
-export default function UpgradePicker({ open, initial = [], onClose }) {
+export default function UpgradePicker({ open, initial = [], heading = '', expand = '', onClose }) {
   const titleId = useId()
   const deal = useDeal()
   const panel = useRef(null)
@@ -32,7 +32,7 @@ export default function UpgradePicker({ open, initial = [], onClose }) {
     // The first group starts open, and so does any group holding a service the pop-up was opened for.
     setGroupsOpen(['look', ...upgradeGroups.filter((group) => group.ids.some((id) => initial.includes(id))).map((group) => group.id)])
     setStep(1)
-    setShown('')
+    setShown(expand)
     setProblem('')
     setStatus('')
     setDone(null)
@@ -59,6 +59,13 @@ export default function UpgradePicker({ open, initial = [], onClose }) {
     panel.current?.querySelector('input[type="checkbox"], button')?.focus()
     return () => opener?.focus?.()
   }, [open])
+
+  // Opened from a link to one upgrade: bring that card, with its clip, into view.
+  useEffect(() => {
+    if (!open || !expand) return undefined
+    const timer = window.setTimeout(() => panel.current?.querySelector(`#${CSS.escape(`${titleId}-${expand}`)}`)?.closest('.up-card')?.scrollIntoView({ block: 'center' }), 150)
+    return () => window.clearTimeout(timer)
+  }, [open, expand, titleId])
 
   if (!open) return null
 
@@ -161,7 +168,10 @@ export default function UpgradePicker({ open, initial = [], onClose }) {
                           </svg>
                         </span>
                         <span className="up-text">
-                          <strong>{item.name}</strong>
+                          <strong>
+                            {item.name}
+                            {item.badge ? <span className="wu-badge">{item.badge}</span> : null}
+                          </strong>
                           <span>{item.line}</span>
                           {item.price ? <span className="up-price">{deal.live && item.amounts ? <DealPrice amounts={item.amounts} /> : item.price}</span> : null}
                         </span>
@@ -217,7 +227,7 @@ export default function UpgradePicker({ open, initial = [], onClose }) {
         ) : (
           <>
             <div className="up-step" hidden={step !== 1}>
-              <h2 id={step === 1 ? titleId : undefined}>What would you like to add?</h2>
+              <h2 id={step === 1 ? titleId : undefined}>{heading || 'What would you like to add?'}</h2>
               <p className="up-sub">Tick as many as you like. Not sure what one does? Press What&rsquo;s this? to watch a short clip.</p>
               <DealBar compact />
               {upgradeGroups.map((group) => {

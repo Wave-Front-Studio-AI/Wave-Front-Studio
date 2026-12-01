@@ -4,7 +4,7 @@ import VideoTranscript from './VideoTranscript.jsx'
 // A short explainer clip with the words burned into the picture. It plays muted when it scrolls into view
 // (unless the visitor asked for reduced motion), and "Tap for sound" turns the voice on. Nothing but the poster
 // image loads until then (preload="none").
-export default function ServiceVideo({ src, poster, title, caption, bakedPoster = false }) {
+export default function ServiceVideo({ src, poster, title, caption, bakedPoster = false, onEnded }) {
   const video = useRef(null)
   const frame = useRef(null)
   const [started, setStarted] = useState(false)
@@ -54,7 +54,7 @@ export default function ServiceVideo({ src, poster, title, caption, bakedPoster 
   return (
     <figure className={`service-video ${started ? 'is-playing' : ''}`} ref={frame}>
       <div className="service-video-frame">
-        <video ref={video} controls={started} playsInline muted preload="none" width="1920" height="1080" aria-label={title} onPlay={() => setStarted(true)} onVolumeChange={(e) => setMuted(e.currentTarget.muted)}>
+        <video ref={video} controls={started} playsInline muted preload="none" width="1920" height="1080" aria-label={title} onPlay={() => setStarted(true)} onVolumeChange={(e) => setMuted(e.currentTarget.muted)} onEnded={onEnded}>
           <source src={src} type="video/mp4" />
         </video>
         {/* A poster attribute downloads with the page even when the video does not; a lazy image waits until the section is near. */}
