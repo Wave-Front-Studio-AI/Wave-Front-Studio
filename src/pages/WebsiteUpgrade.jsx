@@ -1,11 +1,30 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
 import ServiceVideo from '../components/ServiceVideo.jsx'
 import UpgradePicker from '../components/UpgradePicker.jsx'
+import { DealBar, DealPrice, DealProvider, useDeal } from '../components/DealProvider.jsx'
 import { SectionHeading } from '../components/shared.jsx'
 import { contact } from '../data/site.js'
-import { customDesign, extraPages, hostingNote, seoPlans, standardIncludes, upgradeSeo, upgradeVideos } from '../data/websiteUpgrade.js'
+import { customDesign, extraPages, basicDemo, customDesignExample, hostingNote, moreUpgrades, packageVideos, seoPlans, standardIncludes, upgradeSeo, upgradeVideos } from '../data/websiteUpgrade.js'
+
+// A price that shows the 25% deal (regular price slashed in red, then the deal price) while the deal is live.
+function PlanPrice({ plan, per = '' }) {
+  const { live } = useDeal()
+  if (live) {
+    return (
+      <p className="wu-price">
+        <DealPrice amounts={plan.amounts} />
+      </p>
+    )
+  }
+  return (
+    <p className="wu-price">
+      <strong>{plan.price}</strong>
+      {per ? <span>{per}</span> : null}
+    </p>
+  )
+}
 
 function PlanRows({ plans, per = '' }) {
   return (
@@ -13,10 +32,7 @@ function PlanRows({ plans, per = '' }) {
       {plans.map((plan) => (
         <article key={plan.name} className="wu-plan">
           <h4>{plan.name}</h4>
-          <p className="wu-price">
-            <strong>{plan.price}</strong>
-            {per ? <span>{per}</span> : null}
-          </p>
+          <PlanPrice plan={plan} per={per} />
           <p className="wu-plan-note">{plan.note}</p>
           <ul>
             {plan.lines.map((line) => (
@@ -26,6 +42,64 @@ function PlanRows({ plans, per = '' }) {
         </article>
       ))}
     </div>
+  )
+}
+
+// One of the upgrades that has no section of its own: a short card. The clip only loads once What's this? is pressed.
+function MoreCard({ item, onAsk }) {
+  const { live } = useDeal()
+  const [open, setOpen] = useState(false)
+  const card = useRef(null)
+  // Opening a card makes it taller, so bring it into view and the clip can start.
+  const toggle = () => {
+    setOpen((now) => !now)
+    if (!open) requestAnimationFrame(() => card.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }))
+  }
+  return (
+    <article ref={card} className={`wu-more-card ${open ? 'is-open' : ''}`}>
+      <h3>{item.name}</h3>
+      <p>{item.line}</p>
+      <p className="wu-more-price">{live ? <DealPrice amounts={item.amounts} /> : item.price}</p>
+      <div className="wu-more-actions">
+        {item.video ? (
+          <button type="button" className="up-what" aria-expanded={open} onClick={toggle}>
+            {open ? 'Hide the clip' : 'What\u2019s this?'}
+          </button>
+        ) : null}
+        <button type="button" className="wu-ask-link" onClick={() => onAsk([item.id])}>
+          Ask about this
+        </button>
+      </div>
+      {open && item.video ? <ServiceVideo {...item.video} /> : null}
+    </article>
+  )
+}
+
+// "What your package includes": the Rock or the Rubber video. ?brand=resin_rubber (from the email link) picks Rubber,
+// anything else is Rock, and the switch changes it.
+function PackageVideo() {
+  const [brand, setBrand] = useState('resin_rock')
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get('brand')
+    if (wanted && packageVideos[wanted]) setBrand(wanted)
+  }, [])
+  const video = packageVideos[brand]
+  return (
+    <section className="chapter wu-package" id="your-package">
+      <div className="page-frame">
+        <div className="wu-package-head">
+          <h2>What your package includes</h2>
+          <div className="wu-switch" role="group" aria-label="Which package">
+            {Object.entries(packageVideos).map(([id, item]) => (
+              <button key={id} type="button" aria-pressed={brand === id} onClick={() => setBrand(id)}>
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <ServiceVideo key={brand} {...video} bakedPoster />
+      </div>
+    </section>
   )
 }
 
@@ -40,13 +114,14 @@ function AskButton({ onClick, children, className = 'kinetic-button group' }) {
   )
 }
 
-export default function WebsiteUpgrade() {
+function UpgradePage() {
   // The pop-up opens with nothing ticked from the top of the page, or with one service ticked from its own section.
   const [picker, setPicker] = useState({ open: false, initial: [] })
   const ask = (initial = []) => setPicker({ open: true, initial })
   const close = useCallback(() => setPicker((now) => ({ ...now, open: false })), [])
   return (
     <Layout className="wu-page" seo={upgradeSeo}>
+      <DealBar />
       <section className="wu-hero">
         <div className="page-frame wu-hero-grid">
           <div>
@@ -67,17 +142,17 @@ export default function WebsiteUpgrade() {
             </div>
           </div>
           <figure className="wu-shot">
-            <img
-              src="/images/package-website/standard-site-phone.jpg"
-              alt="The home page of a package website on a phone: the installer's logo, a headline about resin driveways and a Book a free visit button."
-              width="780"
-              height="1688"
-              loading="eager"
-            />
-            <figcaption>A package website on a phone: resinboundofnorthernmichigan.com. Yours has your own logo, photos and words.</figcaption>
+            <a href={basicDemo.href}>
+              <img src={basicDemo.phone} alt={basicDemo.alt} width="780" height="1688" loading="eager" />
+            </a>
+            <figcaption>
+              {basicDemo.caption} <a className="text-link" href={basicDemo.href}>See the demo</a>
+            </figcaption>
           </figure>
         </div>
       </section>
+
+      <PackageVideo />
 
       <section className="chapter wu-adds">
         <div className="page-frame">
@@ -87,7 +162,12 @@ export default function WebsiteUpgrade() {
             <div>
               <h3>A custom design</h3>
               <p>We design your site from scratch around your business instead of starting from the standard layout.</p>
-              <AskButton className="kinetic-button group wu-ask-this" onClick={() => ask(['design'])}>Ask about this</AskButton>
+              <p className="wu-example">
+                <a className="text-link" href={customDesignExample.href} target="_blank" rel="noopener noreferrer">
+                  {customDesignExample.text} <ArrowIcon />
+                </a>
+              </p>
+              <AskButton className="kinetic-button group wu-ask-this" onClick={() => ask(['web'])}>Ask about this</AskButton>
             </div>
             <PlanRows plans={customDesign} />
             <ServiceVideo {...upgradeVideos.design} />
@@ -101,10 +181,7 @@ export default function WebsiteUpgrade() {
             </div>
             <div className="wu-plans">
               <article className="wu-plan">
-                <p className="wu-price">
-                  <strong>{extraPages.price}</strong>
-                  <span>{extraPages.label}</span>
-                </p>
+                <PlanPrice plan={extraPages} per={extraPages.label} />
               </article>
             </div>
             <ServiceVideo {...upgradeVideos.pages} />
@@ -118,6 +195,17 @@ export default function WebsiteUpgrade() {
             </div>
             <PlanRows plans={seoPlans} per="a month" />
             <ServiceVideo {...upgradeVideos.seo} />
+          </div>
+        </div>
+      </section>
+
+      <section className="chapter wu-more">
+        <div className="page-frame">
+          <SectionHeading title="More upgrades for your site" copy="Pick any of these too. Press What’s this? to watch a short clip." />
+          <div className="wu-more-grid">
+            {moreUpgrades.map((item) => (
+              <MoreCard key={item.id} item={item} onAsk={ask} />
+            ))}
           </div>
         </div>
       </section>
@@ -146,5 +234,13 @@ export default function WebsiteUpgrade() {
       </section>
       <UpgradePicker open={picker.open} initial={picker.initial} onClose={close} />
     </Layout>
+  )
+}
+
+export default function WebsiteUpgrade() {
+  return (
+    <DealProvider>
+      <UpgradePage />
+    </DealProvider>
   )
 }

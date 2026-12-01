@@ -6,16 +6,52 @@ const endCard = 'Wavefront Studio: wavefrontstudiollc.com, (941) 415-2595, info@
 const contactCard = 'wavefrontstudiollc.com, (941) 415-2595, info@wavefrontstudiollc.com, @wavefrontstudio on Instagram.'
 
 export const videoTranscripts = {
+  '/videos/package-rock.mp4': [
+    ['Narrator', 'Your Resin Rock package comes with more than materials. Here\u2019s what\u2019s in it. First, training for four people. Then the full tool kit, including the Baron F120 mixer and a power trowel. Next, leads. Your website\u2019s quote form sends every lead into ResinRock Pro. And Resin Rock passes homeowner leads on to certified installers near them. You also get a VideoWave login. It\u2019s a video generator, so you can make branded videos with your logo. Then your website. Five pages: Home, Services, Projects, FAQ and Contact, plus up to twelve town pages, one for each town you serve. Hosting is $99 a month. The first month is free from launch, there\u2019s a six month minimum, and Wavefront Studio bills it. You also get a dedicated account manager. Want more from your site? From a custom design to an AI chatbot, you can add it. Upgrade your site today.'],
+    ['On screen', 'Cards for each item in the package, the basic website with its five pages and town pages, the hosting terms, then four upgrade cards. The words are captioned in the picture.'],
+  ],
+  '/videos/package-rubber.mp4': [
+    ['Narrator', 'Your Resin Rubber starter kit comes with more than rubber. First, the equipment: a one bag mixer, a spare mixer, four spare buckets, six hand trowels and two lutes. Then a color display stand and fifteen sample booklets. Training covers your whole crew, with unlimited seats, plus two days of sales and marketing training at headquarters. We launch with you and keep supporting you. Product is five percent off retail. Next, leads. Your website\u2019s quote form sends every lead into ResinRock Pro, and homeowner leads get passed on to approved installers near them. You also get a VideoWave login, a video generator for branded videos with your logo. Then your website. Five pages, plus up to twelve town pages. Hosting is $99 a month, the first month is free from launch, with a six month minimum, billed by Wavefront Studio. Want more from your site? From a custom design to an AI chatbot, you can add it. Upgrade your site today.'],
+    ['On screen', 'Cards for each item in the starter kit, the basic website with its five pages and town pages, the hosting terms, then four upgrade cards. The words are captioned in the picture.'],
+  ],
+  '/videos/upgrade-landing-pages.mp4': [
+    ['Narrator', 'A landing page is one page built for one job. Someone clicks an ad or a link and lands on a page about exactly what you do, with a form to ask for a quote. They don\u2019t wander off around your site. Upgrade your site today.'],
+    ['On screen', 'A page with a form, then the steps: an ad or link, your landing page, a quote request. The words are captioned in the picture.'],
+  ],
+  '/videos/upgrade-logo.mp4': [
+    ['Narrator', 'A logo and a favicon, which is the little icon in a browser tab. We design a clean mark that works on your website and on your truck. Starting new, or freshening up an old one. Upgrade your site today.'],
+    ['On screen', 'A logo mark, then a browser tab showing it as the favicon, then the logo on a truck. The words are captioned in the picture.'],
+  ],
+  '/videos/upgrade-animated-logo.mp4': [
+    ['Narrator', 'An animated logo is your logo, moving. We use it at the start and end of your videos and on your social posts, so people recognize you fast. Upgrade your site today.'],
+    ['On screen', 'A logo spinning in and pulsing, then the steps: intro, your video, outro. The words are captioned in the picture.'],
+  ],
+  '/videos/upgrade-chatbot.mp4': [
+    ['Narrator', 'An AI chatbot answers questions on your website at any hour. It takes the name and number, asks what the job is, and can book a visit. So a homeowner doesn\u2019t leave while you\u2019re up on a roof. Upgrade your site today.'],
+    ['On screen', 'A chat on your website: a visitor asks, the chatbot asks for a name and number and offers a visit. The words are captioned in the picture.'],
+  ],
+  '/videos/upgrade-visualizer.mp4': [
+    ['Narrator', 'A live visualizer lets a homeowner see your product on their own driveway or patio before they call. They pick a color and a pattern, and it shows up on their space. It takes the guessing out of choosing. Upgrade your site today.'],
+    ['On screen', 'A product preview on a space changing color as the swatches are picked. The words are captioned in the picture.'],
+  ],
+  '/videos/upgrade-calculators.mp4': [
+    ['Narrator', 'A calculator on your site works out a price while the homeowner is still there. They put in the size and the options, and they see an answer. You get their details, and a lead to follow up. Upgrade your site today.'],
+    ['On screen', 'The steps: size, options, your price, then their details and a lead to follow up. The words are captioned in the picture.'],
+  ],
+  '/videos/upgrade-lead-generation.mp4': [
+    ['Narrator', 'A lead generation system catches your leads from every place they come in. It sends each one to the right person and follows up for you, so none of them sit in an inbox. Upgrade your site today.'],
+    ['On screen', 'Leads arriving from the website form, phone calls and ads, then going to the right person and followed up. The words are captioned in the picture.'],
+  ],
   '/videos/upgrade-custom-design.mp4': [
-    ['Narrator', 'Your package site already works. A custom design takes it further. We build the whole thing around your business, starting from a blank page. So when a homeowner compares you with the other guy, yours stands out. It also suits a bigger crew. Want this? Send the form below.'],
+    ['Narrator', 'Your package site already works. A custom design takes it further. We build the whole thing around your business, starting from a blank page. So when a homeowner compares you with the other guy, yours stands out. It also suits a bigger crew. Upgrade your site today.'],
     ['On screen', 'Your standard site, then a blank page filling in with your own design, then your design next to the other guy\u2019s, then a crew growing. The words are captioned in the picture.'],
   ],
   '/videos/upgrade-more-pages.mp4': [
-    ['Narrator', 'Every page on your site is one more way for someone to find you. A homeowner searches for a resin driveway in your town. A page about exactly that puts you in front of them. More pages, more chances for a call. We build a page for whatever you want to be found for. Want this? Send the form below.'],
+    ['Narrator', 'Every page on your site is one more way for someone to find you. A homeowner searches for a resin driveway in your town. A page about exactly that puts you in front of them. More pages, more chances for a call. We build a page for whatever you want to be found for. Upgrade your site today.'],
     ['On screen', 'Pages branching out from your home page, a homeowner typing a search, your page rising to the top of the results, then a grid of pages with a phone call on each. The words are captioned in the picture.'],
   ],
   '/videos/upgrade-seo.mp4': [
-    ['Narrator', 'SEO is ongoing work that gets your site found on Google. Every month we keep at it, so you show up when someone searches for what you do. More people find you, and you don\u2019t pay for every click. Then they call, or send a quote request. Want this? Send the form below.'],
+    ['Narrator', 'SEO is ongoing work that gets your site found on Google. Every month we keep at it, so you show up when someone searches for what you do. More people find you, and you don\u2019t pay for every click. Then they call, or send a quote request. Upgrade your site today.'],
     ['On screen', 'Your company rising in a list of search results, a month by month checklist, a paid ad next to being found on Google, then a phone call and a quote request. The words are captioned in the picture.'],
   ],
   '/videos/web-development-ad-v2.mp4': [
