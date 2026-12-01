@@ -2259,7 +2259,10 @@ body.menu-open .deal-banner, body.chat-open .deal-banner { display: none; }
 
 /* Website upgrade page (package buyers) ----------------------------------- */
 .wu-hero { padding: clamp(40px, 6vw, 80px) 0 clamp(24px, 4vw, 48px); }
-.wu-hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.wu-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'intro video' 'details video'; gap: 0 clamp(28px, 5vw, 72px); align-items: start; }
+.wu-hero-intro { grid-area: intro; }
+.wu-hero-details { grid-area: details; }
+.wu-hero-grid > .wu-package { grid-area: video; }
 .wu-hero h1 { max-width: 20ch; }
 .wu-lead { max-width: 58ch; margin-top: 16px; color: var(--text); font-size: 1.08rem; line-height: 1.65; }
 .wu-small-heading { margin-top: 30px; font-size: 1.15rem; }
@@ -2306,6 +2309,10 @@ body.menu-open .deal-banner, body.chat-open .deal-banner { display: none; }
 .up-cards[hidden] { display: none; }
 .up-cards-solo { margin-top: 18px; }
 .up-count { margin: 0; color: var(--text); font-weight: 600; }
+/* Plain "Recommended" badge on the middle SEO plan and the SEO card in the pick list. */
+.wu-badge { display: inline-block; margin-left: 10px; padding: 2px 10px; border-radius: 999px; color: var(--white); background: var(--brand-deep); font: 600 0.8125rem/1.5 var(--display); vertical-align: middle; }
+.wu-plan.is-recommended { border-color: var(--brand-deep); box-shadow: inset 0 0 0 1px var(--brand-deep); }
+@media (prefers-reduced-motion: reduce) { .up-scrim, .up-panel { animation: none; } }
 /* 25% page deal: the bar with the clock, the red slash on the regular price, the leave note. */
 .deal-bar { margin: 0; padding: 12px 16px; color: var(--white); background: var(--ink); font-size: 1rem; line-height: 1.4; text-align: center; }
 .deal-bar.is-hot { background: #b42318; }
@@ -2333,9 +2340,17 @@ body.menu-open .deal-banner, body.chat-open .deal-banner { display: none; }
 .up-done-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .up-done-list li { color: var(--ink); line-height: 1.5; }
 /* What your package includes: the video right under the hero, with a Rock / Rubber switch. */
-.wu-package { padding-top: 0; }
-.wu-package-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 18px; }
-.wu-package .service-video { max-width: 960px; margin: 0; }
+.wu-package { min-width: 0; }
+.wu-package-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 14px; }
+.wu-package-head h2 { font-size: 1.4rem; }
+.wu-package .service-video { max-width: none; margin: 0; }
+/* Your basic site: the phone demo, compact, under the hero. */
+.wu-basic { padding-top: 0; }
+.wu-basic-grid { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; align-items: center; }
+.wu-basic .wu-shot img { width: 150px; }
+.wu-basic .wu-shot > a { width: 150px; }
+.wu-basic h2 { font-size: 1.4rem; }
+.wu-basic p { max-width: 52ch; margin: 8px 0 0; color: var(--text); }
 .wu-switch { display: inline-flex; padding: 4px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--white); }
 .wu-switch button { min-height: 44px; padding: 8px 20px; border: 0; border-radius: 999px; color: var(--ink); background: transparent; font: 600 1rem/1.2 var(--display); cursor: pointer; }
 .wu-switch button[aria-pressed='true'] { color: var(--white); background: var(--ink); }
@@ -2409,7 +2424,9 @@ body.menu-open .deal-banner, body.chat-open .deal-banner { display: none; }
 .video-sound:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
 .wu-links { display: grid; gap: 14px; margin: 24px 0 0; padding: 0; list-style: none; }
 @media (max-width: 900px) {
-  .wu-hero-grid, .wu-block { grid-template-columns: minmax(0, 1fr); }
+  .wu-hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'video' 'details'; }
+  .wu-hero-grid > .wu-package { margin-top: 24px; }
+  .wu-block { grid-template-columns: minmax(0, 1fr); }
   .wu-shot { justify-items: start; }
   .wu-block .wu-plans { order: 2; }
   .wu-block .service-video { order: 1; }

@@ -78,6 +78,7 @@ export const seoPlans = ['Launch', 'Grow', 'Scale'].map((name) => {
     price: money(t.m),
     amounts: { s: 0, m: t.m, from: false },
     note: t.note,
+    recommended: name === 'Grow',
     lines: [
       `${detail('seo', 'Keywords targeted', col)} keywords`,
       `${detail('seo', 'Content articles / mo', col)} articles a month`,
@@ -151,7 +152,7 @@ export const upgradeServices = [
   { id: 'landing', name: 'Landing pages', line: 'A page built for one job, like getting the quote request.', price: fromPrice('landing'), amounts: fromAmounts('landing'), video: upgradeVideos.landing },
   { id: 'logo', name: 'Logo and favicon', line: 'A clean logo and favicon, new or refreshed.', price: fromPrice('logo'), amounts: fromAmounts('logo'), video: upgradeVideos.logo },
   { id: 'logoanim', name: '3D and animated logo', line: 'Your logo with motion, for intros, outros and social.', price: fromPrice('logoanim'), amounts: fromAmounts('logoanim'), video: upgradeVideos.logoanim },
-  { id: 'seo', name: 'Monthly SEO', line: 'Ongoing work to get your site found on Google.', price: `From ${seoPlans[0].price} a month`, amounts: { s: 0, m: seoPlans[0].amounts.m, from: true }, video: upgradeVideos.seo },
+  { id: 'seo', name: 'Monthly SEO', badge: `Recommended: ${seoPlans[1].name} plan`, line: 'Ongoing work to get your site found on Google.', price: `From ${seoPlans[0].price} a month`, amounts: { s: 0, m: seoPlans[0].amounts.m, from: true }, video: upgradeVideos.seo },
   { id: 'bot', name: 'AI chatbot', line: 'Answers questions on your site, asks what the job is and books a visit.', price: fromPrice('bot'), amounts: fromAmounts('bot'), video: upgradeVideos.bot },
   { id: 'viz', name: 'Live visualizer', line: 'Lets customers see your product on their own space.', price: fromPrice('viz'), amounts: fromAmounts('viz'), video: upgradeVideos.viz },
   { id: 'calc', name: 'Custom calculators', line: 'Instant quote tools on your site.', price: fromPrice('calc'), amounts: fromAmounts('calc'), video: upgradeVideos.calc },
@@ -176,13 +177,13 @@ export const packageVideos = {
     src: '/videos/package-rock.mp4',
     poster: '/videos/package-rock-poster.jpg',
     title: 'What your Resin Rock package includes',
-    caption: 'Your Resin Rock package in about a minute',
+    caption: 'Your Resin Rock package websites and marketing, in under a minute',
   },
   resin_rubber: {
     label: 'Resin Rubber',
     src: '/videos/package-rubber.mp4',
     poster: '/videos/package-rubber-poster.jpg',
     title: 'What your Resin Rubber starter kit includes',
-    caption: 'Your Resin Rubber starter kit in about a minute',
+    caption: 'Your Resin Rubber starter kit websites and marketing, in under a minute',
   },
 }

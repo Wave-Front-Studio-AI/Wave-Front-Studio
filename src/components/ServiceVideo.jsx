@@ -4,7 +4,7 @@ import VideoTranscript from './VideoTranscript.jsx'
 // A short explainer clip with the words burned into the picture. It plays muted when it scrolls into view
 // (unless the visitor asked for reduced motion), and "Tap for sound" turns the voice on. Nothing but the poster
 // image loads until then (preload="none").
-export default function ServiceVideo({ src, poster, title, caption, bakedPoster = false }) {
+export default function ServiceVideo({ src, poster, title, caption, bakedPoster = false, onEnded }) {
   const video = useRef(null)
   const frame = useRef(null)
   const [started, setStarted] = useState(false)
@@ -17,11 +17,20 @@ export default function ServiceVideo({ src, poster, title, caption, bakedPoster 
     const media = video.current
     if (!node || !media) return undefined
     const calm = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (calm || typeof IntersectionObserver !== 'function') return undefined
+    // While a dialog is open (the upgrade picker), only a clip inside the dialog may play: the ones on the page behind it
+    // are paused and do not autoplay. Nothing is resumed when it closes; in-view autoplay picks up again as normal.
+    const inDialog = Boolean(node.closest('.up-panel'))
+    const blocked = () => !inDialog && document.body.classList.contains('modal-open')
+    const mutations = new MutationObserver(() => {
+      if (blocked() && !media.paused) media.pause()
+    })
+    mutations.observe(document.body, { attributes: true, attributeFilter: ['class'] })
+    // Reduced motion (or no observer support): no autoplay, but a clip the visitor started is still paused behind a dialog.
+    if (calm || typeof IntersectionObserver !== 'function') return () => mutations.disconnect()
     const watcher = new IntersectionObserver(
       ([entry]) => {
         if (manual.current) return
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && !blocked()) {
           media.muted = true
           media
             .play()
@@ -34,7 +43,10 @@ export default function ServiceVideo({ src, poster, title, caption, bakedPoster 
       { threshold: 0.6 },
     )
     watcher.observe(node)
-    return () => watcher.disconnect()
+    return () => {
+      watcher.disconnect()
+      mutations.disconnect()
+    }
   }, [])
 
   const play = () => {
@@ -54,7 +66,7 @@ export default function ServiceVideo({ src, poster, title, caption, bakedPoster 
   return (
     <figure className={`service-video ${started ? 'is-playing' : ''}`} ref={frame}>
       <div className="service-video-frame">
-        <video ref={video} controls={started} playsInline muted preload="none" width="1920" height="1080" aria-label={title} onPlay={() => setStarted(true)} onVolumeChange={(e) => setMuted(e.currentTarget.muted)}>
+        <video ref={video} controls={started} playsInline muted preload="none" width="1920" height="1080" aria-label={title} onPlay={() => setStarted(true)} onVolumeChange={(e) => setMuted(e.currentTarget.muted)} onEnded={onEnded}>
           <source src={src} type="video/mp4" />
         </video>
         {/* A poster attribute downloads with the page even when the video does not; a lazy image waits until the section is near. */}
