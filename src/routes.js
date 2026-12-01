@@ -79,6 +79,7 @@ const postSlugs = [
   'profile-photos-that-help',
   'wordpress-builder-or-custom',
   'red-flags-in-an-agency-contract',
+  'quote-request-questions',
 ]
 
 // One list of every URL the site answers on. The router and the prerenderer
