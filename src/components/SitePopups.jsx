@@ -280,7 +280,8 @@ function DealBanner({ onClose, phase }) {
 // reviewers check /data-deletion/, so no modal may cover either. The rest
 // already ask for the visitor's details, and a second form on top of the
 // first only gets in the way.
-const noPopupPaths = new Set(['/platform', '/data-deletion', '/contact', '/free-website-audit', '/free-setup', '/package-builder'])
+// /website-upgrade has its own 25% deal, which replaces the sitewide deals and the exit popup.
+const noPopupPaths = new Set(['/platform', '/data-deletion', '/contact', '/free-website-audit', '/free-setup', '/package-builder', '/website-upgrade'])
 // The $1 Website pages hold an intake form and full page previews, so no popup covers them.
 const noPopupPrefixes = ['/1-dollar-website']
 

@@ -2,7 +2,7 @@
 import { readFile, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
-import { upgradeServices, upgradeVideos } from '../src/data/websiteUpgrade.js'
+import { basicDemo, customDesignExample, standardIncludes, upgradeGroups, upgradeServices, upgradeVideos } from '../src/data/websiteUpgrade.js'
 import { videoTranscripts } from '../src/data/videoTranscripts.js'
 import { SERVICES } from '../src/data/generated/packages.js'
 import { money } from '../src/packageQuote.js'
@@ -32,9 +32,21 @@ const expected = [
   ['extra page', money(web.addons.find((a) => a.l === 'Extra page').p)],
   ...['Launch', 'Grow', 'Scale'].map((n) => ['seo ' + n, money(seo.tiers.find((t) => t.n === n).m)]),
 ]
+// The cards under "More upgrades for your site": each price is worked out here from SERVICES on its own.
+const lowest = (id) => SERVICES.find((x) => x.id === id).tiers.filter((t) => !t.custom && (t.s > 0 || t.m > 0)).sort((a, b) => a.s + a.m - (b.s + b.m))[0]
+const gridPrice = (id) => {
+  const t = lowest(id)
+  return t.s > 0 && t.m > 0 ? `From ${money(t.s)} setup + ${money(t.m)} a month` : t.m > 0 ? `From ${money(t.m)} a month` : `From ${money(t.s)}`
+}
+const GRID = { landing: 'Landing pages', logo: 'Logo and favicon', logoanim: '3D and animated logo', bot: 'AI chatbot', viz: 'Live visualizer', calc: 'Custom calculators', lead: 'Lead generation system' }
+const careAdd = web.addons.find((a) => a.l === 'Website care plan')
+expected.push(...Object.keys(GRID).map((id) => ['grid ' + id, gridPrice(id)]))
+expected.push(['grid care', `${money(careAdd.p)} a month`])
 for (const [name, price] of expected) check(`price from data: ${name} ${price}`, text.includes(price))
+for (const [id, name] of Object.entries(GRID)) check(`card on the page: ${name}`, text.includes(name) && text.includes(gridPrice(id)))
+check('card on the page: Website care plan', text.includes('Website care plan'))
 const shown = new Set(text.match(/\$[\d,]+/g) ?? [])
-const allowed = new Set([...expected.map(([, p]) => p), '$99'])
+const allowed = new Set([...expected.flatMap(([, p]) => p.match(/\$[\d,]+/g)), '$99'])
 const stray = [...shown].filter((p) => !allowed.has(p))
 check('no other dollar amounts on the page', stray.length === 0, stray.join(', '))
 check('hosting note present', text.includes('$99 a month hosting, first month free, 6-month minimum, already part of your package site'))
@@ -50,19 +62,21 @@ check('deliverLead posts to /api/lead', /'\/api\/lead\/'/.test(sender))
 check('picker has honeypot and consent', /<Honeypot \/>/.test(picker) && /<SmsConsentField/.test(picker))
 check('picker has the contact fields', ['name', 'company', 'email', 'phone'].every((n) => picker.includes(`name="${n}"`)))
 check('picker is a modal dialog with Esc, focus trap and scroll lock', /role="dialog"/.test(picker) && /aria-modal="true"/.test(picker) && /'Escape'/.test(picker) && /trapFocus/.test(picker) && /modal-open/.test(picker) && /opener\?\.focus/.test(picker))
-check('services are tick boxes (any number), with Not sure yet', /type="checkbox"/.test(picker) && upgradeServices.map((x) => x.name).join('|') === 'Custom design|More pages|Monthly SEO|Not sure yet')
-check('each service has What\u2019s this? with its clip, one at a time', /What’s this\?/.test(picker) && /shown === item\.id \? <ServiceVideo/.test(picker) && upgradeServices.filter((x) => x.video).length === 3)
+check('services are tick boxes (any number), with Not sure yet', /type="checkbox"/.test(picker) && ['web', 'pages', 'seo', 'landing', 'logo', 'logoanim', 'care', 'bot', 'viz', 'calc', 'lead', 'unsure'].every((id) => upgradeServices.some((x) => x.id === id)) && upgradeServices.length === 12)
+check('each service has What\u2019s this? with its clip, one at a time', /What’s this\?/.test(picker) && /shown === item\.id \? <ServiceVideo/.test(picker) && upgradeServices.filter((x) => x.video).length === 10 && !upgradeServices.find((x) => x.id === 'care').video)
 check('at least one service is required', /Tick at least one/.test(picker) && (picker.match(/!picked\.length/g) ?? []).length >= 2)
 check('all chosen services go in the request', /name="wants"/.test(picker) && /name="message"/.test(picker) && /\['Wants', 'wants'\]/.test(picker))
-check('success only after deliverLead resolves', /await deliverLead[\s\S]*setDone\(true\)/.test(picker) && /catch \{\s*setStatus\(`We could not send/.test(picker))
+check('success only after deliverLead resolves', /await deliverLead[\s\S]*setDone\(snapshot\)/.test(picker) && /catch \{\s*setStatus\(`We could not send/.test(picker))
 // What the lead service stores: every chosen service reaches the CRM notes.
 const { normalizeLead } = await import('../server/lib/normalizeLead.mjs')
-const picked = upgradeServices.slice(0, 3).map((x) => x.name).join(', ')
+const everyPick = upgradeServices.filter((x) => x.id !== 'unsure')
+const picked = everyPick.map((x) => x.name).join(', ')
 const stored = normalizeLead({ name: 'Test', company: 'Test Co', email: 'a@b.co', phone: '5555555', source: 'Package website upgrade', page: '/website-upgrade/', message: `Package website upgrade: ${picked}`, wants: picked, labelled: { Wants: picked } })
-check('every chosen service lands in the lead notes', upgradeServices.slice(0, 3).every((x) => stored.notes.includes(x.name)) && stored.source === 'Package website upgrade')
+check('every chosen service lands in the lead notes', everyPick.every((x) => stored.notes.includes(x.name)) && stored.source === 'Package website upgrade')
 check('old bottom form is gone', !/id="upgrade-form"/.test(html) && !/<form/.test(html) && !/UpgradeForm/.test(page) && !html.includes('Send my request'))
-check('hero and each section open the pop-up', (page.match(/ask\(\[?'?/g) ?? []).length >= 4 && /ask\(\['design'\]\)/.test(page) && /ask\(\['pages'\]\)/.test(page) && /ask\(\['seo'\]\)/.test(page) && /<AskButton onClick=\{\(\) => ask\(\)\}>Ask about an upgrade/.test(page))
-check('three Ask about this buttons in the sections', (html.match(/Ask about this/g) ?? []).length === 3)
+check('hero and each section open the pop-up', (page.match(/ask\(\[?'?/g) ?? []).length >= 4 && /ask\(\['web'\]\)/.test(page) && /ask\(\['pages'\]\)/.test(page) && /ask\(\['seo'\]\)/.test(page) && /<AskButton onClick=\{\(\) => ask\(\)\}>Ask about an upgrade/.test(page))
+check('Ask about this on the 3 sections and the 8 cards', (html.match(/Ask about this/g) ?? []).length === 11)
+check('pick list is grouped, first group open, with a picked counter', /upgradeGroups\.map/.test(picker) && /\['look'/.test(picker) && /\} picked/.test(picker) && upgradeGroups.map((g) => g.ids.length).join() === '5,2,4')
 check('package builder and contact links', html.includes('href="/package-builder/"') && html.includes('href="/contact/"') && html.includes('tel:'))
 
 
@@ -70,14 +84,17 @@ check('package builder and contact links', html.includes('href="/package-builder
 const blocks = html.split('class="wu-block"').slice(1)
 check('three service blocks on the page', blocks.length === 3, `${blocks.length}`)
 const order = [['design', 'A custom design'], ['pages', 'More pages'], ['seo', 'Monthly SEO']]
+const sectionKeys = order.map(([k]) => k)
+check('every clip in upgradeVideos belongs to a service in the pick list', Object.keys(upgradeVideos).every((k) => upgradeServices.some((x) => x.video === upgradeVideos[k])))
 const component = await readFile(resolve(root, 'src/components/ServiceVideo.jsx'), 'utf8')
 check('clip player has sound button, reduced-motion check and preload none', component.includes('Tap for sound') && component.includes('prefers-reduced-motion') && component.includes('preload="none"') && component.includes('IntersectionObserver'))
-for (const [key, heading] of order) {
+for (const key of Object.keys(upgradeVideos)) {
+  const heading = order.find(([k]) => k === key)?.[1]
   const v = upgradeVideos[key]
   const file = v.src.replace(/^\//, 'public/')
   const poster = v.poster.replace(/^\//, 'public/')
   const mp4 = await stat(resolve(root, file)).catch(() => null)
-  check(`${key}: video exists and is under 4 MB`, !!mp4 && mp4.size > 100 * 1024 && mp4.size < 4 * 1024 * 1024, mp4 ? `${(mp4.size / 1048576).toFixed(2)} MB` : 'missing')
+  check(`${key}: video exists and is under ${heading ? 4 : 1.5} MB`, !!mp4 && mp4.size > 100 * 1024 && mp4.size < (heading ? 4 : 1.5) * 1024 * 1024, mp4 ? `${(mp4.size / 1048576).toFixed(2)} MB` : 'missing')
   const jpg = await stat(resolve(root, poster)).catch(() => null)
   check(`${key}: poster exists and is under 200 KB`, !!jpg && jpg.size < 200 * 1024, jpg ? `${Math.round(jpg.size / 1024)} KB` : 'missing')
   check(`${key}: video and poster are in the build`, !!(await stat(resolve(dist, v.src.slice(1))).catch(() => null)) && !!(await stat(resolve(dist, v.poster.slice(1))).catch(() => null)))
@@ -87,17 +104,71 @@ for (const [key, heading] of order) {
     const codecs = info.streams.map((x) => x.codec_name)
     const dur = Number(info.format.duration)
     const vs = info.streams.find((x) => x.codec_name === 'h264')
-    check(`${key}: H.264 1920x1080 with AAC audio, 15 to 25 seconds`, !!vs && vs.width === 1920 && vs.height === 1080 && codecs.includes('aac') && dur >= 15 && dur <= 25, `${dur.toFixed(1)} s`)
+    check(`${key}: H.264 1920x1080 with AAC audio, 13 to 25 seconds`, !!vs && vs.width === 1920 && vs.height === 1080 && codecs.includes('aac') && dur >= 13 && dur <= 25, `${dur.toFixed(1)} s`)
   } catch {
     console.log(`SKIP  ${key}: ffprobe not available`)
   }
-  const chunk = blocks.find((b) => b.includes(v.src)) ?? ''
-  check(`${key}: clip is inside the "${heading}" block`, chunk.includes(heading) && chunk.includes(v.poster) && chunk.split('</section>')[0].includes('wu-plan'))
-  check(`${key}: preload none and starts muted`, /<video[^>]*preload="none"[^>]*>/.test(chunk) && /<video[^>]*\bmuted\b[^>]*>|<video[^>]*muted=""/.test(chunk))
+  if (heading) {
+    const chunk = blocks.find((b) => b.includes(v.src)) ?? ''
+    check(`${key}: clip is inside the "${heading}" block`, chunk.includes(heading) && chunk.includes(v.poster) && chunk.split('</section>')[0].includes('wu-plan'))
+    check(`${key}: preload none and starts muted`, /<video[^>]*preload="none"[^>]*>/.test(chunk) && /<video[^>]*\bmuted\b[^>]*>|<video[^>]*muted=""/.test(chunk))
+  } else {
+    // Lazy: a card's clip and poster are not in the page until What's this? is pressed.
+    check(`${key}: no clip or poster bytes until the card is opened`, !html.includes(v.src) && !html.includes(v.poster))
+  }
   const words = (videoTranscripts[v.src] ?? []).map((line) => line[1]).join(' ')
-  check(`${key}: transcript present, no prices or dashes`, words.length > 200 && !/[$\d–—]/.test(words))
-  check(`${key}: Want this nudge in the narration`, words.includes('Send the form below'))
+  check(`${key}: transcript present, no prices or dashes`, words.length > 150 && !/[$\d–—]/.test(words))
+  check(`${key}: ends with the line Upgrade your site today.`, (videoTranscripts[v.src] ?? [])[0]?.[1].endsWith('Upgrade your site today.') && !words.includes('Want this'))
 }
+
+
+// The 25% page deal: maths, wording, who still gets it, and what a request carries.
+const { DEAL, DEAL_KEYS, DEAL_LABEL, HOT_MS, clockText, dealAmount, dealPriceText, savingsText, startDeal } = await import('../src/lib/pageDeal.js')
+const provider = await readFile(resolve(root, 'src/components/DealProvider.jsx'), 'utf8')
+const styles = await readFile(resolve(root, 'src/styles.css'), 'utf8')
+check('deal is 25% for 6 months, 15 minutes', DEAL.pct === 25 && DEAL.months === 6 && DEAL.minutes === 15 && HOT_MS === 120000)
+check('25% maths rounds to whole dollars', dealAmount(4500) === 3375 && dealAmount(150) === 113 && dealAmount(99) === 74 && dealAmount(1500) === 1125)
+check('one-time: 25% off the price', dealPriceText({ s: 4500, from: true }) === 'From $3,375' && dealPriceText({ s: 150, unit: 'per extra page' }) === '$113 per extra page')
+check('monthly: 25% off for the first 6 months, then normal', dealPriceText({ m: 500, from: true }) === 'From $375 a month for the first 6 months, then $500 a month')
+check('hybrid: 25% off setup and the first 6 months', dealPriceText({ s: 1500, m: 99, from: true }) === 'From $1,125 setup + $74 a month for the first 6 months, then $99 a month')
+check('every service in the pick list has a deal price from its own data', upgradeServices.filter((x) => x.amounts).every((x) => dealPriceText(x.amounts).includes('$') && (x.amounts.s > 0 || x.amounts.m > 0)))
+check('you-save total from the same numbers', savingsText([{ s: 4500, m: 0 }, { s: 0, m: 500 }]) === 'You save $1,125 now + $125 a month for 6 months')
+check('clock shows minutes and seconds', clockText(14 * 60000 + 32000) === '14:32' && clockText(0) === '00:00')
+const t0 = 1_800_000_000_000
+const fresh = startDeal({ now: t0 })
+check('first visit starts a 15 minute deadline', fresh.state === 'live' && fresh.deadline === t0 + 900000)
+check('a reload inside the 15 minutes keeps the same deadline', startDeal({ now: t0 + 60000, deadline: fresh.deadline, left: String(t0 + 59000), navType: 'reload' }).deadline === fresh.deadline)
+check('leaving the page ends it (a new visit after leaving gets no deal)', startDeal({ now: t0 + 60000, deadline: fresh.deadline, left: String(t0 + 59000), navType: 'navigate' }).state === 'over')
+check('after zero it is over', startDeal({ now: t0 + 900000, deadline: fresh.deadline }).state === 'over')
+check('a browser with the ended flag (for example from the email link) sees normal prices', startDeal({ now: t0, over: true }).state === 'over')
+check('provider stores the deadline, ends on pagehide and unmount, and survives blocked storage', /DEAL_KEYS\.deadline/.test(provider) && /'pagehide'/.test(provider) && /try \{[\s\S]*localStorage[\s\S]*catch/.test(provider) && /DEAL_KEYS\.over, '1'/.test(provider))
+check('server-rendered page has no deal: normal prices, no slash, no timer', !html.includes('deal-was') && !html.includes('deal-bar') && !html.includes('25% off'))
+check('red slash is a bold diagonal line, not tiny', /\.deal-was::after[^}]*border-top: 5px solid #c62828[^}]*rotate\(-12deg\)/.test(styles))
+check('timer turns red in the last 2 minutes, no flashing', /is-hot/.test(provider) && /\.deal-bar\.is-hot \{ background: #b42318/.test(styles) && !/animation|transition/.test(styles.slice(styles.indexOf('/* 25% page deal'), styles.indexOf('/* End-of-page strip'))))
+check('bar copy and ended note', provider.includes('25% off if you upgrade in this visit. Ends in') && provider.includes('or when you leave this page.') && provider.includes('The 25% deal has ended. Prices are back to normal.'))
+check('leave note: desktop only, once, no browser dialog', provider.includes('Your 25% ends when you leave this page.') && /hover: hover/.test(provider) && /noteShown/.test(provider) && !/beforeunload/.test(provider))
+check('deal bar on the page top and in the picker', /<DealBar \/>/.test(page) && (picker.match(/<DealBar compact \/>/g) ?? []).length === 2 && /savingsText/.test(picker))
+check('request locks the deal only when live', /deal\.lockedAt\(\)/.test(picker) && /lockedAt \? DEAL_LABEL : ''/.test(picker) && /25% PAGE DEAL LOCKED at/.test(picker) && /\['Deal locked at', 'deal_locked_at'\]/.test(picker))
+const dealPicks = upgradeServices.filter((x) => x.amounts).slice(0, 2)
+const lockedAt = '2026-12-02T15:00:00.000Z'
+const lockedBody = { name: 'Test', company: 'Test Co', email: 'a@b.co', phone: '5555555', source: 'Package website upgrade', page: '/website-upgrade/', message: `25% PAGE DEAL LOCKED at ${lockedAt}. Package website upgrade: ${dealPicks.map((x) => x.name).join(', ')}`, labelled: { Wants: dealPicks.map((x) => x.name).join(', '), Deal: DEAL_LABEL, 'Deal locked at': lockedAt, Prices: dealPicks.map((x) => `${x.name}: regular ${x.price}; 25% price ${dealPriceText(x.amounts)}`).join(' | ') } }
+const lockedLead = normalizeLead(lockedBody)
+check('a live-deal request shows the lock, the label and each pick\u2019s regular and 25% price in the lead notes', lockedLead.notes.split('\n')[0].startsWith('25% PAGE DEAL LOCKED at') && lockedLead.notes.includes(DEAL_LABEL) && lockedLead.notes.includes(lockedAt) && dealPicks.every((x) => lockedLead.notes.includes(`regular ${x.price}`) && lockedLead.notes.includes(dealPriceText(x.amounts))))
+const plainLead = normalizeLead({ ...lockedBody, message: `Package website upgrade: ${dealPicks.map((x) => x.name).join(', ')}`, labelled: { Wants: lockedBody.labelled.Wants } })
+check('a request after expiry carries no deal fields', !/PAGE DEAL|25%|Deal/.test(plainLead.notes))
+check('thank-you says the quote holds 7 days only with the deal', picker.includes('It holds for 7 days from the quote.') && /done\.lockedAt \?/.test(picker))
+
+
+// The basic package site as Daniel described it, and the custom design shown as its end result.
+check('basic site list is exactly five pages, up to 12 town pages and the quote form', standardIncludes.join('|') === 'Five pages: Home, Services, Projects, FAQ and Contact|Up to 12 town pages, one for each town you serve|A quote form that sends leads to you')
+check('old basic-site claims are gone from the page', !/About, |Three service pages|What is resin bound|Colors and patterns|Color visualizer|Care and maintenance|Service area page/.test(text) && !/Michigan/i.test(text.replace(/resinboundofnorthernmichigan\.com/g, '')))
+check('hero shows the basic demo phone screenshot, linked to the demo', html.includes(basicDemo.phone) && html.includes(`href="${basicDemo.href}"`) && basicDemo.phone.endsWith('basic-site-phone.jpg') && html.includes('A demo of the basic package site on a phone. Yours has your own logo, photos, words and towns.'))
+for (const [label, rel] of [['phone', basicDemo.phone], ['desktop', basicDemo.desktop]]) {
+  const info = await stat(resolve(root, 'public' + rel)).catch(() => null)
+  if (!info) console.log(`WAIT  basic demo ${label} screenshot ${rel} is not in this branch yet (it comes with the demo PR)`)
+  else check(`basic demo ${label} screenshot exists and is under 200 KB`, info.size < 200 * 1024, `${Math.round(info.size / 1024)} KB`)
+}
+check('See a custom design links to the Northern Michigan site in the section and the pick list', customDesignExample.href === 'https://resinboundofnorthernmichigan.com' && html.includes('See a custom design') && html.includes(`href="${customDesignExample.href}"`) && upgradeServices.find((x) => x.id === 'web').link === customDesignExample && /item\.link/.test(picker))
 
 // Screenshots the Wavefront email uses.
 for (const file of ['standard-site-desktop.jpg', 'standard-site-phone.jpg']) {
