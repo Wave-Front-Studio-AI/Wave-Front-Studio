@@ -2314,7 +2314,9 @@ body.menu-open .deal-banner, body.chat-open .deal-banner { display: none; }
 .deal-sub { display: block; margin-top: 4px; color: var(--text); font-size: 0.85rem; font-weight: 500; line-height: 1.4; }
 .wu-price .deal-was { font-size: 1.35rem; }
 .wu-price .deal-was::after { border-top-width: 5px; }
-.wu-price .deal-now { font-size: 2rem; }
+.wu-price .deal-now { font-size: 2rem; color: #0d1b2a; }
+.deal-price .deal-pill, .wu-price .deal-pill { color: #fff; font-size: 0.8rem; }
+.wu-price .deal-was { color: #3b4a5a; }
 .deal-leave { position: fixed; top: 84px; left: 50%; z-index: 60; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 32px); padding: 10px 14px 10px 18px; border-radius: 999px; color: var(--white); background: var(--ink); box-shadow: var(--shadow-lift); font-weight: 600; transform: translateX(-50%); }
 .deal-leave button { display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 50%; color: var(--white); background: transparent; font-size: 1.4rem; line-height: 1; cursor: pointer; }
 .deal-leave button:hover { background: rgba(255, 255, 255, 0.16); }
@@ -2322,6 +2324,17 @@ body.menu-open .deal-banner, body.chat-open .deal-banner { display: none; }
 .up-save { color: #9b1c1c; font-weight: 600; font-size: 0.9rem; }
 .up-done-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .up-done-list li { color: var(--ink); line-height: 1.5; }
+/* What your package includes: the video right under the hero, with a Rock / Rubber switch. */
+.wu-package { padding-top: 0; }
+.wu-package-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 18px; }
+.wu-package .service-video { max-width: 960px; margin: 0; }
+.wu-switch { display: inline-flex; padding: 4px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--white); }
+.wu-switch button { min-height: 44px; padding: 8px 20px; border: 0; border-radius: 999px; color: var(--ink); background: transparent; font: 600 1rem/1.2 var(--display); cursor: pointer; }
+.wu-switch button[aria-pressed='true'] { color: var(--white); background: var(--ink); }
+.wu-switch button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.video-play.is-baked { background: transparent; }
+.video-play.is-baked > span { opacity: 0; }
+.video-play.is-baked:focus-visible { outline: 3px solid var(--brand); outline-offset: -6px; }
 /* End-of-page strip with the other ways to reach us. */
 .wu-strip { padding-block: clamp(28px, 4vw, 44px); background: var(--mist); }
 .wu-strip p { margin: 0; font-family: var(--display); font-size: 1.2rem; font-weight: 600; }

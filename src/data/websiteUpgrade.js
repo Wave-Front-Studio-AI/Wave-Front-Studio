@@ -168,3 +168,21 @@ export const upgradeGroups = [
 
 // The upgrades without their own section on the page: shown as a grid of cards.
 export const moreUpgrades = ['landing', 'logo', 'logoanim', 'bot', 'viz', 'calc', 'lead'].map((id) => upgradeServices.find((entry) => entry.id === id))
+
+// "What your package includes": one video per package, picked by ?brand=resin_rock or ?brand=resin_rubber (Rock by default).
+export const packageVideos = {
+  resin_rock: {
+    label: 'Resin Rock',
+    src: '/videos/package-rock.mp4',
+    poster: '/videos/package-rock-poster.jpg',
+    title: 'What your Resin Rock package includes',
+    caption: 'Your Resin Rock package in about a minute',
+  },
+  resin_rubber: {
+    label: 'Resin Rubber',
+    src: '/videos/package-rubber.mp4',
+    poster: '/videos/package-rubber-poster.jpg',
+    title: 'What your Resin Rubber starter kit includes',
+    caption: 'Your Resin Rubber starter kit in about a minute',
+  },
+}

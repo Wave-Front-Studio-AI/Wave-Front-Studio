@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
 import ServiceVideo from '../components/ServiceVideo.jsx'
@@ -6,7 +6,7 @@ import UpgradePicker from '../components/UpgradePicker.jsx'
 import { DealBar, DealPrice, DealProvider, useDeal } from '../components/DealProvider.jsx'
 import { SectionHeading } from '../components/shared.jsx'
 import { contact } from '../data/site.js'
-import { customDesign, extraPages, basicDemo, customDesignExample, hostingNote, moreUpgrades, seoPlans, standardIncludes, upgradeSeo, upgradeVideos } from '../data/websiteUpgrade.js'
+import { customDesign, extraPages, basicDemo, customDesignExample, hostingNote, moreUpgrades, packageVideos, seoPlans, standardIncludes, upgradeSeo, upgradeVideos } from '../data/websiteUpgrade.js'
 
 // A price that shows the 25% deal (regular price slashed in red, then the deal price) while the deal is live.
 function PlanPrice({ plan, per = '' }) {
@@ -75,6 +75,34 @@ function MoreCard({ item, onAsk }) {
   )
 }
 
+// "What your package includes": the Rock or the Rubber video. ?brand=resin_rubber (from the email link) picks Rubber,
+// anything else is Rock, and the switch changes it.
+function PackageVideo() {
+  const [brand, setBrand] = useState('resin_rock')
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get('brand')
+    if (wanted && packageVideos[wanted]) setBrand(wanted)
+  }, [])
+  const video = packageVideos[brand]
+  return (
+    <section className="chapter wu-package" id="your-package">
+      <div className="page-frame">
+        <div className="wu-package-head">
+          <h2>What your package includes</h2>
+          <div className="wu-switch" role="group" aria-label="Which package">
+            {Object.entries(packageVideos).map(([id, item]) => (
+              <button key={id} type="button" aria-pressed={brand === id} onClick={() => setBrand(id)}>
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <ServiceVideo key={brand} {...video} bakedPoster />
+      </div>
+    </section>
+  )
+}
+
 function AskButton({ onClick, children, className = 'kinetic-button group' }) {
   return (
     <button className={className} type="button" onClick={onClick}>
@@ -123,6 +151,8 @@ function UpgradePage() {
           </figure>
         </div>
       </section>
+
+      <PackageVideo />
 
       <section className="chapter wu-adds">
         <div className="page-frame">

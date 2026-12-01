@@ -2,7 +2,7 @@
 import { readFile, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
-import { basicDemo, customDesignExample, standardIncludes, upgradeGroups, upgradeServices, upgradeVideos } from '../src/data/websiteUpgrade.js'
+import { packageVideos, basicDemo, customDesignExample, standardIncludes, upgradeGroups, upgradeServices, upgradeVideos } from '../src/data/websiteUpgrade.js'
 import { videoTranscripts } from '../src/data/videoTranscripts.js'
 import { SERVICES } from '../src/data/generated/packages.js'
 import { money } from '../src/packageQuote.js'
@@ -168,6 +168,37 @@ for (const [label, rel] of [['phone', basicDemo.phone], ['desktop', basicDemo.de
   else check(`basic demo ${label} screenshot exists and is under 200 KB`, info.size < 200 * 1024, `${Math.round(info.size / 1024)} KB`)
 }
 check('See a custom design links to the Northern Michigan site in the section and the pick list', customDesignExample.href === 'https://resinboundofnorthernmichigan.com' && html.includes('See a custom design') && html.includes(`href="${customDesignExample.href}"`) && upgradeServices.find((x) => x.id === 'web').link === customDesignExample && /item\.link/.test(picker))
+
+
+// "What your package includes": a Rock and a Rubber video under the hero, chosen by ?brand=, with a switch.
+const packageFacts = {
+  resin_rock: ['training for four people', 'Baron F120 mixer', 'power trowel', 'ResinRock Pro', 'certified installers', 'VideoWave login', 'Five pages: Home, Services, Projects, FAQ and Contact', 'twelve town pages', '$99 a month', 'first month is free from launch', 'six month minimum', 'Wavefront Studio bills it', 'dedicated account manager'],
+  // From the Resin Rubber Contractor Edition 2026 sheet, Starter Kit ($10,000) column.
+  resin_rubber: ['one bag mixer', 'a spare mixer', 'four spare buckets', 'six hand trowels', 'two lutes', 'color display stand', 'fifteen sample booklets', 'unlimited seats', 'two days of sales and marketing training', 'We launch with you and keep supporting you', 'five percent off retail', 'ResinRock Pro', 'approved installers', 'VideoWave login', 'twelve town pages', '$99 a month', 'six month minimum', 'billed by Wavefront Studio'],
+}
+const sectionStart = html.indexOf('id="your-package"')
+check('package section sits right under the hero and above the upgrades', sectionStart > 0 && sectionStart < html.indexOf('What an upgrade adds') && html.includes('What your package includes'))
+check('package switch and ?brand= param (Rock by default)', /aria-pressed/.test(html) && /get\('brand'\)/.test(page) && /useState\('resin_rock'\)/.test(page) && html.includes('Resin Rock') && html.includes('Resin Rubber'))
+for (const [brand, v] of Object.entries(packageVideos)) {
+  const mp4 = await stat(resolve(root, 'public' + v.src)).catch(() => null)
+  check(`${brand}: package video exists and is under 2.5 MB`, !!mp4 && mp4.size < 2.5 * 1024 * 1024, mp4 ? `${(mp4.size / 1048576).toFixed(2)} MB` : 'missing')
+  const jpg = await stat(resolve(root, 'public' + v.poster)).catch(() => null)
+  check(`${brand}: poster exists and is under 200 KB`, !!jpg && jpg.size < 200 * 1024, jpg ? `${Math.round(jpg.size / 1024)} KB` : 'missing')
+  check(`${brand}: video and poster are in the build`, !!(await stat(resolve(dist, v.src.slice(1))).catch(() => null)) && !!(await stat(resolve(dist, v.poster.slice(1))).catch(() => null)))
+  try {
+    const info = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_name,width,height:format=duration', '-of', 'json', resolve(root, 'public' + v.src)]).toString())
+    const dur = Number(info.format.duration)
+    const vs = info.streams.find((x) => x.codec_name === 'h264')
+    check(`${brand}: H.264 1920x1080 with AAC audio, 50 to 65 seconds`, !!vs && vs.width === 1920 && vs.height === 1080 && info.streams.some((x) => x.codec_name === 'aac') && dur >= 50 && dur <= 65, `${dur.toFixed(1)} s`)
+    const pj = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'json', resolve(root, 'public' + v.poster)]).toString())
+    check(`${brand}: poster is 1200x675`, pj.streams[0].width === 1200 && pj.streams[0].height === 675)
+  } catch {
+    console.log(`SKIP  ${brand}: ffprobe not available`)
+  }
+  const words = (videoTranscripts[v.src] ?? []).map((line) => line[1]).join(' ')
+  check(`${brand}: transcript has every listed fact and nothing else priced`, packageFacts[brand].every((f) => words.includes(f)) && (words.match(/\$[\d,]+/g) ?? []).every((p) => p === '$99'))
+  check(`${brand}: no warranty or lead counts, ends with Upgrade your site today.`, !/warrant|guarantee|years?\b|\d+ leads/i.test(words) && (videoTranscripts[v.src] ?? [])[0]?.[1].endsWith('Upgrade your site today.'))
+}
 
 // Screenshots the Wavefront email uses.
 for (const file of ['standard-site-desktop.jpg', 'standard-site-phone.jpg']) {
