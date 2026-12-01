@@ -17,11 +17,20 @@ export default function ServiceVideo({ src, poster, title, caption, bakedPoster 
     const media = video.current
     if (!node || !media) return undefined
     const calm = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (calm || typeof IntersectionObserver !== 'function') return undefined
+    // While a dialog is open (the upgrade picker), only a clip inside the dialog may play: the ones on the page behind it
+    // are paused and do not autoplay. Nothing is resumed when it closes; in-view autoplay picks up again as normal.
+    const inDialog = Boolean(node.closest('.up-panel'))
+    const blocked = () => !inDialog && document.body.classList.contains('modal-open')
+    const mutations = new MutationObserver(() => {
+      if (blocked() && !media.paused) media.pause()
+    })
+    mutations.observe(document.body, { attributes: true, attributeFilter: ['class'] })
+    // Reduced motion (or no observer support): no autoplay, but a clip the visitor started is still paused behind a dialog.
+    if (calm || typeof IntersectionObserver !== 'function') return () => mutations.disconnect()
     const watcher = new IntersectionObserver(
       ([entry]) => {
         if (manual.current) return
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && !blocked()) {
           media.muted = true
           media
             .play()
@@ -34,7 +43,10 @@ export default function ServiceVideo({ src, poster, title, caption, bakedPoster 
       { threshold: 0.6 },
     )
     watcher.observe(node)
-    return () => watcher.disconnect()
+    return () => {
+      watcher.disconnect()
+      mutations.disconnect()
+    }
   }, [])
 
   const play = () => {

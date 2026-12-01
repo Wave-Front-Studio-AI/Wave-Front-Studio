@@ -208,6 +208,8 @@ check('Grow (the middle SEO plan) is marked Recommended on the SEO card, the sec
 check('SEO, AI chatbot and More pages have stable anchors that open the picker with that service ticked and its clip expanded', html.includes('id="upgrade-seo"') && html.includes('id="upgrade-more-pages"') && html.includes('id="upgrade-chatbot"') && /'#upgrade-seo': 'seo'/.test(page) && /'#upgrade-chatbot': 'bot'/.test(page) && /'#upgrade-more-pages': 'pages'/.test(page) && /ask\(\[id\], \{ expand: id \}\)/.test(page) && /hashchange/.test(page) && /setShown\(expand\)/.test(picker))
 check('pop-up when the package video ends: once, only for the package video, never after the picker was opened, heading Upgrade your site', /onEnded=\{packageEnded\}/.test(page) && /everOpened\.current \|\| endShown\.current/.test(page) && /heading: 'Upgrade your site'/.test(page) && /heading \|\| 'What would you like to add\?'/.test(picker) && !/onEnded/.test(picker) && /onEnded=\{onEnded\}/.test(component) && /prefers-reduced-motion: reduce\) \{ \.up-scrim, \.up-panel \{ animation: none/.test(styles))
 
+check('page clips pause and do not autoplay while the picker is open; only a clip inside the dialog plays', /closest\('\.up-panel'\)/.test(component) && /classList\.contains\('modal-open'\)/.test(component) && /MutationObserver/.test(component) && /entry\.isIntersecting && !blocked\(\)/.test(component))
+
 // Screenshots the Wavefront email uses.
 for (const file of ['standard-site-desktop.jpg', 'standard-site-phone.jpg']) {
   const info = await stat(resolve(root, 'public/images/package-website', file)).catch(() => null)
