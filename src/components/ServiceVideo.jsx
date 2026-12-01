@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import VideoTranscript from './VideoTranscript.jsx'
 
 // Bump when a clip or poster is re-cut, so returning visitors get the new file.
-export const VIDEO_VERSION = 3
+export const VIDEO_VERSION = 4
 const versioned = (url) => `${url}?v=${VIDEO_VERSION}`
 
 // A short explainer clip with the words burned into the picture. It plays muted when it scrolls into view

@@ -199,6 +199,7 @@ for (const [brand, v] of Object.entries(packageVideos)) {
   const words = (videoTranscripts[v.src] ?? []).map((line) => line[1]).join(' ')
   check(`${brand}: transcript has every listed fact and nothing else priced`, packageFacts[brand].every((f) => words.includes(f)) && (words.match(/\$[\d,]+/g) ?? []).every((p) => p === '$99'))
   check(`${brand}: voice is about the website and marketing, with only one silent line about training and tools`, !/training|tool ?kit|mixer|trowel|account manager|lutes|booklets/i.test((videoTranscripts[v.src] ?? [])[0]?.[1] ?? '') && (videoTranscripts[v.src] ?? [])[1]?.[1].includes('Plus training and the full tool kit'))
+  check(`${brand}: voice opens on the website, then hosting, then leads, then VideoWave, then the upgrades`, (() => { const t = (videoTranscripts[v.src] ?? [])[0]?.[1] ?? ''; const lower = t.toLowerCase(); const at = (x) => lower.indexOf(x.toLowerCase()); return t.startsWith('Your website.') && at('Hosting is') > 0 && at('Hosting is') < at('homeowner leads') && at('homeowner leads') < at('VideoWave login') && at('VideoWave login') < at('Want more from your site') })() && /title card, What your Resin (Rock package|Rubber starter kit) includes/.test((videoTranscripts[v.src] ?? [])[1]?.[1] ?? ''))
   check(`${brand}: no warranty or lead counts, ends with Upgrade your site today.`, !/warrant|guarantee|years?\b|\d+ leads/i.test(words) && (videoTranscripts[v.src] ?? [])[0]?.[1].endsWith('Upgrade your site today.'))
 }
 
@@ -221,7 +222,7 @@ for (const v of Object.values(packageVideos)) {
   const t = (videoTranscripts[v.src] ?? [])[0]?.[1] ?? ''
   check(`${v.label}: voice does not say leads go into ResinRock Pro`, !/ResinRock Pro|Resin Rock Pro/.test(t) && !/ResinRock Pro/.test((videoTranscripts[v.src] ?? []).map((l) => l[1]).join(' ')))
 }
-check('clips and posters carry a ?v= cache-busting query', /VIDEO_VERSION/.test(component) && /versioned\(src\)/.test(component) && /versioned\(poster\)/.test(component))
+check('clips and posters carry a ?v= cache-busting query (version 4)', /VIDEO_VERSION = 4/.test(component) && /versioned\(src\)/.test(component) && /versioned\(poster\)/.test(component))
 check('hero no longer repeats the included list: it appears once, in the Your basic site card', (html.match(/<li>Five pages: Home, Services, Projects, FAQ and Contact<\/li>/g) ?? []).length === 1 && !html.includes('Already part of your site') && html.includes('wu-basic-card') && html.includes('wu-outline-button') && html.includes('See the demo'))
 
 // Screenshots the Wavefront email uses.
