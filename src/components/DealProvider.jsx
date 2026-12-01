@@ -159,33 +159,55 @@ const Now = ({ n }) => (
   </strong>
 )
 
-// The prices while the deal is live: the regular price with a red slash, then the 25% price. Monthly parts say exactly what
-// the deal is: 25% off each month for the first 6 months, then the normal price.
+// The prices while the deal is live: the regular price with a thick red slash, the 25% price large beside it, and a small
+// 25% OFF tag. Monthly parts say exactly what the deal is on their own smaller line: 25% off each month for the first
+// 6 months, then the normal price.
+const Pill = () => <span className="deal-pill">25% OFF</span>
+
 export function DealPrice({ amounts }) {
   const { s = 0, m = 0, from = false, unit = '' } = amounts
   const lead = from ? 'From ' : ''
-  const tail = `a month for the first ${DEAL.months} months, then ${money(m)} a month`
+  const tail = `for the first ${DEAL.months} months, then ${money(m)} a month`
   if (s > 0 && m > 0) {
     return (
       <span className="deal-price">
-        {lead}
-        <Was n={s} /> <Now n={s} /> setup + <Was n={m} /> <Now n={m} /> {tail}
+        <span className="deal-line">
+          {lead && <span className="deal-lead">{lead}</span>}
+          <Was n={s} />
+          <Now n={s} />
+          <span className="deal-unit">setup +</span>
+          <Was n={m} />
+          <Now n={m} />
+          <span className="deal-unit">a month</span>
+          <Pill />
+        </span>
+        <span className="deal-sub">Monthly part {tail}</span>
       </span>
     )
   }
   if (m > 0) {
     return (
       <span className="deal-price">
-        {lead}
-        <Was n={m} /> <Now n={m} /> {tail}
+        <span className="deal-line">
+          {lead && <span className="deal-lead">{lead}</span>}
+          <Was n={m} />
+          <Now n={m} />
+          <span className="deal-unit">a month</span>
+          <Pill />
+        </span>
+        <span className="deal-sub">{tail.replace(/^for/, 'For')}</span>
       </span>
     )
   }
   return (
     <span className="deal-price">
-      {lead}
-      <Was n={s} /> <Now n={s} />
-      {unit ? ` ${unit}` : ''}
+      <span className="deal-line">
+        {lead && <span className="deal-lead">{lead}</span>}
+        <Was n={s} />
+        <Now n={s} />
+        {unit ? <span className="deal-unit">{unit}</span> : null}
+        <Pill />
+      </span>
     </span>
   )
 }

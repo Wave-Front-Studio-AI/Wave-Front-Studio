@@ -144,8 +144,6 @@ const fromPrice = (id) => {
   if (tier.s > 0 && tier.m > 0) return `From ${money(tier.s)} setup + ${money(tier.m)} a month`
   return tier.m > 0 ? `From ${money(tier.m)} a month` : `From ${money(tier.s)}`
 }
-const carePlan = web.addons.find((entry) => entry.l === 'Website care plan')
-if (!carePlan) throw new Error('websiteUpgrade: no "Website care plan" add-on on web')
 
 export const upgradeServices = [
   { id: 'web', name: 'Custom design', link: customDesignExample, line: 'We design your site from scratch around your business.', price: `From ${customDesign[0].price}`, amounts: { s: customDesign[0].amounts.s, m: 0, from: true }, video: upgradeVideos.design },
@@ -154,7 +152,6 @@ export const upgradeServices = [
   { id: 'logo', name: 'Logo and favicon', line: 'A clean logo and favicon, new or refreshed.', price: fromPrice('logo'), amounts: fromAmounts('logo'), video: upgradeVideos.logo },
   { id: 'logoanim', name: '3D and animated logo', line: 'Your logo with motion, for intros, outros and social.', price: fromPrice('logoanim'), amounts: fromAmounts('logoanim'), video: upgradeVideos.logoanim },
   { id: 'seo', name: 'Monthly SEO', line: 'Ongoing work to get your site found on Google.', price: `From ${seoPlans[0].price} a month`, amounts: { s: 0, m: seoPlans[0].amounts.m, from: true }, video: upgradeVideos.seo },
-  { id: 'care', name: 'Website care plan', line: 'A monthly plan to keep your website looked after.', price: `${money(carePlan.p)} a month`, amounts: { s: 0, m: carePlan.p, from: false }, video: null },
   { id: 'bot', name: 'AI chatbot', line: 'Answers questions on your site, asks what the job is and books a visit.', price: fromPrice('bot'), amounts: fromAmounts('bot'), video: upgradeVideos.bot },
   { id: 'viz', name: 'Live visualizer', line: 'Lets customers see your product on their own space.', price: fromPrice('viz'), amounts: fromAmounts('viz'), video: upgradeVideos.viz },
   { id: 'calc', name: 'Custom calculators', line: 'Instant quote tools on your site.', price: fromPrice('calc'), amounts: fromAmounts('calc'), video: upgradeVideos.calc },
@@ -165,9 +162,9 @@ export const upgradeServices = [
 // The pick list is grouped so it stays short to read. The first group starts open.
 export const upgradeGroups = [
   { id: 'look', title: 'Look and pages', ids: ['web', 'pages', 'landing', 'logo', 'logoanim'] },
-  { id: 'found', title: 'Get found', ids: ['seo', 'care'] },
+  { id: 'found', title: 'Get found', ids: ['seo'] },
   { id: 'tools', title: 'Tools that bring in leads', ids: ['bot', 'viz', 'calc', 'lead'] },
 ]
 
 // The upgrades without their own section on the page: shown as a grid of cards.
-export const moreUpgrades = ['landing', 'logo', 'logoanim', 'care', 'bot', 'viz', 'calc', 'lead'].map((id) => upgradeServices.find((entry) => entry.id === id))
+export const moreUpgrades = ['landing', 'logo', 'logoanim', 'bot', 'viz', 'calc', 'lead'].map((id) => upgradeServices.find((entry) => entry.id === id))
