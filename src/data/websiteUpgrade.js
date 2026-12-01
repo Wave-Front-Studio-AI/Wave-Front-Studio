@@ -76,7 +76,6 @@ export const seoPlans = ['Launch', 'Grow', 'Scale'].map((name) => {
   }
 })
 
-export const upgradeChoices = ['Custom design', 'More pages', 'SEO', 'Not sure yet']
 
 export const upgradeSeo = {
   title: 'Upgrade your package website | Wavefront Studio',
@@ -105,3 +104,12 @@ export const upgradeVideos = {
     caption: 'Monthly SEO in 20 seconds',
   },
 }
+
+// The pick list in the "Ask about an upgrade" pop-up. Names, lines and prices come from the same data as the sections
+// on the page, so the two cannot disagree. "Not sure yet" has no price and no clip.
+export const upgradeServices = [
+  { id: 'design', name: 'Custom design', line: 'We design your site from scratch around your business.', price: `From ${customDesign[0].price}`, video: upgradeVideos.design },
+  { id: 'pages', name: 'More pages', line: 'Pages for a service, a place or a project type.', price: `${extraPages.price} ${extraPages.label}`, video: upgradeVideos.pages },
+  { id: 'seo', name: 'Monthly SEO', line: 'Ongoing work to get your site found on Google.', price: `From ${seoPlans[0].price} a month`, video: upgradeVideos.seo },
+  { id: 'unsure', name: 'Not sure yet', line: 'Tell us about your site and we will say what fits.', price: '', video: null },
+]

@@ -2,7 +2,7 @@
 import { readFile, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
-import { upgradeVideos } from '../src/data/websiteUpgrade.js'
+import { upgradeServices, upgradeVideos } from '../src/data/websiteUpgrade.js'
 import { videoTranscripts } from '../src/data/videoTranscripts.js'
 import { SERVICES } from '../src/data/generated/packages.js'
 import { money } from '../src/packageQuote.js'
@@ -41,13 +41,28 @@ check('hosting note present', text.includes('$99 a month hosting, first month fr
 check('no strike-through or countdown', !/<(s|del|strike)[\s>]/i.test(html) && !/countdown/i.test(html))
 check('no dashes in visible text', !/[–—]/.test(text))
 
-// The form posts through deliverLead (src/formSubmission.js), which posts to /api/lead, with this source.
+// One pop-up form: pick any number of services, then send them all through deliverLead to /api/lead.
 const page = await readFile(resolve(root, 'src/pages/WebsiteUpgrade.jsx'), 'utf8')
+const picker = await readFile(resolve(root, 'src/components/UpgradePicker.jsx'), 'utf8')
 const sender = await readFile(resolve(root, 'src/formSubmission.js'), 'utf8')
-check('form uses deliverLead with the source', /deliverLead\(/.test(page) && /source: 'Package website upgrade'/.test(page))
+check('picker uses deliverLead with the source', /deliverLead\(/.test(picker) && /source: 'Package website upgrade'/.test(picker))
 check('deliverLead posts to /api/lead', /'\/api\/lead\/'/.test(sender))
-check('form has honeypot and consent', /<Honeypot \/>/.test(page) && /<SmsConsentField/.test(page))
-check('form has the five fields', ['name', 'company', 'email', 'phone', 'want'].every((n) => page.includes(`name="${n}"`)))
+check('picker has honeypot and consent', /<Honeypot \/>/.test(picker) && /<SmsConsentField/.test(picker))
+check('picker has the contact fields', ['name', 'company', 'email', 'phone'].every((n) => picker.includes(`name="${n}"`)))
+check('picker is a modal dialog with Esc, focus trap and scroll lock', /role="dialog"/.test(picker) && /aria-modal="true"/.test(picker) && /'Escape'/.test(picker) && /trapFocus/.test(picker) && /modal-open/.test(picker) && /opener\?\.focus/.test(picker))
+check('services are tick boxes (any number), with Not sure yet', /type="checkbox"/.test(picker) && upgradeServices.map((x) => x.name).join('|') === 'Custom design|More pages|Monthly SEO|Not sure yet')
+check('each service has What\u2019s this? with its clip, one at a time', /What’s this\?/.test(picker) && /shown === item\.id \? <ServiceVideo/.test(picker) && upgradeServices.filter((x) => x.video).length === 3)
+check('at least one service is required', /Tick at least one/.test(picker) && (picker.match(/!picked\.length/g) ?? []).length >= 2)
+check('all chosen services go in the request', /name="wants"/.test(picker) && /name="message"/.test(picker) && /\['Wants', 'wants'\]/.test(picker))
+check('success only after deliverLead resolves', /await deliverLead[\s\S]*setDone\(true\)/.test(picker) && /catch \{\s*setStatus\(`We could not send/.test(picker))
+// What the lead service stores: every chosen service reaches the CRM notes.
+const { normalizeLead } = await import('../server/lib/normalizeLead.mjs')
+const picked = upgradeServices.slice(0, 3).map((x) => x.name).join(', ')
+const stored = normalizeLead({ name: 'Test', company: 'Test Co', email: 'a@b.co', phone: '5555555', source: 'Package website upgrade', page: '/website-upgrade/', message: `Package website upgrade: ${picked}`, wants: picked, labelled: { Wants: picked } })
+check('every chosen service lands in the lead notes', upgradeServices.slice(0, 3).every((x) => stored.notes.includes(x.name)) && stored.source === 'Package website upgrade')
+check('old bottom form is gone', !/id="upgrade-form"/.test(html) && !/<form/.test(html) && !/UpgradeForm/.test(page) && !html.includes('Send my request'))
+check('hero and each section open the pop-up', (page.match(/ask\(\[?'?/g) ?? []).length >= 4 && /ask\(\['design'\]\)/.test(page) && /ask\(\['pages'\]\)/.test(page) && /ask\(\['seo'\]\)/.test(page) && /<AskButton onClick=\{\(\) => ask\(\)\}>Ask about an upgrade/.test(page))
+check('three Ask about this buttons in the sections', (html.match(/Ask about this/g) ?? []).length === 3)
 check('package builder and contact links', html.includes('href="/package-builder/"') && html.includes('href="/contact/"') && html.includes('tel:'))
 
 
