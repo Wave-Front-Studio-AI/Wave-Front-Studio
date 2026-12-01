@@ -8,6 +8,11 @@ const blackFridayRetired = () => {
   return Boolean(built) && Date.parse(built) >= Date.parse('2027-01-01T05:00:00Z')
 }
 
+const newYearRetired = () => {
+  const built = globalThis.process?.env?.BUILD_TIME
+  return Boolean(built) && Date.parse(built) >= Date.parse('2027-02-01T05:00:00Z')
+}
+
 // Route metadata stays deliberately lightweight. Page content is loaded only by
 // the matching route family, so the home page does not download every location
 // and article merely to decide which URL is active.
@@ -114,6 +119,8 @@ export const routes = [
   ...TEMPLATES.map(({ slug }) => ({ path: `/1-dollar-website/${slug}/`, kind: 'one-dollar-template', slug, noindex: true })),
   // 15% off paid ads and brand design: same Black Friday window and same retirement date as the $1 page.
   { path: '/15-off/', kind: 'fifteen-off', ...(blackFridayRetired() ? { noindex: true } : {}) },
+  // New Year 20% off, book by Dec 31, 2026. Indexable while it runs; from 2027-02-01 05:00Z (builds only) the ended page leaves search.
+  { path: '/new-year/', kind: 'new-year', ...(newYearRetired() ? { noindex: true } : {}) },
   { path: '/locations/', kind: 'locations' },
   { path: '/services/', kind: 'services-hub' },
   { path: '/platform/', kind: 'platform' },

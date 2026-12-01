@@ -6,6 +6,8 @@ import { deliverLead } from '../formSubmission.js'
 import { EMAIL_CONSENT_CURRENT } from '../data/smsConsent.js'
 import { useCurrentPath } from '../routeContext.js'
 import { HOLIDAY_WINDOW, holidayDayPhase, holidayDealActive } from '../holidayWindow.js'
+import { NEW_YEAR_PCT, NEW_YEAR_WINDOW, newYearPopupActive } from '../newYearWindow.js'
+import { popupSuppressed } from '../popupRules.js'
 
 // Shown once per visit unless the visitor dismisses it. Storage can throw in
 // private modes, so every read and write is guarded.
@@ -275,32 +277,76 @@ function DealBanner({ onClose, phase }) {
   )
 }
 
-// Pages that must stay readable with nothing overlaying them. /platform/ is the
-// public app home page Google's OAuth reviewers open logged out, and Meta's
-// reviewers check /data-deletion/, so no modal may cover either. The rest
-// already ask for the visitor's details, and a second form on top of the
-// first only gets in the way.
-// /website-upgrade has its own 25% deal, which replaces the sitewide deals and the exit popup.
-const noPopupPaths = new Set(['/platform', '/data-deletion', '/contact', '/free-website-audit', '/free-setup', '/package-builder', '/website-upgrade'])
-// The $1 Website pages hold an intake form and full page previews, so no popup covers them.
-const noPopupPrefixes = ['/1-dollar-website']
+const nyUtm = 'utm_source=site&utm_medium=popup&utm_campaign=newyear2026'
+
+function NewYearPopup({ open, onClose }) {
+  return (
+    <Modal open={open} onClose={onClose} labelledBy="deal-title" className="modal-deal">
+      <div className="deal-head">
+        <h2 id="deal-title">Book by {NEW_YEAR_WINDOW.endsShort} and take {NEW_YEAR_PCT}% off.</h2>
+        <p>
+          Any Wavefront website or marketing package is {NEW_YEAR_PCT}% off when you book before the year ends. The offer ends {NEW_YEAR_WINDOW.endsLabel}. You book in
+          December and we start in January.
+        </p>
+      </div>
+      <div className="deal-actions">
+        <a className="kinetic-button group" href={`/new-year/?${nyUtm}&utm_content=popup-offer`} onClick={onClose}>
+          <span>See the offer</span>
+          <span className="button-island">
+            <ArrowIcon className="size-4" />
+          </span>
+        </a>
+        <a className="deal-link" href={`/package-builder/?${nyUtm}&utm_content=popup-quote`} onClick={onClose}>
+          Build a quote first
+        </a>
+      </div>
+      <p className="deal-fine">The {NEW_YEAR_PCT}% comes off setup and one-time prices, and off monthly fees for your first 3 months. We reply within two working days.</p>
+    </Modal>
+  )
+}
+
+function NewYearBanner({ onClose }) {
+  return (
+    <aside className="deal-banner" aria-label="New Year offer">
+      <button className="deal-banner-close" type="button" onClick={onClose} aria-label="Dismiss offer banner">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      </button>
+      <p className="deal-banner-text">
+        {NEW_YEAR_PCT}% off any website or marketing package if you book by {NEW_YEAR_WINDOW.endsShort}.
+      </p>
+      <a className="deal-banner-cta" href={`/new-year/?${nyUtm}&utm_content=banner-offer`}>
+        See the New Year offer
+      </a>
+    </aside>
+  )
+}
 
 export default function SitePopups() {
   const path = useCurrentPath()
   const [open, setOpen] = useState(false)
   const [dealOpen, setDealOpen] = useState(false)
   const [bannerOpen, setBannerOpen] = useState(false)
-  // Decided in the browser: the page is prerendered at build time, outside the sale.
-  const [phase, setPhase] = useState(null)
-  const suppressed = noPopupPaths.has(path) || noPopupPrefixes.some((prefix) => path.startsWith(prefix))
+  // Decided in the browser, so each offer starts and ends on its clock without a rebuild.
+  // The Black Friday deals run to 11:59 PM Eastern on Dec 1; the New Year offer pop-up starts the next second.
+  const [offer, setOffer] = useState(null)
+  const suppressed = popupSuppressed(path)
+  const key = offer?.kind === 'ny' ? 'wf-ny' : 'wf-bf'
 
   useEffect(() => {
-    setPhase(holidayDealActive() ? holidayDayPhase() : null)
+    const check = () => {
+      const next = holidayDealActive() ? { kind: 'bf', phase: holidayDayPhase() } : newYearPopupActive() ? { kind: 'ny' } : null
+      setOffer((prev) => (prev?.kind === next?.kind && prev?.phase === next?.phase ? prev : next))
+    }
+    check()
+    const timer = window.setInterval(check, 15000)
+    return () => window.clearInterval(timer)
   }, [])
 
-  // During the sale the deals replace the audit exit popup, so nobody gets two.
+  // While an offer runs it replaces the audit exit popup, so nobody gets two.
   useEffect(() => {
-    if (suppressed || phase) return undefined
+    if (suppressed || offer) return undefined
     const done = () => seen('wf-audit') || dismissed('wf-audit-dismissed') || dismissed('wf-lead-sent')
     if (done()) return undefined
 
@@ -312,25 +358,28 @@ export default function SitePopups() {
 
     document.addEventListener('mouseout', onLeave)
     return () => document.removeEventListener('mouseout', onLeave)
-  }, [suppressed, phase])
+  }, [suppressed, offer])
 
-  // The deals popup shows once per visit after a short wait. The slide-in
+  // The offer popup shows once per visit after a short wait. The slide-in
   // banner follows it for the rest of the visit, until it is dismissed.
+  // Each offer keeps its own storage keys, so one dismissed never hides the other.
   useEffect(() => {
-    if (suppressed || !phase) return undefined
+    setDealOpen(false)
+    setBannerOpen(false)
+    if (suppressed || !offer) return undefined
     const timers = []
-    if (!seen('wf-bf-popup') && !dismissed('wf-bf-popup-dismissed')) {
+    if (!seen(`${key}-popup`) && !dismissed(`${key}-popup-dismissed`)) {
       timers.push(
         window.setTimeout(() => {
-          markSeen('wf-bf-popup')
+          markSeen(`${key}-popup`)
           setDealOpen(true)
         }, 7000),
       )
-    } else if (!seen('wf-bf-banner-closed')) {
+    } else if (!seen(`${key}-banner-closed`)) {
       timers.push(window.setTimeout(() => setBannerOpen(true), 2500))
     }
     return () => timers.forEach(window.clearTimeout)
-  }, [suppressed, phase])
+  }, [suppressed, offer?.kind]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const closePermanently = () => {
     markDismissed('wf-audit-dismissed')
@@ -338,21 +387,25 @@ export default function SitePopups() {
   }
 
   const closeDeal = () => {
-    markDismissed('wf-bf-popup-dismissed')
+    markDismissed(`${key}-popup-dismissed`)
     setDealOpen(false)
-    if (!seen('wf-bf-banner-closed')) setBannerOpen(true)
+    if (!seen(`${key}-banner-closed`)) setBannerOpen(true)
   }
 
   const closeBanner = () => {
-    markSeen('wf-bf-banner-closed')
+    markSeen(`${key}-banner-closed`)
     setBannerOpen(false)
   }
 
+  const bf = offer?.kind === 'bf'
+  const ny = offer?.kind === 'ny'
   return (
     <>
       <AuditPopup open={open} onClose={closePermanently} />
-      <DealPopup open={dealOpen} onClose={closeDeal} phase={phase} />
-      {bannerOpen && !dealOpen && phase ? <DealBanner onClose={closeBanner} phase={phase} /> : null}
+      <DealPopup open={dealOpen && bf} onClose={closeDeal} phase={offer?.phase} />
+      <NewYearPopup open={dealOpen && ny} onClose={closeDeal} />
+      {bannerOpen && !dealOpen && bf ? <DealBanner onClose={closeBanner} phase={offer.phase} /> : null}
+      {bannerOpen && !dealOpen && ny ? <NewYearBanner onClose={closeBanner} /> : null}
     </>
   )
 }

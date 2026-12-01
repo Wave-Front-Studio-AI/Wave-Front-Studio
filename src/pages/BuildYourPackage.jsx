@@ -8,6 +8,8 @@ import { BUILDER_CATEGORIES as CATEGORIES, BUILDER_DETAILS as DETAILS, BUILDER_S
 import { templateBySlug } from '../templates/list.js'
 import { contact } from '../data/site.js'
 import { deliverLead } from '../formSubmission.js'
+import { useNewYearEnded } from '../components/NewYearDeal.jsx'
+import { NEW_YEAR_PCT, NEW_YEAR_WINDOW } from '../newYearWindow.js'
 import { HOLIDAY_DEAL, MAX_TIER_QTY, addonQty, calculateQuote, creditAmount, customQuoteItem, defaultOptionIndex, holidayDealActive, landingPageBundle, landingPagesPrice, money, selectedTiers, serviceUnits, tierPrice, tierQty } from '../packageQuote.js'
 
 const serviceById = Object.fromEntries(SERVICES.map((service) => [service.id, service]))
@@ -324,6 +326,7 @@ function CustomItemModal({ item, onSave, onClose }) {
 }
 
 export default function BuildYourPackage() {
+  const newYearEnded = useNewYearEnded()
   // state[id] = { tiers: [], pagesByTier: { [tierIndex]: pages }, qtyByTier: { [tierIndex]: qty }, notes: { [tierIndex]: text },
   //   addons: [], addonNotes: { [addonIndex]: text }, opts: { [addonIndex]: optionIndex } }
   const [state, setState] = useState({})
@@ -626,6 +629,17 @@ export default function BuildYourPackage() {
           </p>
         </div>
       </section>
+
+      {newYearEnded ? null : (
+        <section className="package-mini package-newyear" aria-label="New Year offer">
+          <div className="page-frame">
+            <span>
+              <b>{NEW_YEAR_PCT}% off if you book by {NEW_YEAR_WINDOW.endsShort}.</b> Totals below show regular prices. We take the {NEW_YEAR_PCT}% off when we write your quote, on setup and one-time prices and on monthly fees for your first 3 months.
+            </span>
+            <a href="/new-year/?utm_source=site&utm_medium=builder&utm_campaign=newyear2026">See the offer</a>
+          </div>
+        </section>
+      )}
 
       {holidayDealActive() ? (
         <section className="package-mini package-holiday" aria-label={`${HOLIDAY_DEAL.name} deals`}>
