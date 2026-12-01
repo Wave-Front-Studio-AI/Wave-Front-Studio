@@ -6,7 +6,7 @@ import UpgradePicker from '../components/UpgradePicker.jsx'
 import { DealBar, DealPrice, DealProvider, useDeal } from '../components/DealProvider.jsx'
 import { SectionHeading } from '../components/shared.jsx'
 import { contact } from '../data/site.js'
-import { customDesign, extraPages, basicDemo, customDesignExample, hostingNote, moreUpgrades, packageVideos, seoPlans, standardIncludes, upgradeSeo, upgradeVideos } from '../data/websiteUpgrade.js'
+import { customDesign, extraPages, basicDemo, customDesignExample, hostingNote, moreUpgrades, packageVideos, resinRockPro, seoPlans, standardIncludes, upgradeSeo, upgradeVideos } from '../data/websiteUpgrade.js'
 
 // A price that shows the 25% deal (regular price slashed in red, then the deal price) while the deal is live.
 // Hash links other pages and emails use to land on an upgrade.
@@ -162,12 +162,6 @@ function UpgradePage() {
           </div>
           <PackageVideo onEnded={packageEnded} />
           <div className="wu-hero-details">
-            <h2 className="wu-small-heading">Already part of your site</h2>
-            <ul className="tick-list">
-              {standardIncludes.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
             <p className="wu-hosting">{hostingNote}.</p>
             <div className="hero-actions">
               <AskButton onClick={() => ask()}>Ask about an upgrade</AskButton>
@@ -177,20 +171,33 @@ function UpgradePage() {
       </section>
 
       <section className="chapter wu-basic">
-        <div className="page-frame wu-basic-grid">
-          <figure className="wu-shot">
-            <a href={basicDemo.href}>
-              <img src={basicDemo.phone} alt={basicDemo.alt} width="780" height="1688" loading="lazy" />
-            </a>
-          </figure>
-          <div>
-            <h2>Your basic site</h2>
-            <p>{basicDemo.caption}</p>
-            <p className="wu-example">
-              <a className="text-link" href={basicDemo.href}>
+        <div className="page-frame">
+          <div className="wu-basic-card">
+            <div className="wu-basic-shots">
+              <a className="wu-basic-desktop" href={basicDemo.href} tabIndex={-1} aria-hidden="true">
+                <span className="wu-frame-bar">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <img src={basicDemo.desktop} alt="" width="1200" height="750" loading="lazy" />
+              </a>
+              <a className="wu-basic-phone" href={basicDemo.href}>
+                <img src={basicDemo.phone} alt={basicDemo.alt} width="780" height="1688" loading="lazy" />
+              </a>
+            </div>
+            <div className="wu-basic-text">
+              <h2>Your basic site</h2>
+              <p>{basicDemo.caption}</p>
+              <ul className="tick-list">
+                {standardIncludes.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <a className="wu-outline-button" href={basicDemo.href}>
                 See the demo <ArrowIcon />
               </a>
-            </p>
+            </div>
           </div>
         </div>
       </section>
@@ -248,6 +255,27 @@ function UpgradePage() {
               <MoreCard key={item.id} item={item} onAsk={ask} />
             ))}
           </div>
+          <article className="wu-pro" id="resinrock-pro">
+            <div className="wu-pro-intro">
+              <h3>
+                {resinRockPro.name} <span className="wu-badge wu-badge-plain">{resinRockPro.tag}</span>
+              </h3>
+              <p>{resinRockPro.line}</p>
+              <a className="wu-outline-button" href={resinRockPro.link.href} target="_blank" rel="noopener noreferrer">
+                {resinRockPro.link.text} <ArrowIcon />
+              </a>
+            </div>
+            <ul className="wu-pro-plans">
+              {resinRockPro.plans.map((plan) => (
+                <li key={plan.name}>
+                  <strong>{plan.name}</strong>
+                  <span className="wu-pro-price">{plan.price} a month</span>
+                  <span>{plan.logins}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="wu-pro-note">{resinRockPro.note}</p>
+          </article>
         </div>
       </section>
 
