@@ -48,7 +48,7 @@ export const basicDemo = {
   phone: '/images/package-website/basic-site-phone.jpg',
   desktop: '/images/package-website/basic-site-desktop.jpg',
   alt: 'The home page of the basic package site on a phone, a demo with a placeholder business.',
-  caption: 'A demo of the basic package site on a phone. Yours has your own logo, photos, words and towns.',
+  caption: 'A demo of the basic package site. Yours has your own logo, photos, words and towns.',
 }
 export const customDesignExample = { text: 'See a custom design', href: 'https://resinboundofnorthernmichigan.com' }
 
@@ -186,4 +186,20 @@ export const packageVideos = {
     title: 'What your Resin Rubber starter kit includes',
     caption: 'Your Resin Rubber starter kit websites and marketing, in under a minute',
   },
+}
+
+// ResinRock Pro is a separate paid monthly plan from Resin Rock, not part of the package and not a Wavefront upgrade, so it is
+// not in the pick list and never gets the 25% page deal. The plan prices are Resin Rock's own (per login count), written here
+// because they are not in the Wavefront package data.
+export const resinRockPro = {
+  name: 'ResinRock Pro',
+  tag: 'Separate monthly plan',
+  line: 'Leads, quotes, invoices and job scheduling in one app for your crew.',
+  plans: [
+    { name: 'Starter', price: '$99', logins: '1 login' },
+    { name: 'Pro', price: '$179', logins: '3 logins' },
+    { name: 'Business', price: '$299', logins: '10 logins' },
+  ],
+  note: '6-month minimum',
+  link: { text: 'See ResinRock Pro plans', href: 'https://resinrockpro.app/' },
 }

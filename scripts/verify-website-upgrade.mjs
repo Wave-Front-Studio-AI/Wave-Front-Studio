@@ -2,7 +2,7 @@
 import { readFile, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
-import { packageVideos, seoPlans, basicDemo, customDesignExample, standardIncludes, upgradeGroups, upgradeServices, upgradeVideos } from '../src/data/websiteUpgrade.js'
+import { resinRockPro, packageVideos, seoPlans, basicDemo, customDesignExample, standardIncludes, upgradeGroups, upgradeServices, upgradeVideos } from '../src/data/websiteUpgrade.js'
 import { videoTranscripts } from '../src/data/videoTranscripts.js'
 import { SERVICES } from '../src/data/generated/packages.js'
 import { money } from '../src/packageQuote.js'
@@ -44,7 +44,7 @@ for (const [name, price] of expected) check(`price from data: ${name} ${price}`,
 for (const [id, name] of Object.entries(GRID)) check(`card on the page: ${name}`, text.includes(name) && text.includes(gridPrice(id)))
 check('no Website care plan anywhere on the page or in the pick list', !text.includes('care plan') && !upgradeServices.some((x) => /care/i.test(x.id + x.name)))
 const shown = new Set(text.match(/\$[\d,]+/g) ?? [])
-const allowed = new Set([...expected.flatMap(([, p]) => p.match(/\$[\d,]+/g)), '$99'])
+const allowed = new Set([...expected.flatMap(([, p]) => p.match(/\$[\d,]+/g)), '$99', '$179', '$299'])
 const stray = [...shown].filter((p) => !allowed.has(p))
 check('no other dollar amounts on the page', stray.length === 0, stray.join(', '))
 check('hosting note present', text.includes('$99 a month hosting, first month free, 6-month minimum, already part of your package site'))
@@ -161,7 +161,7 @@ check('thank-you says the quote holds 7 days only with the deal', picker.include
 // The basic package site as Daniel described it, and the custom design shown as its end result.
 check('basic site list is exactly five pages, up to 12 town pages and the quote form', standardIncludes.join('|') === 'Five pages: Home, Services, Projects, FAQ and Contact|Up to 12 town pages, one for each town you serve|A quote form that sends leads to you')
 check('old basic-site claims are gone from the page', !/About, |Three service pages|What is resin bound|Colors and patterns|Color visualizer|Care and maintenance|Service area page/.test(text) && !/Michigan/i.test(text.replace(/resinboundofnorthernmichigan\.com/g, '')))
-check('basic demo phone screenshot is used and linked to the demo', html.includes(basicDemo.phone) && html.includes(`href="${basicDemo.href}"`) && basicDemo.phone.endsWith('basic-site-phone.jpg') && html.includes('A demo of the basic package site on a phone. Yours has your own logo, photos, words and towns.'))
+check('basic demo phone screenshot is used and linked to the demo', html.includes(basicDemo.phone) && html.includes(`href="${basicDemo.href}"`) && basicDemo.phone.endsWith('basic-site-phone.jpg') && html.includes('A demo of the basic package site. Yours has your own logo, photos, words and towns.'))
 for (const [label, rel] of [['phone', basicDemo.phone], ['desktop', basicDemo.desktop]]) {
   const info = await stat(resolve(root, 'public' + rel)).catch(() => null)
   if (!info) console.log(`WAIT  basic demo ${label} screenshot ${rel} is not in this branch yet (it comes with the demo PR)`)
@@ -172,13 +172,13 @@ check('See a custom design links to the Northern Michigan site in the section an
 
 // "What your package includes": a Rock and a Rubber video under the hero, chosen by ?brand=, with a switch.
 const packageFacts = {
-  resin_rock: ['ResinRock Pro', 'certified installers near them', 'VideoWave login', 'branded videos with your logo', 'Five pages: Home, Services, Projects, FAQ and Contact', 'twelve town pages', '$99 a month', 'first month is free from launch', 'six month minimum', 'Wavefront Studio bills it'],
-  resin_rubber: ['ResinRock Pro', 'approved installers near them', 'VideoWave login', 'branded videos with your logo', 'Five pages, plus up to twelve town pages', '$99 a month', 'first month is free from launch', 'six month minimum', 'billed by Wavefront Studio'],
+  resin_rock: ['Resin Rock passes homeowner leads on to certified installers near them', 'VideoWave login', 'branded videos with your logo', 'Five pages: Home, Services, Projects, FAQ and Contact', 'twelve town pages', '$99 a month', 'first month is free from launch', 'six month minimum', 'Wavefront Studio bills it'],
+  resin_rubber: ['Homeowner leads get passed on to approved installers near them', 'VideoWave login', 'branded videos with your logo', 'Five pages, plus up to twelve town pages', '$99 a month', 'first month is free from launch', 'six month minimum', 'billed by Wavefront Studio'],
 }
 const sectionStart = html.indexOf('id="your-package"')
 const heroEnd = html.indexOf('wu-basic')
 check('package video is in the hero (right column, under the hero text on phones), id your-package kept, above the upgrades', sectionStart > 0 && sectionStart < heroEnd && heroEnd < html.indexOf('What an upgrade adds') && html.includes('What your package includes') && html.indexOf('wu-hero-intro') < sectionStart && sectionStart < html.indexOf('wu-hero-details'))
-check('basic site phone demo moved to its own compact block below the hero, with the caption and See the demo link', html.indexOf('Your basic site') > heroEnd - 40 && html.indexOf(basicDemo.phone) > sectionStart && html.includes('A demo of the basic package site on a phone. Yours has your own logo, photos, words and towns.') && html.includes('See the demo'))
+check('basic site phone demo moved to its own compact block below the hero, with the caption and See the demo link', html.indexOf('Your basic site') > heroEnd - 40 && html.indexOf(basicDemo.phone) > sectionStart && html.includes('A demo of the basic package site. Yours has your own logo, photos, words and towns.') && html.includes('See the demo'))
 check('package switch and ?brand= param (Rock by default)', /aria-pressed/.test(html) && /get\('brand'\)/.test(page) && /useState\('resin_rock'\)/.test(page) && html.includes('Resin Rock') && html.includes('Resin Rubber'))
 for (const [brand, v] of Object.entries(packageVideos)) {
   const mp4 = await stat(resolve(root, 'public' + v.src)).catch(() => null)
@@ -190,7 +190,7 @@ for (const [brand, v] of Object.entries(packageVideos)) {
     const info = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_name,width,height:format=duration', '-of', 'json', resolve(root, 'public' + v.src)]).toString())
     const dur = Number(info.format.duration)
     const vs = info.streams.find((x) => x.codec_name === 'h264')
-    check(`${brand}: H.264 1920x1080 with AAC audio, 33 to 46 seconds`, !!vs && vs.width === 1920 && vs.height === 1080 && info.streams.some((x) => x.codec_name === 'aac') && dur >= 33 && dur <= 46, `${dur.toFixed(1)} s`)
+    check(`${brand}: H.264 1920x1080 with AAC audio, 28 to 46 seconds`, !!vs && vs.width === 1920 && vs.height === 1080 && info.streams.some((x) => x.codec_name === 'aac') && dur >= 28 && dur <= 46, `${dur.toFixed(1)} s`)
     const pj = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'json', resolve(root, 'public' + v.poster)]).toString())
     check(`${brand}: poster is 1200x675`, pj.streams[0].width === 1200 && pj.streams[0].height === 675)
   } catch {
@@ -209,6 +209,20 @@ check('SEO, AI chatbot and More pages have stable anchors that open the picker w
 check('pop-up when the package video ends: once, only for the package video, never after the picker was opened, heading Upgrade your site', /onEnded=\{packageEnded\}/.test(page) && /everOpened\.current \|\| endShown\.current/.test(page) && /heading: 'Upgrade your site'/.test(page) && /heading \|\| 'What would you like to add\?'/.test(picker) && !/onEnded/.test(picker) && /onEnded=\{onEnded\}/.test(component) && /prefers-reduced-motion: reduce\) \{ \.up-scrim, \.up-panel \{ animation: none/.test(styles))
 
 check('page clips pause and do not autoplay while the picker is open; only a clip inside the dialog plays', /closest\('\.up-panel'\)/.test(component) && /classList\.contains\('modal-open'\)/.test(component) && /MutationObserver/.test(component) && /entry\.isIntersecting && !blocked\(\)/.test(component))
+
+
+// ResinRock Pro is a separate paid plan: a card with its own prices, not in the pick list, never discounted, and no video says leads go into it.
+const proHtml = html.slice(html.indexOf('id="resinrock-pro"'), html.indexOf('</article>', html.indexOf('id="resinrock-pro"')))
+const proCard = proHtml.replace(/<!--.*?-->/g, '')
+check('ResinRock Pro card has the Starter $99, Pro $179 and Business $299 plans, the 6-month minimum and a new-tab link to resinrockpro.app', ['Starter', '$99 a month', '1 login', 'Pro', '$179 a month', '3 logins', 'Business', '$299 a month', '10 logins', '6-month minimum', 'Leads, quotes, invoices and job scheduling in one app for your crew.'].every((t) => proCard.includes(t)) && /href="https:\/\/resinrockpro\.app\/"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/.test(proCard) && proCard.includes('See ResinRock Pro plans') && resinRockPro.plans.map((p) => p.price).join() === '$99,$179,$299')
+check('ResinRock Pro is not in the pick list, the picker or the deal, and gets no slash or 25% price', !upgradeServices.some((x) => /pro/i.test(x.id) || /resinrock/i.test(x.name)) && !/ResinRock Pro|resinRockPro/.test(picker) && !/deal|DealPrice/.test(proCard) && !/resinRockPro/.test(provider))
+check('nothing on the page says ResinRock Pro is part of the package', !/(includes?|included|comes with|part of your (package|site))[^.]{0,60}ResinRock Pro/i.test(text) && text.split('ResinRock Pro').length - 1 === 2)
+for (const v of Object.values(packageVideos)) {
+  const t = (videoTranscripts[v.src] ?? [])[0]?.[1] ?? ''
+  check(`${v.label}: voice does not say leads go into ResinRock Pro`, !/ResinRock Pro|Resin Rock Pro/.test(t) && !/ResinRock Pro/.test((videoTranscripts[v.src] ?? []).map((l) => l[1]).join(' ')))
+}
+check('clips and posters carry a ?v= cache-busting query', /VIDEO_VERSION/.test(component) && /versioned\(src\)/.test(component) && /versioned\(poster\)/.test(component))
+check('hero no longer repeats the included list: it appears once, in the Your basic site card', (html.match(/<li>Five pages: Home, Services, Projects, FAQ and Contact<\/li>/g) ?? []).length === 1 && !html.includes('Already part of your site') && html.includes('wu-basic-card') && html.includes('wu-outline-button') && html.includes('See the demo'))
 
 // Screenshots the Wavefront email uses.
 for (const file of ['standard-site-desktop.jpg', 'standard-site-phone.jpg']) {

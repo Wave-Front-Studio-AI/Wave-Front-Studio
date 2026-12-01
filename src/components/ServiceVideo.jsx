@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import VideoTranscript from './VideoTranscript.jsx'
 
+// Bump when a clip or poster is re-cut, so returning visitors get the new file.
+export const VIDEO_VERSION = 3
+const versioned = (url) => `${url}?v=${VIDEO_VERSION}`
+
 // A short explainer clip with the words burned into the picture. It plays muted when it scrolls into view
 // (unless the visitor asked for reduced motion), and "Tap for sound" turns the voice on. Nothing but the poster
 // image loads until then (preload="none").
@@ -67,10 +71,10 @@ export default function ServiceVideo({ src, poster, title, caption, bakedPoster 
     <figure className={`service-video ${started ? 'is-playing' : ''}`} ref={frame}>
       <div className="service-video-frame">
         <video ref={video} controls={started} playsInline muted preload="none" width="1920" height="1080" aria-label={title} onPlay={() => setStarted(true)} onVolumeChange={(e) => setMuted(e.currentTarget.muted)} onEnded={onEnded}>
-          <source src={src} type="video/mp4" />
+          <source src={versioned(src)} type="video/mp4" />
         </video>
         {/* A poster attribute downloads with the page even when the video does not; a lazy image waits until the section is near. */}
-        {started ? null : <img className="video-poster" src={poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />}
+        {started ? null : <img className="video-poster" src={versioned(poster)} alt="" width="1280" height="720" loading="lazy" decoding="async" />}
         {started ? null : (
           <button type="button" className={`video-play ${bakedPoster ? 'is-baked' : ''}`} onClick={play} aria-label={`Play the video with sound: ${title}`}>
             <span>
