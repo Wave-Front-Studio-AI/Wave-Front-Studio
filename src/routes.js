@@ -105,6 +105,8 @@ export const routes = [
   { path: '/lost-leads/', kind: 'lost-leads', noindex: true },
   { path: '/free-setup/', kind: 'free-setup' },
   { path: '/package-builder/', kind: 'packages' },
+  // For people who bought a package website. Linked from their emails, so it stays out of search and the sitemap.
+  { path: '/website-upgrade/', kind: 'website-upgrade', noindex: true },
   // The $1 Website: the 15 designs and an intake form, then one preview page for each design.
   // From 2027-01-01 05:00Z (builds only) the ended offer page leaves search.
   { path: '/1-dollar-website/', kind: 'one-dollar', ...(blackFridayRetired() ? { noindex: true } : {}) },

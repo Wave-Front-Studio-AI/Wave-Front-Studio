@@ -12,6 +12,7 @@ const PortfolioPage = lazy(() => import('./pages/CompanyPages.jsx').then((module
 const LostLeadCalculator = lazy(() => import('./pages/LostLeadCalculator.jsx'))
 const LostLeadAnalysis = lazy(() => import('./pages/LostLeadAnalysis.jsx'))
 const FreeSetup = lazy(() => import('./pages/FreeSetup.jsx'))
+const WebsiteUpgrade = lazy(() => import('./pages/WebsiteUpgrade.jsx'))
 const BuildYourPackage = lazy(() => import('./pages/BuildYourPackage.jsx'))
 const OneDollarWebsite = lazy(() => import('./pages/OneDollarWebsite.jsx'))
 const OneDollarTemplate = lazy(() => import('./pages/OneDollarTemplate.jsx'))
@@ -90,6 +91,8 @@ function renderRoute(route) {
       return <FreeSetup />
     case 'packages':
       return <BuildYourPackage />
+    case 'website-upgrade':
+      return <WebsiteUpgrade />
     case 'one-dollar':
       return <OneDollarWebsite />
     case 'fifteen-off':
