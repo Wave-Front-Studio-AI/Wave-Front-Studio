@@ -2505,6 +2505,10 @@ body.menu-open .deal-banner, body.chat-open .deal-banner { display: none; }
 .ny-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 24px; }
 .ny-group { display: grid; align-content: start; gap: 8px; padding: 20px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--white); }
 .ny-group h3 { font-size: 1.2rem; }
+.ny-group.is-open { grid-column: 1 / -1; }
+.ny-what { justify-self: start; margin: 0; }
+.ny-clip { max-width: 880px; }
+.ny-clip .service-video { margin: 4px 0 0; }
 .ny-group-note { color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
 .ny-group ul { margin: 6px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .ny-group li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }

@@ -31,6 +31,19 @@ const GROUPS = [
   add('podcast', 'Podcast editing', 'Monthly fee'),
 ]
 
+// Short explainer clips for the cards that have one. They are cuts of the website upgrade clips: the closing line is replaced by a
+// silent card saying Book by December 31 for 20% off, so they are only shown while the offer is live. A card with no clip
+// has no What's this? button. Websites, social media, paid ads, email marketing, AI agents and podcast editing have none yet.
+export const NEW_YEAR_CLIPS = {
+  seo: { src: '/videos/ny-seo.mp4', poster: '/videos/ny-seo-poster.jpg', title: 'What website SEO does for you', caption: 'Website SEO in under 20 seconds' },
+  landing: { src: '/videos/ny-landing.mp4', poster: '/videos/ny-landing-poster.jpg', title: 'What a landing page does', caption: 'Landing pages in under 20 seconds' },
+  calc: { src: '/videos/ny-calc.mp4', poster: '/videos/ny-calc-poster.jpg', title: 'What a calculator does on your website', caption: 'Calculators in under 20 seconds' },
+  lead: { src: '/videos/ny-lead.mp4', poster: '/videos/ny-lead-poster.jpg', title: 'What a lead generation system does', caption: 'Lead generation in under 20 seconds' },
+  bot: { src: '/videos/ny-bot.mp4', poster: '/videos/ny-bot-poster.jpg', title: 'What an AI chatbot does on your website', caption: 'AI chatbot in under 20 seconds' },
+  // Graphic design and branding shows the logo and favicon clip.
+  design: { src: '/videos/ny-logo.mp4', poster: '/videos/ny-logo-poster.jpg', title: 'What a logo and favicon do', caption: 'Logo and favicon in under 20 seconds' },
+}
+
 const pair = (regular) => (regular > 0 ? { regular, deal: dealPrice(regular), save: Math.round((regular - dealPrice(regular)) * 100) / 100 } : null)
 
 export const NEW_YEAR_GROUPS = GROUPS.map((group) => {
@@ -38,6 +51,7 @@ export const NEW_YEAR_GROUPS = GROUPS.map((group) => {
   return {
     ...group,
     name: source.name,
+    video: NEW_YEAR_CLIPS[group.id] ?? null,
     rows: source.tiers
       .filter((tier) => !tier.custom && (tier.s > 0 || tier.m > 0))
       .map((tier) => ({ tier: tier.n, setup: pair(tier.s), monthly: pair(tier.m) })),

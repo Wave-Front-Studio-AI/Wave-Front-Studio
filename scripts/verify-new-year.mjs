@@ -2,10 +2,12 @@
 //   node scripts/verify-new-year.mjs
 //   BUILD_TIME=2027-01-01T05:01:00Z npm run build && node scripts/verify-new-year.mjs --ended
 // Prints PASS or FAIL for each check and exits 1 on any FAIL.
-import { readFile } from 'node:fs/promises'
+import { readFile, stat } from 'node:fs/promises'
+import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { SERVICES } from '../src/data/generated/packages.js'
-import { NEW_YEAR_GROUPS, NEW_YEAR_MONTHS, NEW_YEAR_COVERS, NEW_YEAR_SOURCE, NEW_YEAR_FAQ, dealPrice } from '../src/data/newYearPage.js'
+import { videoTranscripts } from '../src/data/videoTranscripts.js'
+import { NEW_YEAR_CLIPS, NEW_YEAR_GROUPS, NEW_YEAR_MONTHS, NEW_YEAR_COVERS, NEW_YEAR_SOURCE, NEW_YEAR_FAQ, dealPrice } from '../src/data/newYearPage.js'
 import { HOLIDAY_WINDOW, holidayDealActive } from '../src/holidayWindow.js'
 import { NEW_YEAR_WINDOW, NEW_YEAR_PCT, newYearActive, newYearMsLeft, newYearPopupActive } from '../src/newYearWindow.js'
 import { noPopupPaths, noPopupPrefixes, popupSuppressed } from '../src/popupRules.js'
@@ -129,6 +131,32 @@ if (ended) {
   check('no line says monthly fees stay as listed', !stale && !NEW_YEAR_FAQ.flat().some((text) => /stay as listed/i.test(text)))
   check('page and FAQ state the full cover', visible.includes(decode(NEW_YEAR_COVERS)))
 }
+
+// What's this? clips on the price cards: six cards have one (cuts of the website upgrade clips with a silent Book by December 31 card),
+// the others have none, and nothing about them shows once the offer has ended.
+const CLIP_MAP = { seo: 'ny-seo', landing: 'ny-landing', calc: 'ny-calc', lead: 'ny-lead', bot: 'ny-bot', design: 'ny-logo' }
+check('six cards map to their clips (SEO, landing pages, calculators, lead generation, chatbot, design to the logo clip)', Object.entries(CLIP_MAP).every(([id, file]) => NEW_YEAR_GROUPS.find((g) => g.id === id)?.video?.src === `/videos/${file}.mp4` && NEW_YEAR_GROUPS.find((g) => g.id === id)?.video?.poster === `/videos/${file}-poster.jpg`))
+check('websites, social media, paid ads, email marketing, AI agents and podcast editing have no clip', ['web', 'social', 'mkt', 'email', 'agent', 'podcast'].every((id) => NEW_YEAR_GROUPS.find((g) => g.id === id) && !NEW_YEAR_GROUPS.find((g) => g.id === id).video))
+check('the custom design and more pages clips are not used here', !Object.values(NEW_YEAR_CLIPS).some((c) => /custom-design|more-pages/.test(c.src)))
+for (const [id, file] of Object.entries(CLIP_MAP)) {
+  const mp4 = await stat(resolve(root, `public/videos/${file}.mp4`)).catch(() => null)
+  const jpg = await stat(resolve(root, `public/videos/${file}-poster.jpg`)).catch(() => null)
+  check(`${id}: clip and poster exist, clip under 1.5 MB, poster under 200 KB`, !!mp4 && mp4.size < 1.5 * 1024 * 1024 && !!jpg && jpg.size < 200 * 1024, mp4 ? `${(mp4.size / 1048576).toFixed(2)} MB` : 'missing')
+  try {
+    const info = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_name,width,height:format=duration', '-of', 'json', resolve(root, `public/videos/${file}.mp4`)]).toString())
+    const vs = info.streams.find((x) => x.codec_name === 'h264')
+    const dur = Number(info.format.duration)
+    check(`${id}: H.264 1920x1080 with AAC, 13 to 22 seconds`, !!vs && vs.width === 1920 && vs.height === 1080 && info.streams.some((x) => x.codec_name === 'aac') && dur >= 13 && dur <= 22, `${dur.toFixed(1)} s`)
+  } catch {
+    console.log(`SKIP  ${id}: ffprobe not available`)
+  }
+  const lines = videoTranscripts[`/videos/${file}.mp4`] ?? []
+  check(`${id}: transcript has no Upgrade your site today and the card line is on screen`, lines.length === 2 && !/Upgrade your site today/.test(lines[0][1]) && lines[1][1].includes('Book by December 31 for 20% off'))
+}
+const buttons = (html.match(/class="up-what ny-what"/g) ?? []).length
+if (ended) check('ended build has no What\u2019s this? buttons and no New Year clips', buttons === 0 && !html.includes('/videos/ny-'))
+else check('live build has a What\u2019s this? button on exactly the six cards', buttons === 6)
+check('clips are hidden once the offer has ended (runtime), one open at a time, lazy', /!ended && group\.video/.test(page) && /setOpenId\(\(now\) => \(now === group\.id \? '' : group\.id\)\)/.test(page) && !html.includes('<video'))
 
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nAll checks passed')
 process.exit(failed ? 1 : 0)
