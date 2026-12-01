@@ -2461,3 +2461,66 @@ body.menu-open .deal-banner, body.chat-open .deal-banner { display: none; }
   .wu-block .wu-plans { order: 2; }
   .wu-block .service-video { order: 1; }
 }
+
+/* New Year offer: the slim note in the package builder, and /new-year/. */
+.package-newyear b { margin-left: 0; }
+.package-newyear span { font-size: 0.95rem; }
+.ny-hero { padding: clamp(28px, 5vw, 72px) 0 clamp(20px, 3vw, 40px); }
+.ny-hero h1 { max-width: 15ch; font-size: clamp(2.4rem, 7vw, 4.2rem); }
+.ny-hero-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); column-gap: clamp(28px, 5vw, 72px); align-items: start; }
+.ny-copy { min-width: 0; }
+.ny-lede { max-width: 46ch; margin-top: 16px; color: var(--text); font-size: 1.15rem; line-height: 1.6; }
+.ny-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 24px; }
+.ny-actions .text-link { min-height: 44px; display: inline-flex; align-items: center; }
+.ny-deadline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 28px; padding: 16px 20px; border-radius: var(--r-md); color: var(--white); background: var(--ink); }
+.ny-deadline p { max-width: 30ch; margin: 0; line-height: 1.5; }
+.ny-deadline strong { color: var(--white); font-weight: 600; }
+.ny-clock { display: flex; gap: 14px; }
+.ny-clock > div { display: grid; gap: 2px; min-width: 42px; text-align: center; }
+.ny-clock b { color: var(--white); font-family: var(--display); font-size: 1.6rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.ny-clock small { color: rgba(255, 255, 255, 0.86); font-size: 0.875rem; }
+.ny-formcard { min-width: 0; scroll-margin-top: 88px; padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--white); }
+.ny-formcard h2 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); }
+.ny-formcard .enquiry-form { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.ny-form { display: grid; grid-template-columns: 1fr 1fr; margin-top: 12px; gap: 10px 14px; }
+.ny-form label { gap: 4px; }
+.ny-form input:not([type='checkbox']) { min-height: 42px; }
+.ny-form textarea { width: 100%; min-height: 84px; font: inherit; }
+.ny-form .wide, .ny-form .sms-consent, .ny-form .form-status, .ny-form .kinetic-button { grid-column: 1 / -1; }
+.ny-form .kinetic-button { justify-self: start; }
+.ny-form :user-invalid { border-color: #b42318; box-shadow: 0 0 0 1px #b42318; }
+.ny-form .ny-check { display: flex; align-items: flex-start; gap: 11px; cursor: pointer; font-size: 0.9375rem; line-height: 1.5; }
+.ny-form .ny-check input { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--brand-deep); }
+.ny-note { margin: 0; color: var(--muted); font-size: 0.9375rem; line-height: 1.55; }
+.ny-thanks { margin-top: 16px; }
+.ny-thanks h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
+.ny-thanks h3:focus { outline: none; }
+.ny-thanks p { max-width: 56ch; margin: 12px 0 0; color: var(--text); line-height: 1.6; }
+.ny-ended { max-width: 60ch; }
+.ny-ended h1 { max-width: 18ch; }
+.ny-ended p { margin-top: 16px; color: var(--text); font-size: 1.1rem; line-height: 1.6; }
+.ny-prices { padding: clamp(32px, 5vw, 64px) 0; }
+.ny-prices h2, .ny-how h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+.ny-prices-lede { max-width: 62ch; margin-top: 10px; color: var(--text); line-height: 1.6; }
+.ny-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 24px; }
+.ny-group { display: grid; align-content: start; gap: 8px; padding: 20px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--white); }
+.ny-group h3 { font-size: 1.2rem; }
+.ny-group-note { color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+.ny-group ul { margin: 6px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.ny-group li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ny-tier { color: var(--ink); font-weight: 600; }
+.ny-price { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.ny-price .deal-was { font-size: 1.1rem; }
+.ny-price .deal-now { font-size: 1.6rem; }
+.ny-group-link { margin-top: 6px; color: var(--brand-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ny-prices-more { margin-top: 20px; color: var(--text); }
+.ny-prices-more a { color: var(--brand-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ny-how { padding: clamp(16px, 3vw, 40px) 0; }
+.ny-steps { max-width: 760px; margin: 14px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+.ny-steps li { display: flex; align-items: baseline; gap: 14px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+.ny-steps li > span { flex: 0 0 auto; width: 1.4em; color: var(--ink); font-family: var(--display); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ny-steps p { color: var(--text); line-height: 1.5; }
+@media (max-width: 860px) {
+  .ny-hero-grid { grid-template-columns: 1fr; row-gap: 28px; }
+  .ny-form { grid-template-columns: 1fr; }
+}

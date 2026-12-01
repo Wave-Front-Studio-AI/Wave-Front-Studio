@@ -5,7 +5,8 @@ import { contact } from '../data/site.js'
 import { deliverLead } from '../formSubmission.js'
 import { EMAIL_CONSENT_CURRENT } from '../data/smsConsent.js'
 import { useCurrentPath } from '../routeContext.js'
-import { HOLIDAY_WINDOW, holidayDayPhase, holidayDealActive } from '../holidayWindow.js'
+import { NEW_YEAR_PCT, NEW_YEAR_WINDOW, newYearActive } from '../newYearWindow.js'
+import { popupSuppressed } from '../popupRules.js'
 
 // Shown once per visit unless the visitor dismisses it. Storage can throw in
 // private modes, so every read and write is guarded.
@@ -203,102 +204,69 @@ function AuditPopup({ open, onClose }) {
   )
 }
 
-const dealUtm = 'utm_source=site&utm_medium=popup&utm_campaign=bf2026'
+const dealUtm = 'utm_source=site&utm_medium=popup&utm_campaign=newyear2026'
 
-// Only a real date goes in the headline: no timer and no places counter. The
-// wording changes on Cyber Monday and on the last day because those are true.
-function dealWords(phase) {
-  if (phase === 'last') return { eyebrow: 'Last day', ends: 'These deals end tonight at 11:59 PM Eastern.' }
-  if (phase === 'cyber') return { eyebrow: 'Cyber Monday', ends: 'These deals end tomorrow night, Tuesday, December 1 at 11:59 PM Eastern.' }
-  return { eyebrow: 'Black Friday for contractors', ends: `These deals end ${HOLIDAY_WINDOW.endsLabel}.` }
-}
-
-// Each card adds a service that earns that deal to a fresh quote.
-const dealCards = [
-  { name: 'Build Deal', add: 'web', text: '20% off setup on a website, landing page, quote calculator or visualizer tool.' },
-  { name: 'Leads Deal', add: 'lead', text: '20% off setup on our Lead Generation System.' },
-  { name: 'Brand Deal', add: 'logo', text: '20% off logo, branding and print work.' },
-  { name: '$1 Website', add: 'site1', text: 'Pick one of 15 designs and we build it for $1. Hosting is $99 a month, 12 month minimum.' },
-]
-
-function DealPopup({ open, onClose, phase }) {
-  const words = dealWords(phase)
+function DealPopup({ open, onClose }) {
   return (
     <Modal open={open} onClose={onClose} labelledBy="deal-title" className="modal-deal">
       <div className="deal-head">
-        <p className="deal-eyebrow">{words.eyebrow}</p>
-        <h2 id="deal-title">Somebody is searching for your trade tonight. Get found first.</h2>
-        <p>{words.ends} After that the prices go back to normal.</p>
+        <h2 id="deal-title">Book by {NEW_YEAR_WINDOW.endsShort} and take {NEW_YEAR_PCT}% off.</h2>
+        <p>
+          Any Wavefront website or marketing package is {NEW_YEAR_PCT}% off when you book before the year ends. The offer ends {NEW_YEAR_WINDOW.endsLabel}. You book in
+          December and we start in January.
+        </p>
       </div>
-      <ul className="deal-list">
-        {dealCards.map((card) => (
-          <li key={card.name}>
-            <a href={`/package-builder/?add=${card.add}&${dealUtm}&utm_content=popup-${card.add}`} onClick={onClose}>
-              <strong>{card.name}</strong>
-              <span>{card.text}</span>
-              <em>Add to my quote</em>
-            </a>
-          </li>
-        ))}
-      </ul>
       <div className="deal-actions">
-        <a className="kinetic-button group" href={`/package-builder/?${dealUtm}&utm_content=popup-quote`} onClick={onClose}>
-          <span>Build my quote</span>
+        <a className="kinetic-button group" href={`/new-year/?${dealUtm}&utm_content=popup-offer`} onClick={onClose}>
+          <span>See the offer</span>
           <span className="button-island">
             <ArrowIcon className="size-4" />
           </span>
         </a>
-        <a className="deal-link" href={`/free-website-audit/?${dealUtm}&utm_content=popup-audit`}>
-          Get the free audit first
+        <a className="deal-link" href={`/package-builder/?${dealUtm}&utm_content=popup-quote`} onClick={onClose}>
+          Build a quote first
         </a>
       </div>
-      <p className="deal-fine">Deals stack with our bundle discount, up to 25% off in total. We reply within two working days.</p>
+      <p className="deal-fine">The {NEW_YEAR_PCT}% comes off setup and one-time prices. We reply within two working days.</p>
     </Modal>
   )
 }
 
-function DealBanner({ onClose, phase }) {
-  const words = dealWords(phase)
+function DealBanner({ onClose }) {
   return (
-    <aside className="deal-banner" aria-label="Black Friday deals">
-      <button className="deal-banner-close" type="button" onClick={onClose} aria-label="Dismiss deals banner">
+    <aside className="deal-banner" aria-label="New Year offer">
+      <button className="deal-banner-close" type="button" onClick={onClose} aria-label="Dismiss offer banner">
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
       </button>
-      <p className="deal-eyebrow">{words.eyebrow}</p>
-      <p className="deal-banner-text">20% off websites, calculators, lead generation and branding.</p>
-      <a className="deal-banner-cta" href={`/package-builder/?${dealUtm}&utm_content=banner-quote`}>
-        See the deals and build a quote
+      <p className="deal-banner-text">
+        {NEW_YEAR_PCT}% off any website or marketing package if you book by {NEW_YEAR_WINDOW.endsShort}.
+      </p>
+      <a className="deal-banner-cta" href={`/new-year/?${dealUtm}&utm_content=banner-offer`}>
+        See the New Year offer
       </a>
     </aside>
   )
 }
-
-// Pages that must stay readable with nothing overlaying them. /platform/ is the
-// public app home page Google's OAuth reviewers open logged out, and Meta's
-// reviewers check /data-deletion/, so no modal may cover either. The rest
-// already ask for the visitor's details, and a second form on top of the
-// first only gets in the way.
-// /website-upgrade has its own 25% deal, which replaces the sitewide deals and the exit popup.
-const noPopupPaths = new Set(['/platform', '/data-deletion', '/contact', '/free-website-audit', '/free-setup', '/package-builder', '/website-upgrade'])
-// The $1 Website pages hold an intake form and full page previews, so no popup covers them.
-const noPopupPrefixes = ['/1-dollar-website']
 
 export default function SitePopups() {
   const path = useCurrentPath()
   const [open, setOpen] = useState(false)
   const [dealOpen, setDealOpen] = useState(false)
   const [bannerOpen, setBannerOpen] = useState(false)
-  // Decided in the browser: the page is prerendered at build time, outside the sale.
-  const [phase, setPhase] = useState(null)
-  const suppressed = noPopupPaths.has(path) || noPopupPrefixes.some((prefix) => path.startsWith(prefix))
+  // Decided in the browser, so the offer ends at the deadline without a rebuild.
+  const [phase, setPhase] = useState(false)
+  const suppressed = popupSuppressed(path)
 
   useEffect(() => {
-    setPhase(holidayDealActive() ? holidayDayPhase() : null)
+    const check = () => setPhase(newYearActive())
+    check()
+    const timer = window.setInterval(check, 60000)
+    return () => window.clearInterval(timer)
   }, [])
 
-  // During the sale the deals replace the audit exit popup, so nobody gets two.
+  // While the offer runs it replaces the audit exit popup, so nobody gets two.
   useEffect(() => {
     if (suppressed || phase) return undefined
     const done = () => seen('wf-audit') || dismissed('wf-audit-dismissed') || dismissed('wf-lead-sent')
@@ -319,14 +287,14 @@ export default function SitePopups() {
   useEffect(() => {
     if (suppressed || !phase) return undefined
     const timers = []
-    if (!seen('wf-bf-popup') && !dismissed('wf-bf-popup-dismissed')) {
+    if (!seen('wf-ny-popup') && !dismissed('wf-ny-popup-dismissed')) {
       timers.push(
         window.setTimeout(() => {
-          markSeen('wf-bf-popup')
+          markSeen('wf-ny-popup')
           setDealOpen(true)
         }, 7000),
       )
-    } else if (!seen('wf-bf-banner-closed')) {
+    } else if (!seen('wf-ny-banner-closed')) {
       timers.push(window.setTimeout(() => setBannerOpen(true), 2500))
     }
     return () => timers.forEach(window.clearTimeout)
@@ -338,21 +306,21 @@ export default function SitePopups() {
   }
 
   const closeDeal = () => {
-    markDismissed('wf-bf-popup-dismissed')
+    markDismissed('wf-ny-popup-dismissed')
     setDealOpen(false)
-    if (!seen('wf-bf-banner-closed')) setBannerOpen(true)
+    if (!seen('wf-ny-banner-closed')) setBannerOpen(true)
   }
 
   const closeBanner = () => {
-    markSeen('wf-bf-banner-closed')
+    markSeen('wf-ny-banner-closed')
     setBannerOpen(false)
   }
 
   return (
     <>
       <AuditPopup open={open} onClose={closePermanently} />
-      <DealPopup open={dealOpen} onClose={closeDeal} phase={phase} />
-      {bannerOpen && !dealOpen && phase ? <DealBanner onClose={closeBanner} phase={phase} /> : null}
+      <DealPopup open={dealOpen && phase} onClose={closeDeal} />
+      {bannerOpen && !dealOpen && phase ? <DealBanner onClose={closeBanner} /> : null}
     </>
   )
 }
