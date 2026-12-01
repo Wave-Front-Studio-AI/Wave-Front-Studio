@@ -4,7 +4,7 @@ import { ArrowIcon } from '../components/Icons.jsx'
 import { FaqAccordion, Honeypot, SmsConsentField } from '../components/shared.jsx'
 import { NewYearCountdown, useNewYearEnded } from '../components/NewYearDeal.jsx'
 import { contact } from '../data/site.js'
-import { NEW_YEAR_FAQ, NEW_YEAR_GROUPS, NEW_YEAR_SOURCE, NEW_YEAR_STEPS } from '../data/newYearPage.js'
+import { NEW_YEAR_COVERS, NEW_YEAR_FAQ, NEW_YEAR_GROUPS, NEW_YEAR_MONTHS, NEW_YEAR_SOURCE, NEW_YEAR_STEPS } from '../data/newYearPage.js'
 import { newYearSeo } from '../data/newYearSeo.js'
 import { EMAIL_CONSENT_CURRENT } from '../data/smsConsent.js'
 import { NEW_YEAR_PCT, NEW_YEAR_WINDOW } from '../newYearWindow.js'
@@ -107,6 +107,24 @@ function Request() {
   )
 }
 
+function Money({ line, ended, unit = '' }) {
+  if (ended) return <span className="ny-price"><b className="deal-now">{money(line.regular)}{unit}</b></span>
+  return (
+    <span className="ny-price">
+      <span className="deal-was">
+        <span className="sr-only">Regular price </span>
+        {money(line.regular)}
+        {unit}
+      </span>
+      <b className="deal-now">
+        <span className="sr-only">New Year price </span>
+        {money(line.deal)}
+        {unit}
+      </b>
+    </span>
+  )
+}
+
 function Prices({ ended }) {
   return (
     <section className="ny-prices chapter" id="prices">
@@ -114,8 +132,8 @@ function Prices({ ended }) {
         <h2>{ended ? 'Our prices' : `What ${NEW_YEAR_PCT}% off looks like`}</h2>
         <p className="ny-prices-lede">
           {ended
-            ? 'Setup and one-time prices for the packages we sell most.'
-            : 'The regular price is crossed out and the New Year price sits beside it. These are setup and one-time prices. Monthly fees stay as listed.'}
+            ? 'Setup, one-time and monthly prices for our packages.'
+            : `The regular price is crossed out and the New Year price sits beside it. It is ${NEW_YEAR_COVERS}, then the monthly fee goes to its regular price.`}
         </p>
         <div className="ny-groups">
           {NEW_YEAR_GROUPS.map((group) => (
@@ -126,22 +144,24 @@ function Prices({ ended }) {
                 {group.rows.map((row) => (
                   <li key={row.tier}>
                     <span className="ny-tier">{row.tier}</span>
-                    {ended ? (
-                      <span className="ny-price">
-                        <b className="deal-now">{money(row.regular)}</b>
-                      </span>
-                    ) : (
-                      <span className="ny-price">
-                        <span className="deal-was">
-                          <span className="sr-only">Regular price </span>
-                          {money(row.regular)}
-                        </span>
-                        <b className="deal-now">
-                          <span className="sr-only">New Year price </span>
-                          {money(row.deal)}
-                        </b>
-                      </span>
-                    )}
+                    <div className="ny-lines">
+                      {row.setup ? (
+                        <div className="ny-line">
+                          <Money line={row.setup} ended={ended} />
+                          {group.rows.some((item) => item.monthly) ? <small>setup</small> : null}
+                        </div>
+                      ) : null}
+                      {row.monthly ? (
+                        <div className="ny-line">
+                          <Money line={row.monthly} ended={ended} unit=" a month" />
+                          {ended ? null : (
+                            <small>
+                              for the first {NEW_YEAR_MONTHS} months, then {money(row.monthly.regular)} a month
+                            </small>
+                          )}
+                        </div>
+                      ) : null}
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -152,7 +172,7 @@ function Prices({ ended }) {
           ))}
         </div>
         <p className="ny-prices-more">
-          Looking for SEO, social media, paid ads or something else? <a href="/package-builder/">See every package</a>.
+          Looking for something else, like an app or video? <a href="/package-builder/">See every package</a>.
         </p>
       </div>
     </section>

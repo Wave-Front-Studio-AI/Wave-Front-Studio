@@ -2524,3 +2524,8 @@ body.menu-open .deal-banner, body.chat-open .deal-banner { display: none; }
   .ny-hero-grid { grid-template-columns: 1fr; row-gap: 28px; }
   .ny-form { grid-template-columns: 1fr; }
 }
+.ny-lines { display: grid; gap: 8px; justify-items: end; text-align: right; }
+.ny-line { display: grid; gap: 2px; justify-items: end; }
+.ny-line small { max-width: 34ch; color: var(--muted); font-size: 0.875rem; line-height: 1.4; }
+.ny-group li { align-items: start; }
+.ny-price .deal-now { font-size: 1.4rem; }

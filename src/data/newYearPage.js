@@ -1,6 +1,6 @@
 // Copy and prices for /new-year/. Every price is read from the Build Your Package
 // data (generated/packages.js), so the page can never quote a number the
-// builder does not. The 20% comes off setup and one-time prices; monthly fees stay as listed.
+// builder does not.
 import { SERVICES } from './generated/packages.js'
 import { NEW_YEAR_PCT, NEW_YEAR_WINDOW } from '../newYearWindow.js'
 
@@ -11,15 +11,27 @@ export const dealPrice = (regular) => Math.round(regular * (100 - NEW_YEAR_PCT))
 
 const service = (id) => SERVICES.find((item) => item.id === id)
 
-// One group for each package family, one row for each tier that has a setup or one-time price.
+// One group for each package family, one row for each tier. A tier can have a setup or
+// one-time price (s), a monthly fee (m), or both. The 20% comes off setup and one-time
+// prices, and off the monthly fee for the first 3 months; after that the monthly fee is the regular one.
+export const NEW_YEAR_MONTHS = 3
+const add = (id, title, note) => ({ id, title, note, href: `/package-builder/?add=${id}` })
 const GROUPS = [
-  { id: 'web', title: 'Websites', href: '/package-builder/?add=web', note: 'One-time price' },
-  { id: 'landing', title: 'Landing pages', href: '/package-builder/?add=landing', note: 'One-time price for the first page' },
-  { id: 'calc', title: 'Calculators', href: '/package-builder/?add=calc', note: 'One-time price' },
-  { id: 'lead', title: 'Lead generation system', href: '/package-builder/?add=lead', note: 'Setup price. The monthly fee stays as listed.' },
-  { id: 'email', title: 'Email marketing', href: '/package-builder/?add=email', note: 'Setup price. The monthly fee stays as listed.' },
-  { id: 'design', title: 'Graphic design and branding', href: '/package-builder/?add=design', note: 'One-time price' },
+  add('web', 'Websites', 'One-time price'),
+  add('landing', 'Landing pages', 'One-time price for the first page'),
+  add('calc', 'Custom calculators', 'One-time price'),
+  add('design', 'Graphic design and branding', 'One-time price'),
+  add('seo', 'Website SEO', 'Monthly fee'),
+  add('social', 'Social media management', 'Monthly fee'),
+  add('mkt', 'Digital marketing and paid ads', 'Monthly fee'),
+  add('email', 'Email marketing', 'Setup price and monthly fee'),
+  add('lead', 'Lead generation system', 'Setup price and monthly fee'),
+  add('bot', 'AI chatbot', 'Setup price and monthly fee'),
+  add('agent', 'AI agents and automation', 'Setup price and monthly fee'),
+  add('podcast', 'Podcast editing', 'Monthly fee'),
 ]
+
+const pair = (regular) => (regular > 0 ? { regular, deal: dealPrice(regular), save: Math.round((regular - dealPrice(regular)) * 100) / 100 } : null)
 
 export const NEW_YEAR_GROUPS = GROUPS.map((group) => {
   const source = service(group.id)
@@ -27,10 +39,12 @@ export const NEW_YEAR_GROUPS = GROUPS.map((group) => {
     ...group,
     name: source.name,
     rows: source.tiers
-      .filter((tier) => !tier.custom && tier.s > 0)
-      .map((tier) => ({ tier: tier.n, regular: tier.s, deal: dealPrice(tier.s), save: tier.s - dealPrice(tier.s) })),
+      .filter((tier) => !tier.custom && (tier.s > 0 || tier.m > 0))
+      .map((tier) => ({ tier: tier.n, setup: pair(tier.s), monthly: pair(tier.m) })),
   }
 })
+
+export const NEW_YEAR_COVERS = `${NEW_YEAR_PCT}% off setup and one-time prices, and ${NEW_YEAR_PCT}% off monthly fees for your first ${NEW_YEAR_MONTHS} months`
 
 export const NEW_YEAR_STEPS = [
   'Tell us what you want. A few sentences is plenty.',
@@ -41,7 +55,7 @@ export const NEW_YEAR_STEPS = [
 export const NEW_YEAR_FAQ = [
   [
     'What does the 20% off cover?',
-    'Any Wavefront website or marketing package. The 20% comes off the setup or one-time price. Monthly fees stay as listed.',
+    `Any Wavefront website or marketing package. It is ${NEW_YEAR_COVERS}. After the first ${NEW_YEAR_MONTHS} months the monthly fee goes to its regular price.`,
   ],
   [
     'When does the offer end?',

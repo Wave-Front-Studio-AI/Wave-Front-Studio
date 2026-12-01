@@ -5,8 +5,9 @@
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { SERVICES } from '../src/data/generated/packages.js'
-import { NEW_YEAR_GROUPS, NEW_YEAR_SOURCE, NEW_YEAR_FAQ, dealPrice } from '../src/data/newYearPage.js'
-import { NEW_YEAR_WINDOW, NEW_YEAR_PCT, newYearActive, newYearMsLeft } from '../src/newYearWindow.js'
+import { NEW_YEAR_GROUPS, NEW_YEAR_MONTHS, NEW_YEAR_COVERS, NEW_YEAR_SOURCE, NEW_YEAR_FAQ, dealPrice } from '../src/data/newYearPage.js'
+import { HOLIDAY_WINDOW, holidayDealActive } from '../src/holidayWindow.js'
+import { NEW_YEAR_WINDOW, NEW_YEAR_PCT, newYearActive, newYearMsLeft, newYearPopupActive } from '../src/newYearWindow.js'
 import { noPopupPaths, noPopupPrefixes, popupSuppressed } from '../src/popupRules.js'
 import { money } from '../src/packageQuote.js'
 import { siteOrigin } from '../src/data/site.js'
@@ -34,18 +35,30 @@ check('countdown reaches zero after the deadline', newYearMsLeft('2027-01-01T00:
 check('percentage is 20', NEW_YEAR_PCT === 20)
 let priceOk = true
 let mathsOk = true
-let rows = 0
+let setups = 0
+let monthlies = 0
+const monthlyServices = new Set()
 for (const group of NEW_YEAR_GROUPS) {
   const service = SERVICES.find((item) => item.id === group.id)
   for (const row of group.rows) {
-    rows++
     const tier = service.tiers.find((item) => item.n === row.tier)
-    if (!tier || tier.s !== row.regular) priceOk = false
-    if (row.deal !== Math.round(row.regular * 80) / 100 || row.deal !== dealPrice(row.regular) || row.save !== row.regular - row.deal) mathsOk = false
+    if (!tier) { priceOk = false; continue }
+    // A line exists exactly when the package data has that price.
+    if ((tier.s > 0) !== Boolean(row.setup) || (tier.m > 0) !== Boolean(row.monthly)) priceOk = false
+    for (const [line, regular] of [[row.setup, tier.s], [row.monthly, tier.m]]) {
+      if (!line) continue
+      if (line.regular !== regular) priceOk = false
+      if (line.deal !== Math.round(regular * 80) / 100 || line.deal !== dealPrice(regular) || line.deal > regular) mathsOk = false
+    }
+    if (row.setup) setups++
+    if (row.monthly) { monthlies++; monthlyServices.add(group.id) }
   }
 }
-check('every price equals the package data', priceOk && rows > 10, `${rows} rows`)
-check('every New Year price is exactly 80% of regular', mathsOk)
+check('every price equals the package data', priceOk && setups > 10 && monthlies > 10, `${setups} setup lines, ${monthlies} monthly lines`)
+check('every New Year price is exactly 80% of regular, monthly included', mathsOk)
+check('monthly-only services are covered', ['seo', 'social', 'mkt'].every((id) => monthlyServices.has(id)))
+check('every monthly service in the data with a listed group is covered', SERVICES.filter((item) => item.billing === 'monthly').every((item) => monthlyServices.has(item.id)))
+check('monthly discount runs 3 months', NEW_YEAR_MONTHS === 3)
 
 // The page source: form source, consent fields, runtime check of the clock.
 const page = await read('src/pages/NewYear.jsx')
@@ -58,8 +71,13 @@ check('page renders an ended state with no countdown', /ended \?[\s\S]*<Ended \/
 
 // Pop-up and banner.
 const popup = await read('src/components/SitePopups.jsx')
-check('pop-up uses the New Year window and links to /new-year/', popup.includes('newYearActive') && popup.includes('/new-year/?'))
-check('no Black Friday pop-up or banner is left', !/Black Friday|Last day|holidayDay|bf2026|wf-bf-/.test(popup))
+check('pop-up uses the New Year window and links to /new-year/', popup.includes('newYearPopupActive') && popup.includes('/new-year/?'))
+check('Black Friday pop-up and banner are still there until their deadline', /Last day/.test(popup) && popup.includes('holidayDealActive()') && popup.includes('wf-bf'))
+check('New Year pop-up starts the second Black Friday ends', Date.parse(NEW_YEAR_WINDOW.popupStart) === Date.parse(HOLIDAY_WINDOW.endExclusive) && Date.parse(HOLIDAY_WINDOW.endExclusive) === Date.parse('2026-12-02T00:00:00-05:00'))
+check('at 2026-12-01 23:59:59 ET only Black Friday shows', holidayDealActive('2026-12-01T23:59:59-05:00') && !newYearPopupActive('2026-12-01T23:59:59-05:00'))
+check('at 2026-12-02 00:00:00 ET only the New Year pop-up shows', !holidayDealActive('2026-12-02T00:00:00-05:00') && newYearPopupActive('2026-12-02T00:00:00-05:00'))
+check('the page is live before the pop-up starts', newYearActive('2026-12-01T12:00:00-05:00') && !newYearPopupActive('2026-12-01T12:00:00-05:00'))
+check('pop-up decides by the browser clock', popup.includes('newYearPopupActive()') && popup.includes('setInterval(check'))
 for (const path of ['/contact', '/free-website-audit', '/package-builder', '/website-upgrade', '/platform', '/data-deletion', '/free-setup', '/new-year']) {
   check(`pop-up is suppressed on ${path}/`, popupSuppressed(path) && noPopupPaths.has(path))
 }
@@ -96,15 +114,20 @@ const ofType = (type) => nodes.filter((node) => [].concat(node['@type']).include
 if (ended) {
   check('ended build has no Offer or FAQPage', ofType('Offer').length === 0 && ofType('FAQPage').length === 0)
   check('ended build shows the ended message and no countdown', visible.includes('The New Year offer has ended') && !html.includes('ny-clock'))
-  check('ended build shows regular prices, no struck price', !html.includes('deal-was') && visible.includes(money(NEW_YEAR_GROUPS[0].rows[0].regular)))
+  check('ended build shows regular prices, no struck price', !html.includes('deal-was') && visible.includes(money(NEW_YEAR_GROUPS[0].rows[0].setup.regular)))
 } else {
   const offers = ofType('Offer')
   check('Offer JSON-LD has validThrough 2026-12-31T23:59:59-05:00', offers.length > 0 && offers.every((offer) => offer.validThrough === '2026-12-31T23:59:59-05:00'))
   check('FAQPage count equals visible FAQ items', ofType('FAQPage').length === 1 && NEW_YEAR_FAQ.every(([question]) => visible.includes(decode(question))))
   check('headline and countdown are in the page', /take\s*20\s*%\s*off/.test(visible) && html.includes('role="timer"'))
   const struck = (html.match(/class="deal-was"/g) ?? []).length
-  check('every price row shows a struck regular price', struck === rows, `${struck} of ${rows}`)
-  check('every New Year price is shown', NEW_YEAR_GROUPS.every((group) => group.rows.every((row) => visible.includes(money(row.deal)) && visible.includes(money(row.regular)))))
+  check('every price line shows a struck regular price', struck === setups + monthlies, `${struck} of ${setups + monthlies}`)
+  const lines = NEW_YEAR_GROUPS.flatMap((group) => group.rows.flatMap((row) => [row.setup, row.monthly].filter(Boolean)))
+  check('every New Year price is shown', lines.every((line) => visible.includes(money(line.deal)) && visible.includes(money(line.regular))))
+  check('monthly lines say "for the first 3 months, then ..."', /for the first 3 months, then/.test(visible))
+  const stale = visible.match(/monthly fees? stay(?:s)? as listed/i)
+  check('no line says monthly fees stay as listed', !stale && !NEW_YEAR_FAQ.flat().some((text) => /stay as listed/i.test(text)))
+  check('page and FAQ state the full cover', visible.includes(decode(NEW_YEAR_COVERS)))
 }
 
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nAll checks passed')

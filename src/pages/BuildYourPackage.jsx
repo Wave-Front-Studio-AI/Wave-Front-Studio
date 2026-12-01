@@ -634,7 +634,7 @@ export default function BuildYourPackage() {
         <section className="package-mini package-newyear" aria-label="New Year offer">
           <div className="page-frame">
             <span>
-              <b>{NEW_YEAR_PCT}% off if you book by {NEW_YEAR_WINDOW.endsShort}.</b> Totals below show regular prices. We take the {NEW_YEAR_PCT}% off when we write your quote.
+              <b>{NEW_YEAR_PCT}% off if you book by {NEW_YEAR_WINDOW.endsShort}.</b> Totals below show regular prices. We take the {NEW_YEAR_PCT}% off when we write your quote, on setup and one-time prices and on monthly fees for your first 3 months.
             </span>
             <a href="/new-year/?utm_source=site&utm_medium=builder&utm_campaign=newyear2026">See the offer</a>
           </div>

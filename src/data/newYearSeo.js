@@ -7,7 +7,7 @@ import { absoluteUrl, byOrganization, pageGraph, webPage } from './seo.js'
 export const NEW_YEAR_LIVE_TITLE = '20% Off Websites and Marketing, Book by Dec 31 | Wavefront Studio'
 export const NEW_YEAR_ENDED_TITLE = 'The New Year 20% off offer has ended | Wavefront Studio'
 const LIVE_DESCRIPTION =
-  'Book any Wavefront website or marketing package by December 31, 2026 and take 20% off setup and one-time prices. Work can start in January.'
+  'Book any Wavefront website or marketing package by December 31, 2026 and take 20% off setup and one-time prices, and off monthly fees for your first 3 months. Work can start in January.'
 const ENDED_DESCRIPTION = 'The New Year 20% off offer closed on December 31, 2026. See our prices or send a request and we reply within two working days.'
 
 const faqPage = () => ({
@@ -34,7 +34,7 @@ const service = () => ({
   offers: {
     '@type': 'Offer',
     name: '20% off any website or marketing package',
-    description: '20% off setup and one-time prices on any website or marketing package booked by December 31, 2026. Work can start in January.',
+    description: '20% off setup and one-time prices, and 20% off monthly fees for the first 3 months, on any website or marketing package booked by December 31, 2026. Work can start in January.',
     url: absoluteUrl(PATH),
     validFrom: NEW_YEAR_WINDOW.start,
     validThrough: NEW_YEAR_WINDOW.validThrough,
