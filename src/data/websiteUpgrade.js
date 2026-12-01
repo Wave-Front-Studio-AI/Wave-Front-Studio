@@ -83,3 +83,25 @@ export const upgradeSeo = {
   description: 'Options for package website owners: a custom design, extra pages and monthly SEO, with prices from the package builder.',
   canonical: '/website-upgrade/',
 }
+
+// One short explainer clip per service, shown next to that service's prices. The words are burned into the picture.
+export const upgradeVideos = {
+  design: {
+    src: '/videos/upgrade-custom-design.mp4',
+    poster: '/videos/upgrade-custom-design-poster.jpg',
+    title: 'What a custom design does for your website',
+    caption: 'Custom design in 20 seconds',
+  },
+  pages: {
+    src: '/videos/upgrade-more-pages.mp4',
+    poster: '/videos/upgrade-more-pages-poster.jpg',
+    title: 'Why more pages help people find you',
+    caption: 'More pages in 20 seconds',
+  },
+  seo: {
+    src: '/videos/upgrade-seo.mp4',
+    poster: '/videos/upgrade-seo-poster.jpg',
+    title: 'What monthly SEO does for your website',
+    caption: 'Monthly SEO in 20 seconds',
+  },
+}
