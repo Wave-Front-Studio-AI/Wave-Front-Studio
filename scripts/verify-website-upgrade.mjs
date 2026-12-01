@@ -1,6 +1,9 @@
 // Checks the /website-upgrade/ page. Run after `npm run build`:  node scripts/verify-website-upgrade.mjs
 import { readFile, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { execFileSync } from 'node:child_process'
+import { upgradeVideos } from '../src/data/websiteUpgrade.js'
+import { videoTranscripts } from '../src/data/videoTranscripts.js'
 import { SERVICES } from '../src/data/generated/packages.js'
 import { money } from '../src/packageQuote.js'
 
@@ -46,6 +49,40 @@ check('deliverLead posts to /api/lead', /'\/api\/lead\/'/.test(sender))
 check('form has honeypot and consent', /<Honeypot \/>/.test(page) && /<SmsConsentField/.test(page))
 check('form has the five fields', ['name', 'company', 'email', 'phone', 'want'].every((n) => page.includes(`name="${n}"`)))
 check('package builder and contact links', html.includes('href="/package-builder/"') && html.includes('href="/contact/"') && html.includes('tel:'))
+
+
+// One explainer clip per service, each inside its own block next to that service's prices.
+const blocks = html.split('class="wu-block"').slice(1)
+check('three service blocks on the page', blocks.length === 3, `${blocks.length}`)
+const order = [['design', 'A custom design'], ['pages', 'More pages'], ['seo', 'Monthly SEO']]
+const component = await readFile(resolve(root, 'src/components/ServiceVideo.jsx'), 'utf8')
+check('clip player has sound button, reduced-motion check and preload none', component.includes('Tap for sound') && component.includes('prefers-reduced-motion') && component.includes('preload="none"') && component.includes('IntersectionObserver'))
+for (const [key, heading] of order) {
+  const v = upgradeVideos[key]
+  const file = v.src.replace(/^\//, 'public/')
+  const poster = v.poster.replace(/^\//, 'public/')
+  const mp4 = await stat(resolve(root, file)).catch(() => null)
+  check(`${key}: video exists and is under 4 MB`, !!mp4 && mp4.size > 100 * 1024 && mp4.size < 4 * 1024 * 1024, mp4 ? `${(mp4.size / 1048576).toFixed(2)} MB` : 'missing')
+  const jpg = await stat(resolve(root, poster)).catch(() => null)
+  check(`${key}: poster exists and is under 200 KB`, !!jpg && jpg.size < 200 * 1024, jpg ? `${Math.round(jpg.size / 1024)} KB` : 'missing')
+  check(`${key}: video and poster are in the build`, !!(await stat(resolve(dist, v.src.slice(1))).catch(() => null)) && !!(await stat(resolve(dist, v.poster.slice(1))).catch(() => null)))
+  try {
+    const out = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_name,width,height:format=duration', '-of', 'json', resolve(root, file)]).toString()
+    const info = JSON.parse(out)
+    const codecs = info.streams.map((x) => x.codec_name)
+    const dur = Number(info.format.duration)
+    const vs = info.streams.find((x) => x.codec_name === 'h264')
+    check(`${key}: H.264 1920x1080 with AAC audio, 15 to 25 seconds`, !!vs && vs.width === 1920 && vs.height === 1080 && codecs.includes('aac') && dur >= 15 && dur <= 25, `${dur.toFixed(1)} s`)
+  } catch {
+    console.log(`SKIP  ${key}: ffprobe not available`)
+  }
+  const chunk = blocks.find((b) => b.includes(v.src)) ?? ''
+  check(`${key}: clip is inside the "${heading}" block`, chunk.includes(heading) && chunk.includes(v.poster) && chunk.split('</section>')[0].includes('wu-plan'))
+  check(`${key}: preload none and starts muted`, /<video[^>]*preload="none"[^>]*>/.test(chunk) && /<video[^>]*\bmuted\b[^>]*>|<video[^>]*muted=""/.test(chunk))
+  const words = (videoTranscripts[v.src] ?? []).map((line) => line[1]).join(' ')
+  check(`${key}: transcript present, no prices or dashes`, words.length > 200 && !/[$\d–—]/.test(words))
+  check(`${key}: Want this nudge in the narration`, words.includes('Send the form below'))
+}
 
 // Screenshots the Wavefront email uses.
 for (const file of ['standard-site-desktop.jpg', 'standard-site-phone.jpg']) {

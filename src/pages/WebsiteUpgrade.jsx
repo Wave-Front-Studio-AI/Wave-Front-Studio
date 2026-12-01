@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import Layout from '../components/Layout.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
+import ServiceVideo from '../components/ServiceVideo.jsx'
 import { Honeypot, SectionHeading, SmsConsentField } from '../components/shared.jsx'
 import { contact } from '../data/site.js'
-import { customDesign, extraPages, hostingNote, seoPlans, standardIncludes, upgradeChoices, upgradeSeo } from '../data/websiteUpgrade.js'
+import { customDesign, extraPages, upgradeVideos, hostingNote, seoPlans, standardIncludes, upgradeChoices, upgradeSeo } from '../data/websiteUpgrade.js'
 import { deliverLead } from '../formSubmission.js'
 
 function PlanRows({ plans, per = '' }) {
@@ -167,6 +168,7 @@ export default function WebsiteUpgrade() {
               <p>We design your site from scratch around your business instead of starting from the standard layout.</p>
             </div>
             <PlanRows plans={customDesign} />
+            <ServiceVideo {...upgradeVideos.design} />
           </div>
 
           <div className="wu-block">
@@ -182,6 +184,7 @@ export default function WebsiteUpgrade() {
                 </p>
               </article>
             </div>
+            <ServiceVideo {...upgradeVideos.pages} />
           </div>
 
           <div className="wu-block">
@@ -190,6 +193,7 @@ export default function WebsiteUpgrade() {
               <p>Ongoing work to get your site found on Google. Prices are per month.</p>
             </div>
             <PlanRows plans={seoPlans} per="a month" />
+            <ServiceVideo {...upgradeVideos.seo} />
           </div>
         </div>
       </section>
