@@ -86,6 +86,7 @@ const postSlugs = [
   'red-flags-in-an-agency-contract',
   'quote-request-questions',
   'is-a-business-blog-worth-it',
+  'how-long-a-website-takes',
 ]
 
 // One list of every URL the site answers on. The router and the prerenderer
