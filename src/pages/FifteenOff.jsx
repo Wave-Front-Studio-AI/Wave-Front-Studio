@@ -6,7 +6,7 @@ import { contact } from '../data/site.js'
 import { FIFTEEN_OFF_CHOICES, FIFTEEN_OFF_ENDS, FIFTEEN_OFF_FAQ, FIFTEEN_OFF_SERVICES, FIFTEEN_OFF_STEPS } from '../data/fifteenOffPage.js'
 import { fifteenOffSeo } from '../data/fifteenOffSeo.js'
 import { deliverLead } from '../formSubmission.js'
-import { OneDollarDeadline, useOneDollarEnded } from '../components/OneDollarDeal.jsx'
+import { EndedNext, OneDollarDeadline, useOneDollarEnded } from '../components/OneDollarDeal.jsx'
 import { track } from '../oneDollarTrack.js'
 
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -192,11 +192,25 @@ export default function FifteenOff() {
   return (
     <Layout className="fifteen-off-page" seo={fifteenOffSeo({ ended: Boolean(ended) })}>
       {ended ? (
+        <>
         <section className="offer-hero fifteen-off-hero">
           <div className="page-frame">
             <Ended />
           </div>
         </section>
+        <EndedNext
+          links={[
+            ['Digital marketing and paid ads', '/digital-marketing/'],
+            ['Graphic and brand design', '/graphic-design/'],
+            ['SEO', '/seo-service/'],
+            ['Build your own quote', '/package-builder/'],
+            ['Our work', '/portfolio/'],
+          ]}
+        >
+          <p>The discount is closed and both services are still open. For paid ads, tell us what you sell, where you work and what you can spend each month, and we will say whether ads are the right place to start.</p>
+          <p>For brand design, send us what you use today, such as your logo, truck lettering, shirts or business cards, and tell us what feels out of date.</p>
+        </EndedNext>
+        </>
       ) : (
         <>
           <section className="offer-hero fifteen-off-hero">

@@ -21,7 +21,7 @@ const customWorkImages = {
 
 function hubImage(item, kind) {
   if (kind === 'custom') return customWorkImages[item.slug] || null
-  return item.hero.poster ? { src: item.hero.poster, alt: '' } : null
+  return item.hero.poster ? { src: item.hero.poster, alt: `Preview of ${item.hero.alt}` } : null
 }
 
 function HubRow({ item, kind }) {
@@ -45,7 +45,7 @@ function HubRow({ item, kind }) {
   )
 }
 
-function HubPage({ canonical, title, intro, also, items, kind, seoTitle, seoDescription, cta }) {
+function HubPage({ canonical, title, intro, also, items, kind, seoTitle, seoDescription, cta, children }) {
   const schema = pageGraph(
     webPage({
       type: 'CollectionPage',
@@ -89,6 +89,8 @@ function HubPage({ canonical, title, intro, also, items, kind, seoTitle, seoDesc
         </div>
       </section>
 
+      {children}
+
       <CtaBand title={cta.title} copy={cta.copy} label={cta.label} href="/contact/" secondary={['See our work', '/portfolio/']} />
     </Layout>
   )
@@ -129,6 +131,14 @@ export function CustomWorksHubPage() {
         copy: 'Show us the part of your sales process that eats the most time and we will tell you how we would build a tool for it.',
         label: 'Start a custom project',
       }}
-    />
+    >
+      <section className="chapter ended-next">
+        <div className="page-frame">
+          <h2>Which tool fits your business?</h2>
+          <p>Start with the question your customers ask most. If they want to know how it will look, a <a href="/live-visualizer/">product visualiser</a> lets them upload a photo of their own space and see your colours and materials on it.</p>
+          <p>If they want to know roughly what it costs, a <a href="/custom-calculators/">quote calculator</a> works from your own prices. If they keep asking the same things after hours, an <a href="/ai-chatbot/">AI chatbot</a> answers from what you tell it about your business.</p>
+        </div>
+      </section>
+    </HubPage>
   )
 }

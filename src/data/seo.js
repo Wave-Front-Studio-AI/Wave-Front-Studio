@@ -221,8 +221,40 @@ export const blogSeo = {
 }
 
 // Search titles for posts whose on-page headline is longer than Google shows.
+// Same idea for a post whose excerpt is too long for a search result.
+export const postSeoDescriptions = {
+  'quote-request-questions': 'The right quote request questions save a site visit and spare the customer a chase. Photos, address, timing and budget, trade by trade.',
+  'red-flags-in-an-agency-contract': 'Six things to check before you sign with a marketing agency: who holds the accounts, how long you are tied in, and what reporting you get.',
+  'start-an-email-list': 'Social reach and rankings belong to someone else, but your email list is yours. How to start one and what the FTC says to include.',
+  'about-page-is-not-about-you': 'People read an About page to decide if it is safe to hire you. What to put on it, what to leave off, and why not to invent a founding story.',
+  'homepage-first-screen': 'Visitors judge your homepage before they scroll. The four things the first screen should answer, and the habits that get in the way.',
+  'title-tags-and-meta-descriptions': 'The title tag is the headline a stranger reads before clicking. How Google picks it, what goes wrong, and how to write one that earns the visit.',
+  'missed-call-text-back': 'A text sent when you miss a call can save an enquiry. How it works, what FCC and CTIA rules say about consent and STOP, and what to ask.',
+}
+
 // The headline stays as written; only the search result title is shorter.
 export const postSeoTitles = {
+  'wordpress-builder-or-custom': 'WordPress, Site Builder or Custom Code: How to Choose',
+  'quote-request-questions': 'What Your Quote Request Form Should Ask',
+  'colours-and-fonts-guide': 'Two Colours and Two Fonts Beat a Clever Palette',
+  'reply-to-a-bad-review': 'How to Reply to a Bad Review',
+  'brand-is-more-than-a-logo': 'Name, Promise and Voice Come Before a Logo',
+  'how-to-ask-for-google-reviews': 'How to Ask for Google Reviews Without Breaking Rules',
+  'service-area-business-profile': 'Service Area Business? Hide Your Address on Google',
+  'search-console-in-fifteen-minutes': 'Google Search Console in Fifteen Minutes',
+  'red-flags-in-an-agency-contract': 'Six Clauses to Check in a Marketing Agency Contract',
+  'schema-markup-what-it-does': 'What Schema Markup Does and Does Not Do',
+  'one-page-per-service': 'Why Each Service Needs Its Own Page',
+  'answer-leads-within-minutes': 'Answer New Enquiries in Minutes: What to Automate',
+  'internal-links-for-small-sites': 'Internal Links: A Cheap Fix for Small Websites',
+  'contact-form-fields': 'How Many Fields Should a Contact Form Have?',
+  'start-an-email-list': 'How to Start an Email List for Your Business',
+  'about-page-is-not-about-you': 'What to Put on Your About Page',
+  'how-long-a-website-takes': 'How Long Does a New Website Take?',
+  'landing-page-one-goal': 'Why a Landing Page Needs One Goal',
+  'google-ads-or-seo': 'Google Ads or SEO First? Choose by Cash Flow',
+  'missed-call-text-back': 'Missed-Call Text-Back: How It Works and Consent Rules',
+  'profile-photos-that-help': 'Why Stock Photos Hurt Your Google Business Profile',
   'what-does-a-lead-actually-cost-you': 'If You Can’t Say What a Lead Costs, You’re Gambling',
   'build-a-calculator-that-sells-for-you': 'Build a Calculator That Sells for You, Not “How Much Roughly?”',
   'what-a-monthly-marketing-report-should-show': 'What a Monthly Marketing Report Should Actually Show',

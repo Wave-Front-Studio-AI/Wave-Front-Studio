@@ -9,6 +9,7 @@ import {
   breadcrumbs,
   byOrganization,
   pageGraph,
+  postSeoDescriptions,
   postSeoTitles,
   postShareImage,
   withBrand,
@@ -65,12 +66,10 @@ export function BlogIndex() {
               <article key={post.slug} className="post-row">
                 <a href={`/${post.slug}/`}>
                   {post.image ? (
-                    // Decorative: the title sits beside it, so an alt text here
-                    // would only repeat what a screen reader is about to read.
                     <img
                       className="post-row-image"
                       src={post.image}
-                      alt=""
+                      alt={`Cover graphic for ${post.title}`}
                       width="1200"
                       height="630"
                       loading={index < 2 ? 'eager' : 'lazy'}
@@ -102,7 +101,11 @@ export function BlogIndex() {
 }
 
 export function BlogPost({ post }) {
-  const others = posts.filter((item) => item.slug !== post.slug).slice(0, 3)
+  // The next three in the list, wrapping round, so every post is linked from three others.
+  const at = posts.findIndex((item) => item.slug === post.slug)
+  const others = [1, 2, 3]
+    .map((step) => posts[(at + step) % posts.length])
+    .filter((item) => item.slug !== post.slug)
   const canonical = `/${post.slug}/`
   const url = absoluteUrl(canonical)
   const modified = post.updated || post.date
@@ -131,7 +134,7 @@ export function BlogPost({ post }) {
       className="blog-post"
       seo={{
         title: postSeoTitles[post.slug] ? withBrand(postSeoTitles[post.slug]) : withBrand(post.title),
-        description: post.excerpt,
+        description: postSeoDescriptions[post.slug] || post.excerpt,
         canonical,
         schema,
         ogType: 'article',
@@ -157,7 +160,7 @@ export function BlogPost({ post }) {
             <img
               className="article-banner"
               src={post.image}
-              alt=""
+              alt={`Cover graphic for ${post.title}`}
               width="1200"
               height="630"
               loading="eager"
