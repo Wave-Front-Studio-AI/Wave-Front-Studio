@@ -2533,3 +2533,8 @@ body.menu-open .deal-banner, body.chat-open .deal-banner { display: none; }
 .ny-line small { max-width: 34ch; color: var(--muted); font-size: 0.875rem; line-height: 1.4; }
 .ny-group li { align-items: start; }
 .ny-price .deal-now { font-size: 1.4rem; }
+
+/* Short follow-on block: ended offers and the custom work hub. */
+.ended-next p { max-width: 68ch; margin-top: 16px; line-height: 1.65; }
+.ended-next p a { text-decoration: underline; text-underline-offset: 3px; }
+.ended-next ul { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 24px; padding: 0; list-style: none; }

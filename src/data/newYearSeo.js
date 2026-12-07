@@ -7,7 +7,7 @@ import { absoluteUrl, byOrganization, pageGraph, webPage } from './seo.js'
 export const NEW_YEAR_LIVE_TITLE = '20% Off Websites and Marketing, Book by Dec 31 | Wavefront Studio'
 export const NEW_YEAR_ENDED_TITLE = 'The New Year 20% off offer has ended | Wavefront Studio'
 const LIVE_DESCRIPTION =
-  'Book any Wavefront website or marketing package by December 31, 2026 and take 20% off setup and one-time prices, and off monthly fees for your first 3 months. Work can start in January.'
+  'Book a Wavefront website or marketing package by December 31, 2026 for 20% off setup, one-time prices and your first 3 months of monthly fees.'
 const ENDED_DESCRIPTION = 'The New Year 20% off offer closed on December 31, 2026. See our prices or send a request and we reply within two working days.'
 
 const faqPage = () => ({

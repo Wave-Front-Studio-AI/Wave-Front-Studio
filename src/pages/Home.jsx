@@ -177,6 +177,19 @@ const advantages = [
 // calculators JhevWHCbVyw (Towfiqu barbhuiya), visualiser Sj2Z2WVhhfc (Jakub Żerdzicki),
 // marketing JKUTrJ4vK00 (Luke Chesser), social 0I21xHfgw0E (Julian),
 // design g-pKprPg5yw (Tran Mau Tri Tam), apps sScmok4Iq1o (Balázs Kétyi).
+const tileAlts = {
+  '/web-development/': 'Website code on a laptop screen',
+  '/seo-service/': 'Google search box open in a web browser',
+  '/ai-chatbot/': 'Hands typing a message on a phone',
+  '/lead-capture/': 'Phone screen during a call',
+  '/custom-calculators/': 'Hands using a calculator at a desk',
+  '/live-visualizer/': 'Phone held up to preview a kitchen',
+  '/digital-marketing/': 'Website traffic charts on a laptop',
+  '/social-media-strategy/': 'Social media apps on a phone',
+  '/graphic-design/': 'App screen designs on a desktop monitor',
+  '/mobile-app-development/': 'Mobile app dashboard on a phone',
+}
+
 const tileImages = {
   '/web-development/': '/images/home/tile-web.webp',
   '/seo-service/': '/images/home/tile-seo.webp',
@@ -269,14 +282,13 @@ function HeroRating() {
 function Hero() {
   return (
     <section className="home-hero">
-      {/* Decorative: the headline carries the meaning. This is the page's
-          largest paint, so it loads first and at full priority. */}
+      {/* The page's largest paint, so it loads first and at full priority. */}
       <img
         className="home-hero-photo"
         src="/images/home/hero.webp"
         srcSet="/images/home/hero-960.webp 960w, /images/home/hero.webp 1920w"
         sizes="100vw"
-        alt=""
+        alt="Two people working at a computer in an office at night"
         width="1920"
         height="1080"
         loading="eager"
@@ -387,7 +399,7 @@ function ServiceTiles() {
           {tiles.map((item, index) => (
             <li key={item.href} className={index < 2 ? 'is-wide' : ''} data-enter={sides[index % 3]}>
               <a href={item.href}>
-                {tileImages[item.href] ? <img src={tileImages[item.href]} alt="" width="800" height="534" loading="lazy" decoding="async" /> : null}
+                {tileImages[item.href] ? <img src={tileImages[item.href]} alt={tileAlts[item.href]} width="800" height="534" loading="lazy" decoding="async" /> : null}
                 <svg className="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   {tileIcons[item.href]}
                 </svg>
@@ -636,7 +648,7 @@ function Reviews() {
               </video>
               {/* A poster attribute downloads with the page even when the video
                   does not; a lazy image waits until the section is near. */}
-              {playing ? null : <img className="video-poster" src="/videos/web-development-poster-v2.webp" alt="" width="540" height="960" loading="lazy" decoding="async" />}
+              {playing ? null : <img className="video-poster" src="/videos/web-development-poster-v2.webp" alt="Still from the studio video about business websites" width="540" height="960" loading="lazy" decoding="async" />}
               {playing ? null : (
                 <button type="button" className="video-play" onClick={play} aria-label="Play the video: how Wavefront builds websites">
                   <span>
@@ -705,7 +717,7 @@ function FinalBanner() {
     <section className="home-final">
       <div className="page-frame">
         <div className="final-banner" data-enter="up">
-          <img src="/images/home/banner.webp" alt="" width="1200" height="800" loading="lazy" decoding="async" />
+          <img src="/images/home/banner.webp" alt="Handshake across a desk at the end of a meeting" width="1200" height="800" loading="lazy" decoding="async" />
           <div>
             <h2>Tell us what your website needs to do</h2>
             <p>Call, email or use the contact form. You will hear back from someone in the studio within two working days.</p>

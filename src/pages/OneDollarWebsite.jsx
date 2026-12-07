@@ -8,7 +8,7 @@ import { ONE_DOLLAR_FAQ } from '../data/oneDollarPage.js'
 import { oneDollarSeo } from '../data/oneDollarSeo.js'
 import { ONE_DOLLAR_TERMS_PATH, ONE_DOLLAR_TERMS_VERSION } from '../data/oneDollarTerms.js'
 import { deliverLead } from '../formSubmission.js'
-import { OneDollarDeadline, OneDollarEnded, useOneDollarEnded } from '../components/OneDollarDeal.jsx'
+import { EndedNext, OneDollarDeadline, OneDollarEnded, useOneDollarEnded } from '../components/OneDollarDeal.jsx'
 import { TEMPLATES, thumbSrcSet, thumbUrl } from '../templates/list.js'
 import { track } from '../oneDollarTrack.js'
 
@@ -279,11 +279,25 @@ export default function OneDollarWebsite() {
   return (
     <Layout className="one-dollar-page" seo={oneDollarSeo({ ended: Boolean(ended) })}>
       {ended ? (
+        <>
         <section className="offer-hero one-dollar-hero">
           <div className="page-frame">
             <OneDollarEnded Heading="h1" />
           </div>
         </section>
+        <EndedNext
+          links={[
+            ['Website development', '/web-development/'],
+            ['What a website costs', '/website-design-cost/'],
+            ['Our work', '/portfolio/'],
+            ['Free website audit', '/free-website-audit/'],
+            ['The $1 Website agreement', '/1-dollar-website/terms/'],
+          ]}
+        >
+          <p>The deal is closed and the studio is still building websites. Tell us which pages you need and what a visitor should do on them, such as call you, ask for a price or book a visit. We quote from that.</p>
+          <p>If you already have a site and are not sure it is doing its job, ask for the free audit first. If you signed up for the $1 Website while it ran, the agreement you accepted is linked below.</p>
+        </EndedNext>
+        </>
       ) : (
       <>
       <section className="offer-hero one-dollar-hero">

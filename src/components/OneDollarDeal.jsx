@@ -81,3 +81,24 @@ export function OneDollarEnded({ Heading = 'h2' }) {
     </div>
   )
 }
+
+// Under an ended offer: where to go next, so the page is not a dead end.
+export function EndedNext({ children, links }) {
+  return (
+    <section className="chapter ended-next">
+      <div className="page-frame">
+        <h2>What we can do for you now</h2>
+        {children}
+        <ul>
+          {links.map(([label, href]) => (
+            <li key={href}>
+              <a className="text-link" href={href}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
