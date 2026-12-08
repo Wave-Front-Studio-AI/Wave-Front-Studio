@@ -88,6 +88,7 @@ const postSlugs = [
   'is-a-business-blog-worth-it',
   'how-long-a-website-takes',
   'landing-page-one-goal',
+  'name-address-phone-consistency',
 ]
 
 // One list of every URL the site answers on. The router and the prerenderer
