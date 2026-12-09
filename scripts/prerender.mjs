@@ -61,7 +61,7 @@ const metaGateways = [
   'https://od-18c216b54e2045bdbb2d2f70bc4834b0.ecs.us-east-2.on.aws',
   'https://bded8a3c6ae-1-1053047382554.us-central1.run.app',
 ]
-// The AI Teammate chat bubble: embed.js is loaded from this app; the chat opens in its own small window.
+// The AI Teammate chat bubble: embed.js is loaded from this app; the chat is drawn on the page and talks to the same address.
 const aiTeammate = 'https://wavefront-studio-ai-teammate-3f599094.base44.app'
 const sitePolicy = {
   'default-src': ["'self'"],
@@ -77,6 +77,7 @@ const sitePolicy = {
     "'self'", ...leadOrigin, 'https://www.facebook.com', 'https://connect.facebook.net', ...metaGateways,
     'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com',
     'https://*.g.doubleclick.net', 'https://*.google.com',
+    aiTeammate,
   ],
   'media-src': ["'self'"],
   // The pixel posts larger events through a hidden form into an iframe.
