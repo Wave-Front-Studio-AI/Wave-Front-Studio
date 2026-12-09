@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import ChatAgent from './ChatAgent.jsx'
 import Navigation from './Navigation.jsx'
 import SiteFooter from './SiteFooter.jsx'
 import SitePopups from './SitePopups.jsx'
@@ -124,7 +123,6 @@ export default function Layout({ children, className = '', seo = {} }) {
       </main>
       <SiteFooter />
       <SitePopups />
-      <ChatAgent />
     </>
   )
 }
