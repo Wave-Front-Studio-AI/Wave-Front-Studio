@@ -54,7 +54,7 @@ export default function DataDeletion() {
             <p>
               Send an email to <a href={contact.emailHref}>{contact.email}</a> with the subject line{' '}
               <strong>“Data deletion request”</strong>. Tell us which account or which connected service you mean, from an
-              address or phone number we can match to the record. We action these within 30 days and confirm by reply.
+              address or phone number we can match to the record. We complete these within 7 calendar days and confirm by reply.
               This route works whether or not you can still sign in.
             </p>
 
@@ -97,11 +97,15 @@ export default function DataDeletion() {
                   </tr>
                   <tr>
                     <td>Data cached from that service: profile, posts, media, metrics, records</td>
-                    <td>Immediately on disconnect or account deletion; within 30 days if you email us</td>
+                    <td>Immediately on disconnect or account deletion; within 7 calendar days if you email us</td>
                   </tr>
                   <tr>
                     <td>Your account record and its history</td>
-                    <td>Immediately on account deletion; within 30 days if you email us</td>
+                    <td>Immediately on account deletion; within 7 calendar days if you email us</td>
+                  </tr>
+                  <tr>
+                    <td>Data from Google APIs (YouTube, Google Ads, Gmail, Calendar, Drive)</td>
+                    <td>Immediately on disconnect or account deletion; always within 7 calendar days of any deletion request. Not kept in our backups</td>
                   </tr>
                   <tr>
                     <td>Encrypted backups containing the above</td>
@@ -114,6 +118,15 @@ export default function DataDeletion() {
               Where the law requires us to keep a particular record for longer (a tax or billing record, for example), we
               keep only that record, for only the period required, and delete the rest. We will tell you if that applies
               to your request.
+            </p>
+
+            <h2>Content on YouTube and in your Google account</h2>
+            <p>
+              Deleting the data our application stores does not delete anything stored on YouTube or in your Google
+              account, such as videos you posted, your channel, ad campaigns or files in your Drive. To delete content on
+              YouTube, use YouTube directly (for example YouTube Studio) or another authorized client that supports
+              deletion. You can remove our access to your Google account at any time at{' '}
+              <a href="https://security.google.com/settings/security/permissions" rel="noopener" target="_blank">security.google.com/settings/security/permissions</a>.
             </p>
 
             <h2>If you are a website visitor, not an app user</h2>
