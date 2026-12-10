@@ -89,6 +89,7 @@ const postSlugs = [
   'how-long-a-website-takes',
   'landing-page-one-goal',
   'name-address-phone-consistency',
+  'business-email-on-your-own-domain',
 ]
 
 // One list of every URL the site answers on. The router and the prerenderer
