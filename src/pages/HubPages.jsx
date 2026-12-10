@@ -124,7 +124,7 @@ export function CustomWorksHubPage() {
       intro="AI chatbots, live product visualisers and quote calculators, each built around your own products, prices and customer questions."
       items={customWorks}
       kind="custom"
-      seoTitle="Custom Digital Tools & AI Solutions | Wavefront Studio"
+      seoTitle="Chatbots, Visualisers & Quote Calculators | Wavefront Studio"
       seoDescription="Explore Wavefront Studio’s custom AI chatbot systems, live product visualizers, and online calculators built around your customer journey and sales process."
       cta={{
         title: 'Need a tool that does not exist yet?',

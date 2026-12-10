@@ -6,7 +6,7 @@ export const services = [
     slug: 'web-development',
     nav: 'Web Development',
     name: 'Website Development',
-    subhead: 'Fast, responsive and built to convert',
+    subhead: 'Websites that turn visitors into calls and quotes',
     metaTitle: 'Custom Website Development Services | Wavefront Studio',
     metaDescription: 'We design and build websites that load fast and bring in enquiries: business sites, online stores, SaaS platforms, landing pages and multi-site setups.',
     hero: {
@@ -192,7 +192,7 @@ export const services = [
     slug: 'mobile-app-development',
     nav: 'Mobile App',
     name: 'Mobile App Development',
-    subhead: 'Custom apps built to scale your business',
+    subhead: 'Custom apps for your customers or your own team',
     metaTitle: 'Custom Mobile App Development | Wavefront Studio LLC',
     metaDescription: 'iOS and Android apps for your customers or your own team, from a first version to a finished product, designed and built in Sarasota.',
     hero: {
@@ -205,7 +205,7 @@ export const services = [
       poster: '/videos/mobile-app-poster-v2.webp',
     },
     approach: {
-      title: 'Why businesses trust us with their apps',
+      title: 'How we build your app',
       paragraphs: [
         'We design and build custom mobile apps for iOS and Android that are fast, straightforward to use, and solve a real business problem. It could be a customer-facing app, an internal operations tool, a delivery tracking system or a first version for a startup. Every app is built from scratch, matched to what you actually need, and built to grow with your business.',
         'Our process runs from initial concept and UX wireframing through design, coding, testing and app store submission. We build in React Native, Flutter or native code, depending on what the project needs: a cross-platform app to save time and budget, or a fully native build when performance matters most.',
@@ -260,7 +260,7 @@ export const services = [
       'Brand voice development and messaging consistency',
     ],
     extra: {
-      title: 'Managing brands. Delivering results.',
+      title: 'How we run your accounts each month',
       paragraphs: [
         'Our team manages social media for a working group of clients: producing content, running campaigns and tracking engagement across platforms. Every client gets a monthly analytics report showing what’s working, what’s growing and where we’re taking their brand next.',
         'We handle content creation and scheduling, community management, paid campaigns and influencer outreach, so your brand shows up every day without it falling on you. The strategy stays consistent: plan the content, post on schedule, watch what performs, and adjust.',
@@ -273,7 +273,7 @@ export const services = [
     deliver: {
       title: 'What we deliver',
       paragraphs: [
-        'We track performance and engagement, and adjust strategy based on what’s actually working, across organic content, hashtag strategy, paid promotions and influencer collaborations. That’s how the account keeps growing month over month instead of plateauing after the first few weeks.',
+        'We track performance and engagement, and adjust strategy based on what’s actually working, across organic content, hashtag strategy, paid promotions and influencer collaborations. That way the plan keeps following what actually brings in leads.',
         'Social media takes time most business owners don’t have, and that’s why we exist. We handle content creation, scheduling, community management, comment responses and DMs. You run your business; we keep your brand active, visible and responsive across every platform.',
       ],
     },
@@ -287,7 +287,7 @@ export const services = [
     slug: 'graphic-design',
     nav: 'Graphic Design',
     name: 'Graphic Design',
-    subhead: 'Bold visuals that make your brand memorable',
+    subhead: 'Logos and print files that look like one business everywhere',
     metaTitle: 'Professional Graphic Design Services | Wavefront Studio',
     metaDescription: 'Logos, brand identities, social graphics and print files, designed to look consistent everywhere your business shows up.',
     hero: {},
@@ -330,7 +330,7 @@ export const services = [
     metaDescription: 'Google Ads, paid social, email and funnels, planned from your data and adjusted as results come in, so you can see which spend brings in customers.',
     hero: {},
     approach: {
-      title: 'How we drive growth for your business',
+      title: 'How we get you more leads from your ad spend',
       paragraphs: [
         'We build digital marketing campaigns around targeting and ongoing optimisation: Google Ads, paid social, email marketing, funnels and retargeting. Every campaign has one goal: more qualified leads, turned into customers, at the lowest cost we can manage.',
         'We start by understanding your business, audience and competitors: where your ideal customers spend time online, what gets them to act, and how competitors are already reaching them. From there we build a marketing plan across the channels that actually matter for your market.',
@@ -349,7 +349,7 @@ export const services = [
     deliver: {
       title: 'What we deliver',
       paragraphs: [
-        'We treat your budget like it’s our own: every dollar has a job. We set up tracking and attribution so you can see which campaigns are driving calls, form submissions, purchases and revenue. We run ongoing A/B tests on ad copy, creatives, audiences and landing pages, then scale what converts and cut what doesn’t. You get numbers you can actually check, not vanity metrics.',
+        'We treat your budget like it’s our own: every dollar has a job. We set up tracking and attribution so you can see which campaigns are driving calls, form submissions, purchases and revenue. We run ongoing A/B tests on ad copy, creatives, audiences and landing pages, then scale what converts and cut what doesn’t. You get the numbers that matter, like calls and booked jobs.',
         'Digital marketing isn’t something you set up once. It needs regular attention: monthly strategy calls, performance reports you can actually read, and clear next steps. Launching a product, entering a new market, running a seasonal offer, or just keeping a steady flow of leads coming in, we adjust the plan as your business changes.',
       ],
     },
@@ -484,7 +484,7 @@ export const services = [
       'Fallbacks, human handoff, and delivery monitoring',
     ],
     deliver: {
-      title: 'Complete opportunities reaching the right person faster',
+      title: 'Every lead reaches the right person with the details attached',
       paragraphs: [
         'The finished system connects the customer-facing form or conversation to the tools your team uses behind the scenes. Instead of copying details between inboxes and spreadsheets, staff receive a consistent record with the contact information, request, source, consent, and next action already attached.',
         'Lead capture improves response and organisation, but it does not guarantee lead volume or sales. We measure the parts the system can control (successful submissions, routing, delivery time, completion and handoff quality), then refine the flow as real enquiries show where people hesitate or drop out.',

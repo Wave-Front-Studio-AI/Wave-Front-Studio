@@ -35,7 +35,7 @@ export const SERVICES = [
   {
     "id": "web",
     "name": "Website Development",
-    "blurb": "Fast, responsive, SEO-ready sites built to convert.",
+    "blurb": "Fast sites that work on phones and turn visits into calls and quote requests.",
     "billing": "onetime",
     "tiers": [
       {
@@ -513,7 +513,7 @@ export const SERVICES = [
   {
     "id": "agent",
     "name": "AI Agents & Automation",
-    "blurb": "Autonomous agents that run multi-step workflows 24/7.",
+    "blurb": "Software that handles repeat office tasks for you, day and night.",
     "billing": "hybrid",
     "tiers": [
       {
@@ -796,7 +796,7 @@ export const SERVICES = [
   {
     "id": "videoedit",
     "name": "Promo Video Editing",
-    "blurb": "Turn raw footage into scroll-stopping promotional videos: cuts, motion graphics, music and social cutdowns.",
+    "blurb": "Turn raw footage into finished promo videos with cuts, music and short versions for social.",
     "billing": "onetime",
     "tiers": [
       {

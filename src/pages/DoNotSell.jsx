@@ -39,7 +39,7 @@ export default function DoNotSell() {
     <Layout
       className="do-not-sell-page"
       seo={{
-        title: 'Do Not Sell or Share My Personal Information | Wavefront Studio LLC',
+        title: 'Do Not Sell or Share My Personal Information | Wavefront',
         description:
           'Opt out of the sale or sharing of your personal information for cross-context behavioral advertising on our site. We honor the Global Privacy Control signal.',
         canonical: '/do-not-sell/',

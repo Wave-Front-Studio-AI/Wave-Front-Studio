@@ -21,7 +21,7 @@ export function TemplateShowcase({ title = 'Homepages we have built for contract
   const [dealOn, setDealOn] = useState(true)
   useEffect(() => setDealOn(holidayDealActive()), [])
   const heading = dealOn ? title : 'Homepages we have built for contractors'
-  const button = dealOn ? ['Get your $1 website', '/1-dollar-website/#designs'] : ['Start a project', '/contact/']
+  const button = dealOn ? ['Build a website quote', '/1-dollar-website/#designs'] : ['Start a project', '/contact/']
   return (
     <section className={`demo-sites chapter ${className}`} id="templates">
       <div className="page-frame">
@@ -29,7 +29,7 @@ export function TemplateShowcase({ title = 'Homepages we have built for contract
           <h2>{heading}</h2>
           <p>
             {dealOn
-              ? 'Each one is a finished homepage we built for a contractor. Want yours? For Black Friday the setup is $1, until December 1.'
+              ? 'Each one is a sample homepage we built for a contractor. Want one like it? Build a website quote in the package builder.'
               : 'Finished homepages we built for contractors, from floor coatings to roofing to landscaping.'}
           </p>
         </div>

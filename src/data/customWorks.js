@@ -122,7 +122,7 @@ export const customCalculators = {
   },
   features: {
     title: 'Every calculator we build comes loaded',
-    copy: 'These aren’t basic form calculators. They’re fully functional business tools that save time, reduce errors and drive sales.',
+    copy: 'Each one does the math your sales team does now, then takes the order.',
     items: [
       { title: 'Instant on-screen updates', copy: 'Every result updates the moment you change an input, right there on the screen, without a page reload.' },
       { title: 'An ordering system built in', copy: 'Customers can add calculated materials straight to cart and place an order, or send a quote request to your sales team with one click.' },
@@ -177,7 +177,7 @@ export const customCalculators = {
 export const aiChatbot = {
   slug: 'ai-chatbot',
   nav: 'AI Chatbot',
-  name: 'One system for your marketing, leads and messages',
+  name: 'One inbox and AI chatbot for all your leads and messages',
   metaTitle: 'AI Chatbot Integration & Automation | Wavefront Studio',
   metaDescription: 'An AI chatbot for your website plus one inbox for your leads, messages and marketing channels, trained on your business and answering 24/7.',
   intro: 'One platform for your marketing channels, leads, customer messages and content, powered by AI, so you spend less time switching between tools.',
@@ -285,7 +285,7 @@ export const aiChatbot = {
     ],
   },
   cta: {
-    title: 'Ready to put your marketing on autopilot?',
+    title: 'Want to see which plan fits your business?',
     copy: 'Book a free consultation and see how our AI system can save you time, capture leads, and keep every conversation in one place.',
   },
 }
