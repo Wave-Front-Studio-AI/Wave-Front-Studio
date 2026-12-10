@@ -44,7 +44,7 @@ export default function OneDollarTerms() {
                 ) : null}
               </div>
             ))}
-            <p><a href="/1-dollar-website/#start">Back to the $1 Website form</a></p>
+            <p><a href="/1-dollar-website/#start">Back to the $1 Website page</a></p>
           </div>
         </div>
       </section>

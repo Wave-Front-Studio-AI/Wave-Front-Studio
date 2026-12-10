@@ -257,7 +257,7 @@ export default function FreeSetup() {
       <section className="offer-hero">
         <div className="page-frame offer-hero-grid">
           <div>
-            <h1>We’re waiving setup fees for 5 businesses this quarter. Not six.</h1>
+            <h1>We’re waiving setup fees for 5 businesses this quarter.</h1>
             <p>
               Free setup on AI Chatbot &amp; Automation, Web Development and Website SEO. Five places per quarter, because setup is the
               part that takes our team’s time rather than software’s.

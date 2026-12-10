@@ -306,7 +306,7 @@ export const locationDescriptions = {
   'web-design-denver-co':
     "Wavefront Studio builds websites, SEO and lead systems for Denver-area businesses. We're a 25-person studio in Sarasota, Florida, working with you remotely.",
   'web-design-charlotte-nc':
-    "Websites, SEO and lead systems for businesses across the Charlotte region. We're a small studio in Sarasota, Florida, and we work with you remotely.",
+    "Websites, SEO and lead systems for businesses across the Charlotte region. We're a 25-person studio in Sarasota, Florida, and we work with you remotely.",
   'web-design-sarasota-fl':
     'Web design and website development for Sarasota small businesses, plus SEO, AI chatbots and quote calculators. Our studio is at 4363 Independence Ct.',
   'web-design-lakewood-ranch-fl':

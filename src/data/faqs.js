@@ -17,7 +17,7 @@ export const siteFaqs = [
   ],
   [
     'Will my website be mobile-friendly?',
-    'Absolutely. Every website we build is fully responsive and tested across all devices: desktop, tablet, and mobile. We also optimize for speed and performance so your site loads fast no matter how your visitors access it.',
+    'Yes. Every site we build works on phones and computers, and we test it on both before launch. We also optimize for speed and performance so your site loads fast no matter how your visitors access it.',
   ],
   [
     'Do you provide support after project delivery?',
@@ -25,11 +25,11 @@ export const siteFaqs = [
   ],
   [
     'What platforms do you build websites on?',
-    'We work with WordPress, Shopify, WooCommerce, custom HTML/CSS, and modern JavaScript frameworks. We recommend the best platform based on your business needs, budget, and long-term goals. Whether you need a simple business site or a complex multi-site ecosystem, we choose the technology that delivers the best performance and results for your project.',
+    'We work with WordPress, Shopify, WooCommerce, custom HTML/CSS, and modern JavaScript frameworks. We recommend the best platform based on your business needs, budget, and long-term goals. A simple business site and a network of connected sites need different tools, and we will tell you which fits yours and why.',
   ],
   [
     'How does your AI chatbot integration work?',
-    'We build and integrate intelligent AI-powered chatbots directly into your website. These chatbots can handle customer enquiries 24/7, qualify leads, book appointments, and provide instant answers, all without any human intervention. Each chatbot is custom-trained for your specific business.',
+    'We build a chatbot into your website and train it on your services. These chatbots can handle customer enquiries 24/7, qualify leads, book appointments, and provide instant answers, all without any human intervention. Each chatbot is custom-trained for your specific business.',
   ],
   [
     'What is the live visualizer tool?',
