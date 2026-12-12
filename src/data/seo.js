@@ -35,9 +35,31 @@ export const organization = {
   },
   sameAs: [contact.instagram, contact.facebook, contact.googleProfile],
   hasMap: contact.maps,
-  // Based in Sarasota, working with clients anywhere (the service markup and
-  // llms.txt say the same).
-  areaServed: 'Worldwide',
+  // Matches the service areas on the Google Business Profile (set 12 Dec 2026):
+  // 19 Florida cities plus Sarasota County. Clients further away are still
+  // served remotely; the location pages say so.
+  areaServed: [
+    { '@type': 'City', name: 'Sarasota', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'City', name: 'Lakewood Ranch', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'City', name: 'Bradenton', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'City', name: 'Venice', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'City', name: 'North Port', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'City', name: 'Port Charlotte', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'City', name: 'Punta Gorda', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'City', name: 'Fort Myers', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'City', name: 'Cape Coral', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'City', name: 'Naples', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'City', name: 'Tampa', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'City', name: 'St. Petersburg', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'City', name: 'Clearwater', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'City', name: 'Brandon', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'City', name: 'Wesley Chapel', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'City', name: 'Lakeland', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'City', name: 'Winter Haven', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'City', name: 'Orlando', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'City', name: 'Kissimmee', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'AdministrativeArea', name: 'Sarasota County', containedInPlace: { '@type': 'State', name: 'Florida' } },
+  ],
   // Shown on the contact page and in the footer (contact.hours in site.js).
   openingHoursSpecification: [
     {
@@ -207,6 +229,7 @@ export const LOCAL_PLACES = new Set([
   'web-design-north-port-fl', 'web-design-palmetto-fl', 'web-design-osprey-nokomis-fl', 'web-design-englewood-fl',
   'web-design-tampa-fl', 'web-design-st-petersburg-fl', 'web-design-port-charlotte-fl', 'web-design-punta-gorda-fl',
   'web-design-parrish-ellenton-fl', 'web-design-anna-maria-island-fl', 'web-design-longboat-key-fl',
+  'web-design-fort-myers-fl', 'web-design-cape-coral-fl', 'web-design-clearwater-fl', 'web-design-brandon-fl',
 ])
 
 export const homeSeo = {

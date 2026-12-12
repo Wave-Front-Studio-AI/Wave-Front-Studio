@@ -10,6 +10,7 @@
 
 export const ROLLOUT_START = '2026-09-28'
 
+// Orlando released 2026-12-12: it is now in the Google Business Profile service area.
 // Paused 2026-09-16: hold the national pages until the Tampa Bay pages rank,
 // so a batch of remote-city pages does not read as doorway pages. While true,
 // no slug in ROLLOUT goes live, whatever its date. Set to false to resume.
@@ -18,7 +19,6 @@ export const ROLLOUT_PAUSED = true
 export const ROLLOUT = [
   'web-design-florida',
   'web-design-miami-fl',
-  'web-design-orlando-fl',
   'web-design-texas',
   'web-design-houston-tx',
   'web-design-dallas-tx',

@@ -29,6 +29,9 @@ const locationSlugs = [
   'web-design-englewood-fl', 'web-design-port-charlotte-fl', 'web-design-punta-gorda-fl',
   'web-design-parrish-ellenton-fl', 'web-design-anna-maria-island-fl', 'web-design-longboat-key-fl',
   'web-design-tampa-fl', 'web-design-st-petersburg-fl',
+  'web-design-fort-myers-fl', 'web-design-cape-coral-fl', 'web-design-naples-fl', 'web-design-clearwater-fl',
+  'web-design-brandon-fl', 'web-design-wesley-chapel-fl', 'web-design-lakeland-fl', 'web-design-winter-haven-fl',
+  'web-design-kissimmee-fl',
   'web-design-charleston-sc', 'web-design-nashville-tn', 'web-design-raleigh-nc',
   // National city guides, released on the dates in src/data/schedule.js.
   'web-design-miami-fl', 'web-design-orlando-fl', 'web-design-houston-tx', 'web-design-dallas-tx',
