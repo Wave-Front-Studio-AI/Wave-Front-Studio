@@ -91,6 +91,7 @@ const postSlugs = [
   'name-address-phone-consistency',
   'business-email-on-your-own-domain',
   'three-numbers-in-analytics',
+  'a-spreadsheet-is-a-fine-crm',
 ]
 
 // One list of every URL the site answers on. The router and the prerenderer
