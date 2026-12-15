@@ -347,7 +347,7 @@ export const locationDescriptions = {
   'web-design-englewood-fl':
     "Web design, SEO and lead systems for Englewood businesses on West Dearborn Street, along SR 776 and on Manasota Key. We're 50 minutes north in Sarasota.",
   'web-design-st-petersburg-fl':
-    "Websites, SEO and lead systems for St. Petersburg businesses in the EDGE District, Grand Central and Downtown. We're in Sarasota, under an hour away.",
+    "Websites, SEO, AI search and AI chatbots for St. Petersburg businesses in the EDGE District, Grand Central and Downtown. We're in Sarasota, under an hour away.",
   'web-design-raleigh-nc':
     'Websites, SEO and lead systems for businesses in Raleigh, Cary and the rest of Wake County, from a 25-person studio in Sarasota, Florida, working remotely.',
 }
