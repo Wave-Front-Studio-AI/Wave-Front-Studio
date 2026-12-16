@@ -96,6 +96,7 @@ const postSlugs = [
   'three-numbers-in-analytics',
   'a-spreadsheet-is-a-fine-crm',
   'redesign-without-losing-rankings',
+  'not-secure-warning',
 ]
 
 // One list of every URL the site answers on. The router and the prerenderer
