@@ -97,6 +97,7 @@ const postSlugs = [
   'a-spreadsheet-is-a-fine-crm',
   'redesign-without-losing-rankings',
   'not-secure-warning',
+  'year-end-website-checklist',
 ]
 
 // One list of every URL the site answers on. The router and the prerenderer
