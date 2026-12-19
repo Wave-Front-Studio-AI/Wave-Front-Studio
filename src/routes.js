@@ -135,6 +135,8 @@ export const routes = [
   { path: '/15-off/', kind: 'fifteen-off', ...(blackFridayRetired() ? { noindex: true } : {}) },
   // New Year 20% off, book by Dec 31, 2026. Indexable while it runs; from 2027-02-01 05:00Z (builds only) the ended page leaves search.
   { path: '/new-year/', kind: 'new-year', ...(newYearRetired() ? { noindex: true } : {}) },
+  // The $199 a month website. Out of search until what the plan includes is confirmed.
+  { path: '/website-plan/', kind: 'website-plan', noindex: true },
   { path: '/locations/', kind: 'locations' },
   { path: '/services/', kind: 'services-hub' },
   { path: '/platform/', kind: 'platform' },
