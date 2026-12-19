@@ -2539,6 +2539,18 @@ body.menu-open .deal-banner, body.chat-open .deal-banner { display: none; }
 .ny-group li { align-items: start; }
 .ny-price .deal-now { font-size: 1.4rem; }
 
+.ny-page .ny-how .tick-list { margin-top: 18px; }
+
+/* The $199 a month website: price, setup and minimum term, side by side with equal weight. */
+.plan-price { margin: 28px 0 0; border-top: 1px solid var(--line-strong); }
+.plan-price > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: baseline; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.plan-price dt { color: var(--muted); font-weight: 600; }
+.plan-price dd { margin: 0; color: var(--ink); font-family: var(--display); font-size: 1.5rem; font-weight: 600; line-height: 1.25; }
+.plan-price dd .deal-was { margin-right: 10px; }
+.plan-price dd small { display: block; margin-top: 4px; color: var(--text); font-family: var(--body, inherit); font-size: 0.9375rem; font-weight: 400; }
+.plan-book { margin-top: 20px; color: var(--text); }
+.plan-book a { color: var(--brand-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
 /* Short follow-on block: ended offers and the custom work hub. */
 .ended-next p { max-width: 68ch; margin-top: 16px; line-height: 1.65; }
 .ended-next p a { text-decoration: underline; text-underline-offset: 3px; }
