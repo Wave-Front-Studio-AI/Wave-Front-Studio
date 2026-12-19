@@ -131,7 +131,7 @@ const companyEntries = [
   {
     id: 'company-contact', title: 'Contact Wavefront Studio', url: '/contact/', kind: 'company',
     keywords: ['contact', 'phone', 'call', 'email', 'address', 'location', 'reach', 'talk to someone', 'human', 'enquiry', 'instagram'],
-    body: `${contactLine} We are also on Instagram at instagram.com/wavefrontstudio.`,
+    body: `${contactLine} We are also on Instagram at instagram.com/wavefront_studio.`,
   },
   {
     id: 'company-faqs', title: 'Frequently asked questions', url: '/faqs/', kind: 'company',

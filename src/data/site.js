@@ -20,7 +20,10 @@ export const contact = {
   address: '4363 Independence Ct, Sarasota, FL 34234, United States',
   // Kept in step with openingHoursSpecification in src/data/seo.js.
   hours: 'Monday to Friday, 8am to 5pm Eastern',
-  instagram: 'https://www.instagram.com/wavefrontstudio',
+  instagram: 'https://www.instagram.com/wavefront_studio/',
+  instagramHandle: '@wavefront_studio',
+  // The studio's own calendar: 30 minute calls, weekdays, with its team.
+  booking: 'https://meeting-center.com/book/wavefront-studio',
   facebook: 'https://www.facebook.com/p/Wavefront-Studio-61593264447650/',
   // The Google Business Profile, without the tracking parameters on the shared link.
   googleProfile: 'https://www.google.com/maps/place/Wavefront+Studio+LLC/data=!4m2!3m1!1s0x0:0xbd4481c35228d5eb',

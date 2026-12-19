@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
-import { FaqAccordion, Honeypot, SmsConsentField } from '../components/shared.jsx'
+import { BookCallButton, FaqAccordion, Honeypot, SmsConsentField } from '../components/shared.jsx'
 import { NewYearCountdown, useNewYearEnded } from '../components/NewYearDeal.jsx'
 import ServiceVideo from '../components/ServiceVideo.jsx'
 import { contact } from '../data/site.js'
@@ -57,6 +57,8 @@ function Request() {
       <div className="ny-thanks">
         <h3 ref={thanks} tabIndex={-1}>Thanks, your request is in.</h3>
         <p>We reply within two working days with a quote at {NEW_YEAR_PCT}% off. Check your spam folder if nothing arrives.</p>
+        <p>Rather talk it through first? Pick a time that suits you.</p>
+        <BookCallButton />
       </div>
     )
   }

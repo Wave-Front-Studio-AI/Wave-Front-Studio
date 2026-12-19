@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
-import { Honeypot, SmsConsentField } from '../components/shared.jsx'
+import { BookCallButton, Honeypot, SmsConsentField } from '../components/shared.jsx'
 import { LANDING_PAGE_BUNDLES, OFFER, PAIRS } from '../data/generated/packages.js'
 import { ONE_DOLLAR_TERMS_PATH, ONE_DOLLAR_TERMS_VERSION } from '../data/oneDollarTerms.js'
 import { BUILDER_CATEGORIES as CATEGORIES, BUILDER_DETAILS as DETAILS, BUILDER_SERVICES as SERVICES } from '../data/oneDollarSite.js'
@@ -1064,6 +1064,8 @@ export default function BuildYourPackage() {
                   </span>
                   <h3 ref={sentHeadingRef} tabIndex={-1}>Thank you{sentName ? `, ${sentName}` : ''}.</h3>
                   <p>Your quote reached the studio. We will reply using the details you gave us, usually within two working days.</p>
+                  <p>Want to go through it together? Pick a time that suits you.</p>
+                  <BookCallButton />
                   <button
                     className="text-link confirmation-reset"
                     type="button"
