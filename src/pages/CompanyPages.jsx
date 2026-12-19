@@ -208,13 +208,19 @@ export function ContactPage() {
                 <a href={contact.phoneHref}>{contact.phone}</a>
               </li>
               <li>
+                <span>Book a call</span>
+                <a href={contact.booking} target="_blank" rel="noreferrer noopener">
+                  Pick a time for a 30 minute call
+                </a>
+              </li>
+              <li>
                 <span>Hours</span>
                 {contact.hours}
               </li>
               <li>
                 <span>Instagram</span>
                 <a href={contact.instagram} target="_blank" rel="noreferrer noopener">
-                  @wavefrontstudio
+                  {contact.instagramHandle}
                 </a>
               </li>
             </ul>

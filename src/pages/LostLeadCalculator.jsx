@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import Layout from '../components/Layout.jsx'
-import { CtaBand, SectionHeading } from '../components/shared.jsx'
+import { CtaBand, EnquiryForm, SectionHeading } from '../components/shared.jsx'
 import { contact } from '../data/site.js'
 
 const money = (value) => `$${Math.round(value).toLocaleString('en-US')}`
@@ -78,6 +78,20 @@ export default function LostLeadCalculator() {
     ['Never reached at all', result.leakA],
     ['Replied to too slowly', result.leakB],
     ['Never followed up', result.leakC],
+  ]
+
+  // Sent with the form, so whoever replies sees what the visitor saw.
+  const speedLabel = SPEED_OPTIONS.find(([, weight]) => weight === penalty)?.[0]
+  const numbers = [
+    ['Revenue at risk a year', money(result.total)],
+    ['Realistically recoverable a year', money(result.recoverable)],
+    ...breakdown.map(([label, amount]) => [`Lost: ${label.toLowerCase()}`, money(amount)]),
+    ['Enquiries a month', String(leads)],
+    ['Average job value', money(value)],
+    ['Close rate', `${close}%`],
+    ['Enquiries unanswered', `${miss}%`],
+    ['Typical reply time', speedLabel],
+    ['Follows up more than twice', noFollowUp ? 'No' : 'Yes'],
   ]
 
   return (
@@ -187,6 +201,32 @@ export default function LostLeadCalculator() {
               That is roughly {Math.round(result.lostDeals * 10) / 10} jobs a year going to somebody who answered first.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="chapter calc-send" id="send-numbers">
+        <div className="page-frame claim-layout">
+          <div>
+            <SectionHeading title="Want us to look at your numbers?" align="stack" />
+            <p className="prose">
+              Send them over and someone in the studio will tell you which leak to fix first and what fixing it would involve. Your
+              results above go with the form, so there is nothing to type out again.
+            </p>
+            <p className="calc-send-total">
+              You are sending: <strong>{money(result.total)}</strong> at risk a year, <strong>{money(result.recoverable)}</strong> of it
+              recoverable.
+            </p>
+          </div>
+          <EnquiryForm
+            heading="Send my numbers"
+            copy="We reply within two working days."
+            subjectDefault="Lost lead calculator"
+            source="lost-lead-calculator"
+            submitLabel="Send my numbers"
+            essentialOnly
+            phoneOptional
+            extraFields={numbers}
+          />
         </div>
       </section>
 

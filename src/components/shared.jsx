@@ -337,6 +337,22 @@ export function FaqAccordion({ items, heading, children }) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Booking                                                             */
+/* ------------------------------------------------------------------ */
+
+// Opens the studio's calendar in a new tab, so the page they were on stays put.
+export function BookCallButton({ label = 'Book a 30 minute call' }) {
+  return (
+    <a className="kinetic-button group" href={contact.booking} target="_blank" rel="noreferrer noopener">
+      <span>{label}</span>
+      <span className="button-island">
+        <ArrowIcon className="size-4" />
+      </span>
+    </a>
+  )
+}
+
+/* ------------------------------------------------------------------ */
 /* Enquiry form                                                        */
 /* ------------------------------------------------------------------ */
 
@@ -414,6 +430,10 @@ export function EnquiryForm({
   // Drops the two optional boxes (company, message) where every extra field
   // costs sign-ups, such as the page the ads point to.
   essentialOnly = false,
+  // For a form people reach before they are ready for a call.
+  phoneOptional = false,
+  // Extra [label, value] pairs stored with the enquiry, such as calculator results.
+  extraFields = [],
   submitLabel = 'Send my enquiry',
 }) {
   const [status, setStatus] = useState('')
@@ -465,6 +485,7 @@ export function EnquiryForm({
           ['Website', 'website'],
           ['Subject', 'subject'],
           ['Message', 'message'],
+          ...extraFields.map(([label, value]) => [label, null, value]),
         ],
       })
       setConfirmationName(typeof submittedName === 'string' ? submittedName : '')
@@ -486,6 +507,8 @@ export function EnquiryForm({
         </span>
         <h3 ref={thanks} tabIndex={-1}>Thank you{confirmationName ? `, ${confirmationName}` : ''}.</h3>
         <p>Your message reached the studio. We will reply using the details you gave us, usually within two working days.</p>
+        <p>Rather talk it through first? Pick a time that suits you.</p>
+        <BookCallButton />
         <button
           className="text-link confirmation-reset"
           type="button"
@@ -528,9 +551,9 @@ export function EnquiryForm({
         </label>
       )}
       <label>
-        <span>Phone</span>
+        <span>Phone{phoneOptional ? <small>optional</small> : null}</span>
         <input
-          required
+          required={!phoneOptional}
           name="phone"
           type="tel"
           inputMode="tel"

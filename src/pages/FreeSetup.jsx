@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Layout from '../components/Layout.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
-import { CtaBand, FaqAccordion, Honeypot, SectionHeading, SmsConsentField, useGoogleReviews } from '../components/shared.jsx'
+import { BookCallButton, CtaBand, FaqAccordion, Honeypot, SectionHeading, SmsConsentField, useGoogleReviews } from '../components/shared.jsx'
 import { contact, googleListingUrl } from '../data/site.js'
 import { freeSetupFaqs as FAQ, freeSetupTerms as TERMS } from '../data/faqs.js'
 import { deliverLead } from '../formSubmission.js'
@@ -138,12 +138,14 @@ function Countdown() {
 function ClaimForm() {
   const [status, setStatus] = useState('')
   const [sending, setSending] = useState(false)
+  const [sent, setSent] = useState(false)
 
   async function submit(event) {
     event.preventDefault()
     // A second click while the first is in flight would store the lead twice.
     if (sending) return
     setSending(true)
+    setSent(false)
     setStatus('Sending…')
     const form = event.currentTarget
     const wanted = [...form.querySelectorAll('input[name="interest"]:checked')].map((input) => input.value).join(', ')
@@ -161,6 +163,7 @@ function ClaimForm() {
         ],
       })
       setStatus('Thanks. We read every enquiry ourselves and will come back within two working days.')
+      setSent(true)
     } catch {
       setStatus(`We could not send the form. Please email ${contact.email} or call ${contact.phone}.`)
     } finally {
@@ -234,8 +237,13 @@ function ClaimForm() {
       <p className="form-status" role="status" aria-live="polite">
         {status}
       </p>
+      {sent ? <BookCallButton /> : null}
       <p className="claim-note">
-        Or call <a href={contact.phoneHref}>{contact.phone}</a> or email <a href={contact.emailHref}>{contact.email}</a>. A place is
+        Or call <a href={contact.phoneHref}>{contact.phone}</a>, email <a href={contact.emailHref}>{contact.email}</a> or{' '}
+        <a href={contact.booking} target="_blank" rel="noreferrer noopener">
+          book a 30 minute call
+        </a>
+        . A place is
         allocated when an agreement is signed, not when an enquiry is received, so an early conversation is worth more than an early
         email. We reply within two working days. No spam, no list-selling. We hate it too.
       </p>
