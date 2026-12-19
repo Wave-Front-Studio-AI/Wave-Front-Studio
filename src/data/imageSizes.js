@@ -10,6 +10,7 @@ const sizes = {
   '/images/work/resinrock-site.webp': [1440, 900],
   '/images/work/resinrockleads-site.webp': [1440, 900],
   '/images/work/resinrock-search-results.webp': [1200, 754],
+  '/images/work/resinrocksaudi-site.webp': [1440, 900],
   '/images/work/ss-salon-demo.webp': [1440, 900],
   '/images/work/father-and-son-pavers-demo.webp': [1440, 900],
   '/images/work/abs-auto-demo.webp': [1440, 900],

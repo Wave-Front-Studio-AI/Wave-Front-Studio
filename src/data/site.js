@@ -232,6 +232,16 @@ export const projects = [
     image: '/images/work/resinrock-search-results.webp',
     alt: 'Brave Search results for resin bound products, with the client’s site listed on the first page between Amazon and AeroMarine',
   },
+  {
+    title: 'A bilingual English and Arabic site for the Saudi market',
+    client: 'Resin Rock Saudi Arabia, a ResinRock distributor',
+    date: 'December 2026',
+    home: 'An English and Arabic website for resin bound surfacing in Saudi Arabia, with city pages and articles written for the local climate.',
+    portfolio: 'A full English and Arabic website for resin bound surfacing in Saudi Arabia. Every page has a matching Arabic version with right-to-left layout, there are pages for each major Saudi city, and the articles are written for the local heat, dust and villa projects. We also handle its technical SEO, from the sitemap and crawling to site security.',
+    href: 'https://resinrocksaudi.com/',
+    image: '/images/work/resinrocksaudi-site.webp',
+    alt: 'The Saudi resin bound site’s homepage, with a globe centred on the Arabian Peninsula and an Arabic language button',
+  },
 ]
 
 // The services index used on the home, About and place pages. Services are
