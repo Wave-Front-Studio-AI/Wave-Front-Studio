@@ -2250,6 +2250,7 @@ body.menu-open .deal-banner, body.chat-open .deal-banner { display: none; }
 .fifteen-off-intro { max-width: 52ch; margin-top: 10px; color: var(--muted); line-height: 1.6; }
 .fifteen-off-more-link { margin-top: 18px; font-size: 0.95rem; }
 .fifteen-off-more-link a { color: var(--brand-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.rep-page .fifteen-off-hero h1 { max-width: 18ch; font-size: clamp(2rem, 5.5vw, 3.3rem); }
 .fifteen-off-ended { max-width: 62ch; }
 .fifteen-off-ended h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
 .fifteen-off-ended p { margin-top: 16px; color: var(--text); font-size: 1.1rem; line-height: 1.6; }

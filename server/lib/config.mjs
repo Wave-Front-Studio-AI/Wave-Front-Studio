@@ -39,6 +39,9 @@ export function loadConfig(env = process.env) {
     base44OwnerEmail: env.BASE44_LEAD_OWNER_EMAIL || 'daniel@wavefrontstudiostaff.com',
     base44TimeoutMs: number(env.BASE44_TIMEOUT_MS, 10_000),
     base44FieldMap: fieldMap(env.BASE44_FIELD_MAP),
+    // Tells a Resin Rock rep, in Resin Rock Pro, that their referral came in (server/lib/repAlert.mjs). Needs the shared secret.
+    repAlertUrl: env.REP_ALERT_URL || 'https://resinrockpro.app/functions/wf-referral-alert',
+    repAlertSecret: env.WF_REFERRAL_SECRET || '',
     // Safety net: when the CRM cannot take a lead, it is emailed to the studio instead.
     emailProvider: (env.EMAIL_PROVIDER || '').toLowerCase(),
     emailFrom: env.EMAIL_FROM || '',

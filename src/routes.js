@@ -133,6 +133,8 @@ export const routes = [
   ...TEMPLATES.map(({ slug }) => ({ path: `/1-dollar-website/${slug}/`, kind: 'one-dollar-template', slug, noindex: true })),
   // 15% off paid ads and brand design: same Black Friday window and same retirement date as the $1 page.
   { path: '/15-off/', kind: 'fifteen-off', ...(blackFridayRetired() ? { noindex: true } : {}) },
+  // Sent by Resin Rock reps with ?ref=james or ?ref=joe (src/pages/RepReferral.jsx). For people who were sent the link, so out of search and the sitemap.
+  { path: '/marketing-help/', kind: 'rep-referral', noindex: true },
   // New Year 20% off, book by Dec 31, 2026. Indexable while it runs; from 2027-02-01 05:00Z (builds only) the ended page leaves search.
   { path: '/new-year/', kind: 'new-year', ...(newYearRetired() ? { noindex: true } : {}) },
   // The $199 a month website. Out of search until what the plan includes is confirmed.
