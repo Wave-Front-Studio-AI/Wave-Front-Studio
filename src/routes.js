@@ -99,6 +99,7 @@ const postSlugs = [
   'not-secure-warning',
   'year-end-website-checklist',
   'free-keyword-research-for-local-business',
+  'click-to-call-buttons',
 ]
 
 // One list of every URL the site answers on. The router and the prerenderer
