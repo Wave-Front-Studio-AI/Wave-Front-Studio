@@ -1,10 +1,11 @@
 import { saveLead } from './base44.mjs'
 import { emailLead, notifyLead } from './leadEmail.mjs'
 import { normalizeLead } from './normalizeLead.mjs'
+import { alertRep } from './repAlert.mjs'
 
 // saveLead merges a repeat enquiry into the existing record rather than
 // creating a duplicate; either way the lead is stored.
-export async function processLead(body, config, saveLeadImpl = saveLead, emailLeadImpl = emailLead, notifyLeadImpl = notifyLead) {
+export async function processLead(body, config, saveLeadImpl = saveLead, emailLeadImpl = emailLead, notifyLeadImpl = notifyLead, alertRepImpl = alertRep) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return { status: 400, payload: { ok: false, error: 'Invalid request.' } }
   }
@@ -24,6 +25,8 @@ export async function processLead(body, config, saveLeadImpl = saveLead, emailLe
   try {
     const saved = await saveLeadImpl(lead, config)
     await notified
+    // A rep's referral: tell the rep in Resin Rock Pro. Nothing goes to the customer.
+    await alertRepImpl(lead, config).catch(() => false)
     const payload = { ok: true, stored: true, id: saved?.id || null }
     if (saved?.merged) payload.merged = true
     return { status: saved?.merged ? 200 : 201, payload }

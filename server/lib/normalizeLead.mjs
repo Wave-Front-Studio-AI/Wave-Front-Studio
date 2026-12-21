@@ -1,5 +1,6 @@
 import { consentWording, emailConsentWording } from '../../src/data/smsConsent.js'
 import { attributionFrom } from './attribution.mjs'
+import { interestsFor, repFor } from './repReferral.mjs'
 
 const text = (value) => (typeof value === 'string' ? value.trim() : value == null ? '' : String(value))
 
@@ -33,8 +34,12 @@ export function normalizeLead(body = {}) {
   const submittedAt = new Date().toISOString()
   const labelled = body.labelled && typeof body.labelled === 'object' ? body.labelled : {}
   const message = pick('message', 'details', 'topic', 'leak', 'priority', 'inquiry')
+  // A Resin Rock rep's link (?ref=james or ?ref=joe). Only the tags in repReferral.mjs count; anything else is ignored.
+  const rep = repFor(pick('rep_ref'))
+  const need = text(labelled.Needs)
   const labelledLines = Object.entries(labelled).filter(([, value]) => text(value)).map(([key, value]) => `${key}: ${text(value)}`)
   const notes = [
+    rep ? `Referred by ${rep.first} (Resin Rock sales rep link).` : '',
     message,
     `Submitted from the ${source} form on ${page || 'the website'} at ${submittedAt}.`,
     ...(labelledLines.length ? ['', 'Form answers:', ...labelledLines] : []),
@@ -93,5 +98,16 @@ export function normalizeLead(body = {}) {
     consentCapturedAt: submittedAt,
     // The ad or email that brought them: UTM fields, first and last touch, and a Lead source when one fits.
     ...attributionFrom(labelled, page, submittedAt),
+    ...(rep
+      ? {
+          // The CRM's own referral fields: lead source Referral, and who sent it. Command Center holds it for the owner.
+          leadSource: 'referral',
+          referralFrom: `Referred by ${rep.first}`,
+          referralNote: [`${rep.name} (Resin Rock) sent this person to the marketing help page.`, need ? `They asked about: ${need}.` : ''].filter(Boolean).join(' '),
+          interests: interestsFor(need),
+          rep: rep.key,
+          repNeed: need,
+        }
+      : {}),
   }
 }

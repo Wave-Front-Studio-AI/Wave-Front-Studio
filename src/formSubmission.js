@@ -88,7 +88,7 @@ async function deliverToApi(payload) {
   }
 }
 
-export async function deliverLead(formElement, { subject, fields = [], source = 'website' } = {}) {
+export async function deliverLead(formElement, { subject, fields = [], source = 'website', extra = {} } = {}) {
   const formData = new FormData(formElement)
   if (formData.has('website')) formData.set('website', normalizeWebsite(formData.get('website')))
   const submission = Object.fromEntries(formData)
@@ -108,6 +108,7 @@ export async function deliverLead(formElement, { subject, fields = [], source = 
 
   const stored = await deliverToApi({
     ...submission,
+    ...extra,
     source,
     subject,
     page: typeof window === 'undefined' ? '' : window.location.pathname,

@@ -28,6 +28,9 @@ export const LEAD_FIELD_MAP = {
   gclid: 'gclid',
   firstTouch: 'first_touch',
   lastTouch: 'last_touch',
+  referralFrom: 'referral_from',
+  referralNote: 'referral_note',
+  interests: 'interests',
 }
 
 export function resolveBusinessName(lead) {

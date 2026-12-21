@@ -18,6 +18,7 @@ const OneDollarWebsite = lazy(() => import('./pages/OneDollarWebsite.jsx'))
 const OneDollarTemplate = lazy(() => import('./pages/OneDollarTemplate.jsx'))
 const OneDollarTerms = lazy(() => import('./pages/OneDollarTerms.jsx'))
 const FifteenOff = lazy(() => import('./pages/FifteenOff.jsx'))
+const RepReferral = lazy(() => import('./pages/RepReferral.jsx'))
 const NewYear = lazy(() => import('./pages/NewYear.jsx'))
 const WebsitePlan = lazy(() => import('./pages/WebsitePlan.jsx'))
 const ServicesHubPage = lazy(() => import('./pages/HubPages.jsx').then((module) => ({ default: module.ServicesHubPage })))
@@ -99,6 +100,8 @@ function renderRoute(route) {
       return <OneDollarWebsite />
     case 'fifteen-off':
       return <FifteenOff />
+    case 'rep-referral':
+      return <RepReferral />
     case 'website-plan':
       return <WebsitePlan />
     case 'new-year':
