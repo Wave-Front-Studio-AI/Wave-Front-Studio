@@ -162,7 +162,7 @@ function ClaimForm() {
           ['Company website', 'website'],
         ],
       })
-      setStatus('Thanks. We read every enquiry ourselves and will come back within two working days.')
+      setStatus('Thanks. We read every enquiry ourselves and will come back within 4 business hours.')
       setSent(true)
     } catch {
       setStatus(`We could not send the form. Please email ${contact.email} or call ${contact.phone}.`)
@@ -245,7 +245,7 @@ function ClaimForm() {
         </a>
         . A place is
         allocated when an agreement is signed, not when an enquiry is received, so an early conversation is worth more than an early
-        email. We reply within two working days. No spam, no list-selling. We hate it too.
+        email. We reply within 4 business hours. No spam, no list-selling. We hate it too.
       </p>
     </form>
   )
@@ -351,7 +351,7 @@ export default function FreeSetup() {
           <div>
             <SectionHeading title="Tell us what you’re interested in" align="stack" />
             <p className="prose">
-              Get in touch and tell us which of the three you want. We’ll come back within two working days with whether a place is still
+              Get in touch and tell us which of the three you want. We’ll come back within 4 business hours with whether a place is still
               open and what it would involve. No obligation, and we’ll tell you honestly if we’re not a fit.
             </p>
             <div className="offer-checklist">

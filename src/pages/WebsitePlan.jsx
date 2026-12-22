@@ -75,7 +75,7 @@ export default function WebsitePlan() {
 
           <EnquiryForm
             heading={freeSetup ? 'Claim your free setup' : 'Get started'}
-            copy="Nothing to pay now. We reply within two working days."
+            copy="Nothing to pay now. We reply within 4 business hours."
             subjectDefault={`${money(monthly)} a month website`}
             source="website-plan"
             submitLabel={freeSetup ? 'Claim my free setup' : 'Get started'}

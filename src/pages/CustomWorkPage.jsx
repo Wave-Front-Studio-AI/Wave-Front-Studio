@@ -338,7 +338,7 @@ export default function CustomWorkPage({ work }) {
           <div id="service-form">
             <EnquiryForm
               heading="Tell us what you need"
-              copy="A few lines about the business and the problem is enough. We reply within two working days."
+              copy="A few lines about the business and the problem is enough. We reply within 4 business hours."
               subjectDefault={work.nav}
               source={work.slug}
             />

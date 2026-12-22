@@ -19,7 +19,7 @@ const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('
 const STEPS = [
   'Pick one of the 15 designs below.',
   'Send your details in the form.',
-  'We reply within two working days and build your site from your details.',
+  'We reply within 4 business hours and build your site from your details.',
   'You approve the preview and we put it live. Hosting starts that day.',
 ]
 
@@ -127,7 +127,7 @@ function Intake({ chosen, onChoose, onDone }) {
     return (
       <div className="one-dollar-thanks">
         <h3 ref={thanks} tabIndex={-1}>Thanks, your details are in.</h3>
-        <p>We reply within two working days with an invoice for the $1 setup and a go-live date. Keep an eye on your email and check the spam folder if nothing arrives.</p>
+        <p>We reply within 4 business hours with an invoice for the $1 setup and a go-live date. Keep an eye on your email and check the spam folder if nothing arrives.</p>
         {picked ? <a className="text-link" href={`/1-dollar-website/${picked.slug}/`}>Look at the {picked.name} preview again</a> : null}
       </div>
     )
@@ -210,7 +210,7 @@ function Intake({ chosen, onChoose, onDone }) {
           I have read and agree to the <a href={ONE_DOLLAR_TERMS_PATH} target="_blank" rel="noopener">$1 Website Agreement</a>. Setup is {money(ONE_DOLLAR.setup)}. Hosting is {money(ONE_DOLLAR.hosting)} a month with a {ONE_DOLLAR.minMonths} month minimum ({money(ONE_DOLLAR.minTotal)} for the first year), then {money(ONE_DOLLAR.regularHosting)} a month from month {ONE_DOLLAR.minMonths + 1}. The design and code stay with Wavefront Studio. SEO and every other service cost extra and start only after I accept a written quote.
         </span>
       </label>
-      <p className="wide one-dollar-send-note">We reply within two working days, invoice the {money(ONE_DOLLAR.setup)} and give you a go-live date. Nothing to pay on this page.</p>
+      <p className="wide one-dollar-send-note">We reply within 4 business hours, invoice the {money(ONE_DOLLAR.setup)} and give you a go-live date. Nothing to pay on this page.</p>
       {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
       <button className="kinetic-button group" type="submit" aria-disabled={sending || undefined}>
         <span>{sending ? 'Sending…' : 'Lock in my $1 website'}</span>

@@ -82,7 +82,7 @@ export const websiteCostGuide = {
   linkLabel: 'Read the cost guide',
   cta: {
     title: 'Ready to price your own site?',
-    copy: 'Build a package and see the total, or tell us what you need and we will reply within two working days.',
+    copy: 'Build a package and see the total, or tell us what you need and we will reply within 4 business hours.',
     label: 'Contact the studio',
     secondary: ['Build your package', '/package-builder/'],
   },
@@ -233,7 +233,7 @@ ${freeSetupTerms.slice(0, 4).map((term) => `<li>${term.replace(/&/g, '&amp;')}</
 <p>Every price, page allowance, revision count and build time on this page is read from the data behind our <a href="/package-builder/">package builder</a>, as it stood on <strong>7 October 2026</strong>. The billing schedule and the note on ad spend come from the small print at the bottom of that page. The free setup wording comes from the <a href="/free-setup/">free setup page</a>. We have not used any third-party price figure, because we have no source we could cite with a date. If our prices change, the package builder is the page to trust.</p>
 
 <div class="lf-cta"><h2>Want a price for your own site?</h2>
-<p>Tell us what you sell, where, and roughly what you need, and we will tell you which tier fits and what would change it. <a href="/package-builder/">Build your package</a> to see a total, or <a href="/contact/">contact the studio</a> to talk it through. We reply within two working days.</p></div>
+<p>Tell us what you sell, where, and roughly what you need, and we will tell you which tier fits and what would change it. <a href="/package-builder/">Build your package</a> to see a total, or <a href="/contact/">contact the studio</a> to talk it through. We reply within 4 business hours.</p></div>
 
 <aside class="lf-related"><h2>Related reading</h2><ul>
 <li><a href="/who-owns-your-website/">If You Can&#8217;t Log In to Your Domain, You Don&#8217;t Own Your Site</a></li>

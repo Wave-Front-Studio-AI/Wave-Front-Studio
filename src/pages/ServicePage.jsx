@@ -160,7 +160,7 @@ export default function ServicePage({ service }) {
   const serviceForm = (
     <EnquiryForm
       heading={service.form?.heading || 'Tell us what you need'}
-      copy={service.form?.copy || 'A few lines about the business and the problem is enough. We reply within two working days.'}
+      copy={service.form?.copy || 'A few lines about the business and the problem is enough. We reply within 4 business hours.'}
       subjectDefault={service.name}
       source={service.slug}
       websiteField={service.form?.websiteField}

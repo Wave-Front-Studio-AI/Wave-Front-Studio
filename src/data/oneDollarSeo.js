@@ -14,7 +14,7 @@ const LIVE_DESCRIPTION =
   'A five page business website for $1 to set up. Pick one of 15 designs and we build it from your details. Hosting $99 a month, 12 month minimum. Ends Dec 1.'
 const ENDED_TITLE = 'The $1 Website offer has ended | Wavefront Studio'
 const ENDED_DESCRIPTION =
-  'The $1 Website Black Friday deal closed on December 1, 2026. Build a website quote in our package builder and we reply within two working days.'
+  'The $1 Website Black Friday deal closed on December 1, 2026. Build a website quote in our package builder and we reply within 4 business hours.'
 
 const faqPage = () => ({
   '@type': 'FAQPage',

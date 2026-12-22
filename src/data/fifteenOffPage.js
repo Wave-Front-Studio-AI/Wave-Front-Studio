@@ -40,7 +40,7 @@ export const FIFTEEN_OFF_CHOICES = [
 export const FIFTEEN_OFF_STEPS = [
   'Pick what you need.',
   'Send a short request.',
-  'We reply within two working days with a quote at 15% off.',
+  'We reply within 4 business hours with a quote at 15% off.',
   'We start once you say yes.',
 ]
 
@@ -50,5 +50,5 @@ export const FIFTEEN_OFF_FAQ = [
   ['What do I get for paid ads management?', `${service('digital-marketing').features[0]}, Facebook, Instagram and TikTok advertising, retargeting, tracking with ROI reporting, and monthly strategy reviews. The full list is on our Digital Marketing page.`],
   ['What do I get for brand design?', `${service('graphic-design').features[0]}, social media graphics and templates, print materials such as business cards and flyers, brand guidelines, and print-ready and digital-ready files. The full list is on our Graphic Design page.`],
   ['Do I pay anything on this page?', 'No. There is no card checkout here. You send a short request, and we reply with your quote.'],
-  ['How soon will I hear back?', 'We reply within two working days with a quote at 15% off.'],
+  ['How soon will I hear back?', 'We reply within 4 business hours with a quote at 15% off.'],
 ]

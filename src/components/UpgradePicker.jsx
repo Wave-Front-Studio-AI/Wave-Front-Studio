@@ -216,7 +216,7 @@ export default function UpgradePicker({ open, initial = [], heading = '', expand
               ))}
             </ul>
             {done.lockedAt ? <p>We&rsquo;ll send your quote at these prices. It holds for 7 days from the quote.</p> : null}
-            <p>We read every request ourselves and will come back within two working days.</p>
+            <p>We read every request ourselves and will come back within 4 business hours.</p>
             <button className="kinetic-button group" type="button" onClick={onClose}>
               <span>Close</span>
               <span className="button-island">

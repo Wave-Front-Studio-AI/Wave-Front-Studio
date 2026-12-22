@@ -219,7 +219,7 @@ export default function LostLeadCalculator() {
           </div>
           <EnquiryForm
             heading="Send my numbers"
-            copy="We reply within two working days."
+            copy="We reply within 4 business hours."
             subjectDefault="Lost lead calculator"
             source="lost-lead-calculator"
             submitLabel="Send my numbers"
