@@ -2556,3 +2556,21 @@ body.menu-open .deal-banner, body.chat-open .deal-banner { display: none; }
 .ended-next p { max-width: 68ch; margin-top: 16px; line-height: 1.65; }
 .ended-next p a { text-decoration: underline; text-underline-offset: 3px; }
 .ended-next ul { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 24px; padding: 0; list-style: none; }
+
+/* Trade landing pages (src/pages/TradePage.jsx) and the draft case study */
+.trade-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }
+.trade-builds { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+.trade-builds li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.trade-builds h3 { font-size: 1.125rem; }
+.trade-builds p { max-width: 60ch; margin-top: 4px; color: var(--text); font-size: 0.975rem; line-height: 1.6; }
+.trade-builds strong { flex: none; color: var(--ink); font-weight: 600; text-align: right; }
+.trade-note { margin-top: 20px; }
+.trade-page .point-list h3 { font-size: 1.125rem; }
+.case-figure { margin: 28px 0 0; }
+.case-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-md); }
+.case-figure figcaption { margin-top: 10px; color: var(--muted); font-size: 0.875rem; }
+@media (max-width: 640px) {
+  .trade-builds li { flex-direction: column; gap: 6px; }
+  .trade-builds strong { text-align: left; }
+}
+.trade-page .ny-hero h1 { max-width: 22ch; font-size: clamp(2rem, 4.6vw, 3.2rem); }

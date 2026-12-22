@@ -11,7 +11,7 @@ export const FREE_SETUP_ENDS = NEW_YEAR_WINDOW.endsShort
 
 export const firstYearTotal = (freeSetup) => WEBSITE_PLAN.monthly * WEBSITE_PLAN.minMonths + (freeSetup ? 0 : WEBSITE_PLAN.setup)
 
-// Proposed. Tony still has to confirm this list before the page goes live.
+// Proposed. Tony still has to confirm this list. The page was made indexable on Dec 22, 2026 at Danny's request, before that confirmation.
 export const WEBSITE_PLAN_INCLUDES = [
   'Up to 5 pages, such as Home, Services, About, Gallery and Contact',
   'Built with your words, photos, logo and colors',
@@ -37,7 +37,7 @@ export const websitePlanFaq = (freeSetup) => [
   ],
   [
     `Why is there a ${WEBSITE_PLAN.minMonths} month minimum?`,
-    'We do most of the work before your site goes live. The plan spreads that cost over the year, so you do not pay for the whole website up front.',
+    'We do most of the work before your site goes live. The plan spreads that cost over the year, so you do not pay for the whole website up front. Our other monthly services are different: for most of them we recommend three months, so there is time to see the results.',
   ],
   ['Do I pay anything on this page?', 'No. The form only tells us you are interested. You read and sign an agreement before you pay anything.'],
   [
