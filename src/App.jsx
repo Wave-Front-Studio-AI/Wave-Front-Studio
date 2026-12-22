@@ -21,6 +21,8 @@ const FifteenOff = lazy(() => import('./pages/FifteenOff.jsx'))
 const RepReferral = lazy(() => import('./pages/RepReferral.jsx'))
 const NewYear = lazy(() => import('./pages/NewYear.jsx'))
 const WebsitePlan = lazy(() => import('./pages/WebsitePlan.jsx'))
+const TradeRoute = lazy(() => import('./pages/TradeRoute.jsx'))
+const CaseStudy = lazy(() => import('./pages/CaseStudy.jsx'))
 const ServicesHubPage = lazy(() => import('./pages/HubPages.jsx').then((module) => ({ default: module.ServicesHubPage })))
 const CustomWorksHubPage = lazy(() => import('./pages/HubPages.jsx').then((module) => ({ default: module.CustomWorksHubPage })))
 const ServiceRoute = lazy(() => import('./pages/ServiceRoute.jsx'))
@@ -104,6 +106,10 @@ function renderRoute(route) {
       return <RepReferral />
     case 'website-plan':
       return <WebsitePlan />
+    case 'trade':
+      return <TradeRoute slug={route.slug} />
+    case 'case-study':
+      return <CaseStudy />
     case 'new-year':
       return <NewYear />
     case 'one-dollar-terms':

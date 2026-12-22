@@ -16,6 +16,8 @@ const newYearRetired = () => {
 // Route metadata stays deliberately lightweight. Page content is loaded only by
 // the matching route family, so the home page does not download every location
 // and article merely to decide which URL is active.
+// Must match the slugs in src/data/tradePages.js (kept here so the home page does not load that file's price data).
+const tradeSlugs = ['concrete-surfacing-contractor-websites', 'home-service-contractor-websites', 'distributor-websites']
 const serviceSlugs = [
   'web-development', 'seo-service', 'mobile-app-development', 'social-media-strategy',
   'graphic-design', 'digital-marketing', 'lead-capture',
@@ -138,8 +140,12 @@ export const routes = [
   { path: '/marketing-help/', kind: 'rep-referral', noindex: true },
   // New Year 20% off, book by Dec 31, 2026. Indexable while it runs; from 2027-02-01 05:00Z (builds only) the ended page leaves search.
   { path: '/new-year/', kind: 'new-year', ...(newYearRetired() ? { noindex: true } : {}) },
-  // The $199 a month website. Out of search until what the plan includes is confirmed.
-  { path: '/website-plan/', kind: 'website-plan', noindex: true },
+  // The $199 a month website. Indexed from Dec 22, 2026 (Danny). The list of what it includes is still marked as proposed in src/data/websitePlan.js.
+  { path: '/website-plan/', kind: 'website-plan' },
+  // Landing pages for one kind of business each (src/data/tradePages.js).
+  ...tradeSlugs.map((slug) => ({ path: `/${slug}/`, kind: 'trade', slug })),
+  // Draft case study. Out of search and unlinked until Tony supplies the facts listed in src/data/caseStudy.js.
+  { path: '/resin-rock-case-study/', kind: 'case-study', noindex: true },
   { path: '/locations/', kind: 'locations' },
   { path: '/services/', kind: 'services-hub' },
   { path: '/platform/', kind: 'platform' },
