@@ -44,7 +44,7 @@ const stateSlugs = [
   'web-design-georgia', 'web-design-north-carolina', 'web-design-arizona', 'web-design-tennessee',
   'web-design-colorado', 'web-design-south-carolina',
 ]
-const legalSlugs = ['terms-of-use', 'privacy-policy', 'cookie-policy', 'sms-policy']
+const legalSlugs = ['terms-of-use', 'privacy-policy', 'cookie-policy', 'sms-policy', 'accessibility']
 const postSlugs = [
   'website-making-or-costing-you-money', 'do-you-need-a-mobile-app',
   'why-ai-follow-up-beats-working-harder', 'what-does-a-lead-actually-cost-you',

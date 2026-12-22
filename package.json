@@ -20,6 +20,7 @@
     "blog:publish": "node blog-agent/publish-post.mjs",
     "blog:admin": "node blog-agent/admin/server.mjs",
     "cards": "node scripts/make-post-cards.mjs",
+    "legal:test": "node --test src/legalOperator.test.mjs",
     "verify:package-demo": "node scripts/verify-package-demo.mjs"
   },
   "dependencies": {

@@ -148,6 +148,7 @@ export const footerNav = {
     ['Privacy Policy', '/privacy-policy/'],
     ['Cookie Policy', '/cookie-policy/'],
     ['SMS Policy', '/sms-policy/'],
+    ['Accessibility', '/accessibility/'],
     // Meta Platform Terms 3.d.i.1 wants the deletion route "easily accessible
     // and clearly marked", which means a link of its own rather than a
     // paragraph inside the privacy policy.
