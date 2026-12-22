@@ -10,9 +10,9 @@ const OG_IMAGE = '/images/15-off-og.png'
 export const FIFTEEN_OFF_LIVE_TITLE = '15% Off Paid Ads and Brand Design | Wavefront Studio'
 export const FIFTEEN_OFF_ENDED_TITLE = 'The 15% off offer has ended | Wavefront Studio'
 const LIVE_DESCRIPTION =
-  'Black Friday: 15% off paid ads management and brand design for your first 3 months. Send a short request, get a quote in two working days. Ends Dec 1.'
+  'Black Friday: 15% off paid ads management and brand design for your first 3 months. Send a short request, get a quote in 4 business hours. Ends Dec 1.'
 const ENDED_DESCRIPTION =
-  'The 15% off paid ads and brand design offer closed on December 1, 2026. Send us a request and we reply within two working days.'
+  'The 15% off paid ads and brand design offer closed on December 1, 2026. Send us a request and we reply within 4 business hours.'
 
 const faqPage = () => ({
   '@type': 'FAQPage',

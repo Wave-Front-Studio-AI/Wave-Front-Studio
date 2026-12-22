@@ -506,7 +506,7 @@ export function EnquiryForm({
           </svg>
         </span>
         <h3 ref={thanks} tabIndex={-1}>Thank you{confirmationName ? `, ${confirmationName}` : ''}.</h3>
-        <p>Your message reached the studio. We will reply using the details you gave us, usually within two working days.</p>
+        <p>Your message reached the studio. We will reply using the details you gave us, usually within 4 business hours.</p>
         <p>Rather talk it through first? Pick a time that suits you.</p>
         <BookCallButton />
         <button

@@ -62,7 +62,7 @@ export const NEW_YEAR_COVERS = `${NEW_YEAR_PCT}% off setup and one-time prices, 
 
 export const NEW_YEAR_STEPS = [
   'Tell us what you want. A few sentences is plenty.',
-  `We reply within two working days with a quote at ${NEW_YEAR_PCT}% off.`,
+  `We reply within 4 business hours with a quote at ${NEW_YEAR_PCT}% off.`,
   `Accept it by ${NEW_YEAR_WINDOW.endsShort} to keep the price. We start in January.`,
 ]
 

@@ -254,7 +254,7 @@ function DealPopup({ open, onClose, phase }) {
           Get the free audit first
         </a>
       </div>
-      <p className="deal-fine">Deals stack with our bundle discount, up to 25% off in total. We reply within two working days.</p>
+      <p className="deal-fine">Deals stack with our bundle discount, up to 25% off in total. We reply within 4 business hours.</p>
     </Modal>
   )
 }
@@ -300,7 +300,7 @@ function NewYearPopup({ open, onClose }) {
           Build a quote first
         </a>
       </div>
-      <p className="deal-fine">The {NEW_YEAR_PCT}% comes off setup and one-time prices, and off monthly fees for your first 3 months. We reply within two working days.</p>
+      <p className="deal-fine">The {NEW_YEAR_PCT}% comes off setup and one-time prices, and off monthly fees for your first 3 months. We reply within 4 business hours.</p>
     </Modal>
   )
 }

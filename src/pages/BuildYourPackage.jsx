@@ -1063,7 +1063,7 @@ export default function BuildYourPackage() {
                     </svg>
                   </span>
                   <h3 ref={sentHeadingRef} tabIndex={-1}>Thank you{sentName ? `, ${sentName}` : ''}.</h3>
-                  <p>Your quote reached the studio. We will reply using the details you gave us, usually within two working days.</p>
+                  <p>Your quote reached the studio. We will reply using the details you gave us, usually within 4 business hours.</p>
                   <p>Want to go through it together? Pick a time that suits you.</p>
                   <BookCallButton />
                   <button

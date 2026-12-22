@@ -69,7 +69,7 @@ export function OneDollarEnded({ Heading = 'h2' }) {
   return (
     <div className="one-dollar-ended">
       <Heading>The $1 Website deal has ended.</Heading>
-      <p>The $1 setup ran through Black Friday and closed on December 1. You can still get a website from us. Build a quote and we reply within two working days.</p>
+      <p>The $1 setup ran through Black Friday and closed on December 1. You can still get a website from us. Build a quote and we reply within 4 business hours.</p>
       <div className="one-dollar-actions">
         <a className="kinetic-button group" href="/package-builder/?add=web">
           <span>Build a website quote</span>

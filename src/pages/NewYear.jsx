@@ -56,7 +56,7 @@ function Request() {
     return (
       <div className="ny-thanks">
         <h3 ref={thanks} tabIndex={-1}>Thanks, your request is in.</h3>
-        <p>We reply within two working days with a quote at {NEW_YEAR_PCT}% off. Check your spam folder if nothing arrives.</p>
+        <p>We reply within 4 business hours with a quote at {NEW_YEAR_PCT}% off. Check your spam folder if nothing arrives.</p>
         <p>Rather talk it through first? Pick a time that suits you.</p>
         <BookCallButton />
       </div>
@@ -95,7 +95,7 @@ function Request() {
       </label>
       <input type="hidden" name="email_marketing_consent_version" value={EMAIL_CONSENT_CURRENT} />
       <SmsConsentField className="wide" />
-      <p className="wide ny-note">We reply within two working days with a quote at {NEW_YEAR_PCT}% off. Nothing to pay on this page.</p>
+      <p className="wide ny-note">We reply within 4 business hours with a quote at {NEW_YEAR_PCT}% off. Nothing to pay on this page.</p>
       {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
       <button className="kinetic-button group" type="submit" aria-disabled={sending || undefined}>
         <span>{sending ? 'Sending…' : `Get my ${NEW_YEAR_PCT}% off quote`}</span>
@@ -198,7 +198,7 @@ function Ended() {
   return (
     <div className="ny-ended">
       <h1>The New Year offer has ended.</h1>
-      <p>The 20% off closed at 11:59 PM Eastern on December 31, 2026. You can still get a quote at our regular prices. Build a package or send us a request and we reply within two working days.</p>
+      <p>The 20% off closed at 11:59 PM Eastern on December 31, 2026. You can still get a quote at our regular prices. Build a package or send us a request and we reply within 4 business hours.</p>
       <div className="ny-actions">
         <a className="kinetic-button group" href="/package-builder/">
           <span>Build a package</span>

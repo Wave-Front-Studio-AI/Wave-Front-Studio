@@ -176,14 +176,14 @@ export function ContactPage() {
       className="contact-page"
       seo={{
         title: 'Contact Wavefront Studio | Free Consultation',
-        description: 'Call, email or message Wavefront Studio at our Sarasota, Florida office about a website, SEO, app or lead system. We reply within two working days.',
+        description: 'Call, email or message Wavefront Studio at our Sarasota, Florida office about a website, SEO, app or lead system. We reply within 4 business hours.',
         canonical: '/contact/',
       }}
     >
       <section className="page-hero">
         <div className="page-frame">
           <h1>Contact the studio</h1>
-          <p>Tell us what you are working on. We reply within two working days.</p>
+          <p>Tell us what you are working on. We reply within 4 business hours.</p>
         </div>
       </section>
 

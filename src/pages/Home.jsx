@@ -253,7 +253,7 @@ const homeFaqs = [
   ],
   [
     'How do we start?',
-    'Call, email or use the contact form. Someone in the studio will reply within two working days.',
+    'Call, email or use the contact form. Someone in the studio will reply within 4 business hours.',
   ],
 ].filter(Boolean)
 
@@ -720,7 +720,7 @@ function FinalBanner() {
           <img src="/images/home/banner.webp" alt="Handshake across a desk at the end of a meeting" width="1200" height="800" loading="lazy" decoding="async" />
           <div>
             <h2>Tell us what your website needs to do</h2>
-            <p>Call, email or use the contact form. You will hear back from someone in the studio within two working days.</p>
+            <p>Call, email or use the contact form. You will hear back from someone in the studio within 4 business hours.</p>
             <div className="final-actions">
               <ActionButton href="/contact/" tone="light" shine>
                 Start a project

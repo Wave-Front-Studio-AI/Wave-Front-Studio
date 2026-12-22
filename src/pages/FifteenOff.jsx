@@ -94,7 +94,7 @@ function Request({ onDone }) {
     return (
       <div className="fifteen-off-thanks">
         <h3 ref={thanks} tabIndex={-1}>Thanks, your request is in.</h3>
-        <p>We reply within two working days with a quote at 15% off. Keep an eye on your email and check the spam folder if nothing arrives.</p>
+        <p>We reply within 4 business hours with a quote at 15% off. Keep an eye on your email and check the spam folder if nothing arrives.</p>
       </div>
     )
   }
@@ -152,7 +152,7 @@ function Request({ onDone }) {
         </div>
       </details>
       <SmsConsentField />
-      <p className="wide fifteen-off-send-note">We reply within two working days with a quote at 15% off. Nothing to pay on this page.</p>
+      <p className="wide fifteen-off-send-note">We reply within 4 business hours with a quote at 15% off. Nothing to pay on this page.</p>
       {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
       <button className="kinetic-button group" type="submit" aria-disabled={sending || undefined}>
         <span>{sending ? 'Sending…' : 'Get my 15% off quote'}</span>
@@ -171,7 +171,7 @@ function Ended() {
   return (
     <div className="fifteen-off-ended">
       <h1>The 15% off offer has ended.</h1>
-      <p>The offer ran through Black Friday and closed on December 1. You can still ask us about paid ads management or brand design. Send a request and we reply within two working days.</p>
+      <p>The offer ran through Black Friday and closed on December 1. You can still ask us about paid ads management or brand design. Send a request and we reply within 4 business hours.</p>
       <div className="fifteen-off-actions">
         <a className="kinetic-button group" href="/contact/">
           <span>Talk to us</span>

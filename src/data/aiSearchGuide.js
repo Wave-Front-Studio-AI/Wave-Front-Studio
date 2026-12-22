@@ -258,7 +258,7 @@ Sitemap: https://www.example.com/sitemap.xml</code></pre>
 
 <div class="lf-cta"><h2>Want help with the first steps?</h2>
 <p>We can check your robots.txt and crawler access, tidy the pages and listings an assistant would read, and run the prompt test for you in the same way each quarter. We cannot promise to get you named, and we will say so before you pay anything.</p>
-<p><a href="/seo-service/">See how our SEO service works</a>, or start with the <a href="/free-website-audit/">free website audit</a>. We reply within two working days.</p></div>
+<p><a href="/seo-service/">See how our SEO service works</a>, or start with the <a href="/free-website-audit/">free website audit</a>. We reply within 4 business hours.</p></div>
 
 <aside class="lf-related"><h2>Related reading</h2><ul>
 <li><a href="/check-whether-chatgpt-or-google-ai-names-your-business/">How to Check Whether ChatGPT or Google AI Names Your Business</a></li>
