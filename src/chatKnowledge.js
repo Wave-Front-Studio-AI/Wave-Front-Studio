@@ -360,6 +360,7 @@ const legalEntries = legalPages.map((page) => makeEntry({
     'privacy-policy': 'privacy personal data personal information collect use share gdpr',
     'cookie-policy': 'cookies browser tracking analytics consent',
     'sms-policy': 'sms text messages mobile phone opt in opt out',
+    accessibility: 'accessibility accessible screen reader keyboard wcag disability help',
   })[page.slug] ?? 'legal policy'],
   body: `${page.description ?? ''} ${clip(plainText(page.content), 900)}`.trim(),
   linkLabel: `Read the ${page.title}`,
