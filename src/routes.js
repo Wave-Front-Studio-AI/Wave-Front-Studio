@@ -102,6 +102,7 @@ const postSlugs = [
   'year-end-website-checklist',
   'free-keyword-research-for-local-business',
   'click-to-call-buttons',
+  'website-maintenance-basics',
 ]
 
 // One list of every URL the site answers on. The router and the prerenderer
