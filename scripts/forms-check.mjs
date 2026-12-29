@@ -97,6 +97,21 @@ async function fill(form) {
   if (await topic.count()) await topic.selectOption({ index: 1 })
 }
 
+async function waitFor(done, limit = 12000) {
+  const end = Date.now() + limit
+  while (Date.now() < end) {
+    if (await done()) return true
+    await new Promise((resume) => setTimeout(resume, 100))
+  }
+  return false
+}
+
+// Why nothing was sent, for the log: the boxes the browser turned down.
+const refused = async (form) => {
+  const boxes = (await form.count()) ? await form.evaluate((node) => [...node.elements].filter((box) => box.name && !box.validity.valid).map((box) => box.name)) : []
+  return boxes.length ? `the browser turned down: ${boxes.join(', ')}` : 'every box was accepted'
+}
+
 async function run(browser, origin, item, answer) {
   const label = `${item.name}, ${answer === 200 ? 'working' : 'server down'}`
   const { context, page, sent } = await visit(browser, origin, answer)
@@ -112,14 +127,14 @@ async function run(browser, origin, item, answer) {
     }
     await fill(form)
     await send.click()
-    await page.waitForTimeout(900)
-    check(`${label}: sent once`, sent.length === 1, `sent ${sent.length} times`)
+    // Wait for what should happen, however slow the machine, then a little longer for a second send that should not.
+    const wanted = answer === 200 ? /thank|got it|we have your|is on its way|received/i : /could not|did not send|didn.t send|not sent/i
+    const said = await waitFor(async () => sent.length > 0 && wanted.test(await page.locator('body').innerText()))
+    await page.waitForTimeout(400)
+    check(`${label}: sent once`, sent.length === 1, `sent ${sent.length} times${sent.length ? '' : `; ${await refused(form)}`}`)
     check(`${label}: carries the visitor's email`, (sent[0] ?? '').includes(visitor.email))
-    const text = await page.locator('body').innerText()
-    if (answer === 200) {
-      check(`${label}: thanks the visitor`, /thank|got it|we have your|is on its way|received/i.test(text))
-    } else {
-      check(`${label}: says it was not sent`, /could not|did not send|didn.t send|not sent/i.test(text))
+    check(answer === 200 ? `${label}: thanks the visitor` : `${label}: says it was not sent`, said)
+    if (answer !== 200) {
       check(`${label}: keeps the answers`, (await form.locator('[name=email]').inputValue()) === visitor.email)
     }
   } catch (error) {
