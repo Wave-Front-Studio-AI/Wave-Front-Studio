@@ -78,7 +78,7 @@ const server = http.createServer(async (request, response) => {
   if (!origin.allowed) return respond(response, 403, { ok: false, error: 'Origin not allowed.' }, headers)
   if (request.method === 'OPTIONS') return respond(response, 204, {}, headers)
   if (request.method === 'GET' && url.pathname === '/api/lead/health') {
-    return respond(response, 200, { ok: Boolean(config.base44AppId && config.base44Key), entity: config.base44Entity }, headers)
+    return respond(response, 200, { ok: Boolean(config.pipelineLeadUrl && config.pipelineLeadSecret), entity: config.base44Entity }, headers)
   }
   // Local stand-in for api/reviews.js, so the dev server shows real reviews
   // when GOOGLE_PLACES_API_KEY is in .env.
