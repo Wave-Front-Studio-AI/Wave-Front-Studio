@@ -204,7 +204,7 @@ export default function CustomWorkPage({ work }) {
     <Layout className="sp-page custom-work-page" seo={{ title: work.metaTitle, description: work.metaDescription, canonical, schema }}>
       <PageOpen {...pagePictures[work.slug]} trail={trail} title={work.name}>
         <p className="wf-answer">{work.intro} {price}</p>
-        <Actions />
+        <Actions form="service-form" />
       </PageOpen>
 
       <section className="wf-band is-white" id="try" aria-label={work.demo || work.showcase ? 'Try it' : 'Plans'}>

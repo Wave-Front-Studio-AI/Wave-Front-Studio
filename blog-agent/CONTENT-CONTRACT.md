@@ -128,7 +128,9 @@ CTA block.
   law, anything "Google says". List each in `sources` with a title and an https
   link, after opening it. The post page prints them.
 - **No unsourced statistics.** If a number is in the post you must be able to
-  name where it came from. The validator flags every percentage for confirmation.
+  name where it came from. The validator flags a percentage or "N in M" figure
+  with no source link beside it (worked examples that say so are skipped), and a
+  quoted line attributed to a client. Those notes go into the pull request.
   Prefer verifiable, checkable facts over impressive ones: Google's own published
   Core Web Vitals thresholds beat a vendor blog's conversion-lift claim.
 - **Verify against the primary source, not the summary.** Several vendor posts

@@ -64,7 +64,7 @@ export const REP_STEPS = [
 
 export const REP_FAQ = [
   ['Who is Wavefront Studio?', 'Wavefront Studio LLC is a marketing agency in Sarasota, Florida. It runs ads, designs brands, manages social media, builds websites and does SEO for businesses like yours.'],
-  ['Why did someone from Resin Rock send me here?', 'Resin Rock sales reps pass this page to people who ask about marketing. Wavefront is the company that does the marketing work.'],
+  ['Why did someone from Resin Rock send me here?', 'Resin Rock is our sister company. Its sales reps pass this page to people who ask about marketing, and Wavefront does the marketing work.'],
   ['What does it cost?', 'We quote after you tell us what you need, so the price fits the job. Nothing is charged on this page.'],
   ['What happens after I send the form?', 'A person at Wavefront reads your request and gets back to you. You will only get texts if you tick the text box on the form.'],
   ['Which services do you cover?', 'Paid ads management, brand design, social media management, web design, and SEO and content. If you are not sure which one fits, pick Not sure yet and tell us about your business.'],

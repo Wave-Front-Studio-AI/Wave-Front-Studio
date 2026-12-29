@@ -38,7 +38,7 @@ Why not a blog post: the contract caps posts at 900-1,060 words, one table, one 
 8. **What we will not promise.** No guaranteed mentions, no ranking position, timelines unknown.
 9. **Repeat the test.** Quarterly cadence and what changed.
 10. **FAQ** (5-6 questions, each answerable from sourced facts). Add FAQ schema only if the answers match the visible text exactly.
-11. **CTA.** `/seo-service/`, `/free-website-audit/`, the standing setup-fee offer, "we reply within two working days".
+11. **CTA.** `/seo-service/`, `/free-website-audit/`, the standing setup-fee offer, "we reply within 4 business hours, Monday to Friday".
 
 House rules still apply: British spelling, no em dashes, no unsourced statistics, no client quotes, ResinRock only as "our sister company" if mentioned at all.
 
@@ -59,8 +59,8 @@ Nothing below is in the repository, and none of it should be invented.
 ## Publishing checklist (per spoke)
 
 ```bash
-node blog-agent/validate-post.mjs blog-agent/drafts/<file>.mjs
-node blog-agent/publish-post.mjs  blog-agent/drafts/<file>.mjs
+node blog-agent/validate-post.mjs blog-agent/queue/<file>.mjs
 npm run check && npm run build
 ```
+Put a new or rewritten draft in `blog-agent/queue/`. It publishes only after a person merges its pull request (see `blog-agent/README.md`).
 Then check at desktop width and 390px.

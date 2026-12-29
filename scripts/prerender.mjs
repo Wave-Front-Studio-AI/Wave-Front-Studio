@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url'
 import sharp from 'sharp'
 import { endedOffers, routes, staticPages } from '../src/routes.js'
 import { contact, siteOrigin } from '../src/data/site.js'
-import { waitingPictures } from '../src/lib/pending.js'
+import { waitingPictures, waitingVideos } from '../src/lib/pending.js'
 import { services } from '../src/data/services.js'
 import { postIndex as posts } from '../src/data/generated/split/index.js'
 import { blogSeo, postShareImage } from '../src/data/seo.js'
@@ -217,12 +217,9 @@ await writeFile(
 // lastmod only where the date is real. Stamping every URL with the build date
 // teaches Google to ignore the field, so pages without a known date leave it out.
 // Pages that carry a promo video also list it, so Google can match the video to
-// the page (the home page shows the web development ad).
+// the page.
 const xml = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-const videoEntries = new Map([
-  ...services.filter((service) => service.hero.video).map((service) => [`/${service.slug}/`, service.hero]),
-  ['/', services.find((service) => service.slug === 'web-development').hero],
-])
+const videoEntries = new Map(services.filter((service) => service.hero.video).map((service) => [`/${service.slug}/`, service.hero]))
 const videoTag = (path) => {
   const hero = videoEntries.get(path) || pages.find((page) => page.path === path)?.sitemapVideo
   if (!hero) return ''
@@ -348,6 +345,10 @@ await rm(resolve(root, 'dist-ssr'), { recursive: true, force: true })
 for (const folder of waitingPictures.length ? ['images/work', 'images/gallery'] : []) {
   const waiting = (await readdir(resolve(dist, folder))).filter((name) => waitingPictures.some((start) => name.startsWith(start)))
   await Promise.all(waiting.map((name) => rm(resolve(dist, folder, name))))
+}
+
+for (const name of waitingVideos.length ? await readdir(resolve(dist, 'videos')) : []) {
+  if (waitingVideos.some((start) => name.startsWith(start))) await rm(resolve(dist, 'videos', name))
 }
 
 // Offers that have ended (src/routes.js): the old address becomes a page that

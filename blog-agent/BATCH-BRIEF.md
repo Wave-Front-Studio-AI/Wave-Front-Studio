@@ -53,10 +53,10 @@ publish `date`, `slug`, `topic` and an `angle`.
   the template.
 
 ## Deliverables per post
-1. `blog-agent/drafts/<date>-<slug>.mjs` (e.g. `2026-10-12-homepage-first-screen.mjs`),
+1. `blog-agent/queue/<date>-<slug>.mjs` (never `drafts/`, which is for approved posts),
    same shape as the template: `slug` (exactly as given), `title` (a claim, under 80 chars),
    `date` (exactly as given), `excerpt` (110-170 chars), `image: '/images/blog/<slug>.webp'`,
-   `content`. 900-1,060 words. First line comment: `// Draft. Not yet published. Scheduled for <date>.`
+   `content`. 900-1,060 words. First line comment: `// Queued draft. Not published. Scheduled for <date>.`
 2. ONE motif file per batch: `blog-agent/drafts/_motifs/<batchkey>.mjs`:
    ```js
    export default ({ stroke, circle, rect, C, ink, ink2, brand, cyan }) => ({
@@ -69,7 +69,7 @@ publish `date`, `slug`, `topic` and an `angle`.
    Make each motif visibly different from the others in the file.
 
 ## Checks (do these, do not skip)
-- `node blog-agent/validate-post.mjs blog-agent/drafts/<file>` for each draft. The only
+- `node blog-agent/validate-post.mjs blog-agent/queue/<file>` for each draft. The only
   error you may leave is "card not generated yet" (the coordinator draws the cards). Fix
   everything else, including word count and unresolved links. Read the warnings and fix
   any that point at a real problem.

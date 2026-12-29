@@ -53,7 +53,7 @@ export default {
     '<p>Do not expect a fix to appear in the next run. These tools update on their own schedules, and changes to your site may take weeks to be noticed, if at all. Nobody can promise you a place in an AI answer.</p>',
     '<p>What you can do is make your business easy to understand and easy to verify: clear pages, consistent details, honest reviews. That helps in ordinary search too, which is why it is worth doing whatever the AI tools turn out to do. It is the same groundwork as any good <a href="/seo-service/">SEO work</a>. For the wider picture, read our <a href="/ai-search-visibility/">guide to AI search for local businesses</a>.</p>',
     '<div class="lf-cta"><h2>Want help reading your results?</h2>',
-    '<p>Send us your sheet and we will tell you what we would fix first on your site, and what we would leave alone. We reply within two working days.</p>',
+    '<p>Send us your sheet and we will tell you what we would fix first on your site, and what we would leave alone. We reply within 4 business hours, Monday to Friday, 8am to 5pm Eastern.</p>',
     '<p><a href="/seo-service/">See how our SEO work runs</a>, or start with the <a href="/free-website-audit/">free website audit</a>.</p>',
     '<p>We&#8217;re currently waiving setup fees for five businesses this quarter on AI chatbots, web development and SEO. ',
     '<a href="/free-setup/">See what&#8217;s included</a>, or call <a href="tel:+19414152595">+1 (941) 415-2595</a>.</p></div>',

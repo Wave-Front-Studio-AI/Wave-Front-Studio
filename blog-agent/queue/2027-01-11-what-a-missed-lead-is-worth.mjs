@@ -9,7 +9,7 @@ export default {
   excerpt: 'Missed leads, times the share that become customers, times job value. How to find each number from your own records, and what the answer cannot tell you.',
   image: '/images/blog/what-a-missed-lead-is-worth.webp',
   sources: [
-    { title: 'Google Ads Help: call details (status shows missed or received)', url: 'https://support.google.com/google-ads/answer/9099302' },
+    { title: 'Google Ads Help: View details of each call', url: 'https://support.google.com/google-ads/answer/9099302' },
     { title: 'Google Ads Help: about call reporting (uses a Google forwarding number)', url: 'https://support.google.com/google-ads/answer/2454052' },
   ],
   content: [

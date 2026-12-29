@@ -4,6 +4,7 @@
 // part of the builder.
 
 import { DETAILS, SERVICES } from './generated/packages.js'
+import { showMichigan } from '../lib/pending.js'
 import { money } from '../packageQuote.js'
 
 const service = (id) => {
@@ -50,7 +51,9 @@ export const basicDemo = {
   alt: 'The home page of the basic package site on a phone, a demo with a placeholder business.',
   caption: 'A demo of the basic package site. Yours has your own logo, photos, words and towns.',
 }
-export const customDesignExample = { text: 'See a custom design', href: 'https://resinboundofnorthernmichigan.com' }
+export const customDesignExample = showMichigan
+  ? { text: 'See a custom design', href: 'https://resinboundofnorthernmichigan.com' }
+  : { text: 'See the one we built for our sister company', href: 'https://resinrock.com/' }
 
 export const customDesign = ['Grow', 'Scale'].map((name) => {
   const t = tier(web, name)
@@ -96,12 +99,15 @@ export const upgradeSeo = {
 
 // One short explainer clip per service, shown next to that service's prices. The words are burned into the picture.
 export const upgradeVideos = {
-  design: {
-    src: '/videos/upgrade-custom-design.mp4',
-    poster: '/videos/upgrade-custom-design-poster.jpg',
-    title: 'What a custom design does for your website',
-    caption: 'Custom design in 20 seconds',
-  },
+  // Shows a client who has not said yes yet (src/lib/pending.js).
+  design: showMichigan
+    ? {
+        src: '/videos/upgrade-custom-design.mp4',
+        poster: '/videos/upgrade-custom-design-poster.jpg',
+        title: 'What a custom design does for your website',
+        caption: 'Custom design in 20 seconds',
+      }
+    : null,
   pages: {
     src: '/videos/upgrade-more-pages.mp4',
     poster: '/videos/upgrade-more-pages-poster.jpg',

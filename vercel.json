@@ -40,6 +40,11 @@
       "permanent": false
     },
     {
+      "source": "/1-dollar-website/:template(atlas|linen|volt|meadow|grid|harbor|ember|frame|heritage|pop|slate|bloom|pulse|horizon|nordic)/",
+      "destination": "/demos/templates/:template/",
+      "permanent": false
+    },
+    {
       "source": "/1-dollar-website/:template((?!terms).+)/",
       "destination": "/website-plan/",
       "permanent": false

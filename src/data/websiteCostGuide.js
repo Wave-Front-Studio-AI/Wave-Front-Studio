@@ -92,7 +92,7 @@ export const websiteCostGuide = {
 
 <p>This page is for owners of local service businesses anywhere in the United States who are comparing quotes. We are a studio in Sarasota, Florida, so Sarasota and Lakewood Ranch appear as our worked examples. Our published prices do not change with your location. Every figure below is one we publish on our <a href="/package-builder/">package builder</a>, which calculates a total as you tick options. The page is built from the same data, so the two cannot disagree.</p>
 
-<p>What you will not find here is a city or national average, a &#8220;typical range&#8221; or a market statistic. We have not found a source for one that we could cite and date, and a number we cannot source is a guess. Where the honest answer is &#8220;it depends&#8221;, we say what it depends on.</p>
+<p>What you will not find here is a city or national average, a &#8220;typical range&#8221; or a market statistic. We have not found a source for one that we could cite and date, and a number we cannot source is a guess. Where the answer is &#8220;it depends&#8221;, we say what it depends on.</p>
 
 <nav aria-label="On this page"><h2>On this page</h2>
 <ul>

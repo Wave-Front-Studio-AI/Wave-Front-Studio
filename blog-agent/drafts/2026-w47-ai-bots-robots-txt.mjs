@@ -54,7 +54,7 @@ export default {
     '<h2>What not to expect</h2>',
     '<p>Allowing the search bots makes it possible for a tool to read your pages. It does not make the tool choose you. Whether you are named still depends on what your pages say and how well the rest of the web describes you. Treat robots.txt as the front door being unlocked, nothing more. The rest is ordinary <a href="/seo-service/">search work</a>.</p>',
     '<div class="lf-cta"><h2>Want someone to read your robots.txt with you?</h2>',
-    '<p>We will go through the file, the crawlers you are allowing and blocking, and anything else that stops search tools reading your site. We reply within two working days.</p>',
+    '<p>We will go through the file, the crawlers you are allowing and blocking, and anything else that stops search tools reading your site. We reply within 4 business hours, Monday to Friday, 8am to 5pm Eastern.</p>',
     '<p><a href="/seo-service/">See how our SEO work runs</a>: audit, fixes, content and monthly reporting.</p>',
     '<p>We&#8217;re currently waiving setup fees for five businesses this quarter on AI chatbots, web development and SEO. ',
     '<a href="/free-setup/">See what&#8217;s included</a>, or call <a href="tel:+19414152595">+1 (941) 415-2595</a>.</p></div>',

@@ -8,8 +8,10 @@ import { track } from './lib/track.js'
 // same path to the lead service or set VITE_LEAD_ENDPOINT to its HTTPS URL.
 // (The long check lets the tests import this file in plain Node.)
 const LEAD_ENDPOINT = (import.meta.env && import.meta.env.VITE_LEAD_ENDPOINT) || '/api/lead/'
-// After this long with no answer the form says so and offers another way.
-export const LEAD_TIMEOUT_MS = 12000
+// After this long with no answer the form says so and offers another way. It is
+// longer than the server can take on its worst day (server/lib/config.mjs), so
+// nobody is told a lead failed when we have it.
+export const LEAD_TIMEOUT_MS = 35000
 
 // The second home of a teardown request: a Google Apps Script web app that
 // writes the sheet row and emails both the customer and the studio. It needs
@@ -221,6 +223,8 @@ export async function deliverTeardown(formElement, { source = 'free-audit', subj
       // Only the teardown page's own leads carry its name.
       ...(source === 'free-audit' ? [['Subject', null, 'Free Website Performance Audit'], ['Landing page', null, 'Free Website Audit - v3']] : []),
       ['Newsletter', 'email_marketing_consent'],
+      // What the form told them, for whoever works the lead.
+      ['Promised', null, 'Teardown by email within 48 hours, Monday to Friday'],
       ...extraFields.map(([label, fixed]) => [label, null, fixed]),
     ],
   })

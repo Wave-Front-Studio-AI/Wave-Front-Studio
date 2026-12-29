@@ -159,7 +159,7 @@ export function BlogPost({ post }) {
         </p>
       ) : null}
 
-      <PageOpen {...pagePictures.blog} short trail={trail} title={post.title}>
+      <PageOpen {...pagePictures.article} short trail={trail} title={post.title}>
         <p className="wf-lede">{post.excerpt}</p>
         <div className="bl-byline">
           <Avatar />

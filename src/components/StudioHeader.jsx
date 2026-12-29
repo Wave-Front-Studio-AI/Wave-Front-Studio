@@ -68,12 +68,17 @@ export default function StudioHeader() {
         <a className="sh-logo" href="/" aria-label="Wavefront Studio home">
           <img src="/wave-logo-white.webp" alt="Wavefront Studio" width="480" height="150" />
         </a>
-        <a className="sh-act is-wide" href={navCta.href} data-cta={navCta.label}>
-          Growth Audit
-        </a>
-        <a className="sh-act is-phone" href={contact.phoneHref}>
-          Call us
-        </a>
+        <div className="sh-end">
+          <a className="sh-act is-wide is-number" href={contact.phoneHref}>
+            {contact.phone}
+          </a>
+          <a className="sh-act is-wide" href={navCta.href} data-cta={navCta.label}>
+            Growth Audit
+          </a>
+          <a className="sh-act is-phone" href={contact.phoneHref}>
+            Call us
+          </a>
+        </div>
       </div>
 
       <div id="studio-menu" className={`sm ${open ? 'is-open' : ''}`} ref={menu} inert={open ? undefined : true}>

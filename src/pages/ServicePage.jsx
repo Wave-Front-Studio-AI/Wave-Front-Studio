@@ -1,5 +1,5 @@
 import ConceptHomepages from '../components/ConceptHomepages.jsx'
-import { useEffect, useRef } from 'react'
+import { Fragment, useEffect, useRef } from 'react'
 import Layout from '../components/Layout.jsx'
 import { pagePictures } from '../data/pagePictures.js'
 import PageOpen from '../components/PageOpen.jsx'
@@ -86,11 +86,16 @@ export function ServicePlans({ plans }) {
 
 export const usd = (n) => `$${n.toLocaleString('en-US')}`
 
-export function Actions() {
+// On a page with its own form (`form` is the form's id), the second action goes there.
+export function Actions({ form }) {
   return (
     <div className="wf-actions">
       <ActionLink href="/growth-audit/" cta="Run my Growth Audit">Run my Growth Audit</ActionLink>
-      <a className="text-link" href="/free-website-audit/" data-cta="Get a free teardown">Get a free teardown</a>
+      {form ? (
+        <a className="text-link" href={`#${form}`} data-cta="Get a quote">Get a quote</a>
+      ) : (
+        <a className="text-link" href="/free-website-audit/" data-cta="Get a free teardown">Get a free teardown</a>
+      )}
     </div>
   )
 }
@@ -428,7 +433,7 @@ export default function ServicePage({ service }) {
     <Layout className={`sp-page sp-service-${service.slug}`} seo={{ title: service.metaTitle, description: service.metaDescription, canonical, schema }}>
       <PageOpen {...pagePictures[service.slug]} trail={trail} title={service.h1}>
         <p className="wf-answer">{service.answer}</p>
-        <Actions />
+        <Actions form="service-form" />
       </PageOpen>
 
       <section className="wf-band is-white">
@@ -438,8 +443,15 @@ export default function ServicePage({ service }) {
         </div>
       </section>
 
-      {service.bands.map((band) => (
-        <Band key={band.title} band={band} service={service} tone={band === darkBand ? 'is-ink' : 'is-paper'} />
+      {service.bands.map((band, index) => (
+        <Fragment key={band.title}>
+          <Band band={band} service={service} tone={band === darkBand ? 'is-ink' : 'is-paper'} />
+          {index === Math.floor((service.bands.length - 1) / 2) ? (
+            <div className="wf-band is-paper sp-next" data-place="mid-page">
+              <div className="page-frame"><Actions form="service-form" /></div>
+            </div>
+          ) : null}
+        </Fragment>
       ))}
 
       {service.slug === 'web-development' ? <ConceptHomepages /> : null}

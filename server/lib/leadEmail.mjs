@@ -30,7 +30,13 @@ export function leadEmailBody(lead, intro = 'This enquiry came in through the we
 const why = (reason) => console.error(JSON.stringify({ at: new Date().toISOString(), event: 'lead_email_failed', reason }))
 
 async function send(url, options, fetchImpl) {
-  const response = await fetchImpl(url, options)
+  let response
+  try {
+    response = await fetchImpl(url, { ...options, signal: AbortSignal.timeout(5000) })
+  } catch (error) {
+    why(`no answer: ${error.name}`)
+    return false
+  }
   if (!response.ok) {
     const detail = (await response.text().catch(() => '')).replace(/[\r\n]+/g, ' ').slice(0, 160)
     why(`provider answered ${response.status}: ${detail}`)

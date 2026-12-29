@@ -46,7 +46,7 @@ export default {
     '<h2>What not to expect</h2>',
     '<p>Good answers do not make a good project certain. They show you how the agency behaves when it is asked something direct, which is a fair predictor of how it behaves when a deadline slips. You will still need to supply content and decisions on time, and the work still takes the time it takes.</p>',
     '<div class="lf-cta"><h2>Ask us the same six questions</h2>',
-    '<p>We would rather answer them before the project than explain them after it. Send them over and we will reply within two working days.</p>',
+    '<p>We would rather answer them before the project than explain them after it. Send them over and we reply within 4 business hours, Monday to Friday, 8am to 5pm Eastern.</p>',
     '<p><a href="/web-development/">See how we approach web development</a>, or <a href="/free-website-audit/">request the free website audit</a> to see how we work on your site first.</p>',
     '<p>We&#8217;re currently waiving setup fees for five businesses this quarter on AI chatbots, web development and SEO. ',
     '<a href="/free-setup/">See what&#8217;s included</a>, or call <a href="tel:+19414152595">+1 (941) 415-2595</a>.</p></div>',

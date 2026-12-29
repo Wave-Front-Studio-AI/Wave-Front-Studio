@@ -12,7 +12,12 @@ Nothing new goes on the blog unless a person has read it and approved it.
 | `src/data/generated/posts.js` | Already live. Nobody edits this by hand. |
 
 The six posts that were already in `drafts/` before this change keep their dates
-and publish through January 8, 2027. After that, only approved posts go out.
+and publish through January 8, 2027. After that, only approved posts go out: the
+daily job holds any other file in `drafts/` that did not arrive through a merged
+pull request, and says so with a warning on its run in the **Actions** tab.
+
+A post that goes out later than its date (a late merge, a missed run) is dated
+the day it goes live.
 
 ## Your routine: Monday, Wednesday and Friday, from January 11, 2027
 
@@ -25,14 +30,16 @@ proposed change that waits for your yes.
 3. Wait for Vercel to leave a comment with a preview link. Open it and add the
    post's address to the end (the checklist in the pull request tells you what).
 4. Read the post on your phone. Open every link under **Sources**.
-5. To approve: press **Ready for review**, then **Merge pull request**, then
-   **Confirm**. It publishes on its date.
+5. To approve: tick off **What the checks want you to confirm**, press **Ready
+   for review**, then **Merge pull request**, then **Confirm**. It publishes on
+   its date, or the next weekday morning if that date has passed.
 6. To reject: press **Close pull request**. To stop it coming back, also delete
    its file from `blog-agent/queue/`.
 
 Only one blog pull request is open at a time. If you leave one waiting, the next
-one waits too. If the queue runs out, GitHub opens an issue called
-"Blog queue is empty".
+one waits too, and each skipped run shows a warning in the **Actions** tab with
+how long it has been open. The pull request says when the queue will run out. If
+it does, GitHub opens an issue called "Blog queue is empty".
 
 ## One setting to switch on once
 
@@ -85,6 +92,7 @@ No check can tell whether a fact is true. That is what your read is for.
 ## Other tools
 
 - `draft-pr.mjs` opens the pull request. `publish-post.mjs` puts an approved
-  post into the site and refuses anything in `queue/`.
+  post into the site and refuses anything in `queue/`. Running it yourself, or
+  through the admin panel, counts as your own approval.
 - `npm run blog:admin` opens a local panel for publishing an approved draft early.
 - `node blog-agent/validate-post.mjs --live` rechecks the published posts.

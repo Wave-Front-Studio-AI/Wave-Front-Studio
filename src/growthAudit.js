@@ -80,10 +80,13 @@ const LIMIT = { people: 100000, value: 10000000, spend: 10000000 }
 
 export const labelFor = (options, key) => options.find(([value]) => value === key)?.[1] || ''
 
-// "2,500", "$2,500" and " 40 " all count. Blank is null, anything else NaN.
+// "2,500", "$2,500" and " 40 " all count. Blank is null, anything else NaN. A
+// comma only counts between thousands: "1,5" could mean 1.5 or 15.
 export function parseAmount(input) {
   if (typeof input === 'number') return Number.isFinite(input) ? input : NaN
-  const text = String(input ?? '').replace(/[$,\s]/g, '')
+  const typed = String(input ?? '').replace(/[$\s]/g, '')
+  if (typed.includes(',') && !/^-?\d{1,3}(,\d{3})+(\.\d*)?$/.test(typed)) return NaN
+  const text = typed.replaceAll(',', '')
   if (!text) return null
   return /^-?(\d+(\.\d*)?|\.\d+)$/.test(text) ? Number(text) : NaN
 }
@@ -176,6 +179,10 @@ export function percentWords(rate) {
   return `${Math.round(percent)}%`
 }
 
+// An upper bound: every missed lead closing at the rate of the ones who got an
+// answer, for a year.
+const yearlyCeiling = (inquiries, customers, missed, value) => missed * (customers / (inquiries - missed)) * value * 12
+
 export function leakBand(ceiling) {
   if (ceiling === null) return 'unknown'
   if (ceiling <= 0) return 'none'
@@ -188,8 +195,10 @@ export function leakBand(ceiling) {
 export function bottleneck(a) {
   const E = parseAmount(a.inquiries)
   const M = a.missedUnknown ? null : parseAmount(a.missed)
+  // A few missed leads are still the weak spot when each one is worth a lot.
+  const yearly = M > 0 ? yearlyCeiling(E, parseAmount(a.customers), M, parseAmount(a.value)) : 0
   let leak = 'website'
-  if (M !== null && E > 0 && M / E >= 0.1) leak = 'unanswered'
+  if (M !== null && E > 0 && (M / E >= 0.1 || yearly >= 10000)) leak = 'unanswered'
   else if (a.speed === 'next_day' || a.speed === 'longer') leak = 'slow'
   else if (a.followUps === '0-1') leak = 'follow_up'
   else if (a.source === 'word_of_mouth' || a.source === 'not_sure') leak = 'hard_to_find'
@@ -218,8 +227,7 @@ export function computeAudit(a) {
   // The rate is measured on the people who did get an answer.
   const answered = inquiries - (missed ?? 0)
   const closeRate = customers / answered
-  // An upper bound: every missed lead closing at the normal rate, for a year.
-  const ceiling = missed === null ? null : missed * closeRate * value * 12
+  const ceiling = missed === null ? null : yearlyCeiling(inquiries, customers, missed, value)
   return {
     ok: true,
     inquiries,

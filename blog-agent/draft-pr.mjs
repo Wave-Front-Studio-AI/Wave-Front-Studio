@@ -12,6 +12,8 @@ import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { topicFor } from '../src/data/blogPostTopics.js'
+import { routes, staticPages } from '../src/routes.js'
+import { validate } from './validate-post.mjs'
 
 const root = resolve(import.meta.dirname, '..')
 const queueDir = resolve(import.meta.dirname, 'queue')
@@ -32,6 +34,30 @@ export function nextPublishDate(today, taken) {
   const used = new Set(taken)
   while (![1, 3, 5].includes(new Date(`${date}T12:00:00Z`).getUTCDay()) || used.has(date)) date = addDays(date, 1)
   return date
+}
+
+// A fork can name its branch anything, so only this repository's own branches count.
+export const ownPulls = (pulls) => pulls.filter((pull) => !pull.isCrossRepository)
+
+// The first publishing day with nothing written for it, if `left` drafts follow
+// the one dated `date`.
+export function runsOutOn(date, left, taken) {
+  const used = [...taken, date]
+  let day = date
+  for (let i = 0; i <= left; i += 1) used.push((day = nextPublishDate(day, used)))
+  return day
+}
+
+export function waitingWarning(pull, today, queued) {
+  const days = Math.max(0, Math.round((Date.parse(today) - Date.parse(pull.createdAt.slice(0, 10))) / 86400000))
+  return `Blog pull request #${pull.number} has been open ${days} day${days === 1 ? '' : 's'}. No new post is offered until it is merged or closed. Drafts left in the queue: ${queued}.`
+}
+
+// What the checkers want a person to confirm, for the pull request text.
+export async function reviewNotes(post, sourceText, existingSlugs) {
+  const routePaths = new Set([...routes.map((route) => route.path), ...staticPages])
+  const { warnings } = await validate(post, { existingSlugs, routePaths, source: post.slug, sourceText })
+  return warnings
 }
 
 // The whole decision, with nothing read or written, so it can be tested.
@@ -73,10 +99,17 @@ const motifFor = (slug, topic) => {
   return `export default ({ stroke, circle, rect, C, brand }) => ({\n  '${slug}': () => [${shapes[topic]}],\n})\n`
 }
 
-const checklist = ({ draft, date }) => `A new blog post is waiting for your approval. Nothing is published yet.
+export const checklist = ({ draft, date, notes = [], left, emptyFrom }) => `A new blog post is waiting for your approval. Nothing is published yet.
 
 **${draft.title}**
-It will publish on ${date}, after you approve it.
+It will publish on ${date}, after you approve it. If you merge later than that, it goes out the next weekday morning under that day's date.
+
+No other post is offered until this pull request is merged or closed. Drafts left in the queue after this one: ${left}. The blog has nothing new to offer from ${emptyFrom} unless more are written (the prompt is in \`blog-agent/README.md\`).
+
+**What the checks want you to confirm**
+${notes.length ? notes.map((note) => `- [ ] ${note.replace(/@(?=\w)/g, '@\u200b')}`).join('\n') : 'The checks raised nothing. They cannot tell whether a fact is true.'}
+
+**Before you merge**
 
 - [ ] Wait for Vercel to post a preview link in a comment below, open it, and add \`/${draft.slug}/\` to the end of the address. The page says "Draft waiting for approval".
 - [ ] Read it all the way through on your phone.
@@ -104,17 +137,20 @@ async function main() {
     import('../src/data/generated/posts.js'),
   ])
   // A dry run does not ask GitHub anything, so it needs no login.
-  const openBranches = dryRun
+  const pulls = dryRun
     ? []
-    : JSON.parse(run('gh', ['pr', 'list', '--state', 'open', '--limit', '100', '--json', 'headRefName'])).map((pr) => pr.headRefName)
-  const result = plan({ today, queue, openBranches, takenDates: [...posts, ...drafts].map((post) => post.date) })
+    : ownPulls(JSON.parse(run('gh', ['pr', 'list', '--state', 'open', '--limit', '100', '--json', 'headRefName,isCrossRepository,number,createdAt'])))
+  const takenDates = [...posts, ...drafts].map((post) => post.date)
+  const result = plan({ today, queue, openBranches: pulls.map((pull) => pull.headRefName), takenDates })
 
   if (result.action === 'wait') {
-    console.log(`::notice::Nothing to do: ${result.reason}.`)
+    const forgotten = today >= START && pulls.find((pull) => pull.headRefName.startsWith(BRANCH_PREFIX))
+    console.log(forgotten ? `::warning::${waitingWarning(forgotten, today, queue.length)}` : `::notice::Nothing to do: ${result.reason}.`)
     return
   }
 
   if (result.action === 'issue') {
+    console.log('::warning::The blog queue is empty, so there is no post to offer. See blog-agent/README.md.')
     const body = 'There are no drafts waiting in blog-agent/queue/, so no blog post can be offered for approval. blog-agent/README.md has the prompt for writing the next batch.'
     const found = dryRun
       ? []
@@ -155,11 +191,18 @@ async function main() {
   step('npm', ['run', 'check'])
   step('npm', ['run', 'build'], { env: { ...process.env, SHOW_DRAFTS: '1' } })
 
+  const source = await readFile(resolve(root, dryRun ? from : to), 'utf8')
+  const notes = await reviewNotes({ ...draft, date }, source, new Set(posts.map((post) => post.slug)))
+  const left = queue.length - 1
+  const emptyFrom = runsOutOn(date, left, takenDates)
+  if (left < 3) console.log(`::warning::The blog queue is nearly empty (${left} left after this one). Nothing new from ${emptyFrom} unless more are written.`)
+  const body = checklist({ draft, date, notes, left, emptyFrom })
+
   step('git', ['add', '-A', 'blog-agent/queue', 'blog-agent/drafts', 'public/images/blog'])
   step('git', ['commit', '-m', `Blog draft for approval: ${draft.title}`])
   step('git', ['push', 'origin', branch])
-  if (!dryRun) await writeFile(resolve(root, '.blog-pr.md'), checklist({ draft, date }), 'utf8')
-  else console.log(`\n--- pull request text ---\n${checklist({ draft, date })}`)
+  if (!dryRun) await writeFile(resolve(root, '.blog-pr.md'), body, 'utf8')
+  else console.log(`\n--- pull request text ---\n${body}`)
   try {
     step('gh', ['pr', 'create', '--draft', '--base', 'main', '--head', branch, '--title', `Blog: ${draft.title}`, '--body-file', '.blog-pr.md'])
   } catch (error) {

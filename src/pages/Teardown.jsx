@@ -1,13 +1,14 @@
 import Layout from '../components/Layout.jsx'
 import PageOpen from '../components/PageOpen.jsx'
 import TeardownForm from '../components/TeardownForm.jsx'
+import { FaqAccordion } from '../components/shared.jsx'
 import { ActionLink } from '../components/ui.jsx'
 import { absoluteUrl, pageGraph, webPage } from '../data/seo.js'
 
 const PATH = '/free-website-audit/'
-const TITLE = 'Free website teardown for local businesses | Wavefront Studio'
+const TITLE = 'Free Website Audit for Local Businesses | Wavefront Studio'
 const DESCRIPTION =
-  'Send us your website. We check it on a phone, its speed, your Google visibility and what happens to a message, then email you what to fix first. Free.'
+  'A free website audit by a person. We check your site on a phone, its speed, your Google visibility and what happens to a message, then email the fixes.'
 
 const CHECKS = [
   {
@@ -28,12 +29,24 @@ const CHECKS = [
   },
 ]
 
+const FAQ = [
+  [
+    'Why would you do this for free?',
+    'Because some owners who read it would rather we did the work than do it themselves. Plenty do it themselves, and that is a fair trade for us either way.',
+  ],
+  [
+    'Will I get chased with phone calls?',
+    'No. You get one short call to confirm what to look at, then the fixes by email. If you would rather keep it to email, tell us and we will.',
+  ],
+]
+
 const schema = pageGraph(
-  webPage({ path: PATH, name: 'Free website teardown', description: DESCRIPTION, about: { '@id': `${absoluteUrl(PATH)}#teardown` } }),
+  webPage({ path: PATH, name: 'Free website audit', description: DESCRIPTION, about: { '@id': `${absoluteUrl(PATH)}#teardown` } }),
   {
     '@type': 'Service',
     '@id': `${absoluteUrl(PATH)}#teardown`,
-    name: 'Free website teardown',
+    name: 'Free website audit',
+    alternateName: 'Free website teardown',
     url: absoluteUrl(PATH),
     provider: { '@id': absoluteUrl('/#organization') },
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -52,7 +65,7 @@ export default function Teardown() {
           </div>
         }
       >
-        <p className="wf-lede">A free teardown from a person on our team, by email within 48 hours, Monday to Friday.</p>
+        <p className="wf-lede">A free website audit, done by a person on our team and sent by email within 48 hours, Monday to Friday. We call it a teardown.</p>
       </PageOpen>
 
       <section className="wf-band is-white">
@@ -111,6 +124,8 @@ export default function Teardown() {
           </article>
         </div>
       </section>
+
+      <FaqAccordion items={FAQ} heading={{ title: 'Before you send it' }} />
 
       <section className="cta-band">
         <div className="page-frame">

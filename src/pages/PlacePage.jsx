@@ -136,7 +136,7 @@ function PlaceLayout({ slug, title, heading, place, reach, description, content,
     >
       <PageOpen {...pagePictures.place} trail={trail} title={heading}>
         <p className="wf-answer">{description}</p>
-        <Actions />
+        <Actions form="service-form" />
       </PageOpen>
 
       <section className="wf-band is-white">
@@ -238,7 +238,7 @@ export function LocationPage({ location }) {
       title={location.title}
       heading={locationHeadlines[location.slug] || placeHeadline(location.title)}
       reach={local ? 'In person at our studio, or by phone, email and video' : 'Remotely, by phone, email and video. We have no office there.'}
-      modified={['web-design-sarasota-fl', 'web-design-lakewood-ranch-fl', 'web-design-bradenton-fl', 'web-design-venice-fl'].includes(location.slug) ? '2026-12-28' : publishDates[location.slug]}
+      modified={['web-design-sarasota-fl', 'web-design-lakewood-ranch-fl', 'web-design-bradenton-fl', 'web-design-venice-fl'].includes(location.slug) ? '2026-12-29' : publishDates[location.slug]}
       place={place}
       description={locationDescriptions[location.slug] || location.description}
       content={location.content}
@@ -268,7 +268,7 @@ export function StatePage({ page }) {
       title={page.title}
       heading={placeHeadline(page.title)}
       reach={home ? 'In person near Sarasota, or by phone, email and video' : 'Remotely, by phone, email and video. We have no office there.'}
-      modified={home ? '2026-12-28' : publishDates[page.slug]}
+      modified={home ? '2026-12-29' : publishDates[page.slug]}
       place={page.state}
       description={page.description}
       content={page.content}

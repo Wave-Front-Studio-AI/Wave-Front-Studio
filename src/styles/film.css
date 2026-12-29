@@ -17,8 +17,11 @@
 .sh-menu { justify-self: start; }
 .sh-menu > span { width: 20px; height: 8px; border-block: 1.5px solid currentColor; transition: height var(--base) var(--ease-out); }
 .sh-logo img { display: block; width: auto; height: 46px; }
-.sh-act { justify-self: end; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 8px; transition: text-decoration-color var(--base) ease; }
+.sh-end { display: flex; justify-self: end; gap: clamp(24px, 2.6vw, 44px); }
+.sh-act { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 8px; transition: text-decoration-color var(--base) ease; }
 .sh-act.is-phone { display: none; }
+.sh-act.is-number { letter-spacing: 0.06em; }
+@media (max-width: 1000px) { .sh-act.is-number { display: none; } }
 @media (hover: hover) and (pointer: fine) {
   .sh-act:hover { text-decoration-color: currentColor; }
   .sh-menu:not(.sm-close):hover > span { height: 12px; }
@@ -27,7 +30,7 @@
 /* The menu: the whole site on one dark screen. */
 .sm { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; overflow-y: auto; overscroll-behavior: contain; padding: 14px clamp(18px, 4vw, 72px) 36px; background: #090b0d; visibility: hidden; opacity: 0; transition: opacity var(--slow) ease, visibility 0ms var(--slow); }
 .sm.is-open { visibility: visible; opacity: 1; transition-delay: 0ms; }
-.sm-close { align-self: flex-start; }
+.sm-close { position: sticky; top: 0; z-index: 1; align-self: flex-start; padding-right: 18px; background: #090b0d; }
 .sm-close > span { position: relative; height: 14px; border: 0; }
 .sm-close > span::before, .sm-close > span::after { position: absolute; top: 6px; left: 0; width: 20px; height: 1.5px; background: currentColor; content: ''; transform: rotate(45deg); }
 .sm-close > span::after { transform: rotate(-45deg); }
@@ -50,6 +53,9 @@ body.menu-open > [data-atm] { display: none; }
 /* Touch screens snap from one to the next by themselves. A mouse or a keyboard
    gets the same from src/lib/settleOnFilms.js, which says why. */
 @media (hover: none) and (pointer: coarse) { html:has(.fms) { scroll-snap-type: y proximity; } }
+/* A film fills the screen under the clear header, so it takes back the room the
+   page keeps for the header (scroll-padding-top in styles.css). */
+.fm, .fl-prices { scroll-margin-top: calc(var(--header) * -1); }
 .fms { position: relative; background: #000; --focus-ring: var(--white); }
 .fm { position: relative; display: grid; align-items: center; overflow: hidden; height: 100vh; height: 100svh; min-height: 540px; color: var(--white); scroll-snap-align: start; }
 .fm :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
@@ -70,7 +76,7 @@ body.menu-open > [data-atm] { display: none; }
 .fm-dots a[aria-current]::before { width: 15px; height: 15px; border: 1.5px solid var(--white); background: radial-gradient(var(--white) 28%, transparent 32%); }
 
 .fm-hold { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-.fm-hold button { position: sticky; top: calc(100vh - 58px); top: calc(100svh - 58px); display: flex; align-items: center; gap: 9px; min-height: 40px; margin: calc(100vh - 58px) 92px 18px auto; margin-top: calc(100svh - 58px); padding: 0 18px; border: 0; border-radius: 999px; color: var(--white); background: rgba(8, 10, 12, 0.78); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; pointer-events: auto; }
+.fm-hold button { position: sticky; top: calc(100vh - 58px); top: calc(100svh - 58px); display: flex; align-items: center; gap: 9px; min-height: 40px; margin: calc(100vh - 58px) 92px 18px auto; margin-top: calc(100svh - 58px); padding: 0 18px; border: 0; border-radius: 999px; color: var(--white); background: rgba(8, 10, 12, 0.78); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; pointer-events: auto; }
 .fm-hold svg { width: 11px; height: 11px; }
 
 /* What it costs ------------------------------------------------------------- */
@@ -104,6 +110,11 @@ body.menu-open > [data-atm] { display: none; }
 .fl-ask-row input:focus-visible { outline: 2px solid var(--white); outline-offset: 8px; }
 .fl-ask .wf-body { max-width: 40em; margin-top: 30px; }
 
+/* Where we are --------------------------------------------------------------- */
+.fl-near .fl-head { align-items: start; }
+.fl-towns { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0; padding: 0; list-style: none; }
+.fl-towns a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+
 /* Close --------------------------------------------------------------------------- */
 .fl-close-grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 120px); align-items: start; margin-top: clamp(44px, 5vw, 80px); }
 .fl-teardown { display: grid; justify-items: start; gap: 20px; }
@@ -128,15 +139,15 @@ body.menu-open > [data-atm] { display: none; }
   .fm-shade { background: linear-gradient(#0009, #0000 20%, #0000 46%, #000d 78%); }
   .fm-words { justify-items: center; padding-bottom: 92px; text-align: center; }
   .fm-words :is(h1, h2) { letter-spacing: 0.07em; }
-  .fm-note { right: 76px; bottom: 44px; left: 76px; max-width: none; text-align: center; text-wrap: balance; font-size: 0.8125rem; }
+  .fm-note { right: 76px; bottom: 44px; left: 76px; max-width: none; text-align: center; text-wrap: balance; font-size: 0.875rem; }
   .fm-dots { display: none; }
-  .fm-hold button { top: calc(100svh - 44px); min-height: 40px; margin: calc(100svh - 44px) auto 4px; background: none; font-size: 0.75rem; }
+  .fm-hold button { top: calc(100svh - 44px); min-height: 40px; margin: calc(100svh - 44px) auto 4px; background: none; font-size: 0.875rem; }
 }
 @media (max-width: 760px) {
   .sh-act.is-wide, .sm-wide { display: none; }
   .sh-act.is-phone { display: inline-flex; }
   .sh-logo img { height: 38px; }
-  .sh-menu, .sh-act { font-size: 0.8125rem; letter-spacing: 0.1em; }
+  .sh-menu, .sh-act { font-size: 0.875rem; letter-spacing: 0.07em; }
   .sm-tall { display: block; }
   .sm-tall li a { display: flex; align-items: center; min-height: 52px; font-size: clamp(1.25rem, 6vw, 1.625rem); font-weight: 300; letter-spacing: 0.07em; text-transform: uppercase; }
   .sm-foot .kinetic-button { width: 100%; }

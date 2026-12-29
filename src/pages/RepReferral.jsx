@@ -149,7 +149,7 @@ export default function RepReferral() {
         <p className="wf-lede">
           Wavefront Studio runs ads, designs brands, manages social media, builds websites and does SEO. Tell us what you need and a person gets back to you.
         </p>
-        {rep && !sent ? <p>{REP_KEYS[rep]} at Resin Rock sent you here.</p> : null}
+        {rep && !sent ? <p>{REP_KEYS[rep]} at Resin Rock, our sister company, sent you here.</p> : null}
       </PageOpen>
 
       <section className="wf-band is-white">

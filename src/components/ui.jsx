@@ -35,10 +35,8 @@ export function BookingPanel({ place, title = 'Pick a time for a 30 minute call'
     return () => near.disconnect()
   }, [autoLoad])
   useEffect(() => {
-    if (!open) return
-    track('booking_view', { place })
-    if (asked.current) frame.current?.focus()
-  }, [open, place])
+    if (open && asked.current) frame.current?.focus()
+  }, [open])
   return (
     <div className="booking-panel" data-place={place} ref={panel}>
       {open ? (
@@ -53,6 +51,7 @@ export function BookingPanel({ place, title = 'Pick a time for a 30 minute call'
             data-cta="Show the calendar"
             onClick={() => {
               asked.current = true
+              track('booking_view', { place })
               setOpen(true)
             }}
           >
@@ -62,7 +61,7 @@ export function BookingPanel({ place, title = 'Pick a time for a 30 minute call'
       )}
       <p className="booking-foot">
         Calendar not loading?{' '}
-        <a href={contact.booking} target="_blank" rel="noreferrer noopener">
+        <a href={contact.booking} target="_blank" rel="noreferrer noopener" onClick={() => track('booking_view', { place })}>
           Open it in a new tab
         </a>{' '}
         or call <a href={contact.phoneHref}>{contact.phone}</a>.

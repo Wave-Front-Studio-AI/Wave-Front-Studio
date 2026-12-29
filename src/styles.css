@@ -204,7 +204,7 @@ a[href^='tel:'] { white-space: nowrap; }
 .support-ring { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; color: var(--ink); background: var(--panel); }
 .support-ring svg { width: 20px; height: 20px; }
 .support-text { display: grid; gap: 1px; }
-.support-text small { color: var(--muted); font-size: 0.8125rem; }
+.support-text small { color: var(--muted); font-size: 0.875rem; }
 .support-text strong { font-size: 1rem; font-weight: 500; }
 
 /* Service page ------------------------------------------------------------ */
@@ -328,7 +328,7 @@ a[href^='tel:'] { white-space: nowrap; }
 .enquiry-form label > span, .claim-form label > span, .calc-field-label {
   color: var(--ink); font-size: 0.875rem; font-weight: 500;
 }
-.enquiry-form label > span small { margin-left: 4px; color: var(--muted); font-size: 0.8125rem; font-weight: 400; }
+.enquiry-form label > span small { margin-left: 4px; color: var(--muted); font-size: 0.875rem; font-weight: 400; }
 .calc-field-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .calc-field-label b { color: var(--brand-deep); font-variant-numeric: tabular-nums; }
 
@@ -348,7 +348,7 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
    than above the heading. It stays in the page (not display: none), so screen
    readers still hear "Sending…" and any error when they arrive. */
 .form-status:empty { position: absolute; min-height: 0; }
-.form-note { color: var(--muted); font-size: 0.8125rem; line-height: 1.55; }
+.form-note { color: var(--muted); font-size: 0.875rem; line-height: 1.55; }
 
 /* Permission to text. Small print, but the box has to be easy to hit and the
    words have to stay readable: carriers check them against the SMS Policy. */
@@ -356,7 +356,7 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
 .sms-consent-label { display: flex !important; align-items: flex-start; gap: 11px; cursor: pointer; }
 .sms-consent-label input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--brand-deep); flex: 0 0 auto; }
 .sms-consent .sms-consent-label > span {
-  color: var(--muted); font-size: 0.8125rem; font-weight: 400; line-height: 1.55;
+  color: var(--muted); font-size: 0.875rem; font-weight: 400; line-height: 1.55;
 }
 .sms-consent-label b { color: var(--ink); font-weight: 500; }
 .sms-consent-label a { color: var(--brand-deep); text-decoration: underline; text-underline-offset: 2px; }
@@ -442,13 +442,15 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
 
 /* Blog posts arrive wrapped in a single .lf-article element, so the flow rules
    above need to reach one level deeper for them. */
+.longform { overflow-wrap: anywhere; }
+.longform pre { white-space: pre-wrap; }
 .longform .lf-article > * + * { margin-top: 20px; }
 .longform .lf-article > h2 { max-width: 24ch; margin-top: 72px; font-size: clamp(1.4375rem, 2.1vw, 2.125rem); line-height: 1.25; }
 .longform .lf-article > h3 { margin-top: 36px; font-size: clamp(1.25rem, 1.6vw, 1.5rem); }
 .longform .lf-article > h2 + p, .longform .lf-article > h3 + p { margin-top: 14px; }
 
 /* Lost lead calculator ---------------------------------------------------- */
-.calc-field small { color: var(--muted); font-size: 0.8125rem; line-height: 1.45; }
+.calc-field small { color: var(--muted); font-size: 0.875rem; line-height: 1.45; }
 .calc-money { position: relative; display: block; }
 .calc-money i { position: absolute; top: 50%; left: 14px; color: var(--muted); font-style: normal; transform: translateY(-50%); }
 .calc-money input { padding-left: 30px; }
@@ -463,7 +465,7 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
 .lla-progress { height: 2px; margin-top: -14px; overflow: hidden; border-radius: 999px; background: var(--line); }
 .lla-progress i { display: block; height: 100%; background: var(--ink); transform-origin: left; transition: transform var(--slow) var(--ease-out); }
 .lla-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 18px; }
-.lla-grid .calc-field-label small { color: var(--muted); font-size: 0.8125rem; font-weight: 400; }
+.lla-grid .calc-field-label small { color: var(--muted); font-size: 0.875rem; font-weight: 400; }
 .lla-grid .form-note { margin-top: -2px; }
 .lla-wide { grid-column: 1 / -1; }
 .lla-consent { display: grid; gap: 14px; }
@@ -600,19 +602,19 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
 .package-notes label { display: grid; gap: 6px; font-size: 0.875rem; font-weight: 500; }
 .package-notes textarea, .package-addon-note, .package-client textarea { width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line-strong); background: var(--white); color: var(--ink); font: inherit; font-size: 0.9rem; resize: vertical; }
 .package-notes textarea:focus-visible, .package-addon-note:focus-visible, .package-client textarea:focus-visible { outline: 2px solid var(--brand-deep); outline-offset: 2px; }
-.package-scope { display: block; margin-top: 6px; color: var(--muted); font-size: 0.8125rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.package-scope { display: block; margin-top: 6px; color: var(--muted); font-size: 0.875rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .package-send-button:disabled { cursor: not-allowed; opacity: 0.5; }
 .pkg-label { display: block; margin-bottom: 10px; color: var(--ink); font-size: 1rem; font-weight: 500; }
 .package-panel-title { margin-bottom: 4px; color: var(--ink); font-size: 1.125rem; font-weight: 500; }
 .package-addons > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
 .package-addon { display: grid; gap: 6px; }
 .package-addon button { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; min-height: 54px; padding: 12px 16px; border: 0; background: var(--panel); color: var(--ink); font-size: 1rem; line-height: 1.3; text-align: left; cursor: pointer; transition: background-color var(--base) ease, box-shadow var(--base) ease; }
-.package-addon button i { display: grid; width: 22px; height: 22px; place-items: center; border: 1.5px solid var(--line-control); background: var(--white); color: transparent; font-size: 0.75rem; font-style: normal; }
+.package-addon button i { display: grid; width: 22px; height: 22px; place-items: center; border: 1.5px solid var(--line-control); background: var(--white); color: transparent; font-size: 0.875rem; font-style: normal; }
 .package-addon button.is-on { background: var(--white); box-shadow: inset 0 0 0 2px var(--ink); }
 .package-addon button:not(.is-on):hover { background: var(--mist); }
 .package-addon button.is-on i { background: var(--ink); color: var(--white); border-color: var(--ink); }
 .package-addon button b { font-weight: 500; font-variant-numeric: tabular-nums; }
-.package-addon button small { display: block; margin-top: 2px; color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.package-addon button small { display: block; margin-top: 2px; color: var(--muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .package-addon select { padding: 9px 12px; font-size: 0.875rem; }
 
 .package-quote { position: sticky; top: calc(var(--header) + 24px); display: grid; gap: 20px; padding: clamp(22px, 2.2vw, 34px); background: var(--panel); }
@@ -657,15 +659,15 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
 .package-upsell { display: grid; gap: 10px; padding: 20px; background: var(--inset); font-size: 1rem; line-height: 1.45; }
 .package-upsell .text-link { justify-self: start; color: var(--ink); }
 .package-line-actions { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 2px; }
-.package-line-actions button { min-height: 24px; padding: 0; border: 0; background: none; color: var(--brand-deep); font-size: 0.8125rem; font-weight: 500; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color 160ms ease; }
+.package-line-actions button { min-height: 24px; padding: 0; border: 0; background: none; color: var(--brand-deep); font-size: 0.875rem; font-weight: 500; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color 160ms ease; }
 .package-line-actions button:hover { text-decoration-color: currentColor; }
 .custom-item-form { display: grid; gap: 16px; }
 .custom-item-field { display: grid; gap: 6px; align-content: start; }
 .custom-item-numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
 .package-client input[aria-invalid="true"], .package-client textarea[aria-invalid="true"] { border-color: #a32929; }
-.package-field-error { color: #a32929; font-size: 0.8125rem; line-height: 1.45; }
+.package-field-error { color: #a32929; font-size: 0.875rem; line-height: 1.45; }
 .custom-item-total { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; font-size: 1.0625rem; }
-.custom-item-total small { color: var(--muted); font-size: 0.8125rem; }
+.custom-item-total small { color: var(--muted); font-size: 0.875rem; }
 .custom-item-total b { font-family: var(--display); font-size: 1.1rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .custom-item-form .pkg-modal-actions { align-items: center; gap: 12px 20px; margin-top: 4px; }
 .package-smallprint { padding-block: 40px; }
@@ -822,7 +824,7 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
 .up-group h3 { font-size: 1rem; }
 .up-group-head { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 4px; border: 0; background: none; color: var(--ink); font: 300 1.375rem/1.2 var(--display); text-align: left; cursor: pointer; }
 .up-group-head > span:first-child { flex: 1; }
-.up-group-count { padding: 2px 10px; border-radius: 999px; color: var(--white); background: var(--ink); font: 500 0.8125rem/1.4 var(--display); }
+.up-group-count { padding: 2px 10px; border-radius: 999px; color: var(--white); background: var(--ink); font: 500 0.875rem/1.4 var(--display); }
 .up-group-head svg { width: 20px; height: 20px; transition: transform 160ms ease; }
 .up-group-head[aria-expanded='true'] svg { transform: rotate(180deg); }
 .up-group-head:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
@@ -831,7 +833,7 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
 .up-cards-solo { margin-top: 18px; }
 .up-count { margin: 0; color: var(--text); font-weight: 500; }
 /* Plain "Recommended" badge on the middle SEO plan and the SEO card in the pick list. */
-.wu-badge { display: inline-block; margin-left: 10px; padding: 2px 10px; border-radius: 999px; color: var(--white); background: var(--brand-deep); font: 500 0.8125rem/1.5 var(--display); vertical-align: middle; }
+.wu-badge { display: inline-block; margin-left: 10px; padding: 2px 10px; border-radius: 999px; color: var(--white); background: var(--brand-deep); font: 500 0.875rem/1.5 var(--display); vertical-align: middle; }
 @media (prefers-reduced-motion: reduce) { .up-scrim, .up-panel { animation: none; } }
 /* 25% page deal: the bar with the clock, the struck-out regular price, the leave note. */
 .deal-bar { margin: 0; padding: 12px 16px; color: var(--white); background: var(--ink); font-size: 1rem; line-height: 1.4; text-align: center; }
@@ -934,9 +936,9 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
 .package-newyear .page-frame { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px clamp(24px, 4vw, 72px); align-items: center; }
 .package-newyear .page-frame > * { margin: 0; }
 .package-newyear span { max-width: 74ch; color: var(--ink); font-size: 1.0625rem; line-height: 1.45; }
-.package-newyear b { display: block; margin: 0 0 6px; font-size: clamp(1.375rem, 2vw, 1.875rem); line-height: 1.2; }
+.package-newyear b { display: block; text-wrap: balance; margin: 0 0 6px; font-size: clamp(1.375rem, 2vw, 1.875rem); line-height: 1.2; }
 .package-newyear a { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
-@media (min-width: 721px) { .package-newyear + .package-chapter { padding-top: 0; } }
+@media (min-width: 721px) { .package-newyear + .package-chapter { padding-top: clamp(32px, 3vw, 48px); } }
 @media (max-width: 720px) { .package-newyear .page-frame { grid-template-columns: minmax(0, 1fr); } }
 .ny-deadline { display: grid; gap: 18px; margin-top: clamp(40px, 4vw, 64px); }
 .ny-deadline p { margin: 0; font-size: 1.125rem; }

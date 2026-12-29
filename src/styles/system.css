@@ -94,12 +94,14 @@
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   .po > picture > img { object-position: 50% 0; }
   .po-shade { background: linear-gradient(#000d, #000a 64px, #0000 160px); }
-  .po-grid { align-items: end; padding-bottom: 96px; } /* clear of the chat bubble */
+  .po { --po-foot: 96px; } /* clear of the chat bubble */
+  .po:has(> .fm-note) { --po-foot: 132px; }
+  .po-grid { align-items: end; padding-bottom: var(--po-foot); }
   .po-words { position: relative; z-index: 0; max-width: none; }
   /* The dark comes up with the words, however many there are. */
-  .po-words::before { position: absolute; inset: -150px calc(var(--gutter) * -1) -96px; z-index: -1; background: linear-gradient(#0000, #000c 100px, #000 150px); content: ''; }
+  .po-words::before { position: absolute; inset: -150px calc(var(--gutter) * -1) calc(var(--po-foot) * -1); z-index: -1; background: linear-gradient(#0000, #000c 100px, #000 150px); content: ''; }
   .po-words > p { max-width: 38em; }
-  .po .fm-note { display: none; }
+  .po .fm-note { right: 96px; bottom: 26px; left: var(--gutter); max-width: 24em; text-align: left; text-wrap: pretty; }
   .po.has-side { min-height: 0; }
   .po.has-side .po-shade { background: #000a; }
   .po.has-side .po-words::before { display: none; }
@@ -108,7 +110,8 @@
 @media (min-width: 1001px) and (min-height: 640px) { .po.has-side { overflow: clip; } .po.has-side .po-words { position: sticky; top: calc(var(--header) + 28px); } }
 @media (max-width: 420px) {
   .po h1 { letter-spacing: 0.06em; }
-  .po h1, .po h1.is-long { font-size: clamp(1.4375rem, 7.1vw, 1.75rem); }
+  .po h1 { font-size: clamp(1.4375rem, 7.1vw, 1.75rem); }
+  .po h1.is-long { font-size: clamp(1.25rem, 5.9vw, 1.4375rem); letter-spacing: 0.035em; line-height: 1.22; }
 }
 
 /* The section after an opening always starts with its full space. */

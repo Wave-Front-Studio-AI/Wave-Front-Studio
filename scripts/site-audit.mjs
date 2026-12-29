@@ -6,7 +6,7 @@ import { routes, staticPages } from '../src/routes.js'
 import { freeSetupFaqs, siteFaqs } from '../src/data/faqs.js'
 import { siteOrigin } from '../src/data/site.js'
 import { posts } from '../src/data/generated/posts.js'
-import { showElevated, showMichigan, waitingPictures } from '../src/lib/pending.js'
+import { showElevated, showMichigan, waitingPictures, waitingVideos } from '../src/lib/pending.js'
 
 const dist = resolve(import.meta.dirname, '../dist')
 const routePaths = new Set([...routes.map(({ path }) => path), ...staticPages])
@@ -173,11 +173,9 @@ if (waitingPictures.length) {
   for (const name of await readdir(dist, { recursive: true })) {
     if (/^demos[\\/]/.test(name)) continue
     if (/images[\\/](work|gallery)[\\/]/.test(name) && waitingPictures.some((start) => name.split(/[\\/]/).pop().startsWith(start))) failures.push(`${name}: picture of work that is not approved yet`)
+    if (/^videos[\\/]/.test(name) && waitingVideos.some((start) => name.split(/[\\/]/).pop().startsWith(start))) failures.push(`${name}: video of work that is not approved yet`)
     if (!/\.(html|js|json|xml|txt|css)$/.test(name)) continue
-    let text = await readFile(resolve(dist, name), 'utf8')
-    // The upgrade page has linked to this one site, unnamed, since before the
-    // gallery existed. That link may stay; anything more still fails.
-    if (/website-?upgrade/i.test(name)) text = text.replaceAll('https://resinboundofnorthernmichigan.com', '')
+    const text = await readFile(resolve(dist, name), 'utf8')
     if (waitingText.test(text)) failures.push(`${name}: mentions work that is not approved yet`)
   }
 }

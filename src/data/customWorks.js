@@ -87,8 +87,8 @@ export const customCalculators = {
   faqAbout: 'custom calculators',
   name: 'Custom quote calculators for your website',
   metaTitle: 'Custom Calculator for Your Website | Wavefront Studio',
-  metaDescription: 'A custom calculator for your website: instant quotes, material estimates and pricing built around your products, with ordering built in.',
-  intro: 'We develop custom calculators for your website: a pricing calculator, a quote tool or a material estimator, each built around your own products and pricing, with ordering built in so a visitor can go from a quote to a purchase.',
+  metaDescription: 'A custom calculator for your website: instant quotes, material estimates and pricing built around your products, with ordering on the Scale plan.',
+  intro: 'We develop custom calculators for your website: a pricing calculator, a quote tool or a material estimator, each built around your own products and pricing. The Scale plan adds ordering, so a visitor can go from a quote to a purchase.',
   primaryCta: 'Get your calculator built',
   steps: {
     title: 'Four steps, from input to order',
@@ -106,10 +106,10 @@ export const customCalculators = {
   },
   features: {
     title: 'What a calculator can do',
-    copy: 'Each one does the math your sales team does now, then takes the order.',
+    copy: 'Each one does the math your sales team does now.',
     items: [
       { title: 'Instant on-screen updates', copy: 'Every result updates the moment you change an input, right there on the screen, without a page reload.' },
-      { title: 'An ordering system built in', copy: 'Customers can add calculated materials straight to cart and place an order, or send a quote request to your sales team with one click.' },
+      { title: 'Ordering, on the Scale plan', copy: 'Customers can add calculated materials straight to cart and place an order, or send a quote request to your sales team with one click.' },
       { title: 'Export and share the result', copy: 'Users can export the full calculation as a PDF, email it to themselves, or save it for later, so it’s easy to share with whoever makes the decision.' },
       { title: 'Imperial and metric support', copy: 'Toggle between imperial and metric units instantly. Useful for businesses serving customers across different regions.' },
       { title: 'Multi-product calculators', copy: 'Build one calculator, or a set of them with one for each product line, material or service you sell.' },

@@ -37,7 +37,9 @@ export function loadConfig(env = process.env) {
     base44LeadSource: env.BASE44_LEAD_SOURCE || 'website',
     base44Owner: env.BASE44_LEAD_OWNER || 'Daniel Michaelis',
     base44OwnerEmail: env.BASE44_LEAD_OWNER_EMAIL || 'daniel@wavefrontstudiostaff.com',
-    base44TimeoutMs: number(env.BASE44_TIMEOUT_MS, 10_000),
+    base44TimeoutMs: number(env.BASE44_TIMEOUT_MS, 8_000),
+    // All the checks before a lead is saved share this long. Slower than that, and the lead is saved without them.
+    base44ChecksMs: number(env.BASE44_CHECKS_MS, 6_000),
     base44FieldMap: fieldMap(env.BASE44_FIELD_MAP),
     // Tells a Resin Rock rep, in Resin Rock Pro, that their referral came in (server/lib/repAlert.mjs). Needs the shared secret.
     repAlertUrl: env.REP_ALERT_URL || 'https://resinrockpro.app/functions/wf-referral-alert',

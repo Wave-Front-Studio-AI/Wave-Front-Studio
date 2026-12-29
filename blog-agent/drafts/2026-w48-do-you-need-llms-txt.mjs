@@ -54,7 +54,7 @@ export default {
     '<p>Do not expect a jump in mentions, citations or recommendations from adding the file. If one arrives, you will not be able to prove the file caused it. Treat it as housekeeping, like a tidy contact page.</p>',
     '<p>The useful question is not whether you have the file. It is whether a person, or a tool, could read your site and describe your business correctly. That is worth checking, and you can do it today with the prompt test in our guide to <a href="/check-whether-chatgpt-or-google-ai-names-your-business/">checking whether ChatGPT or Google AI names your business</a>.</p>',
     '<div class="lf-cta"><h2>Want to know what would actually help?</h2>',
-    '<p>We will look at how your site reads to search tools and tell you what we would change first, including the small things we would skip. We reply within two working days.</p>',
+    '<p>We will look at how your site reads to search tools and tell you what we would change first, including the small things we would skip. We reply within 4 business hours, Monday to Friday, 8am to 5pm Eastern.</p>',
     '<p><a href="/seo-service/">See how our SEO work runs</a>, or start with the <a href="/free-website-audit/">free website audit</a>.</p>',
     '<p>We&#8217;re currently waiving setup fees for five businesses this quarter on AI chatbots, web development and SEO. ',
     '<a href="/free-setup/">See what&#8217;s included</a>, or call <a href="tel:+19414152595">+1 (941) 415-2595</a>.</p></div>',

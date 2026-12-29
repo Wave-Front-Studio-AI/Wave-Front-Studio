@@ -205,21 +205,19 @@ export const footerCopy = {
 // reached, the sections point to the Google listing instead.
 export const testimonialsHeading = {
   title: 'What customers wrote about us on Google',
-  copy: 'Copied word for word. Reviews written by our own team are left out here.',
+  copy: 'A selection from our Google listing, word for word.',
   // Shown when Google cannot be reached and no review is on the page.
   copyEmpty: 'They are on our Google listing, where we cannot change a word.',
 }
 
-// Reviewers the studio has chosen not to show (the team's own reviews),
-// matched by first name, or by full name when one is given, on every page. No
-// overall rating or review count is shown anywhere, because it would include
-// them. Muhammad Naveed shares a name with someone who works on this site: take
-// him off the list once the studio confirms he is a customer.
-export const hiddenReviewers = ['Scott', 'Daniel', 'Tony', 'Carla', 'Muhammad Naveed']
+// Google reviews the site leaves out, matched by full name, so a customer who
+// shares a first name still shows. No overall rating or review count is shown
+// anywhere, because it would include them.
+export const hiddenReviewers = ['Scott Wren', 'Daniel Michaelis', 'Tony Dyke', 'Carla Louise', 'Muhammad Naveed']
 
 export function isHiddenReviewer(name = '') {
   const full = name.trim().split(/\s+/).join(' ').toLowerCase()
-  return hiddenReviewers.some((hidden) => [full, full.split(' ')[0]].includes(hidden.toLowerCase()))
+  return hiddenReviewers.some((hidden) => hidden.toLowerCase() === full)
 }
 
 // The Google Business Profile (its permanent Maps link). The live rating and
@@ -240,7 +238,7 @@ export const offerings = [
   { name: 'SEO', href: '/seo-service/', copy: 'Technical audits, keyword research, on-page fixes, link building and local SEO for Google Search and Maps.' },
   { name: 'AI chatbots', href: '/ai-chatbot/', copy: 'A chat assistant on your site that answers customer questions at any hour, qualifies the lead and books the appointment.' },
   { name: 'Lead capture systems', href: '/lead-capture/', copy: 'Forms and chat that collect the inquiry, ask the qualifying questions, create the CRM record and pass it to the right person while the customer is still interested.' },
-  { name: 'Custom calculators', href: '/custom-calculators/', copy: 'Quote and material calculators with ordering built in, for businesses that price by size, quantity or specification.' },
+  { name: 'Custom calculators', href: '/custom-calculators/', copy: 'Quote and material calculators for businesses that price by size, quantity or specification. The Scale plan adds ordering.' },
   { name: 'Live visualizer', href: '/live-visualizer/', copy: 'Customers upload a photo of their driveway, wall or room and see your products on it before they order.' },
   { name: 'Digital marketing', href: '/digital-marketing/', copy: 'Paid ads, email campaigns, content and the landing pages they point to.' },
   { name: 'Social media', href: '/social-media-strategy/', copy: 'Content calendars and managed accounts on Instagram, Facebook, LinkedIn and TikTok, with paid promotion where it earns its keep.' },

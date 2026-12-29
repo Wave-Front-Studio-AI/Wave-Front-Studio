@@ -62,6 +62,8 @@ test('typed amounts', () => {
   assert.equal(parseAmount('$2,500'), 2500)
   assert.equal(parseAmount(' 40 '), 40)
   assert.equal(parseAmount(''), null)
+  assert.equal(parseAmount('1,250.50'), 1250.5)
+  assert.ok(Number.isNaN(parseAmount('1,5')), 'could be 1.5 or 15')
   assert.ok(Number.isNaN(parseAmount('about 40')))
   assert.ok(Number.isNaN(parseAmount('1e9')))
 })
@@ -127,7 +129,8 @@ test('nothing missed means no leak figure', () => {
 test('bottleneck takes the first rule that applies', () => {
   const key = (change) => bottleneck({ ...base, missed: '1', ...change }).key
   assert.equal(key({ missed: '4', speed: 'longer' }), 'unanswered') // exactly 10%
-  assert.equal(key({ missed: '3', speed: 'next_day' }), 'slow')
+  assert.equal(key({ missed: '3', value: '500', speed: 'next_day' }), 'slow')
+  assert.equal(key({ missed: '3', customers: '10', value: '10,000', speed: 'next_day' }), 'unanswered') // few, but worth $97,000 a year
   assert.equal(key({ speed: 'longer', followUps: '0-1' }), 'slow')
   assert.equal(key({ speed: 'same_day', followUps: '0-1' }), 'follow_up')
   assert.equal(key({ speed: 'depends', source: 'word_of_mouth' }), 'hard_to_find')

@@ -13,16 +13,14 @@ const FIELDS = [
   { name: 'website', label: 'Website', type: 'text', inputMode: 'url', autoComplete: 'url', autoCapitalize: 'none', spellCheck: false, placeholder: 'yourbusiness.com' },
 ]
 
-function problems(data, { phoneOptional, websiteOptional }) {
+function problems(data, { phoneOptional }) {
   const value = (key) => String(data.get(key) || '').trim()
   const out = {}
   if (value('name').length < 2) out.name = 'Type your name.'
   const digits = value('phone').replace(/\D/g, '').length
   if (digits < 7 && !(phoneOptional && !value('phone'))) out.phone = 'Type a phone number with at least 7 digits.'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value('email'))) out.email = 'Type an email address, such as you@business.com.'
-  if (!/\.[a-z]{2,}/i.test(value('website')) && !(websiteOptional && !value('website'))) {
-    out.website = 'Type your website address, such as yourbusiness.com.'
-  }
+  if (!/\.[a-z]{2,}/i.test(value('website'))) out.website = 'Type your website address, such as yourbusiness.com.'
   return out
 }
 
@@ -36,8 +34,8 @@ export default function TeardownForm({
   message = '',
   extraFields = [],
   phoneOptional = false,
-  websiteOptional = false,
   submitLabel = 'Send me my teardown',
+  onSent,
 }) {
   const id = useId()
   const [errors, setErrors] = useState({})
@@ -47,7 +45,6 @@ export default function TeardownForm({
   const started = useRef(false)
   const thanks = useRef(null)
   const failBox = useRef(null)
-  const options = { phoneOptional, websiteOptional }
 
   useEffect(() => {
     if (phase === 'sent') thanks.current?.focus()
@@ -61,9 +58,7 @@ export default function TeardownForm({
     if (phase === 'sending') return
     const form = event.currentTarget
     const data = new FormData(form)
-    // A filled honeypot is a bot: say nothing and send nothing.
-    if (data.get('website_url')) return
-    const found = problems(data, options)
+    const found = problems(data, { phoneOptional })
     setErrors(found)
     const first = Object.keys(found)[0]
     if (first) {
@@ -80,20 +75,26 @@ export default function TeardownForm({
       ['Website', data.get('website')],
       ...extraFields,
     ]
+    const mail = mailtoFallback({ subject: subject || 'Please send me a free teardown', answers })
+    // Only a bot, or a browser filling in forms by itself, touches the hidden
+    // box. Nothing is sent, and a person can press Send again.
+    if (data.get('website_url')) {
+      form.elements.website_url.value = ''
+      setFailure({ limited: false, mail })
+      return
+    }
     setFailure(null)
     setPhase('sending')
     try {
       await deliverTeardown(form, { source, subject, message, extraFields })
       setFirstName(name.split(/\s+/)[0])
       setPhase('sent')
+      onSent?.()
     } catch (error) {
       const limited = /too many/i.test(error?.message || '')
       track('form_error', { form: source, reason: limited ? 'rate_limit' : 'network' })
       setPhase('idle')
-      setFailure({
-        limited,
-        mail: mailtoFallback({ subject: subject || 'Please send me a free teardown', answers }),
-      })
+      setFailure({ limited, mail })
     }
   }
 
@@ -129,7 +130,7 @@ export default function TeardownForm({
       }}
     >
       {FIELDS.map(({ name, label, half, ...input }) => {
-        const optional = (name === 'phone' && phoneOptional) || (name === 'website' && websiteOptional)
+        const optional = name === 'phone' && phoneOptional
         return (
           <div className={`td-field ${half ? 'is-half' : ''}`} key={name}>
             <label htmlFor={`${id}${name}`}>

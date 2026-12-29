@@ -172,7 +172,7 @@ export function PortfolioPage() {
       }}
     >
       <PageOpen {...pagePictures.portfolio} title="Work you can open right now">
-        <p className="wf-lede">The client sites on this page are live. Where a client is a company related to ours, we say so.</p>
+        <p className="wf-lede">Every site here is live. We built them for companies related to ours and for businesses that work with our sister company, and each one says which.</p>
         <div className="wf-actions">
           <ActionLink href="#sites" cta="See the sites">See the sites</ActionLink>
         </div>

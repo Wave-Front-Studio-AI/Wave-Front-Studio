@@ -325,6 +325,21 @@ function CustomItemModal({ item, onSave, onClose }) {
   )
 }
 
+// A visitor can type any price for a custom item, so their PDF says whose price it is.
+const suggested = (row) => (row.customId ? { ...row, description: ['Price suggested by the customer.', row.description].filter(Boolean).join(' ') } : row)
+
+const KEPT_QUOTE = 'wf-package-quote'
+function keptQuote() {
+  try {
+    const saved = JSON.parse(window.sessionStorage.getItem(KEPT_QUOTE) || 'null')
+    // A service can leave the price list between two visits.
+    const known = Object.entries(saved ?? {}).filter(([id, value]) => (id === 'customItems' ? Array.isArray(value) : serviceById[id] && value))
+    return known.length ? Object.fromEntries(known) : null
+  } catch {
+    return null
+  }
+}
+
 export default function BuildYourPackage() {
   const newYearEnded = useNewYearEnded()
   // state[id] = { tiers: [], pagesByTier: { [tierIndex]: pages }, qtyByTier: { [tierIndex]: qty }, notes: { [tierIndex]: text },
@@ -378,7 +393,7 @@ export default function BuildYourPackage() {
     setPdfStatus('loading')
     try {
       const { renderQuotePdf } = await import('../quotePdf.js')
-      const { blob, filename } = await renderQuotePdf({ ...quote, clientName: staff ? clientName.trim() : '', notes: quoteNotes.trim() })
+      const { blob, filename } = await renderQuotePdf({ ...quote, rows: staff ? quote.rows : quote.rows.map(suggested), clientName: staff ? clientName.trim() : '', notes: quoteNotes.trim() })
       const file = { url: URL.createObjectURL(blob), filename }
       const link = Object.assign(document.createElement('a'), { href: file.url, download: filename, rel: 'noopener' })
       document.body.append(link)
@@ -398,9 +413,27 @@ export default function BuildYourPackage() {
     return () => window.clearTimeout(timer)
   }, [toast])
 
+  // The picks stay in this browser tab, so a refresh or Back does not lose a quote.
+  const kept = useRef(false)
+  useEffect(() => {
+    if (kept.current) {
+      try {
+        window.sessionStorage.setItem(KEPT_QUOTE, JSON.stringify(state))
+      } catch {
+        /* storage blocked: the quote just lasts as long as the page */
+      }
+    }
+    kept.current = true
+  }, [state])
+
   // Read after hydration, so the prerendered HTML and the first render in the browser match.
   useEffect(() => {
     setStaff(isStaffUrl())
+    const before = keptQuote()
+    if (before) {
+      customIdRef.current = Math.max(0, ...(before.customItems ?? []).map((item) => Number(String(item.id).replace('custom-', '')) || 0))
+      setState((current) => ({ ...before, ...current }))
+    }
     // A link such as /package-builder/?add=web,lead starts the quote with those services
     // already ticked. The deals popup uses it. Unknown names are ignored.
     const params = new URLSearchParams(window.location.search)
@@ -553,7 +586,7 @@ export default function BuildYourPackage() {
 
   // The quote as plain text: the message the form sends, and the body of the email link.
   function quoteText() {
-    const lines = quote.rows.map((row) => `${row.sub ? '  + ' : ''}${row.label} — ${row.amount}${row.description ? `\n${row.description}` : ''}`)
+    const lines = (staff ? quote.rows : quote.rows.map(suggested)).map((row) => `${row.sub ? '  + ' : ''}${row.label} — ${row.amount}${row.description ? `\n${row.description}` : ''}`)
     let text = `${staff && clientName.trim() ? `Prepared for: ${clientName.trim()}\n\n` : ''}${lines.join('\n')}\n\n---\n${pendingPages ? 'Fixed one-time fees' : 'One-time total'}: ${money(quote.oneAfter)}`
     if (quote.pct > 0) text += ` (after ${quote.pct}% bundle discount, saving ${money(quote.bundleAmount)})`
     for (const deal of quote.deals ?? []) text += deal.kind === 'off' ? `\n${deal.label}: -${money(deal.amount)}` : `\n${deal.label}: ${money(deal.amount)} saved`
@@ -633,7 +666,7 @@ export default function BuildYourPackage() {
             <span>
               <b>{NEW_YEAR_PCT}% off if you book by {NEW_YEAR_WINDOW.endsShort}.</b> Totals below show regular prices. We take the {NEW_YEAR_PCT}% off when we write your quote, on setup and one-time prices and on monthly fees for your first 3 months.
             </span>
-            <a href="/new-year/?utm_source=site&utm_medium=builder&utm_campaign=newyear2026">See the offer</a>
+            <a href="/new-year/">See the offer</a>
           </div>
         </section>
       )}

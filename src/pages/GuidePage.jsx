@@ -36,7 +36,7 @@ export default function GuidePage({ slug }) {
         modified: guide.modified,
       }}
     >
-      <PageOpen {...pagePictures.blog} short trail={trail} title={guide.title}>
+      <PageOpen {...pagePictures.article} short trail={trail} title={guide.title}>
         <p className="wf-lede">{guide.excerpt}</p>
         <p className="wf-note">{guide.metaLabel}, Wavefront Studio</p>
       </PageOpen>

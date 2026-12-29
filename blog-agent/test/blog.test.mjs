@@ -6,8 +6,9 @@ import test from 'node:test'
 import { posts } from '../../src/data/generated/posts.js'
 import { namedTopic } from '../../src/data/blogPostTopics.js'
 import { antiAiCheck } from '../anti-ai-check.mjs'
-import { nextPublishDate, plan, readFolder, stamp } from '../draft-pr.mjs'
-import { isStrict, validate } from '../validate-post.mjs'
+import { isApproved, SCHEDULED_BEFORE_APPROVAL } from '../approval.mjs'
+import { checklist, nextPublishDate, ownPulls, plan, readFolder, reviewNotes, runsOutOn, stamp, waitingWarning } from '../draft-pr.mjs'
+import { isStrict, unsupportedClaims, validate } from '../validate-post.mjs'
 
 const root = resolve(import.meta.dirname, '../..')
 const drafts = await readFolder(resolve(root, 'blog-agent/drafts'))
@@ -88,4 +89,47 @@ test('approving a draft gives it its real date and keeps the rest', async () => 
   assert.match(stamped, /date: '2027-01-20'/)
   assert.match(stamped, /Approved when this pull request is merged/)
   assert.ok((await readFile(resolve(root, 'blog-agent/publish-post.mjs'), 'utf8')).includes("'topic'"))
+})
+
+test('only a merged pull request approves a new file in drafts/', () => {
+  const answer = (pulls, commit = 'abc') => (command) => (command === 'git' ? commit : JSON.stringify(pulls))
+  const file = 'blog-agent/drafts/2027-01-11-new.mjs'
+  assert.equal(isApproved(file, answer([{ merged_at: '2027-01-10T00:00:00Z', base: { ref: 'main' } }])), true)
+  assert.equal(isApproved(file, answer([])), false)
+  assert.equal(isApproved(file, answer([{ merged_at: null, base: { ref: 'main' } }])), false)
+  assert.equal(isApproved(file, answer([], '')), false)
+  assert.equal(isApproved(`blog-agent/drafts/${SCHEDULED_BEFORE_APPROVAL[0]}`, answer([])), true)
+})
+
+test('posts scheduled before approval by pull request are still there', () => {
+  const files = new Set(drafts.map((draft) => draft.file))
+  assert.deepEqual(SCHEDULED_BEFORE_APPROVAL.filter((file) => !files.has(file)), [])
+})
+
+test('figures with no source and client quotes are flagged, examples and links are not', () => {
+  const flagged = (html) => unsupportedClaims(html).length
+  assert.ok(flagged('<p>&#8220;We doubled our calls in a month,&#8221; one client told us.</p>'))
+  assert.ok(flagged('<p>&#8220;Best money we ever spent,&#8221; says Mike from Tampa.</p>'))
+  assert.ok(flagged('<p>62% of homeowners never call back.</p>'))
+  assert.ok(flagged('<p>If you wait, 7 in 10 callers hire someone else.</p>'))
+  assert.equal(flagged('<p>62% never call back (<a href="https://example.com/study">study</a>).</p>'), 0)
+  assert.equal(flagged('<p>Say a roofer closes 25% of leads.</p>'), 0)
+  assert.equal(flagged('<p>Here is an invented example.</p><table><tr><td>A 35% margin</td></tr></table>'), 0)
+  assert.equal(flagged('<p>Google says &#8220;keep your profile up to date&#8221;.</p>'), 0)
+})
+
+test('the pull request carries the checker notes and says when the queue runs out', async () => {
+  const draft = { slug: 'a-draft', title: 'A draft', date: '2027-02-01', excerpt: 'x', image: '/images/blog/a-draft.webp', content: '<p>62% of homeowners never call back.</p>' }
+  const notes = await reviewNotes(draft, '', published)
+  const body = checklist({ draft, date: draft.date, notes, left: 0, emptyFrom: '2027-02-03' })
+  assert.match(body, /confirm the source for "62%"/)
+  assert.match(body, /nothing new to offer from 2027-02-03/)
+  assert.equal(runsOutOn('2027-01-13', 0, []), '2027-01-15')
+  assert.equal(runsOutOn('2027-01-13', 2, []), '2027-01-20')
+})
+
+test('a pull request from a fork does not stop the blog, and a forgotten one is reported', () => {
+  const pulls = [{ headRefName: 'blog/stranger', isCrossRepository: true }, { headRefName: 'fix/nav', isCrossRepository: false }]
+  assert.deepEqual(ownPulls(pulls).map((pull) => pull.headRefName), ['fix/nav'])
+  assert.match(waitingWarning({ number: 7, createdAt: '2027-01-11T12:30:00Z' }, '2027-01-18', 2), /#7 has been open 7 days/)
 })

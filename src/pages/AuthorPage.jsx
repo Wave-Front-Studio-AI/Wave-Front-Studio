@@ -22,7 +22,7 @@ export default function AuthorPage() {
 
   return (
     <Layout className="bl-page bl-author" seo={{ title, description, canonical: path, schema }}>
-      <PageOpen {...pagePictures.blog} trail={trail} title={blogAuthor.name}>
+      <PageOpen {...pagePictures.author} trail={trail} title={blogAuthor.name}>
         <p className="wf-lede">
           Writes the Wavefront Studio blog and works at the studio in Sarasota, Florida, building websites and the lead systems behind them.
         </p>

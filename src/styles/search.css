@@ -2,6 +2,8 @@
    Everything here is prefixed sp- so it cannot reach another page. */
 
 /* Under the first screen: the facts on the left, the real thing, larger, on the right. */
+.wf-band.sp-next { display: none; }
+@media (max-width: 720px) { .wf-band.sp-next { display: block; padding: 0 0 64px; } .is-ink + .wf-band.sp-next { padding-top: 56px; } }
 .sp-first { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(40px, 5vw, 96px); align-items: start; }
 .sp-first > * { min-width: 0; }
 .sp-first video, .sp-two video { display: block; width: 100%; height: auto; }

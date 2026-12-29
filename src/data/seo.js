@@ -273,9 +273,9 @@ export const LOCAL_PLACES = new Set([
 ])
 
 export const homeSeo = {
-  title: 'Websites and SEO for Service Businesses | Wavefront Studio',
+  title: 'Web Design and SEO in Sarasota, FL | Wavefront Studio',
   description:
-    'See where your business loses leads, then fix it. Websites, marketing and lead answering for US service businesses, from a studio in Sarasota, Florida.',
+    'See where your business loses leads, then fix it. Web design, SEO and lead answering for service businesses, from a studio in Sarasota, Florida.',
 }
 
 export const blogSeo = {

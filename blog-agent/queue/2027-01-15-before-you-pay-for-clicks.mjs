@@ -8,9 +8,9 @@ export default {
   excerpt: 'Ads send strangers to your site and bill you either way. Check the page match, the phone path, speed, proof and tracking first, with tests you can run tonight.',
   image: '/images/blog/before-you-pay-for-clicks.webp',
   sources: [
-    { title: 'Google Ads Help: about landing page experience', url: 'https://support.google.com/google-ads/answer/6167118' },
+    { title: 'Google Ads Help: About Quality Score for Search campaigns', url: 'https://support.google.com/google-ads/answer/6167118' },
     { title: 'web.dev: Web Vitals thresholds', url: 'https://web.dev/articles/vitals' },
-    { title: 'Google Ads Help: about conversion tracking', url: 'https://support.google.com/google-ads/answer/1722022' },
+    { title: 'Google Ads Help: About conversion measurement', url: 'https://support.google.com/google-ads/answer/1722022' },
     { title: 'Google Ads Help: about call reporting', url: 'https://support.google.com/google-ads/answer/2454052' },
     { title: 'Google Ads Help: about the search terms report', url: 'https://support.google.com/google-ads/answer/2472708' },
   ],

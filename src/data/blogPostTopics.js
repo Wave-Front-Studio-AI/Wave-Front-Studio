@@ -9,7 +9,7 @@ const byTopic = {
     'nobody-waits-for-a-slow-website', 'who-owns-your-website', 'homepage-first-screen', 'brand-is-more-than-a-logo', 'about-page-is-not-about-you',
     'colours-and-fonts-guide', 'one-page-per-service', 'test-your-site-on-a-phone', 'five-accessibility-fixes', 'heavy-images-slow-your-site',
     'wordpress-builder-or-custom', 'how-long-a-website-takes', 'landing-page-one-goal', 'business-email-on-your-own-domain', 'not-secure-warning',
-    'year-end-website-checklist', 'website-maintenance-basics', 'booking-link-or-contact-form', 'questions-to-ask-a-web-agency',
+    'year-end-website-checklist', 'website-maintenance-basics', 'booking-link-or-contact-form', 'questions-to-ask-a-web-agency', 'before-you-pay-for-clicks',
   ],
   'getting-found': [
     'seo-keeps-working-after-you-stop-paying', 'google-business-profile-does-more-than-your-website', 'seo-company-that-guarantees-page-one',
@@ -29,7 +29,7 @@ const byTopic = {
     'what-does-a-lead-actually-cost-you', 'posting-is-not-a-social-media-strategy', 'redesign-starts-with-your-enquiries',
     'what-a-monthly-marketing-report-should-show', 'pick-one-social-platform', 'start-an-email-list', 'google-ads-or-seo',
     'red-flags-in-an-agency-contract', 'is-a-business-blog-worth-it', 'three-numbers-in-analytics', 'a-marketing-budget-without-a-percentage',
-    'utm-links-for-small-business', 'plan-your-marketing-year-in-january', 'before-you-pay-for-clicks',
+    'utm-links-for-small-business', 'plan-your-marketing-year-in-january',
   ],
 }
 

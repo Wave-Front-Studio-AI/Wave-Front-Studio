@@ -7,6 +7,7 @@ import { Testimonials } from '../components/shared.jsx'
 import { ActionLink, BookingPanel, ReplyPromise } from '../components/ui.jsx'
 import { engineParts, films, homeTrip } from '../data/home.js'
 import { ourSites } from '../data/ourSites.js'
+import { promise } from '../data/site.js'
 import { byOrganization, homeSeo, pageGraph, webPage } from '../data/seo.js'
 import { saveAuditStart } from '../lib/auditStart.js'
 
@@ -154,6 +155,40 @@ function FirstQuestion() {
   )
 }
 
+// Where we are, how long a website takes and what happens after somebody writes.
+const towns = [
+  ['Sarasota', '/web-design-sarasota-fl/'],
+  ['Bradenton', '/web-design-bradenton-fl/'],
+  ['Lakewood Ranch', '/web-design-lakewood-ranch-fl/'],
+  ['Tampa', '/web-design-tampa-fl/'],
+  ['St. Petersburg', '/web-design-st-petersburg-fl/'],
+]
+
+function Near() {
+  return (
+    <section className="wf-band fl-near" aria-labelledby="hm-near-title" data-place="near">
+      <div className="page-frame fl-head">
+        <h2 className="wf-title" id="hm-near-title">
+          Web design in Sarasota, FL
+        </h2>
+        <div>
+          <p className="wf-body">
+            Our studio is in Sarasota, and we work with service businesses all over the country. A website usually takes 1 to 8 weeks to build,
+            depending on how many pages you need. {promise.reply}
+          </p>
+          <ul className="fl-towns">
+            {towns.map(([name, href]) => (
+              <li key={href}>
+                <a href={href}>{name}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function Close() {
   return (
     <section className="wf-band is-ink fl-close" aria-labelledby="hm-close-title" data-place="close">
@@ -194,6 +229,7 @@ export default function Home() {
         copy="Four homepages we drew up for four trades. The businesses are made up, the pages are real, and you can click around in them."
       />
       <Testimonials />
+      <Near />
       <Close />
     </Layout>
   )

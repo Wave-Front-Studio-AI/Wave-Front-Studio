@@ -48,7 +48,7 @@ export const tradePages = [
       title: 'Put your job value next to the price',
       body: [
         `Take what one booked job is worth to you. Say it is $3,000. Two extra jobs would bring in more than the Grow website costs (${priceOf('web', 'Grow')}).`,
-        'That is an example, not a forecast, and it counts sales. Check it against what you keep from a job. No honest studio can promise you a number of leads or a place on Google. What we can promise is the build: pages that load fast on a phone, clear titles and headings, and a form that works at 9 at night. Google profile upkeep is part of monthly SEO.',
+        'That is an example, not a forecast, and it counts sales. Check it against what you keep from a job. No studio can promise you a number of leads or a place on Google. What we can promise is the build: pages that load fast on a phone, clear titles and headings, and a form that works at 9 at night. Google profile upkeep is part of monthly SEO.',
       ],
     },
     faqs: [
@@ -110,7 +110,7 @@ export const tradePages = [
     builds: [
       { ...web('Grow'), copy: 'A main site and location pages that share one look and one way to inquire.' },
       { name: 'Website SEO', price: priceOf('seo', 'Grow'), key: 'seo', copy: 'Local search and Google profile work across your locations.' },
-      { name: 'Lead capture system', price: priceOf('lead', 'Launch'), key: 'lead', copy: 'Inquiries from every site land in one place and go to the right territory.' },
+      { name: 'Lead capture system', price: priceOf('lead', 'Launch'), key: 'lead', copy: 'Inquiries from your form land in one inbox. The Scale plan covers every site you run and sends each lead to the nearest rep.' },
       { name: 'Email marketing', price: `${money(emailPlan.s)} setup, then ${money(emailPlan.m)} a month`, key: 'email', copy: 'Reaches past leads and current customers with useful, regular emails.' },
     ],
     payback: {

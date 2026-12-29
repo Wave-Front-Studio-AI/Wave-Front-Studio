@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { loadConfig } from '../server/lib/config.mjs'
 import { LEAD_TIMEOUT_MS, SHEET_ENDPOINT, deliverLead, deliverTeardown, mailtoFallback } from './formSubmission.js'
 
 // A browser small enough for these functions: a form, storage, the two tags.
@@ -68,7 +69,9 @@ test('the API call gives up after 12 seconds', async (t) => {
   const attempt = assert.rejects(deliverLead(newForm(), {}), /aborted/)
   t.mock.timers.tick(LEAD_TIMEOUT_MS)
   await attempt
-  assert.equal(LEAD_TIMEOUT_MS, 12000)
+  // The checks, a failed merge, the save after it, then the email instead.
+  const server = loadConfig({})
+  assert.ok(LEAD_TIMEOUT_MS > server.base44ChecksMs + 2 * server.base44TimeoutMs + 5000)
 })
 
 test('a teardown goes to both places with the sheet field names', async () => {

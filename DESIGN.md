@@ -38,9 +38,9 @@ needs an ornament to look finished, it needs a better picture or fewer words.
   phone. The shade under them is part of the component. Measure contrast on the
   real picture before shipping a new one.
 - **The header** is clear over the opening and black after it: Menu on the left,
-  logo in the middle, one action on the right (Growth Audit, or Call us on a
-  phone). Menu opens every page of the site on one dark screen. There is no bar
-  at the bottom of a phone.
+  logo in the middle. On the right a computer shows the phone number and Growth
+  Audit, and a phone shows Call us. Menu opens the site's main pages on one dark
+  screen. There is no bar at the bottom of a phone.
 
 ## Bands
 
@@ -59,7 +59,8 @@ needs an ornament to look finished, it needs a better picture or fewer words.
 - **Jost** for everything, self-hosted: 300 for headings and large text, 400 for
   text, 500 for strong words. No second typeface.
 - An h1 and an h2 are names: thin capitals, spaced 0.08em. An h3 is a sentence in
-  sentence case. `.wf-subtitle` is an h2 that reads as a sentence.
+  sentence case. `.wf-subtitle` is an h2 that reads as a sentence. An h1 over 44
+  characters gets `.is-long`: smaller, and closer together on a phone.
 - Buttons are capitals too, at 0.875rem. Nothing else is: no small label above a
   heading, no section numbers. Numbers appear only on real steps.
 - Body is 1.125rem; small print never goes under 0.875rem. Lines stay under about
@@ -97,6 +98,8 @@ needs an ornament to look finished, it needs a better picture or fewer words.
 - `src/data/ourSites.js` lists the sites. `src/lib/pending.js` has a switch for
   each client who has not said yes to being shown. While it is off, their work
   and its files stay out of the live site and still show in previews.
+- The note under an opening picture says whose screen it is, on phones too. A
+  made-up screen says so (`a sample chat`).
 - Sample homepages come after real work and always say the business is made up.
 - No stock photos, no AI-made people or places, no drawn screens that pretend to
   be a product.
@@ -144,7 +147,10 @@ needs an ornament to look finished, it needs a better picture or fewer words.
 
 - Two actions, everywhere: **Run my Growth Audit** (main) and **Get a free
   teardown** (second). A page can lead with booking a call when the visitor has
-  already done the audit.
+  already done the audit. On a page with its own form, the second is **Get a
+  quote** and goes to that form.
+- A price sits next to what that plan includes. When a feature belongs to a
+  dearer plan, name the plan.
 - One reply promise, from `promise` in `src/data/site.js`: a reply within 4
   business hours, a teardown within 48 hours, Monday to Friday. Say it once per
   form, under the button.

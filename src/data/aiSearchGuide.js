@@ -67,7 +67,7 @@ export const aiSearchGuide = {
 
 <h2 id="known-and-unknown">What is known, and what is not</h2>
 
-<p>The table below lists only what the companies themselves state in their documentation, with the source for each. Where the honest answer is that nobody has published one, the row says so. We checked every row on October 7, 2026. Documentation of this kind changes, so treat the date as part of the claim.</p>
+<p>The table below lists only what the companies themselves state in their documentation, with the source for each. Where the answer is that nobody has published one, the row says so. We checked every row on October 7, 2026. Documentation of this kind changes, so treat the date as part of the claim.</p>
 
 <div class="lf-table-scroll" tabindex="0" role="group" aria-label="Table: What is known, and what is not"><table>
 <thead><tr><th>Claim</th><th>Source</th><th>Status</th></tr></thead>
@@ -212,7 +212,7 @@ Sitemap: https://www.example.com/sitemap.xml</code></pre>
 
 <h2 id="no-promises">What we will not promise</h2>
 
-<p>Because the selection method is not public, no honest provider can promise an outcome. So here is what we will not say to you, and what you should be wary of hearing from anyone else.</p>
+<p>Because the selection method is not public, no provider can promise an outcome. So here is what we will not say to you, and what you should be wary of hearing from anyone else.</p>
 
 <ul>
 <li><strong>That you will be named.</strong> No guaranteed mentions, citations or recommendations, in any assistant, on any date.</li>

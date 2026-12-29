@@ -240,7 +240,7 @@ function UpgradePage() {
               </p>
               <AskButton onClick={() => ask(['web'])}>Ask about this</AskButton>
             </div>
-            <ServiceVideo {...upgradeVideos.design} />
+            {upgradeVideos.design ? <ServiceVideo {...upgradeVideos.design} /> : null}
             <PlanRows plans={customDesign} />
           </div>
         </div>

@@ -56,7 +56,7 @@ export const comparePage = {
     items: [
       `Your budget for the website is well under ${usd(launch.s)}. Look at a builder, or at our $199 a month website, which has a 12 month minimum.`,
       'You want to redesign the site yourself every week with no developer involved.',
-      'You need someone to promise a first place ranking or a set number of leads. Nobody can honestly promise either.',
+      'You need someone to promise a first place ranking or a set number of leads. Nobody can promise either.',
       'You only need a logo, and you already have someone you trust to make it.',
     ],
   },

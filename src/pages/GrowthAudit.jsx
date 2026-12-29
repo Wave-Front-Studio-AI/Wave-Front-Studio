@@ -317,6 +317,12 @@ function Money({ result, share, setShare }) {
                 This is a ceiling: it assumes every missed lead would have bought at your normal rate. Some call back and some were never going to
                 buy. It is an estimate from your numbers, not a promise.
               </p>
+              {closeRate >= 0.8 ? (
+                <p className="wf-note">
+                  Your numbers say {percent} of the people you reach become customers. That is very high, so check how many you missed and how many
+                  bought before you lean on this figure.
+                </p>
+              ) : null}
             </>
           ) : missed === null ? (
             <>
@@ -404,16 +410,15 @@ function Result({ answers, result, share, setShare, onBack, onRestart }) {
 
   const form = (
     <div className="ga-ask" id="ga-ask" data-place="growth-audit-form">
-      <h3>{call ? 'Rather have it in writing?' : 'Email me this result and a free teardown'}</h3>
-      <p>We get your answers with it, and we go through your website too. {promise.teardown}</p>
+      <h3>{call ? 'Rather have it in writing?' : 'Get a free teardown'}</h3>
+      <p>We go through your website with these answers next to us and write down what to fix first.</p>
       <TeardownForm
         source="growth-audit"
         subject="Growth Audit result and teardown"
         message={message}
         extraFields={fields}
         phoneOptional
-        websiteOptional
-        submitLabel="Email me this result"
+        onSent={() => call && track('qualify_lead', { route: result.route })}
       />
     </div>
   )
@@ -430,7 +435,8 @@ function Result({ answers, result, share, setShare, onBack, onRestart }) {
 
   return (
     <div className="ga-report">
-      <section data-open className="wf-band is-ink ga-verdict">
+      <section className="wf-band is-ink ga-verdict">
+        <div className="po-top" data-open />
         <div className="page-frame">
           <h1 ref={heading} tabIndex={-1}>
             {diagnosis.headline(answers)}
@@ -556,7 +562,7 @@ function Explainer() {
             </tbody>
           </table>
           <p className="wf-body ga-method-after">
-            The likely weak spot comes from simple rules, checked in order: many unanswered leads, replies after the same day, one follow-up or none,
+            The likely weak spot comes from simple rules, checked in order: unanswered leads, when they are 1 in 10 or more or could cost $10,000 a year or more, replies after the same day, one follow-up or none,
             then work that arrives mostly by word of mouth or from nowhere you can name. If none apply, we point at your website and who reaches it. If
             you are already full, we say so.
           </p>
@@ -569,7 +575,7 @@ function Explainer() {
           <div>
             <p className="wf-answer">Nothing you type is sent to us until you fill in the form at the end and press send.</p>
             <p className="wf-body">
-              Until then your answers stay in this browser tab. Our analytics notes which question people reach and a rough size of the result, never
+              Until then your answers stay in this browser tab. Our analytics notes which question people reach, the weak spot we found and a rough size of the result, never
               your figures. If you send the form, we receive your contact details with your answers so we can reply about them. Our{' '}
               <a href="/privacy-policy/">Privacy Policy</a> has the rest.
             </p>
@@ -675,10 +681,6 @@ export default function GrowthAudit() {
     if (sent.current.result === seen) return
     sent.current.result = seen
     track('audit_complete', { bottleneck: result.bottleneck.key, leak_band: result.leakBand, route: result.route })
-    if (result.route === 'call' && !sent.current.qualified) {
-      sent.current.qualified = true
-      track('qualify_lead', { route: result.route })
-    }
   }, [result])
 
   useEffect(() => {
@@ -758,7 +760,8 @@ export default function GrowthAudit() {
         <Result answers={answers} result={result} share={share} setShare={setShare} onBack={() => window.history.back()} onRestart={restart} />
       ) : (
         <>
-          <section data-open className={`wf-band is-ink ga-tool ${step > 0 ? 'is-going' : ''}`} data-place="growth-audit-tool">
+          <section className={`wf-band is-ink ga-tool ${step > 0 ? 'is-going' : ''}`} data-place="growth-audit-tool">
+            <div className="po-top" data-open />
             <div className="page-frame">
               <header className="ga-head">
                 <h1>Seven questions to find where your leads are going</h1>

@@ -70,6 +70,51 @@ const countWords = (html) =>
   decode(stripTags(html)).split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length
 const count = (html, re) => (html.match(re) ?? []).length
 
+/* ------------------------------------------------- claims to check by hand */
+// Figures and client quotes are the two things a writer is most likely to make
+// up. These only warn: a script cannot tell whether either one is real.
+const NUMBER = '(?:\\d+(?:\\.\\d+)?|one|two|three|four|five|six|seven|eight|nine|ten)'
+const PEOPLE = '(?:customers|clients|homeowners|buyers|people|consumers|visitors|searchers|searches|callers|leads|businesses)'
+const STATISTIC = new RegExp(
+  `\\d+(?:\\.\\d+)?\\s?(?:%|percent\\b)|\\b${NUMBER} (?:in|out of)(?: every)? (?:\\d+|ten|five)\\b(?: ${PEOPLE})?`
+  + `|\\b${NUMBER}(?:x| times) (?:more|less|as) (?:likely|often)\\b|\\b(?:most|half|a third|two thirds|three quarters) of (?:all )?${PEOPLE}\\b`,
+  'i',
+)
+// Words that say a figure or a quoted line is imagined rather than reported.
+const WORKED_EXAMPLE = /^say\b|\bsay (a|an|you|your)\b|\b(let's say|suppose|imagine|picture|for example|for instance|invented|made[- ]up)\b/i
+// An announced example covers its whole section, table included.
+const EXAMPLE_SECTION = /\b(invented|made[- ]up|hypothetical) (example|figures|numbers)\b/i
+const HYPOTHETICAL = /\b(think about|imagine|picture|suppose|the last time|the next time)\b/i
+const CLIENT = '(?:client|customer|homeowner)s?'
+const SAID = '(?:said|says|told|wrote|writes|put it|texted|emailed)'
+const ATTRIBUTION = new RegExp(
+  `\\b${CLIENT}\\b[^.?!"]{0,40}\\b${SAID}\\b|\\b${SAID}\\b[^.?!"]{0,25}\\b(?:a|one|our) ${CLIENT}\\b`
+  + `|\\b(?:one of our|a client of ours|our) ${CLIENT}\\b|\\bas (?:a|one) [^."]{0,30}\\bput it\\b|"\\s*(?:said|says) (?!Google|Meta|Apple|Microsoft)(?-i:[A-Z])[a-z]+`,
+  'i',
+)
+const QUOTED = /"[^"]*?\S+\s+\S+\s+\S+[^"]*?"/
+
+export function unsupportedClaims(content) {
+  const found = []
+  const blocks = content.split(/<\/(?:p|li|tr|h2|h3|figcaption)>/)
+  const linked = (block) => /href="https?:/.test(block ?? '')
+  let exampleSection = false
+  blocks.forEach((block, i) => {
+    const text = foldTypography(decode(stripTags(block))).replace(/\s+/g, ' ').trim()
+    if (/<h2/.test(block)) exampleSection = false
+    if (EXAMPLE_SECTION.test(text)) exampleSection = true
+    if (QUOTED.test(text) && ATTRIBUTION.test(text) && !HYPOTHETICAL.test(text)) {
+      found.push(`quote attributed to a client, confirm a real person said it (client quotes are not used): "${text.slice(0, 100)}"`)
+    }
+    const figure = text.match(STATISTIC)?.[0]
+    // A figure is covered by a source link in its own block or the one beside it.
+    if (figure && !exampleSection && !WORKED_EXAMPLE.test(text) && ![blocks[i - 1], block, blocks[i + 1]].some(linked)) {
+      found.push(`confirm the source for "${figure}", there is no source link near it: "${text.slice(0, 100)}"`)
+    }
+  })
+  return found
+}
+
 /* ------------------------------------------------------------------ rules */
 export async function validate(post, { existingSlugs, routePaths, source, alreadyPublished = false, queued = false, sourceText = '' }) {
   const errors = []
@@ -188,7 +233,7 @@ export async function validate(post, { existingSlugs, routePaths, source, alread
 
   // --- things a script cannot verify, but a human must
   const plain = decode(stripTags(content))
-  for (const m of plain.matchAll(/\b\d+(\.\d+)?\s?%/g)) warn(`confirm the source for "${m[0].trim()}" — no unsourced statistics`)
+  for (const claim of unsupportedClaims(content)) warn(claim)
   for (const m of plain.matchAll(/\b(?:studies|research|a study|survey|report)\s+(?:show|shows|found|finds|says)\b/gi)) warn(`vague sourcing: "${m[0]}" — name the source or cut it`)
   for (const m of plain.matchAll(/\b(guarantee[ds]?|guaranteed results|#1|number one|the best in|always works|never fails|risk-free)\b/gi)) warn(`promise-shaped wording: "${m[0]}" — the site does not make guarantees`)
   if (count(content, /class="lf-callout"/g) === 0) warn('no lf-callout; every published post has one')
@@ -265,7 +310,7 @@ if (live) {
 }
 
 if (!targets.length) {
-  console.log('No drafts found in blog-agent/drafts/. Copy _template.mjs to start one.')
+  console.log('No drafts found. Copy blog-agent/drafts/_template.mjs into blog-agent/queue/ to start one.')
   process.exit(0)
 }
 
