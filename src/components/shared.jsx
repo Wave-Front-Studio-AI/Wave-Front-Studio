@@ -45,8 +45,7 @@ export function Stars({ rating }) {
 }
 
 // The live Google rating and reviews from /api/reviews/. Fetched in the
-// browser only, once per page however many components ask; until it answers,
-// or if it cannot, the sections still link to the Google listing.
+// browser only, once per page however many components ask.
 let reviewsRequest = null
 function loadGoogleReviews() {
   reviewsRequest ||= fetch('/api/reviews/', { headers: { accept: 'application/json' } })
@@ -56,12 +55,13 @@ function loadGoogleReviews() {
   return reviewsRequest
 }
 
+// undefined while it loads, null when Google cannot be reached.
 export function useGoogleReviews() {
-  const [data, setData] = useState(null)
+  const [data, setData] = useState(undefined)
   useEffect(() => {
     let cancelled = false
     loadGoogleReviews().then((json) => {
-      if (!cancelled && json) setData(json)
+      if (!cancelled) setData(json)
     })
     return () => {
       cancelled = true
@@ -83,12 +83,14 @@ export function SendAnotherWay({ mailto }) {
 // Google reviews, word for word, with a link to each. No star score and no
 // count: part of the listing was written by the team (hiddenReviewers in
 // data/site.js), so the total would not be a fair number. Until the reviews
-// arrive, or if Google cannot be reached, a short band links to the listing.
+// arrive a short band links to the listing. If none come, the band goes: a
+// heading about reviews with no review under it looks broken.
 export function Testimonials() {
   const google = useGoogleReviews()
   const { lead, rest } = arrangeReviews(google?.reviews)
   const reviews = lead ? [lead, ...rest] : rest
   const listing = google?.mapsUrl || googleListingUrl
+  if (google !== undefined && !reviews.length) return null
 
   return (
     <section className={`rv wf-band is-mist ${reviews.length ? '' : 'is-tight'}`} id="testimonials" aria-labelledby="rv-title" data-place="reviews">

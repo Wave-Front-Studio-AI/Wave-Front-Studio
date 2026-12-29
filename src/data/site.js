@@ -201,12 +201,12 @@ export const footerCopy = {
 }
 
 // Client reviews are the live Google ones (/api/reviews/); there are no
-// written testimonials of our own. Until they load, or if Google cannot be
-// reached, the sections point to the Google listing instead.
+// written testimonials of our own. Until they load the section points to the
+// Google listing; if Google cannot be reached it is not shown.
 export const testimonialsHeading = {
   title: 'What customers wrote about us on Google',
   copy: 'A selection from our Google listing, word for word.',
-  // Shown when Google cannot be reached and no review is on the page.
+  // Shown while the reviews load, and to visitors without JavaScript.
   copyEmpty: 'They are on our Google listing, where we cannot change a word.',
 }
 

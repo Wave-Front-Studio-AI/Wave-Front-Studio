@@ -68,6 +68,9 @@ export default defineConfig({
     // their output avoids Windows file-lock errors in Vite's watcher.
     watch: { ignored: ['**/dist/**', '**/dist-ssr/**'] },
     proxy: {
+      // Reviews are public and read-only, so a local copy shows the live site's
+      // answer. Forms still go to the local lead service below, never to the live one.
+      '/api/reviews': { target: 'https://www.wavefrontstudiollc.com', changeOrigin: true },
       '/api': { target: LEAD_SERVICE, changeOrigin: true },
     },
   },
