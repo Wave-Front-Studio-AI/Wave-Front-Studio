@@ -1,6 +1,8 @@
+import { showElevated } from '../lib/pending.js'
+
 // Nothing in this file is invented. Every claim is one the studio can back up:
 // client reviews come live from Google, word for word, and project copy
-// describes only work that is live at the linked address. Demo sites live in demoSites and are always labelled as concepts.
+// describes only work that is live at the linked address.
 
 // www is what actually serves: the apex 308-redirects here. Every absolute URL
 // the site declares about itself — canonical, og:url, JSON-LD, sitemap, robots —
@@ -104,7 +106,7 @@ export const primaryNav = [
     layout: 'cards',
     children: [
       ['Resin Rock', '/resin-rock-case-study/', 'A network of sites feeding one lead system, for our sister company.'],
-      ['Elevated', '/elevated-case-study/', 'Two sites for a curbing and resin contractor.'],
+      ...(showElevated ? [['Elevated', '/elevated-case-study/', 'Two sites for a curbing and resin contractor.']] : []),
       ['All our work', '/portfolio/', 'Live sites, tools and lead systems we have built.'],
     ],
   },
@@ -202,13 +204,13 @@ export const footerCopy = {
 // written testimonials of our own. Until they load, or if Google cannot be
 // reached, the sections point to the Google listing instead.
 export const testimonialsHeading = {
-  title: 'What clients say on Google',
-  copy: 'Read what clients say about us, word for word, on our Google listing.',
+  title: 'What customers wrote about us on Google.',
+  copy: 'Copied word for word. Reviews written by our own team are left out here.',
 }
 
 // Reviewers the studio has chosen not to show (the team's own reviews),
-// matched by first name, on every page. Google's overall rating and review
-// count are shown as Google reports them.
+// matched by first name, on every page. No overall rating or review count is
+// shown anywhere, because it would include them.
 export const hiddenReviewers = ['Scott', 'Daniel', 'Tony', 'Carla']
 
 export function isHiddenReviewer(name = '') {
@@ -216,137 +218,29 @@ export function isHiddenReviewer(name = '') {
   return hiddenReviewers.some((hidden) => hidden.toLowerCase() === first)
 }
 
-
 // The Google Business Profile (its permanent Maps link). The live rating and
 // reviews come from /api/reviews/; this link works even when that is down.
 export const googleListingUrl = 'https://www.google.com/maps?cid=13638168247481718251'
 
-// Each logo links to that client's live site (checked 2026-09-18; Epitrite 2026-09-21).
-export const clientLogos = [
-  { src: '/images/clients/resin-rock.webp', width: 276, height: 80, alt: 'ResinRock company logo', href: 'https://resinrock.com/', className: 'is-light-wordmark' },
-  { src: '/images/clients/glow-surfaces.webp', width: 303, height: 80, alt: 'Glow Surfaces company logo', href: 'https://glowsurfaces.com/', className: 'is-light-wordmark' },
-  { src: '/images/clients/rr-leads.webp', width: 176, height: 80, alt: 'RR Leads company logo', href: 'https://resinrockleads.com/', className: 'is-light-wordmark' },
-  { src: '/images/clients/titan-surfacing.webp', width: 377, height: 124, alt: 'Titan Surfacing company logo', href: 'https://titansurfacing.com/' },
-  { src: '/images/clients/resin-rubber.webp', width: 372, height: 80, alt: 'Resin Rubber company logo', href: 'https://resin-rubber.com/', className: 'is-monochrome' },
-  { src: '/images/clients/epitrite.webp', width: 228, height: 80, alt: 'Epitrite company logo', href: 'https://www.epitrite.com/' },
-]
-
-// Images are screenshots of the live sites, not stock photography.
+// Live client work, as the site chat describes it. The portfolio and case
+// study pages have their own words (pages/CompanyPages.jsx, data/caseStudy.js).
 export const projects = [
-  {
-    title: 'Twelve connected websites for a surfacing manufacturer',
-    client: 'ResinRock, our sister company',
-    date: '2 September 2025',
-    home: 'More than 12 sites for our sister company, a surfacing manufacturer, including product pages, material calculators, a site for the rubber division and campaign landing pages. Each one is built to load fast and rank.',
-    portfolio: 'More than 12 websites that work together: product pages, material calculators, a separate site for the rubber division and landing pages for campaigns. Each one is built to load fast and to be found on Google.',
-    href: 'http://resinrock.com',
-    image: '/images/work/resinrock-site.webp',
-    alt: 'The manufacturer’s homepage, with its product menu and a video of a warehouse team loading marble chips',
-  },
-  {
-    title: 'Lead routing for an installer network',
-    client: 'ResinRock, our sister company',
-    date: '22 January 2026',
-    home: 'Enquiries from several websites land in one system, which sends each one to the nearest available installer straight away, so nobody sorts leads by hand.',
-    portfolio: 'Enquiries arrive from several websites. The system checks where each customer is and passes the lead to the nearest available installer within moments, so no one has to sort and forward them by hand.',
-    href: 'http://resinrockleads.com',
-    image: '/images/work/resinrockleads-site.webp',
-    alt: 'The lead network’s homepage, offering verified leads to professional installers',
-  },
-  {
-    title: 'From low visibility to the first page of search results',
-    client: 'ResinRock, our sister company',
-    date: '11 October 2025',
-    home: 'Technical fixes, keyword research, on-page work and content structure that took a manufacturer’s site onto the first page of Google for its main industry searches.',
-    portfolio: 'Technical fixes, keyword research, on-page changes and a restructure of the content. The site went from low visibility to the first page of Google for competitive industry searches.',
-    href: 'https://resinrock.com/pages/resin-bound',
-    // A search results page (Brave Search, September 2026) with resinrock.com
-    // on page one. Swap for a Google results screenshot when one is taken.
-    image: '/images/work/resinrock-search-results.webp',
-    alt: 'Brave Search results for resin bound products, with the client’s site listed on the first page between Amazon and AeroMarine',
-  },
-  {
-    title: 'A bilingual English and Arabic site for the Saudi market',
-    client: 'Resin Rock Saudi Arabia, a ResinRock distributor',
-    date: 'December 2026',
-    home: 'An English and Arabic website for resin bound surfacing in Saudi Arabia, with city pages and articles written for the local climate.',
-    portfolio: 'A full English and Arabic website for resin bound surfacing in Saudi Arabia. Every page has a matching Arabic version with right-to-left layout, there are pages for each major Saudi city, and the articles are written for the local heat, dust and villa projects. We also handle its technical SEO, from the sitemap and crawling to site security.',
-    href: 'https://resinrocksaudi.com/',
-    image: '/images/work/resinrocksaudi-site.webp',
-    alt: 'The Saudi resin bound site’s homepage, with a globe centred on the Arabian Peninsula and an Arabic language button',
-  },
+  { title: 'More than 12 connected websites, with product pages, material calculators and a separate site for the rubber division', client: 'Resin Rock, our sister company', href: 'https://resinrock.com/' },
+  { title: 'A system that sends each inquiry to the nearest available installer', client: 'Resin Rock, our sister company', href: 'https://resinrockleads.com/' },
+  { title: 'An English and Arabic website for the Saudi market', client: 'Resin Rock Saudi Arabia, a Resin Rock distributor', href: 'https://resinrocksaudi.com/' },
 ]
 
-// The services index used on the home, About and place pages. Services are
-// grouped by what they do for the customer, so a visitor can find the part of
-// their problem first and the service second. The audit stands apart as the
-// starting point for anyone who is not sure yet.
-export const offeringGroups = [
-  { id: 'found', title: 'Get found', copy: 'So the right people find you on Google and social.' },
-  { id: 'enquiries', title: 'Turn visits into enquiries', copy: 'So the people who land on your site get in touch.' },
-  { id: 'decide', title: 'Help customers decide', copy: 'Tools that answer “what will it look like?” and “what will it cost?”' },
-  { id: 'brand', title: 'Brand and apps', copy: 'How you look everywhere, and software your customers or team use.' },
-]
-
+// Every service with one line about it, for the city pages and the site chat.
 export const offerings = [
-  { name: 'Website development', group: 'enquiries', href: '/web-development/', copy: 'Business sites, online shops and multi-site setups on WordPress, Shopify or custom code, built to load fast and turn visits into enquiries.' },
-  { name: 'SEO', group: 'found', href: '/seo-service/', copy: 'Technical audits, keyword research, on-page fixes, link building and local SEO for Google Search and Maps.' },
-  { name: 'AI chatbots', group: 'enquiries', href: '/ai-chatbot/', copy: 'A chat assistant on your site that answers customer questions at any hour, qualifies the lead and books the appointment.' },
-  { name: 'Lead capture systems', group: 'enquiries', href: '/lead-capture/', copy: 'Forms and chat that collect the enquiry, ask the qualifying questions, create the CRM record and pass it to the right person while the customer is still keen.' },
-  { name: 'Custom calculators', group: 'decide', href: '/custom-calculators/', copy: 'Quote and material calculators with ordering built in, for businesses that price by size, quantity or specification.' },
-  { name: 'Live visualiser', group: 'decide', href: '/live-visualizer/', copy: 'Customers upload a photo of their driveway, wall or room and see your products on it before they order.' },
-  { name: 'Digital marketing', group: 'found', href: '/digital-marketing/', copy: 'Paid ads, email campaigns, content and the landing pages they point to.' },
-  { name: 'Social media', group: 'found', href: '/social-media-strategy/', copy: 'Content calendars and managed accounts on Instagram, Facebook, LinkedIn and TikTok, with paid promotion where it earns its keep.' },
-  { name: 'Graphic design', group: 'brand', href: '/graphic-design/', copy: 'Logos, brand identities, social graphics and print-ready files.' },
-  { name: 'Mobile apps', group: 'brand', href: '/mobile-app-development/', copy: 'iOS and Android apps, from a first version for a startup to internal tools for your own team.' },
-  { name: 'Free website audit', group: 'start', href: '/free-website-audit/', copy: 'We check mobile usability, speed, technical SEO, search visibility and the enquiry path, then list the fixes worth doing first. The audit is yours to keep whether or not you hire us.' },
+  { name: 'Website development', href: '/web-development/', copy: 'Business sites, online stores and multi-site setups on WordPress, Shopify or custom code, built to load fast and turn visits into inquiries.' },
+  { name: 'SEO', href: '/seo-service/', copy: 'Technical audits, keyword research, on-page fixes, link building and local SEO for Google Search and Maps.' },
+  { name: 'AI chatbots', href: '/ai-chatbot/', copy: 'A chat assistant on your site that answers customer questions at any hour, qualifies the lead and books the appointment.' },
+  { name: 'Lead capture systems', href: '/lead-capture/', copy: 'Forms and chat that collect the inquiry, ask the qualifying questions, create the CRM record and pass it to the right person while the customer is still interested.' },
+  { name: 'Custom calculators', href: '/custom-calculators/', copy: 'Quote and material calculators with ordering built in, for businesses that price by size, quantity or specification.' },
+  { name: 'Live visualizer', href: '/live-visualizer/', copy: 'Customers upload a photo of their driveway, wall or room and see your products on it before they order.' },
+  { name: 'Digital marketing', href: '/digital-marketing/', copy: 'Paid ads, email campaigns, content and the landing pages they point to.' },
+  { name: 'Social media', href: '/social-media-strategy/', copy: 'Content calendars and managed accounts on Instagram, Facebook, LinkedIn and TikTok, with paid promotion where it earns its keep.' },
+  { name: 'Graphic design', href: '/graphic-design/', copy: 'Logos, brand identities, social graphics and print-ready files.' },
+  { name: 'Mobile apps', href: '/mobile-app-development/', copy: 'iOS and Android apps, from a first version for a startup to internal tools for your own team.' },
+  { name: 'Free website teardown', href: '/free-website-audit/', copy: 'A person goes through your site on a phone, checks its speed and what Google shows for it, and writes down the fixes worth doing first.' },
 ]
-
-// Demo sites we designed and built to show what a small-business site can be.
-// They are concepts, not client work: none is a live business site, and their
-// forms send nothing. Each is a static page in public/demos/<slug>/, hidden
-// from search (noindex, robots.txt). Screenshots are of the demos themselves.
-export const demoSites = [
-  {
-    slug: 'garden-of-joy',
-    business: 'Garden of Joy',
-    kind: 'Restaurant',
-    what: 'A menu with photos, reviews, live open hours and a request-a-table form.',
-    alt: 'A restaurant demo homepage with a headline quote beside photos of dumplings, cheese bread and lamb chops',
-  },
-  {
-    slug: 'father-and-son-pavers',
-    business: 'Father & Son Pavers & Landscaping',
-    kind: 'Paving and landscaping',
-    what: 'A project gallery, Google reviews and a three-step estimate request.',
-    alt: 'A paving company demo homepage with the headline Pavers and landscaping, laid right. beside a photo of a curved paver driveway',
-  },
-  {
-    slug: 'abs-auto',
-    business: 'Ab’s Auto Inc.',
-    kind: 'Auto repair',
-    what: 'A phone-first page with live open and closed hours and a describe-your-problem form.',
-    alt: 'An auto repair demo homepage with the headline Car trouble? Call Ab’s Auto. above a shop hours panel',
-  },
-  {
-    slug: 'brunetti-dental',
-    business: 'Dr. Patricia Brunetti, DDS',
-    kind: 'Dental practice',
-    what: 'Office hours, patient reviews and an appointment request that asks only for a name and number.',
-    alt: 'A dental practice demo homepage with the headline Gentle dentistry for Sarasota families beside the dentist’s portrait and office hours',
-  },
-  {
-    slug: 'carla-louise',
-    business: 'Carla Louise, Family First Realty',
-    kind: 'Real estate agent',
-    what: 'A personal-brand page for a realtor, with an enquiry form that starts with buying, selling or just asking.',
-    alt: 'A realtor demo homepage with the headline Putting your family first. beside an arched portrait',
-  },
-  {
-    slug: 'ss-salon',
-    business: 'SS Salon & Co.',
-    kind: 'Nail, hair and barber salon',
-    what: 'One fast page with booking by specialist, a photo gallery and the salon’s Google rating.',
-    alt: 'A salon demo homepage with the headline Nails. Hair. Barbering. over three photos of nail art and a haircut',
-  },
-].map((demo) => ({ ...demo, href: `/demos/${demo.slug}/`, image: `/images/work/${demo.slug}-demo.webp` }))

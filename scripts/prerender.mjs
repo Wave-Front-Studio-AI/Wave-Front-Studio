@@ -95,7 +95,9 @@ const sitePolicy = {
   'upgrade-insecure-requests': [],
 }
 
-const template = withCsp(await readFile(resolve(dist, 'index.html'), 'utf8'), sitePolicy)
+// Browsers read \r\n as \n before they hash an inline script, so a build made on
+// Windows has to do the same or every script is refused.
+const template = withCsp((await readFile(resolve(dist, 'index.html'), 'utf8')).replace(/\r\n/g, '\n'), sitePolicy)
 
 const escape = (value) =>
   String(value ?? '').replace(/[&<>'"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[ch])

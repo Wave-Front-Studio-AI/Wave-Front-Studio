@@ -1,68 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowIcon, ChevronIcon } from './Icons.jsx'
-import { contact, googleListingUrl, isHiddenReviewer, offeringGroups, promise, testimonialsHeading } from '../data/site.js'
+import { contact, googleListingUrl, isHiddenReviewer, promise, testimonialsHeading } from '../data/site.js'
 import { deliverLead, mailtoFallback } from '../formSubmission.js'
 import { track } from '../lib/track.js'
 import { SMS_CONSENT_CURRENT, SMS_MARKETING_CONSENT_CURRENT } from '../data/smsConsent.js'
-import { holidayDealActive } from '../holidayWindow.js'
-import { CONTRACTOR_MOCKUPS } from '../templates/contractorMockups.js'
-
-/* ------------------------------------------------------------------ */
-/* Template showcase                                                   */
-/* ------------------------------------------------------------------ */
-
-// The free homepage mock-ups we built for contractors (src/templates/contractorMockups.js),
-// each a finished one page site. While the Black Friday sale runs the section sells the
-// $1 Website. After Dec 1 it shows them as our work and points to the contact page. The
-// prerendered page is the sale version, and the browser switches it after the deadline.
-const SHOWCASE = CONTRACTOR_MOCKUPS
-
-export function TemplateShowcase({ title = 'Homepages we have built for contractors', className = '', animate = false }) {
-  const enter = animate ? { 'data-enter': 'up' } : {}
-  const [dealOn, setDealOn] = useState(true)
-  useEffect(() => setDealOn(holidayDealActive()), [])
-  const heading = dealOn ? title : 'Homepages we have built for contractors'
-  const button = dealOn ? ['Build a website quote', '/1-dollar-website/#designs'] : ['Start a project', '/contact/']
-  return (
-    <section className={`demo-sites chapter ${className}`} id="templates">
-      <div className="page-frame">
-        <div className="home-center-head" {...enter}>
-          <h2>{heading}</h2>
-          <p>
-            {dealOn
-              ? 'Each one is a sample homepage we built for a contractor. Want one like it? Build a website quote in the package builder.'
-              : 'Finished homepages we built for contractors, from floor coatings to roofing to landscaping.'}
-          </p>
-        </div>
-        <ul className="demo-grid">
-          {SHOWCASE.map((template) => (
-            <li key={template.slug} {...enter}>
-              <a className="demo-card" href={`/demos/contractors/${template.slug}/`}>
-                <img src={`/images/contractors/${template.slug}.webp`} alt={`Homepage mock-up for ${template.name}`} width="1200" height="900" loading="lazy" decoding="async" />
-                <span className="demo-card-body">
-                  <span className="demo-kind">Contractor mock-up</span>
-                  <strong>{template.name}</strong>
-                  <span className="demo-what">{template.what}</span>
-                  <span className="text-link">
-                    See the homepage <ArrowIcon />
-                  </span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="template-showcase-more" {...enter}>
-          <a className="kinetic-button group" href={button[1]}>
-            <span>{button[0]}</span>
-            <span className="button-island">
-              <ArrowIcon className="size-4" />
-            </span>
-          </a>
-        </div>
-      </div>
-    </section>
-  )
-}
 
 /* ------------------------------------------------------------------ */
 /* Headings                                                            */
@@ -77,60 +18,6 @@ export function SectionHeading({ title, copy, as: Heading = 'h2', dark = false, 
           {copy ? <p>{copy}</p> : null}
           {children}
         </div>
-      ) : null}
-    </div>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/* Services index                                                      */
-/* ------------------------------------------------------------------ */
-
-// Services grouped by the job they do for the customer, with the free audit
-// set apart as the starting point. Each service row is a whole-row link.
-// `compact` lists the services by name only. The city pages use it: the
-// one-line descriptions are the same on every page, and each service has its
-// own page that says it better, so the city page stays about the city.
-export function OfferingList({ items, compact = false }) {
-  const start = items.find((item) => item.group === 'start')
-  return (
-    <div className={`offering-groups ${compact ? 'is-compact' : ''}`}>
-      {offeringGroups.map((group) => {
-        const members = items.filter((item) => item.group === group.id)
-        if (!members.length) return null
-        return (
-          <section className="offering-group" key={group.id} aria-labelledby={`offering-${group.id}`}>
-            <header>
-              <h3 id={`offering-${group.id}`}>{group.title}</h3>
-              <p>{group.copy}</p>
-            </header>
-            <ul>
-              {members.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href}>
-                    <strong>{item.name}</strong>
-                    {compact ? null : <span>{item.copy}</span>}
-                    <ArrowIcon />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )
-      })}
-      {start ? (
-        <aside className="offering-start">
-          <div>
-            <h3>Not sure where to start?</h3>
-            <p>{start.copy}</p>
-          </div>
-          <a className="kinetic-button light group" href={start.href}>
-            <span>Get a free teardown</span>
-            <span className="button-island">
-              <ArrowIcon className="size-4" />
-            </span>
-          </a>
-        </aside>
       ) : null}
     </div>
   )

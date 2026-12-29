@@ -1,6 +1,7 @@
 import Layout from '../components/Layout.jsx'
 import { CtaBand } from '../components/shared.jsx'
 import { PlaceLinks, liveLocations, liveStates, placeName } from './PlacePage.jsx'
+import { Actions } from './ServicePage.jsx'
 import { locationsHub } from '../data/generated/locations.js'
 import { publishDates } from '../data/schedule.js'
 import { absoluteUrl, locationsHubTitle, pageGraph, webPage } from '../data/seo.js'
@@ -43,32 +44,34 @@ export function LocationsPage() {
 
   return (
     <Layout
-      className="locations-page"
+      className="sp-page locations-page"
       seo={{ title: locationsHubTitle, description: locationsHub.description, canonical: '/locations/', schema }}
     >
-      <section className="page-hero">
+      <section className="wf-band is-tight is-paper sp-hero">
         <div className="page-frame">
-          <h1>{locationsHub.title}</h1>
+          <h1 className="sp-h1">{locationsHub.title}</h1>
+          <Actions />
         </div>
       </section>
 
-      <section className="chapter">
-        <div className="page-frame">
+      <section className="wf-band is-white">
+        <div className="page-frame sp-prose">
           <Prose html={locationsHub.content} />
         </div>
       </section>
 
       <PlaceLinks
-        title="State and city guides."
-        copy="Places we serve remotely from Sarasota. Each guide starts from that market’s own census numbers and what they mean for a small business website."
+        title="State guides"
+        copy="Florida is home. Each guide covers what changes for a business there."
         items={guides}
       />
 
       <CtaBand
-        title="Not sure how you rank in your city right now?"
-        copy="We will audit your site for free and tell you what is actually holding it back, including if the answer is that you do not need a rebuild."
-        label="Get a free audit"
-        href="/free-website-audit/"
+        title="Find where your inquiries are going"
+        copy="The free Growth Audit shows which part of your business is losing them. The free teardown is a written look at your website."
+        label="Run my Growth Audit"
+        href="/growth-audit/"
+        secondary={['Get a free teardown', '/free-website-audit/']}
       />
     </Layout>
   )

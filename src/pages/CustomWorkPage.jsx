@@ -1,12 +1,11 @@
 import { useState } from 'react'
 import Layout from '../components/Layout.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
-import { Breadcrumbs, CtaBand, EnquiryForm, FaqAccordion, SectionHeading } from '../components/shared.jsx'
-import { ServicePlans } from './ServicePage.jsx'
-import { services } from '../data/services.js'
-import { customWorks } from '../data/customWorks.js'
+import { Breadcrumbs, CtaBand, EnquiryForm, FaqAccordion, SectionHeading, Testimonials } from '../components/shared.jsx'
+import { Actions, Links, ServicePlans, TierTable } from './ServicePage.jsx'
 import { siteOrigin } from '../data/site.js'
-import { breadcrumbs, byOrganization, pageGraph } from '../data/seo.js'
+import { breadcrumbs, offersFor, pageGraph, serviceNode, webPage } from '../data/seo.js'
+import { SERVICES } from '../data/generated/packages.js'
 import { sizeOf } from '../data/imageSizes.js'
 
 // The AI chatbot page ships no photography, so its entry visual lets a visitor
@@ -241,42 +240,16 @@ function CalculatorDemo({ demo }) {
   )
 }
 
-function RelatedWork({ current }) {
-  const siblings = [...customWorks, ...services].filter((item) => item.slug !== current)
-  return (
-    <section className="related-chapter chapter">
-      <div className="page-frame">
-        <SectionHeading title="Other things we build" />
-        <div className="related-links">
-          {siblings.map((item) => (
-            <a href={item.href || `/${item.slug}/`} key={item.slug}>
-              {item.nav || item.name}
-              <ArrowIcon />
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
 export default function CustomWorkPage({ work }) {
   const canonical = `/${work.slug}/`
   const url = `${siteOrigin}${canonical}`
   // Named by what the service is (work.nav), not the page headline, which is a
   // slogan such as "Let Your Customers See It Before They Buy It".
   const trail = [['Home', '/'], ['Custom Works', '/custom-works/'], [work.nav, canonical]]
+  const pack = SERVICES.find((item) => item.id === work.packageId)
   const schema = pageGraph(
-    {
-      '@type': 'Service',
-      '@id': `${url}#service`,
-      name: work.nav,
-      serviceType: work.nav,
-      description: work.metaDescription,
-      url,
-      areaServed: 'Worldwide',
-      provider: byOrganization,
-    },
+    webPage({ path: canonical, name: work.name, description: work.metaDescription }),
+    serviceNode({ path: canonical, name: work.nav, description: work.metaDescription, offers: offersFor(pack.tiers) }),
     breadcrumbs(trail),
     work.faqs
       ? {
@@ -312,42 +285,27 @@ export default function CustomWorkPage({ work }) {
     return <CapabilityPanel items={work.features.items} />
   })()
 
+  const [launch] = pack.tiers
+  const price = launch.s && launch.m
+    ? `A first version starts at $${launch.s.toLocaleString('en-US')} setup, then $${launch.m} a month.`
+    : `A first version starts at $${launch.s.toLocaleString('en-US')}.`
+
   return (
-    <Layout className="service-page custom-work-page" seo={{ title: work.metaTitle, description: work.metaDescription, canonical, schema }}>
-      <section className="service-entry chapter">
-        <div className="page-frame service-entry-grid">
-          <div className="service-entry-intro">
-            {entryVisual}
-            <div>
-              <Breadcrumbs trail={trail} />
-              <h1>{work.name}</h1>
-              <p className="service-subhead">{work.intro}</p>
-              <div className="hero-actions">
-                <a className="kinetic-button group" href="#service-form">
-                  <span>{work.primaryCta}</span>
-                  <span className="button-island">
-                    <ArrowIcon className="size-4" />
-                  </span>
-                </a>
-                <a className="text-link" href="/portfolio/">
-                  See our work <ArrowIcon />
-                </a>
-              </div>
-            </div>
+    <Layout className="sp-page custom-work-page" seo={{ title: work.metaTitle, description: work.metaDescription, canonical, schema }}>
+      <section className="wf-band is-tight is-paper sp-hero">
+        <div className="page-frame sp-hero-grid">
+          <div className="sp-hero-copy">
+            <Breadcrumbs trail={trail} />
+            <h1 className="sp-h1">{work.name}</h1>
+            <p className="wf-answer">{work.intro} {price}</p>
+            <Actions />
           </div>
-          <div id="service-form">
-            <EnquiryForm
-              heading="Tell us what you need"
-              copy="A few lines about the business and the problem is enough. We reply within 4 business hours."
-              subjectDefault={work.nav}
-              source={work.slug}
-            />
-          </div>
+          <div className="sp-hero-side">{entryVisual}</div>
         </div>
       </section>
 
       {work.steps ? (
-        <section className="process-chapter chapter">
+        <section className="wf-band is-white">
           <div className="page-frame">
             <SectionHeading title={work.steps.title} copy={work.steps.copy} />
             <ProcessTimeline items={work.steps.items} />
@@ -358,7 +316,7 @@ export default function CustomWorkPage({ work }) {
       {work.showcase ? <VisualizerShowcase showcase={work.showcase} /> : null}
       {work.demo ? <CalculatorDemo demo={work.demo} /> : null}
 
-      <section className="service-capabilities chapter">
+      <section className="wf-band is-mist">
         <div className="page-frame">
           <SectionHeading title={work.features.title} copy={work.features.copy} />
           <PointList items={work.features.items} columns={3} />
@@ -366,7 +324,7 @@ export default function CustomWorkPage({ work }) {
       </section>
 
       {work.guide ? (
-        <section className="service-capabilities chapter">
+        <section className="wf-band is-white">
           <div className="page-frame">
             <SectionHeading title={work.guide.title} copy={work.guide.copy} />
             <PointList items={work.guide.items} columns={3} />
@@ -374,6 +332,16 @@ export default function CustomWorkPage({ work }) {
         </section>
       ) : null}
 
+      <section className="wf-band is-paper">
+        <div className="page-frame">
+          <div className="sp-head">
+            <h2 className="wf-title is-wide">What it costs</h2>
+            <p className="wf-lede">From our package builder. Your written quote confirms the scope before you commit.</p>
+          </div>
+          <TierTable id={work.packageId} rows={work.priceRows} caption={`${work.nav} prices`} />
+          <Links links={work.related} />
+        </div>
+      </section>
       {work.plans ? <ServicePlans plans={work.plans} /> : null}
       {work.comparison ? <ComparisonTable comparison={work.comparison} /> : null}
 
@@ -409,14 +377,25 @@ export default function CustomWorkPage({ work }) {
         />
       ) : null}
 
-      <RelatedWork current={work.slug} />
+      <section className="wf-band is-mist" id="service-form">
+        <div className="page-frame sp-two">
+          <div className="sp-head">
+            <h2 className="wf-title">Rather just ask?</h2>
+            <p className="wf-lede">A few lines about your business and the problem is enough.</p>
+          </div>
+          <EnquiryForm
+            heading="Tell us what you need"
+            copy="We reply within 4 business hours, Monday to Friday, 8am to 5pm Eastern."
+            subjectDefault={work.nav}
+            source={work.slug}
+            websiteField
+          />
+        </div>
+      </section>
 
-      <CtaBand
-        title={work.cta.title}
-        copy={work.cta.copy}
-        label="Contact us"
-        secondary={['See our work', '/portfolio/']}
-      />
+      <Testimonials />
+
+      <CtaBand title={work.cta.title} copy={work.cta.copy} label="Run my Growth Audit" href="/growth-audit/" secondary={['Get a free teardown', '/free-website-audit/']} />
     </Layout>
   )
 }

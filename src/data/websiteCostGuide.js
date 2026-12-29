@@ -66,15 +66,15 @@ const lower = (text) => text.charAt(0).toLowerCase() + text.slice(1)
 export const websiteCostGuide = {
   path: '/website-design-cost/',
   slug: 'website-design-cost',
-  title: 'What a Small Business Website Costs in Sarasota (2026)',
-  seoTitle: 'What a Small Business Website Costs in Sarasota (2026)',
+  title: 'What a small business website costs: our published prices',
+  seoTitle: 'Small Business Website Cost: Our 2026 Prices',
   description:
-    'Published website prices and build times for Sarasota and Lakewood Ranch businesses, what changes the price, what is left out, and how to compare quotes.',
+    'What a small business website costs from us: published prices and build times, what changes the price, what is left out, and how to compare quotes.',
   excerpt:
-    'The prices and build times we publish for small business websites and SEO, what moves a quote up or down, what is left out, and the questions to ask any studio. Prices as shown on our package builder on 7 October 2026.',
-  metaLabel: 'Prices as published 7 October 2026',
+    'The prices and build times we publish for small business websites and SEO, what moves a quote up or down, what is left out, and the questions to ask any studio. Prices as shown on our package builder on December 28, 2026.',
+  metaLabel: 'Prices as published December 28, 2026',
   published: '2026-10-07',
-  modified: '2026-10-07',
+  modified: '2026-12-28',
   keywords: [
     'website cost', 'website design cost', 'how much does a website cost', 'website price', 'sarasota website cost',
     'lakewood ranch website cost', 'seo pricing', 'seo cost', 'website development cost', 'quote', 'package prices', 'guide',
@@ -83,15 +83,16 @@ export const websiteCostGuide = {
   cta: {
     title: 'Ready to price your own site?',
     copy: 'Build a package and see the total, or tell us what you need and we will reply within 4 business hours.',
-    label: 'Contact the studio',
+    label: 'Run my Growth Audit',
+    href: '/growth-audit/',
     secondary: ['Build your package', '/package-builder/'],
   },
   content: `<div class="lf-article">
 <p class="lf-standfirst"><strong>A price range with no source is hard to act on. We would rather show you our own price list, say what it covers, and be plain about what we cannot tell you.</strong></p>
 
-<p>We are a 25-person studio at 4363 Independence Ct in Sarasota. This page is for owners in Sarasota, Lakewood Ranch and the surrounding area who are comparing quotes, and for anyone else who wants to see how we price. Every figure below is one we publish on our <a href="/package-builder/">package builder</a>, which calculates a total as you tick options. The page is built from the same data, so the two cannot disagree.</p>
+<p>This page is for owners of local service businesses anywhere in the United States who are comparing quotes. We are a studio in Sarasota, Florida, so Sarasota and Lakewood Ranch appear as our worked examples. Our published prices do not change with your location. Every figure below is one we publish on our <a href="/package-builder/">package builder</a>, which calculates a total as you tick options. The page is built from the same data, so the two cannot disagree.</p>
 
-<p>What you will not find here is a Sarasota average, a &#8220;typical range&#8221; or a market statistic. We have not found a source for one that we could cite and date, and a number we cannot source is a guess. Where the honest answer is &#8220;it depends&#8221;, we say what it depends on.</p>
+<p>What you will not find here is a city or national average, a &#8220;typical range&#8221; or a market statistic. We have not found a source for one that we could cite and date, and a number we cannot source is a guess. Where the honest answer is &#8220;it depends&#8221;, we say what it depends on.</p>
 
 <nav aria-label="On this page"><h2>On this page</h2>
 <ul>
@@ -103,7 +104,7 @@ export const websiteCostGuide = {
 <li><a href="#not-included">What is not included</a></li>
 <li><a href="#compare-quotes">How to compare quotes</a></li>
 <li><a href="#free-setup">When setup is free</a></li>
-<li><a href="#free-audit">The free audit</a></li>
+<li><a href="#free-audit">The free teardown</a></li>
 <li><a href="#questions">Questions owners ask</a></li>
 <li><a href="#sources">Where these figures come from</a></li>
 </ul></nav>
@@ -120,7 +121,7 @@ export const websiteCostGuide = {
 <tr><td>${scale.n} (${lower(scale.note)})</td><td>${money(scale.s)}</td><td>${pages[2]}</td><td>${design[2]}</td><td>${delivery[2]}</td></tr>
 </tbody></table></div>
 
-<p>These are starting points for standard scopes, not final quotes. Your written quote confirms the scope, the price and the timeline before you commit to anything. Custom tools such as calculators, visualisers or a multi-site setup are timed separately once we know what they involve.</p>
+<p>These are starting points for standard scopes, not final quotes. Your written quote confirms the scope, the price and the timeline before you commit to anything. Custom tools such as calculators, visualizers or a multi-site setup are timed separately once we know what they involve.</p>
 
 <h2 id="included">What each tier includes</h2>
 
@@ -130,9 +131,9 @@ export const websiteCostGuide = {
 <li><strong>${scale.n}.</strong> ${pages[2]} pages with ${lower(design[2])}, lead forms (${forms[2]}), a blog and content management setup, ${lower(onPage[2])} on-page SEO setup, ${lower(copy[2])} copywriting support, ${revisions[2]} revision rounds and a ${lower(shop[2])}.</li>
 </ul>
 
-<p>&#8220;Unlimited&#8221; pages at ${scale.n} describes the scope we build to, not a licence to add pages after the quote is agreed. Anything outside the agreed scope is quoted before it is built.</p>
+<p>&#8220;Unlimited&#8221; pages at ${scale.n} describes the scope we build to, not a license to add pages after the quote is agreed. Anything outside the agreed scope is quoted before it is built.</p>
 
-<p>Our <a href="/web-development/">website development page</a> shows the work we build, and our <a href="/web-design-sarasota-fl/">Sarasota</a> and <a href="/web-design-lakewood-ranch-fl/">Lakewood Ranch</a> pages say where we can meet in person.</p>
+<p>Our <a href="/web-development/">website development page</a> shows the work we build, with versions for <a href="/concrete-surfacing-contractor-websites/">concrete and surfacing contractors</a> and <a href="/home-service-contractor-websites/">home-service companies</a>. Our <a href="/web-design-sarasota-fl/">Sarasota</a> and <a href="/web-design-lakewood-ranch-fl/">Lakewood Ranch</a> pages say where we can meet in person, and the <a href="/compare/agency-freelancer-or-website-builder/">agency, freelancer or website builder comparison</a> covers the cheaper routes.</p>
 
 <h2 id="price-changes">What changes the price</h2>
 
@@ -148,7 +149,7 @@ export const websiteCostGuide = {
 <p>A build waits on its copy. ${launch.n} includes no copywriting support. ${grow.n} includes ${lower(copy[1])} support and ${scale.n} includes ${lower(copy[2])} support. If you want us to write the pages, copywriting is ${copyPerPage} per page as an add-on.</p>
 
 <h3>Integrations and custom tools</h3>
-<p>Forms are the simplest example: ${launch.n} has ${forms[0]} form, ${grow.n} has ${lower(forms[1])} forms and ${scale.n} has ${forms[2]}. Connecting a site to your customer records, adding an AI chatbot, a quote calculator or a product visualiser is separate work. Those have their own entries in the package builder, and they are scoped and timed on their own rather than folded into a website tier.</p>
+<p>Forms are the simplest example: ${launch.n} has ${forms[0]} form, ${grow.n} has ${lower(forms[1])} forms and ${scale.n} has ${forms[2]}. Connecting a site to your customer records, adding an AI chatbot, a quote calculator or a product visualizer is separate work. Those have their own entries in the package builder, and they are scoped and timed on their own rather than folded into a website tier.</p>
 
 <h2 id="one-off-monthly">One-off and monthly costs</h2>
 
@@ -161,7 +162,7 @@ export const websiteCostGuide = {
 <p>SEO is not part of a website tier beyond the on-page setup listed above. It is a monthly service with its own three tiers, also shown on our <a href="/seo-service/">SEO service page</a>.</p>
 
 <div class="lf-table-scroll"><table>
-<thead><tr><th>Tier</th><th>Per month</th><th>Keywords targeted</th><th>Pages optimised</th><th>Articles per month</th><th>Reporting</th></tr></thead>
+<thead><tr><th>Tier</th><th>Per month</th><th>Keywords targeted</th><th>Pages optimized</th><th>Articles per month</th><th>Reporting</th></tr></thead>
 <tbody>
 <tr><td>${seoLaunch.n}</td><td>${money(seoLaunch.m)}</td><td>${seoKeywords[0]}</td><td>${seoPages[0]}</td><td>${seoArticles[0]}</td><td>${seoReporting[0]}</td></tr>
 <tr><td>${seoGrow.n}</td><td>${money(seoGrow.m)}</td><td>${seoKeywords[1]}</td><td>${seoPages[1]}</td><td>${seoArticles[1]}</td><td>${seoReporting[1]}</td></tr>
@@ -179,10 +180,10 @@ export const websiteCostGuide = {
 <ul>
 <li><strong>Features above the tier.</strong> ${launch.n} has no blog setup, no store and no copywriting support. ${grow.n} caps its store at ${lower(shop[1])}. If you need more, it is an add-on or a different tier.</li>
 <li><strong>Pages beyond the allowance.</strong> Extra pages are ${extraPage} each. ${launch.n} is ${lower(pages[0])} pages and ${grow.n} is ${lower(pages[1])}.</li>
-<li><strong>Custom tools and integrations.</strong> Calculators, visualisers, chatbots and multi-site setups are priced and timed on their own.</li>
+<li><strong>Custom tools and integrations.</strong> Calculators, visualizers, chatbots and multi-site setups are priced and timed on their own.</li>
 <li><strong>Ad spend.</strong> If you run paid advertising, the money you spend on the ad platform is billed by that platform, separately from any fee to us.</li>
 <li><strong>Domain and hosting.</strong> Our package builder does not list domain registration or hosting as line items. Ask who pays for them and whose name they are in. The next section explains why that second part matters.</li>
-<li><strong>Results.</strong> No tier includes a promised ranking, a number of enquiries or a revenue figure. A website and SEO give you the conditions for those. They are not a guarantee of them.</li>
+<li><strong>Results.</strong> No tier includes a promised ranking, a number of inquiries or a revenue figure. A website and SEO give you the conditions for those. They are not a guarantee of them.</li>
 </ul>
 
 <h2 id="compare-quotes">How to compare quotes</h2>
@@ -208,16 +209,16 @@ export const websiteCostGuide = {
 ${freeSetupTerms.slice(0, 4).map((term) => `<li>${term.replace(/&/g, '&amp;')}</li>`).join('\n')}
 </ul>
 
-<p>Read the full terms on the free setup page before you decide, because they include when the offer closes and that we may decline an enquiry. The terms above say that project fees still apply, so the free setup is not a free website. If you qualify, ask for your quote to state what is waived and what is not, so that nothing depends on anyone&#8217;s memory.</p>
+<p>Read the full terms on the free setup page before you decide, because they include when the offer closes and that we may decline an inquiry. The terms above say that project fees still apply, so the free setup is not a free website. If you qualify, ask for your quote to state what is waived and what is not, so that nothing depends on anyone&#8217;s memory.</p>
 
-<h2 id="free-audit">The free audit</h2>
+<h2 id="free-audit">The free teardown</h2>
 
-<p>If you already have a site and are not sure whether it needs a rebuild or a few fixes, start with the <a href="/free-website-audit/">free website audit</a>. A real person goes through your site and sends a written report by email, within 48 hours on business days. It looks at how long your page takes to show anything on a phone, where visitors give up, and whether you appear when locals search for what you sell, and it ranks the three fixes by what is costing you most. There is no charge and no contract, and you are not obliged to work with us afterwards.</p>
+<p>If you already have a site and are not sure whether it needs a rebuild or a few fixes, ask for the <a href="/free-website-audit/">free teardown</a>. A person goes through your site and sends a written review by email within 48 hours, Monday to Friday. It looks at how your pages load on a phone, where visitors give up and whether you appear when people search for what you sell. It is free, and you are not obliged to work with us afterwards. To check your whole inquiry path first, run the <a href="/growth-audit/">Growth Audit</a>.</p>
 
 <h2 id="questions">Questions owners ask</h2>
 
-<h3>How much does a website cost in Sarasota?</h3>
-<p>For our own work, the published build prices are ${money(launch.s)} for ${launch.n}, ${money(grow.s)} for ${grow.n} and ${money(scale.s)} for ${scale.n}. We do not quote a Sarasota market average, because we have no dated source we could cite for one. The way to find out what a studio charges is to ask for a written quote against a list of what is included.</p>
+<h3>How much does a small business website cost?</h3>
+<p>For our own work, the published build prices are ${money(launch.s)} for ${launch.n}, ${money(grow.s)} for ${grow.n} and ${money(scale.s)} for ${scale.n}. We do not quote a market average, because we have no dated source we could cite for one. The way to find out what a studio charges is to ask for a written quote against a list of what is included.</p>
 
 <h3>Is a Lakewood Ranch business website priced differently?</h3>
 <p>Our package builder does not price by location. Lakewood Ranch is about 15 minutes from our studio, so we can meet in person there, and the <a href="/web-design-lakewood-ranch-fl/">Lakewood Ranch page</a> says more about how we work with businesses in the area.</p>
@@ -230,7 +231,7 @@ ${freeSetupTerms.slice(0, 4).map((term) => `<li>${term.replace(/&/g, '&amp;')}</
 
 <h2 id="sources">Where these figures come from</h2>
 
-<p>Every price, page allowance, revision count and build time on this page is read from the data behind our <a href="/package-builder/">package builder</a>, as it stood on <strong>7 October 2026</strong>. The billing schedule and the note on ad spend come from the small print at the bottom of that page. The free setup wording comes from the <a href="/free-setup/">free setup page</a>. We have not used any third-party price figure, because we have no source we could cite with a date. If our prices change, the package builder is the page to trust.</p>
+<p>Every price, page allowance, revision count and build time on this page is read from the data behind our <a href="/package-builder/">package builder</a>, as it stood on <strong>December 28, 2026</strong>. The billing schedule and the note on ad spend come from the small print at the bottom of that page. The free setup wording comes from the <a href="/free-setup/">free setup page</a>. We have not used any third-party price figure, because we have no source we could cite with a date. If our prices change, the package builder is the page to trust.</p>
 
 <div class="lf-cta"><h2>Want a price for your own site?</h2>
 <p>Tell us what you sell, where, and roughly what you need, and we will tell you which tier fits and what would change it. <a href="/package-builder/">Build your package</a> to see a total, or <a href="/contact/">contact the studio</a> to talk it through. We reply within 4 business hours.</p></div>
@@ -238,7 +239,7 @@ ${freeSetupTerms.slice(0, 4).map((term) => `<li>${term.replace(/&/g, '&amp;')}</
 <aside class="lf-related"><h2>Related reading</h2><ul>
 <li><a href="/who-owns-your-website/">If You Can&#8217;t Log In to Your Domain, You Don&#8217;t Own Your Site</a></li>
 <li><a href="/why-cheap-design-costs-more/">Cheap Design Costs More: What Your Brand Says Before You Do</a></li>
-<li><a href="/redesign-starts-with-your-enquiries/">Start a Website Redesign With Your Last 20 Enquiries</a></li>
+<li><a href="/redesign-starts-with-your-enquiries/">Start a Website Redesign With Your Last 20 Inquiries</a></li>
 </ul></aside>
 </div>`,
 }

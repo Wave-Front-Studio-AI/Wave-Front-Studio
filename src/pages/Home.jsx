@@ -1,12 +1,15 @@
 import { useState } from 'react'
 import Layout from '../components/Layout.jsx'
+import ConceptHomepages from '../components/ConceptHomepages.jsx'
 import LeadStory from '../components/LeadStory.jsx'
+import PfShot from '../components/PfShot.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
 import { Testimonials } from '../components/shared.jsx'
 import { ActionLink, BookingPanel, ReplyPromise } from '../components/ui.jsx'
-import { engineParts, homeResinRock } from '../data/home.js'
+import { engineParts, homeElevated, homeResinRock } from '../data/home.js'
 import { byOrganization, homeSeo, pageGraph, webPage } from '../data/seo.js'
 import { saveAuditStart } from '../lib/auditStart.js'
+import { showElevated } from '../lib/pending.js'
 
 // The home page follows the plan the studio approved on December 28, 2026: see
 // where leads are lost, answer one question, see real work, then book a call or
@@ -175,6 +178,27 @@ function Engine() {
   )
 }
 
+function Elevated() {
+  const [curbs, resin] = homeElevated.sites
+  return (
+    <section className="hm-elevated wf-band is-white" aria-labelledby="hm-elevated-title" data-place="elevated">
+      <div className="page-frame hm-elevated-grid">
+        <PfShot name={curbs.image} alt={curbs.alt} caption={curbs.caption} sizes="(max-width: 860px) 100vw, 760px" className="is-first" />
+        <div className="hm-elevated-words">
+          <h2 className="wf-title" id="hm-elevated-title">
+            {homeElevated.title}
+          </h2>
+          <p className="wf-body">{homeElevated.copy}</p>
+          <a className="text-link" href="/elevated-case-study/" data-cta="Elevated case study">
+            See both sites up close <ArrowIcon />
+          </a>
+        </div>
+        <PfShot name={resin.image} alt={resin.alt} caption={resin.caption} sizes="(max-width: 860px) 100vw, 620px" className="is-second" />
+      </div>
+    </section>
+  )
+}
+
 function Close() {
   return (
     <section className="hm-close wf-band is-ink" aria-labelledby="hm-close-title" data-place="close">
@@ -210,6 +234,11 @@ export default function Home() {
       <FirstQuestion />
       <ResinRock />
       <Engine />
+      {showElevated ? <Elevated /> : null}
+      <ConceptHomepages
+        title="How we would lay out yours"
+        copy="Four homepages we drew up for four trades. The businesses are made up, the pages are real, and you can click around in them."
+      />
       <Testimonials />
       <Close />
     </Layout>

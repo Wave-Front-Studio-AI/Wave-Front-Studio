@@ -1,73 +1,117 @@
 import Layout from '../components/Layout.jsx'
+import ConceptHomepages from '../components/ConceptHomepages.jsx'
+import PfShot from '../components/PfShot.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
-import { CtaBand, EnquiryForm, FaqAccordion, OfferingList, SectionHeading, SupportCallout, TemplateShowcase, Testimonials } from '../components/shared.jsx'
-import { contact, offerings, projects, siteOrigin } from '../data/site.js'
+import { CtaBand, EnquiryForm, FaqAccordion, Testimonials } from '../components/shared.jsx'
+import { ActionLink, BookingPanel } from '../components/ui.jsx'
+import { aiSite, blogAuthor, contact, promise, siteOrigin } from '../data/site.js'
 import { siteFaqs as faqItems } from '../data/faqs.js'
 import { pageGraph } from '../data/seo.js'
-import { sizeOf } from '../data/imageSizes.js'
+import { showElevated } from '../lib/pending.js'
+
+function TwoActions({ dark = false }) {
+  return (
+    <div className="wf-actions">
+      <ActionLink href="/growth-audit/" tone="signal" large cta="Run my Growth Audit">
+        Run my Growth Audit
+      </ActionLink>
+      <a className={`text-link ${dark ? 'on-dark' : ''}`} href="/free-website-audit/" data-cta="Get a free teardown">
+        Get a free teardown <ArrowIcon />
+      </a>
+    </div>
+  )
+}
 
 /* ------------------------------------------------------------------ */
 /* About                                                               */
 /* ------------------------------------------------------------------ */
 
+const JOB = [
+  ['First look', 'Run the Growth Audit or send us your web address.', `We send a teardown by email within 48 hours, Monday to Friday.`],
+  ['The call', 'Tell us about the business and what a good lead looks like.', 'We look at your numbers and website beforehand. The call is 30 minutes.'],
+  ['The price', 'Decide with the figures in front of you.', 'We quote the setup and any monthly fee in writing before work starts.'],
+  ['The build', 'Send photos and details, then check what we show you.', 'We design and build, then test on phones and computers.'],
+  ['After launch', 'Tell us what changed in the business.', 'We handle updates, fixes, SEO and new features.'],
+]
+
 export function AboutPage() {
   return (
     <Layout
-      className="about-page"
+      className="pf-about"
       seo={{
         title: 'About Wavefront Studio, a Web and SEO Studio in Sarasota',
         description:
-          'Wavefront Studio is a 25-person web, SEO and AI studio in Sarasota, Florida, building websites and tools for local and remote clients.',
+          'Who does what when you work with Wavefront Studio in Sarasota, Florida: the websites, SEO and lead follow-up we build, and the companies related to us.',
         canonical: '/about/',
       }}
     >
-      <section className="page-hero">
+      <section className="wf-band is-ink pf-hero">
         <div className="page-frame">
-          <h1>A 25-person web studio in Sarasota</h1>
-          <p>We build websites, SEO, AI chatbots and custom tools for businesses that need their site to bring in work.</p>
+          <h1 className="wf-display pf-display-small">You talk to the people doing the work</h1>
+          <div className="wf-split pf-hero-split">
+            <p className="wf-lede">
+              Wavefront Studio is a small web and SEO studio in Sarasota, Florida. We build websites, marketing and lead follow-up for local service businesses,
+              and we keep looking after them once they are live.
+            </p>
+            <TwoActions dark />
+          </div>
         </div>
       </section>
 
-      <section className="about-chapter chapter">
-        <div className="page-frame studio-grid">
-          <div>
-            <h2>What we have built</h2>
-            <div className="prose">
-              <p>
-                Wavefront Studio LLC is a 25-person web, SEO and AI studio at 4363 Independence Ct, Sarasota, Florida.
-              </p>
-              <p>
-                For ResinRock, a resin-bound surfacing company in the same group as Wavefront, we built more than 12 connected websites, the material calculators on
-                them, and the system that sends each enquiry to the nearest available installer. We also took their main site onto the
-                first page of Google for its core industry searches.
-              </p>
-              <p>
-                We are small, so the person you talk to is one of the people doing the work. We also look after sites once they are
-                live: updates, fixes, SEO and new features as the business changes.
-              </p>
-            </div>
-            <div className="about-actions">
-              <a className="kinetic-button group" href="/portfolio/">
-                <span>See the work</span>
-                <span className="button-island">
-                  <ArrowIcon className="size-4" />
-                </span>
-              </a>
-              <SupportCallout />
-            </div>
+      <section className="wf-band is-white" aria-labelledby="pf-job-title">
+        <div className="page-frame">
+          <div className="pf-head">
+            <h2 className="wf-title" id="pf-job-title">
+              Who does what
+            </h2>
+            <p className="wf-body">A normal job, from the first look to the months after launch.</p>
           </div>
-          <dl className="studio-facts">
+          <ol className="wf-rows pf-job">
+            {JOB.map(([stage, you, we]) => (
+              <li key={stage}>
+                <h3>{stage}</h3>
+                <p>
+                  <span>You</span>
+                  {you}
+                </p>
+                <p>
+                  <span>We</span>
+                  {we}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="wf-band is-mist" aria-labelledby="pf-where-title">
+        <div className="page-frame wf-split is-top">
+          <div>
+            <h2 className="wf-title" id="pf-where-title">
+              On Independence Court in Sarasota
+            </h2>
+            <p className="wf-body">
+              We meet in person across Sarasota, Manatee and Tampa Bay, and work remotely with everyone else. <a href="/locations/">See the areas we serve</a>.
+            </p>
+          </div>
+          <dl className="wf-rows pf-facts-list">
             <div>
               <dt>Studio</dt>
               <dd>
                 <a href={contact.maps} target="_blank" rel="noreferrer noopener">
-                  4363 Independence Ct, Sarasota, FL 34234
+                  {contact.address}
                 </a>
               </dd>
             </div>
             <div>
-              <dt>Team</dt>
-              <dd>25 people</dd>
+              <dt>Hours</dt>
+              <dd>{contact.hours}</dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd>
+                <a href={contact.phoneHref}>{contact.phone}</a>
+              </dd>
             </div>
             <div>
               <dt>Email</dt>
@@ -75,28 +119,42 @@ export function AboutPage() {
                 <a href={contact.emailHref}>{contact.email}</a>
               </dd>
             </div>
-            <div>
-              <dt>Where we work</dt>
-              <dd>
-                In person across Sarasota, Manatee and Tampa Bay. <a href="/locations/">Remotely everywhere else</a>.
-              </dd>
-            </div>
           </dl>
         </div>
       </section>
 
-      <section className="offerings-chapter chapter">
-        <div className="page-frame">
-          <SectionHeading title="What we build" />
-          <OfferingList items={offerings} />
+      <section className="wf-band is-paper" aria-labelledby="pf-related-title">
+        <div className="page-frame wf-split is-top pf-flip">
+          <div>
+            <h2 className="wf-title" id="pf-related-title">
+              The companies related to us
+            </h2>
+            <p className="wf-body">
+              Resin Rock is our sister company, and its lead system is the <a href="/resin-rock-case-study/">largest thing we show</a>. Resin Rubber, Glow
+              Surfaces, Resin Rock Leads and Epitrite are related companies too. When our work for one of them appears on this site, we say so.
+            </p>
+          </div>
+          <ul className="wf-rows pf-links">
+            <li>
+              <a href={blogAuthor.path}>
+                {blogAuthor.name}, who writes our guides <ArrowIcon />
+              </a>
+            </li>
+            <li>
+              <a href={aiSite.href} target="_blank" rel="noreferrer noopener">
+                Our AI work, at wavefrontstudio.ai <ArrowIcon />
+              </a>
+            </li>
+            <li>
+              <a href="/portfolio/">
+                Work we have built <ArrowIcon />
+              </a>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <CtaBand
-        title="Want to talk about a project?"
-        copy="Call the studio or send a message. You will speak to someone who would work on it."
-        label="Get in touch"
-      />
+      <CtaBand />
     </Layout>
   )
 }
@@ -108,60 +166,86 @@ export function AboutPage() {
 export function PortfolioPage() {
   return (
     <Layout
-      className="portfolio-page"
+      className="pf-portfolio"
       seo={{
-        title: 'Our Work & Portfolio | Wavefront Studio LLC',
-        description: 'Websites, lead routing and SEO work Wavefront Studio has built for clients, from a 12-site manufacturer network to first-page search results, all live.',
+        title: 'Our Work: Websites and Lead Systems | Wavefront Studio',
+        description:
+          'Live websites and a lead routing system built by Wavefront Studio, with a case study on our sister company Resin Rock, plus four concept homepages.',
         canonical: '/portfolio/',
       }}
     >
-      <section className="page-hero">
+      <section className="wf-band is-ink pf-hero">
         <div className="page-frame">
-          <h1>Work we have built for clients</h1>
-          <p>Every client project below is live. Follow the link to see it working. Further down are demo sites we built to show the range.</p>
+          <h1 className="wf-display pf-display-small">Open the work and try it</h1>
+          <p className="wf-lede">The client sites on this page are live. Where a client is a company related to ours, we say so.</p>
+          <article className="pf-feature" aria-labelledby="pf-rr">
+            <PfShot
+              name="rr-find"
+              eager
+              alt="The find an installer page on resinrock.com, with a driveway photo and the request form"
+              sizes="(max-width: 860px) 100vw, 800px"
+            />
+            <div>
+              <h2 className="wf-subtitle" id="pf-rr">
+                Resin Rock: many websites, one lead system
+              </h2>
+              <p className="wf-body">
+                For our sister company we built more than 12 connected websites, their material calculators and the system that passes each homeowner to an
+                installer nearby.
+              </p>
+              <ActionLink href="/resin-rock-case-study/" tone="signal" cta="Read the Resin Rock case study">
+                Read the case study
+              </ActionLink>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section className="projects-chapter chapter">
-        <div className="page-frame">
-          <div className="project-list">
-            {projects.map((project) => (
-              <article key={project.title} className="project-row">
-                <div className="project-row-media">
-                  <img src={project.image} alt={project.alt} loading="lazy" {...sizeOf(project.image)} style={project.focus ? { '--focus': project.focus } : undefined} />
-                </div>
-                <div className="project-row-body">
-                  <h2>{project.title}</h2>
-                  <p>{project.portfolio}</p>
-                  <dl>
-                    <div>
-                      <dt>Client</dt>
-                      <dd>{project.client}</dd>
-                    </div>
-                    <div>
-                      <dt>Date</dt>
-                      <dd>{project.date}</dd>
-                    </div>
-                  </dl>
-                  <a className="text-link" href={project.href} target="_blank" rel="noreferrer noopener">
-                    Visit the site <ArrowIcon />
-                  </a>
-                </div>
-              </article>
-            ))}
+      {showElevated ? (
+        <section className="wf-band is-white" aria-labelledby="pf-el">
+          <div className="page-frame">
+            <div className="wf-split pf-head-split">
+              <h2 className="wf-title" id="pf-el">
+                Elevated: one contractor, two trades
+              </h2>
+              <div>
+                <p className="wf-body">A curbing site and a resin surfacing site for a business in Menasha, Wisconsin.</p>
+                <a className="text-link" href="/elevated-case-study/">
+                  Read the Elevated case study <ArrowIcon />
+                </a>
+              </div>
+            </div>
+            <div className="pf-two">
+              <PfShot name="elevated-curbs-home" alt="The Elevated Curb Creations homepage" sizes="(max-width: 860px) 100vw, 610px" />
+              <PfShot name="elevated-resin-home" alt="The Elevated Resin Creations homepage" sizes="(max-width: 860px) 100vw, 610px" />
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="wf-band is-mist" aria-labelledby="pf-sa">
+        <div className="page-frame wf-split is-top">
+          <PfShot name="sa-ar" alt="The Arabic version of the Resin Rock Saudi homepage" sizes="(max-width: 860px) 100vw, 700px" />
+          <div>
+            <h2 className="wf-title" id="pf-sa">
+              English and Arabic for Saudi Arabia
+            </h2>
+            <p className="wf-body">
+              For Resin Rock Saudi Arabia, a distributor of our sister company. Every page has a matching Arabic version that reads right to left, the major
+              cities have their own pages, and we handle the technical SEO.
+            </p>
+            <a className="text-link" href="https://resinrocksaudi.com/" target="_blank" rel="noreferrer noopener">
+              Visit resinrocksaudi.com <ArrowIcon />
+            </a>
           </div>
         </div>
       </section>
 
-      <TemplateShowcase title="Homepages we have built for contractors" />
+      <ConceptHomepages className="is-paper" />
 
       <Testimonials />
 
-      <CtaBand
-        title="Have a project like these?"
-        copy="Tell us about it and we will say how we would approach it."
-        label="Start a project"
-      />
+      <CtaBand />
     </Layout>
   )
 }
@@ -173,71 +257,64 @@ export function PortfolioPage() {
 export function ContactPage() {
   return (
     <Layout
-      className="contact-page"
+      className="pf-contact"
       seo={{
-        title: 'Contact Wavefront Studio | Free Consultation',
-        description: 'Call, email or message Wavefront Studio at our Sarasota, Florida office about a website, SEO, app or lead system. We reply within 4 business hours.',
+        title: 'Contact Wavefront Studio in Sarasota | Call, Book or Write',
+        description: `Book a 30 minute call, send a message or phone Wavefront Studio in Sarasota, Florida. ${promise.reply}`,
         canonical: '/contact/',
       }}
     >
-      <section className="page-hero">
+      <section className="wf-band is-tight is-ink pf-hero">
         <div className="page-frame">
-          <h1>Contact the studio</h1>
-          <p>Tell us what you are working on. We reply within 4 business hours.</p>
+          <h1 className="wf-display pf-display-small">Book a time or send a message</h1>
+          <p className="wf-lede">{promise.reply}</p>
         </div>
       </section>
 
-      <section className="contact-chapter chapter">
-        <div className="page-frame contact-grid">
-          <div className="contact-details">
-            <SectionHeading title="Studio details" align="stack" />
-            <p className="contact-lede">Skip the form if you prefer. Any of these reaches the same 25 people.</p>
-            <ul className="contact-list">
-              <li>
-                <span>Address</span>
-                <a href={contact.maps} target="_blank" rel="noreferrer noopener">
-                  {contact.address}
-                </a>
-              </li>
-              <li>
-                <span>Email</span>
-                <a href={contact.emailHref}>{contact.email}</a>
-              </li>
-              <li>
-                <span>Phone</span>
-                <a href={contact.phoneHref}>{contact.phone}</a>
-              </li>
-              <li>
-                <span>Book a call</span>
-                <a href={contact.booking} target="_blank" rel="noreferrer noopener">
-                  Pick a time for a 30 minute call
-                </a>
-              </li>
-              <li>
-                <span>Hours</span>
-                {contact.hours}
-              </li>
-              <li>
-                <span>Instagram</span>
-                <a href={contact.instagram} target="_blank" rel="noreferrer noopener">
-                  {contact.instagramHandle}
-                </a>
-              </li>
-            </ul>
-          </div>
-
+      <section className="wf-band is-tight is-paper">
+        <div className="page-frame pf-ways">
           <div className="contact-form-shell">
             <EnquiryForm heading="Send a message" copy="A few lines about the business and what you need is enough to start." source="contact" />
           </div>
+          <div>
+            <BookingPanel place="contact" />
+            <dl className="wf-rows pf-facts-list">
+              <div>
+                <dt>Phone</dt>
+                <dd>
+                  <a href={contact.phoneHref}>{contact.phone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={contact.emailHref}>{contact.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Address</dt>
+                <dd>
+                  <a href={contact.maps} target="_blank" rel="noreferrer noopener">
+                    {contact.address}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>Hours</dt>
+                <dd>{contact.hours}</dd>
+              </div>
+              <div>
+                <dt>Instagram</dt>
+                <dd>
+                  <a href={contact.instagram} target="_blank" rel="noreferrer noopener">
+                    {contact.instagramHandle}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </section>
-
-      <CtaBand
-        title="Prefer to talk it through?"
-        copy="Call the studio and speak to the team that would actually do the work."
-        label="Call Wavefront"
-        href={contact.phoneHref}
-      />
     </Layout>
   )
 }
@@ -247,49 +324,39 @@ export function ContactPage() {
 /* ------------------------------------------------------------------ */
 
 export function FaqsPage() {
-  const schema = pageGraph(
-    {
-      '@type': 'FAQPage',
-      '@id': `${siteOrigin}/faqs/#faq`,
-      url: `${siteOrigin}/faqs/`,
-      mainEntity: faqItems.map(([name, text]) => ({
-        '@type': 'Question',
-        name,
-        acceptedAnswer: { '@type': 'Answer', text },
-      })),
-    },
-  )
+  const schema = pageGraph({
+    '@type': 'FAQPage',
+    '@id': `${siteOrigin}/faqs/#faq`,
+    url: `${siteOrigin}/faqs/`,
+    mainEntity: faqItems.map(([name, text]) => ({
+      '@type': 'Question',
+      name,
+      acceptedAnswer: { '@type': 'Answer', text },
+    })),
+  })
 
   return (
     <Layout
-      className="faqs-page"
+      className="pf-faqs"
       seo={{
-        title: 'Frequently Asked Questions | Wavefront Studio LLC',
-        description: 'Answers to what clients ask Wavefront Studio before a project starts: build times, platforms, mobile, support, AI chatbots, calculators and remote work.',
+        title: 'Website and SEO Questions, Answered | Wavefront Studio',
+        description: 'Answers to what people ask Wavefront Studio before a project starts: how long a website takes, platforms, support, chatbots, calculators and remote work.',
         canonical: '/faqs/',
         schema,
       }}
     >
-      <section className="page-hero is-tight">
+      <section className="wf-band is-tight is-ink pf-hero">
         <div className="page-frame">
-          <h1>Frequently asked questions</h1>
-          <p>What clients usually ask before a project starts.</p>
+          <h1 className="wf-display pf-display-small">Questions people ask before we start</h1>
+          <p className="wf-lede">
+            Not here? Call <a href={contact.phoneHref}>{contact.phone}</a> or <a href="/contact/">send a message</a>.
+          </p>
         </div>
       </section>
 
-      <FaqAccordion
-        items={faqItems}
-        heading={{
-          title: 'Common questions',
-          copy: `If yours is not here, call ${contact.phone} or send us a message.`,
-        }}
-      />
+      <FaqAccordion items={faqItems} heading={{ title: 'Before a project starts' }} />
 
-      <CtaBand
-        title="Still have a question?"
-        copy="Tell us what you are trying to do and we will tell you honestly whether we are the right fit."
-        label="Contact us"
-      />
+      <CtaBand />
     </Layout>
   )
 }

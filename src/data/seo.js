@@ -2,7 +2,7 @@
 // every page shares, and the titles and descriptions that differ from the
 // on-page copy. Kept out of src/data/generated/ so the published text stays as
 // it is and this file can change without touching it.
-import { contact, siteOrigin } from './site.js'
+import { blogAuthor, contact, siteOrigin } from './site.js'
 
 export const absoluteUrl = (path = '/') => `${siteOrigin}${path}`
 
@@ -19,7 +19,7 @@ export const organization = {
   name: 'Wavefront Studio LLC',
   legalName: 'Wavefront Studio LLC',
   alternateName: 'Wavefront Studio',
-  description: 'Wavefront Studio LLC is a 25-person web, SEO and AI studio at 4363 Independence Ct, Sarasota, Florida, serving clients worldwide.',
+  description: 'Wavefront Studio LLC is a web design, SEO and marketing studio at 4363 Independence Ct, Sarasota, Florida, working with local service businesses across the United States.',
   url: absoluteUrl('/'),
   logo: { '@type': 'ImageObject', url: absoluteUrl('/wave-logo.webp') },
   image: absoluteUrl('/og-card.png'),
@@ -74,7 +74,7 @@ export const organization = {
     contactType: 'sales',
     telephone: '+1-941-415-2595',
     email: contact.email,
-    areaServed: 'Worldwide',
+    areaServed: 'US',
     availableLanguage: 'English',
     hoursAvailable: {
       '@type': 'OpeningHoursSpecification',
@@ -86,6 +86,7 @@ export const organization = {
   knowsAbout: [
     'Website development',
     'Search engine optimization',
+    'Local search for service businesses',
     'Mobile app development',
     'Digital marketing',
     'Social media strategy',
@@ -143,6 +144,43 @@ export function webPage({ type = 'WebPage', path, name, description, ...rest }) 
     isPartOf: { '@id': WEBSITE_ID },
     inLanguage: 'en-US',
     ...rest,
+  }
+}
+
+// The person who writes the blog. No photo until there is a real one.
+export const authorPerson = {
+  '@type': 'Person',
+  '@id': `${absoluteUrl(blogAuthor.path)}#person`,
+  name: blogAuthor.name,
+  url: absoluteUrl(blogAuthor.path),
+  worksFor: byOrganization,
+}
+
+// Offers from the package builder's tiers ({ n, s, m }): setup or one-time
+// price in s, monthly price in m.
+export function offersFor(tiers) {
+  return tiers.map(({ n, s, m }) => ({
+    '@type': 'Offer',
+    name: n,
+    priceSpecification: [
+      ...(s ? [{ '@type': 'PriceSpecification', price: s, priceCurrency: 'USD', name: m ? 'Setup' : 'One-time' }] : []),
+      ...(m ? [{ '@type': 'UnitPriceSpecification', price: m, priceCurrency: 'USD', unitCode: 'MON', name: 'Monthly' }] : []),
+    ],
+  }))
+}
+
+// One service the studio sells, offered across the United States.
+export function serviceNode({ path, name, description, offers, areaServed = { '@type': 'Country', name: 'United States' } }) {
+  return {
+    '@type': 'Service',
+    '@id': `${absoluteUrl(path)}#service`,
+    name,
+    serviceType: name,
+    ...(description ? { description } : {}),
+    url: absoluteUrl(path),
+    provider: byOrganization,
+    areaServed,
+    ...(offers?.length ? { offers } : {}),
   }
 }
 
@@ -204,7 +242,7 @@ export function locationSeoTitle(title) {
 }
 
 // The on-page heading for a place page: the full range, in plain words.
-export const placeHeadline = (title) => title.replace(/^Web Design (?:&|and) SEO /, 'Websites, SEO, Marketing & AI ')
+export const placeHeadline = (title) => title.replace(/^Web Design (?:&|and) SEO /, 'Web design and SEO ')
 
 // Search Console (Sep to Oct 2026) showed these four pages sitting on page two
 // or three for the wording below, so each gets its own title and heading in the
@@ -214,12 +252,14 @@ export const locationSeoTitles = {
   'web-design-englewood-fl': 'Englewood, FL Web Design and SEO | Wavefront Studio',
   'web-design-sarasota-fl': 'Web Design & Website Development in Sarasota, FL',
   'web-design-north-port-fl': 'Web Design & SEO in North Port and Wellen Park, FL',
+  'web-design-florida': 'Florida Web Design and SEO for Service Businesses',
 }
 export const locationHeadlines = {
-  'web-design-lakewood-ranch-fl': 'Website Designers and SEO Company in Lakewood Ranch, Florida',
-  'web-design-englewood-fl': 'Web Designers in Englewood, Florida: Websites, SEO and Marketing',
-  'web-design-sarasota-fl': 'Sarasota Web Design and Website Development for Small Business',
-  'web-design-north-port-fl': 'Website Design and SEO for North Port and Wellen Park, Florida',
+  'web-design-lakewood-ranch-fl': 'Web design and SEO in Lakewood Ranch, Florida',
+  'web-design-englewood-fl': 'Web design, SEO and marketing in Englewood, Florida',
+  'web-design-sarasota-fl': 'Web design in Sarasota for small service businesses',
+  'web-design-north-port-fl': 'Web design and SEO for North Port and Wellen Park',
+  'web-design-florida': 'Web design and SEO for Florida service businesses',
 }
 
 // Places within about an hour of the studio, where we can meet in person. Every
@@ -233,14 +273,14 @@ export const LOCAL_PLACES = new Set([
 ])
 
 export const homeSeo = {
-  title: 'Web Design & SEO Agency in Sarasota, FL | Wavefront Studio LLC',
+  title: 'Websites and SEO for Service Businesses | Wavefront Studio',
   description:
-    'Wavefront Studio LLC is a 25-person web design, SEO and AI studio in Sarasota, Florida. Websites, local SEO, AI chatbots and quote tools. Free website audit.',
+    'See where your business loses leads, then fix it. Websites, marketing and lead answering for US service businesses, from a studio in Sarasota, Florida.',
 }
 
 export const blogSeo = {
   title: 'Web Design, SEO & Marketing Blog | Wavefront Studio',
-  description: 'Practical writing on websites, SEO, marketing and automation for small businesses that sell by enquiry and want the work to pay for itself.',
+  description: 'Practical writing on websites, SEO, marketing and automation for small businesses that sell by inquiry and want the work to pay for itself.',
 }
 
 // Search titles for posts whose on-page headline is longer than Google shows.
@@ -252,14 +292,14 @@ export const postSeoDescriptions = {
   'about-page-is-not-about-you': 'People read an About page to decide if it is safe to hire you. What to put on it, what to leave off, and why not to invent a founding story.',
   'homepage-first-screen': 'Visitors judge your homepage before they scroll. The four things the first screen should answer, and the habits that get in the way.',
   'title-tags-and-meta-descriptions': 'The title tag is the headline a stranger reads before clicking. How Google picks it, what goes wrong, and how to write one that earns the visit.',
-  'missed-call-text-back': 'A text sent when you miss a call can save an enquiry. How it works, what FCC and CTIA rules say about consent and STOP, and what to ask.',
+  'missed-call-text-back': 'A text sent when you miss a call can save an inquiry. How it works, what FCC and CTIA rules say about consent and STOP, and what to ask.',
 }
 
 // The headline stays as written; only the search result title is shorter.
 export const postSeoTitles = {
   'wordpress-builder-or-custom': 'WordPress, Site Builder or Custom Code: How to Choose',
   'quote-request-questions': 'What Your Quote Request Form Should Ask',
-  'colours-and-fonts-guide': 'Two Colours and Two Fonts Beat a Clever Palette',
+  'colours-and-fonts-guide': 'Two Colors and Two Fonts Beat a Clever Palette',
   'reply-to-a-bad-review': 'How to Reply to a Bad Review',
   'brand-is-more-than-a-logo': 'Name, Promise and Voice Come Before a Logo',
   'how-to-ask-for-google-reviews': 'How to Ask for Google Reviews Without Breaking Rules',
@@ -268,7 +308,7 @@ export const postSeoTitles = {
   'red-flags-in-an-agency-contract': 'Six Clauses to Check in a Marketing Agency Contract',
   'schema-markup-what-it-does': 'What Schema Markup Does and Does Not Do',
   'one-page-per-service': 'Why Each Service Needs Its Own Page',
-  'answer-leads-within-minutes': 'Answer New Enquiries in Minutes: What to Automate',
+  'answer-leads-within-minutes': 'Answer New Inquiries in Minutes: What to Automate',
   'internal-links-for-small-sites': 'Internal Links: A Cheap Fix for Small Websites',
   'contact-form-fields': 'How Many Fields Should a Contact Form Have?',
   'start-an-email-list': 'How to Start an Email List for Your Business',
@@ -282,13 +322,13 @@ export const postSeoTitles = {
   'build-a-calculator-that-sells-for-you': 'Build a Calculator That Sells for You, Not “How Much Roughly?”',
   'what-a-monthly-marketing-report-should-show': 'What a Monthly Marketing Report Should Actually Show',
   'seo-company-that-guarantees-page-one': 'SEO Companies That Guarantee Page One: What They Leave Out',
-  'your-contact-form-is-losing-enquiries': 'Your Contact Form Is Probably Losing Enquiries',
-  'redesign-starts-with-your-enquiries': 'Start a Website Redesign With Your Last 20 Enquiries',
+  'your-contact-form-is-losing-enquiries': 'Your Contact Form Is Probably Losing Inquiries',
+  'redesign-starts-with-your-enquiries': 'Start a Website Redesign With Your Last 20 Inquiries',
   'who-owns-your-website': 'If You Can’t Log In to Your Domain, You Don’t Own Your Site',
   'google-business-profile-does-more-than-your-website': 'Your Google Business Profile Is Doing More Than Your Website',
   'nobody-waits-for-a-slow-website': 'Nobody Waits for a Slow Website, and Neither Does Google',
   'do-you-need-a-mobile-app': 'You Probably Don’t Need an App, Except in These Four Cases',
-  'why-ai-follow-up-beats-working-harder': 'The Enquiries You Lose at 9pm, and Why Speed Beats Effort',
+  'why-ai-follow-up-beats-working-harder': 'The Inquiries You Lose at 9pm, and Why Speed Beats Effort',
   'seo-keeps-working-after-you-stop-paying': 'SEO: The Only Channel That Works After You Stop Paying',
   'why-cheap-design-costs-more': 'Cheap Design Costs More: What Your Brand Says Before You Do',
 }
@@ -300,12 +340,12 @@ export const aiSearchGuideSeo = {
     'What Google, OpenAI, Anthropic and Perplexity say about how AI finds local businesses, what nobody outside them knows, and four steps to take first.',
 }
 
-// The website cost guide (src/data/websiteCostGuide.js has the copy). The title
-// is Sarasota-first because that is how the Search Console queries phrase it.
+// The website cost guide (src/data/websiteCostGuide.js has the copy). It speaks
+// to owners anywhere in the US and uses Sarasota as the worked example.
 export const websiteCostGuideSeo = {
-  title: 'What a Small Business Website Costs in Sarasota (2026)',
+  title: 'Small Business Website Cost: Our 2026 Prices',
   description:
-    'Published website prices and build times for Sarasota and Lakewood Ranch businesses, what changes the price, what is left out, and how to compare quotes.',
+    'What a small business website costs from us: published prices and build times, what changes the price, what is left out, and how to compare quotes.',
 }
 
 export const locationsHubTitle = 'Web Design & SEO Service Areas | Wavefront Studio'
@@ -323,13 +363,13 @@ export const postShareImage = (post) => (post.image ? `/images/blog/og/${post.sl
 // A slug that is not listed keeps the description from locations.js.
 export const locationDescriptions = {
   'web-design-phoenix-az':
-    'Websites, SEO and lead systems for businesses across the Valley, from a 25-person studio in Sarasota, Florida, that works with Arizona clients remotely.',
+    'Websites, SEO and lead systems for businesses across the Valley, from our studio in Sarasota, Florida. We work with Arizona clients remotely.',
   'web-design-jacksonville-fl':
     "Websites, SEO and lead systems for Jacksonville businesses. We're in Sarasota, about 240 miles south, and we're upfront that we work with you remotely.",
   'web-design-denver-co':
-    "Wavefront Studio builds websites, SEO and lead systems for Denver-area businesses. We're a 25-person studio in Sarasota, Florida, working with you remotely.",
+    "Wavefront Studio builds websites, SEO and lead systems for Denver-area businesses. We're in Sarasota, Florida, working with you remotely.",
   'web-design-charlotte-nc':
-    "Websites, SEO and lead systems for businesses across the Charlotte region. We're a 25-person studio in Sarasota, Florida, and we work with you remotely.",
+    "Websites, SEO and lead systems for businesses across the Charlotte region. We're in Sarasota, Florida, and we work with you remotely.",
   'web-design-sarasota-fl':
     'Web design and website development for Sarasota small businesses, plus SEO, AI chatbots and quote calculators. Our studio is at 4363 Independence Ct.',
   'web-design-lakewood-ranch-fl':
@@ -349,7 +389,7 @@ export const locationDescriptions = {
   'web-design-st-petersburg-fl':
     "Websites, SEO and lead systems for St. Petersburg businesses in the EDGE District, Grand Central and Downtown. We're in Sarasota, under an hour away.",
   'web-design-raleigh-nc':
-    'Websites, SEO and lead systems for businesses in Raleigh, Cary and the rest of Wake County, from a 25-person studio in Sarasota, Florida, working remotely.',
+    'Websites, SEO and lead systems for businesses in Raleigh, Cary and the rest of Wake County, from our studio in Sarasota, Florida, working remotely.',
 }
 
 // The scraped legal pages carried their first heading as a description

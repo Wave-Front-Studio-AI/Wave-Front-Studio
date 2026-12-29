@@ -71,7 +71,7 @@ export function createRoutingScene(canvas, { onReady } = {}) {
   heads.frustumCulled = stems.frustumCulled = ground.frustumCulled = false
   scene.add(heads, stems)
 
-  const lead = new Mesh(new SphereGeometry(0.17, 28, 20), new MeshLambertMaterial({ color: TEAL, emissive: TEAL, emissiveIntensity: 0.12 }))
+  const lead = new Mesh(new SphereGeometry(0.19, 28, 20), new MeshLambertMaterial({ color: TEAL, emissive: TEAL, emissiveIntensity: 0.12 }))
   scene.add(lead)
   const ringShape = new RingGeometry(0.985, 1, 96)
   ringShape.rotateX(-Math.PI / 2)
@@ -116,8 +116,9 @@ export function createRoutingScene(canvas, { onReady } = {}) {
     const quiet = span(p, 3.05, 3.2)
     const moved = span(p, 3.24, 3.68)
     const ground0 = [home[0], home[1], 0.17]
-    const top = (pin) => [pin[0], pin[1], LIFT + 0.24]
-    if (sent <= 0) lead.position.set(home[0], mix(9, 0.17, landed), home[1])
+    const top = (pin) => [pin[0], pin[1], LIFT]
+    lead.visible = landed > 0
+    if (sent <= 0) lead.position.set(home[0], mix(17, 0.17, landed), home[1])
     else if (moved <= 0) hop(ground0, top(first), sent, 0.9)
     else hop(top(first), top(second), moved, 1)
 
@@ -130,9 +131,10 @@ export function createRoutingScene(canvas, { onReady } = {}) {
       let color = tint.copy(REST).lerp(LIT, near)
       if (index === 0) color = color.lerp(TEAL, sent * (1 - quiet)).lerp(REST, quiet)
       if (index === 1) color = color.lerp(TEAL, span(moved, 0.8, 1))
-      const size = 1 + near * 0.35 - (index === 0 ? quiet * 0.35 : 0)
+      // The lead takes the place of the pin's head for as long as it is there.
+      const holds = index === 0 ? span(sent, 0.8, 1) * (1 - span(moved, 0, 0.2)) : index === 1 ? span(moved, 0.8, 1) : 0
+      const size = (1 + near * 0.35 - (index === 0 ? quiet * 0.35 : 0)) * (1 - holds) + 0.001
       const high = LIFT * (0.7 + near * 0.3)
-      holder.rotation.set(0, 0, 0)
       holder.position.set(pin[0], high, pin[1])
       holder.scale.setScalar(size)
       holder.updateMatrix()

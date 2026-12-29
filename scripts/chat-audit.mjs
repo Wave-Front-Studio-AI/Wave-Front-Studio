@@ -11,7 +11,7 @@ const routeCases = [
   ['/contact/', 'What is your contact information?'],
   ['/faqs/', 'What questions do customers usually ask before starting?'],
   ['/blog/', 'Where can I read your articles?'],
-  ['/lost-lead-calculator/', 'How much revenue am I losing from missed leads?'],
+  ['/growth-audit/', 'How much revenue am I losing from missed leads?'],
   ['/free-setup/', 'What setup fees are free this quarter?'],
   ['/package-builder/', 'Where can I build a package and see the total price?'],
   ['/locations/', 'Which areas do you work in?'],

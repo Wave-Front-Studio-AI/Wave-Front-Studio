@@ -4,44 +4,44 @@
 
 export const siteFaqs = [
   [
-    'What services does Wavefront Studio offer?',
-    'We offer a full range of digital services including website development, mobile app development, SEO, digital marketing, social media strategy, graphic design, AI chatbot integration, live product visualizers, and custom web calculators. We also build AI-powered automation systems and handle any custom digital project based on your requirements.',
+    'What does Wavefront Studio do?',
+    'We build websites, search engine optimization (SEO), digital marketing and lead follow-up for local service businesses. We also build mobile apps, AI chatbots, cost calculators, photo visualizers and graphic design.',
   ],
   [
     'How long does it take to build a website?',
-    'It depends on the size of the site. A starter website (our Launch package) usually takes 1–2 weeks, a standard business site 3–5 weeks, and a larger site with more pages or an online store 6–8 weeks. Custom tools and integrations, such as calculators, visualisers or a multi-site setup, are timed separately once we know the scope. We’ll give you a clear timeline before we start.',
+    'It depends on the size of the site. A starter website (our Launch package) usually takes 1 to 2 weeks, a standard business site 3 to 5 weeks, and a larger site or an online store 6 to 8 weeks. Calculators, visualizers and multi-site setups are timed once we know the scope. You get a timeline before we start.',
   ],
   [
-    'Do you work with businesses outside the US?',
-    'Yes. While we’re based in Sarasota, Florida, we work with clients worldwide. All our communication, project management, and delivery happens digitally, so your location is never a barrier to getting started with us.',
+    'Do you work with businesses outside the United States?',
+    'Yes. We are based in Sarasota, Florida, and the work can be planned and delivered online.',
   ],
   [
-    'Will my website be mobile-friendly?',
-    'Yes. Every site we build works on phones and computers, and we test it on both before launch. We also optimize for speed and performance so your site loads fast no matter how your visitors access it.',
+    'Will my website work on phones?',
+    'Yes. Every site we build is tested on phones and computers before launch, and we work on its loading speed as part of the build.',
   ],
   [
-    'Do you provide support after project delivery?',
-    'Yes. We don’t disappear after launch. We offer ongoing maintenance, updates, security monitoring, and technical support for every project we deliver. Whether you need a quick content update or a new feature added six months later, we’re one call away.',
+    'Do you provide support after launch?',
+    'Yes. We offer ongoing maintenance, updates, security monitoring and technical support, whether you need a text change next week or a new feature in six months.',
   ],
   [
-    'What platforms do you build websites on?',
-    'We work with WordPress, Shopify, WooCommerce, custom HTML/CSS, and modern JavaScript frameworks. We recommend the best platform based on your business needs, budget, and long-term goals. A simple business site and a network of connected sites need different tools, and we will tell you which fits yours and why.',
+    'What platforms do you build on?',
+    'WordPress, Shopify, WooCommerce, plain HTML and CSS, and modern JavaScript frameworks. We recommend one based on your business and budget, and tell you why.',
   ],
   [
-    'How does your AI chatbot integration work?',
-    'We build a chatbot into your website and train it on your services. These chatbots can handle customer enquiries 24/7, qualify leads, book appointments, and provide instant answers, all without any human intervention. Each chatbot is custom-trained for your specific business.',
+    'What can an AI chatbot on my website do?',
+    'We train it on your services, so it can answer customer questions at any hour, ask the qualifying questions and book appointments.',
   ],
   [
-    'What is the live visualizer tool?',
-    'Our live visualizer lets your customers upload photos of their own homes or spaces and preview your products, like flooring, paint, countertops, or building materials, on their actual environment in real time. Buyers can see the result before they order, which makes the decision easier.',
+    'What is the live visualizer?',
+    'Your customer uploads a photo of their home or room and sees your product on it, such as flooring, paint or countertops, before they order.',
   ],
   [
-    'Can you build custom calculators for businesses?',
-    'Yes. We build fully custom web calculators with real-time calculations, itemized breakdowns, PDF export, and built-in ordering systems. Whether you need a material estimator, a pricing tool, or a quoting calculator, we design it from scratch to match your exact products and business logic.',
+    'Can you build a calculator for my business?',
+    'Yes. It can work out materials or price, show an itemized breakdown, export a PDF and take the order. We build it around how you actually quote.',
   ],
   [
     'How do I get started?',
-    'Simply reach out to us through our contact page, give us a call at +1 (941) 415-2595, or email us at info@wavefrontstudiollc.com. We’ll schedule a free consultation to discuss your project, understand your goals, and recommend the best solution for your business, no commitment required.',
+    'Run the Growth Audit on this site, call +1 (941) 415-2595 or email info@wavefrontstudiollc.com. We reply within 4 business hours, Monday to Friday, 8am to 5pm Eastern.',
   ],
 ]
 
@@ -56,15 +56,15 @@ export const freeSetupFaqs = [
   ],
   [
     'What happens when the five are gone?',
-    'The offer closes until the next quarter. You are welcome to join the waiting list and we will contact you first when places reopen, before it goes out to anyone else.',
+    'The offer closes until the next quarter.',
   ],
   [
-    'Am I committing to anything by enquiring?',
-    'No. Enquiring starts a fifteen-minute conversation about whether this is a fit. If it isn’t, we will say so. We would rather turn down a place than fill it badly.',
+    'Am I committing to anything by asking?',
+    'No. It starts with a 30 minute call about whether this is a fit. If it isn’t, we will say so. We would rather turn down a place than fill it badly.',
   ],
   [
     'Do you work with businesses outside your area?',
-    'Yes. Everything here is delivered remotely, and we already run multi-site ecosystems for clients across several regions.',
+    'Yes. Everything in this offer can be delivered remotely.',
   ],
 ]
 
@@ -74,8 +74,8 @@ export const freeSetupTerms = [
   'Free setup applies to AI Chatbot & Business Automation, Web Development and Website SEO only.',
   'The waived amount is the one-off setup/onboarding fee. Monthly subscription and project fees still apply and are quoted separately in writing.',
   '5 places per calendar quarter in total, across all three services combined, not 5 per service.',
-  'A place is allocated when an agreement is signed, not when an enquiry is received.',
-  'We may decline an enquiry where we do not believe we are the right fit. We will tell you why.',
+  'A place is allocated when an agreement is signed, not when an inquiry is received.',
+  'We may decline an inquiry where we do not believe we are the right fit. We will tell you why.',
   'The offer closes when the quarter’s places are taken or the quarter ends, whichever comes first.',
   'Wavefront Studio LLC reserves the right to amend or withdraw this offer for future quarters.',
 ]

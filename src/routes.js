@@ -1,5 +1,6 @@
 import { isLive } from './data/schedule.js'
 import { blogTopics, draftSlugs } from './data/blogTopics.js'
+import { showElevated } from './lib/pending.js'
 
 // True for builds made once the New Year offer is over. Only scripts/prerender.mjs
 // (Node) sets BUILD_TIME; in the browser there is no process, so it is false.
@@ -149,8 +150,8 @@ export const routes = [
   ...tradeSlugs.map((slug) => ({ path: `/${slug}/`, kind: 'trade', slug })),
   // Draft case study. Out of search and unlinked until Tony supplies the facts listed in src/data/caseStudy.js.
   { path: '/resin-rock-case-study/', kind: 'case-study', noindex: true },
-  // Out of search until Jason Lone says yes to being named (src/data/elevatedCaseStudy.js).
-  { path: '/elevated-case-study/', kind: 'elevated', noindex: true },
+  // Previews only until Jason Lone says yes to being named (src/lib/pending.js).
+  ...(showElevated ? [{ path: '/elevated-case-study/', kind: 'elevated', noindex: true }] : []),
   { path: '/compare/agency-freelancer-or-website-builder/', kind: 'compare' },
   { path: '/locations/', kind: 'locations' },
   { path: '/services/', kind: 'services-hub' },

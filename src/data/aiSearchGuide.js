@@ -26,14 +26,16 @@ export const aiSearchGuide = {
   cta: {
     title: 'Want this done for your business?',
     copy: 'Tell us what you sell and where, and we will tell you what we would fix first.',
-    label: 'Start Your Project',
+    label: 'Run my Growth Audit',
+    href: '/growth-audit/',
+    secondary: ['Get a free teardown', '/free-website-audit/'],
   },
   content: `<div class="lf-article">
 <p class="lf-standfirst"><strong>A customer asks a chatbot for a business like yours and gets three names. Whether you are one of them depends on things only partly visible from outside. This page separates what the companies have said in writing from what people guess, then puts the useful work in order.</strong></p>
 
 <p>It is a Tuesday evening and a homeowner has a leaking pipe. They do not open a search page. They ask an assistant on their phone: &#8220;Who is a good emergency plumber near me?&#8221; Three businesses come back, each with a sentence of explanation. They ring the first.</p>
 
-<p>If you run a local business, you will want to know whether you were one of the three. You will also be offered a great deal of advice on the subject, much of it confident and little of it sourced. We are a 25-person studio in Sarasota that does <a href="/seo-service/">SEO work</a>, so we have a stake in this, and we would rather tell you plainly where the knowledge runs out.</p>
+<p>If you run a local business, you will want to know whether you were one of the three. You will also be offered a great deal of advice on the subject, much of it confident and little of it sourced. We are a studio in Sarasota that does <a href="/seo-service/">SEO work</a>, so we have a stake in this, and we would rather tell you plainly where the knowledge runs out.</p>
 
 <p>Every statement about a company&#8217;s crawlers or features comes from that company&#8217;s own documentation, which we read on 7 October 2026.</p>
 
@@ -70,12 +72,12 @@ export const aiSearchGuide = {
 <div class="lf-table-scroll"><table>
 <thead><tr><th>Claim</th><th>Source</th><th>Status</th></tr></thead>
 <tbody>
-<tr><td>Google says there are no additional requirements, special optimisations, new machine-readable files, AI text files or markup needed to appear in AI Overviews or AI Mode.</td><td><a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener">Google Search Central, AI features and your website</a></td><td>Confirmed</td></tr>
+<tr><td>Google says there are no additional requirements, special optimizations, new machine-readable files, AI text files or markup needed to appear in AI Overviews or AI Mode.</td><td><a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener">Google Search Central, AI features and your website</a></td><td>Confirmed</td></tr>
 <tr><td>To be shown as a supporting link in AI Overviews or AI Mode, a page must be indexed and eligible to be shown in Google Search with a snippet.</td><td><a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener">Google Search Central, AI features and your website</a></td><td>Confirmed</td></tr>
 <tr><td>OAI-SearchBot is OpenAI&#8217;s crawler for surfacing sites in ChatGPT search, and it follows robots.txt. A site that disallows it will not be shown in ChatGPT search answers.</td><td><a href="https://developers.openai.com/api/docs/bots" rel="noopener">OpenAI, crawlers overview</a></td><td>Confirmed</td></tr>
 <tr><td>GPTBot is OpenAI&#8217;s crawler for training generative AI models, and it follows robots.txt.</td><td><a href="https://developers.openai.com/api/docs/bots" rel="noopener">OpenAI, crawlers overview</a></td><td>Confirmed</td></tr>
 <tr><td>ChatGPT-User acts on a user&#8217;s request, such as visiting a page during a conversation. OpenAI says robots.txt rules may not apply to it.</td><td><a href="https://developers.openai.com/api/docs/bots" rel="noopener">OpenAI, crawlers overview</a></td><td>Confirmed</td></tr>
-<tr><td>Anthropic runs three crawlers: ClaudeBot (gathering content for model development), Claude-User (fetching a page when a person asks Claude) and Claude-SearchBot (improving search results). Anthropic says all three honour robots.txt.</td><td><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" rel="noopener">Anthropic, how site owners can block its crawlers</a></td><td>Confirmed</td></tr>
+<tr><td>Anthropic runs three crawlers: ClaudeBot (gathering content for model development), Claude-User (fetching a page when a person asks Claude) and Claude-SearchBot (improving search results). Anthropic says all three honor robots.txt.</td><td><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" rel="noopener">Anthropic, how site owners can block its crawlers</a></td><td>Confirmed</td></tr>
 <tr><td>PerplexityBot is for surfacing and linking sites in Perplexity search results, is not used for training foundation models, and respects robots.txt.</td><td><a href="https://docs.perplexity.ai/guides/bots" rel="noopener">Perplexity, PerplexityBot and Perplexity-User</a></td><td>Confirmed</td></tr>
 <tr><td>Perplexity-User fetches pages when a person asks a question, and Perplexity says it generally ignores robots.txt because a person started the request.</td><td><a href="https://docs.perplexity.ai/guides/bots" rel="noopener">Perplexity, PerplexityBot and Perplexity-User</a></td><td>Confirmed</td></tr>
 <tr><td>How any assistant chooses which local businesses to name or recommend.</td><td>Not published by any of the four</td><td>Unknown</td></tr>
@@ -138,7 +140,7 @@ export const aiSearchGuide = {
 <tbody>
 <tr><td>Search and answers: surfaces your pages in a product&#8217;s search results</td><td>Googlebot, OAI-SearchBot, Claude-SearchBot, PerplexityBot</td><td>OpenAI says a site that disallows OAI-SearchBot will not be shown in ChatGPT search answers. For the others, expect the same direction of effect, though the exact result is the vendor&#8217;s to define.</td></tr>
 <tr><td>Training: gathers content to build or improve models</td><td>GPTBot, ClaudeBot</td><td>Tells the vendor your content should not be used for training. It is about training, not about being found.</td></tr>
-<tr><td>Fetching on a person&#8217;s request: reads a page because someone asked about it</td><td>ChatGPT-User, Claude-User, Perplexity-User</td><td>Claude-User honours robots.txt. OpenAI says robots.txt may not apply to ChatGPT-User, and Perplexity says Perplexity-User generally ignores it.</td></tr>
+<tr><td>Fetching on a person&#8217;s request: reads a page because someone asked about it</td><td>ChatGPT-User, Claude-User, Perplexity-User</td><td>Claude-User honors robots.txt. OpenAI says robots.txt may not apply to ChatGPT-User, and Perplexity says Perplexity-User generally ignores it.</td></tr>
 </tbody></table></div>
 
 <p>The choice about training is yours, and it is a business decision rather than a technical one. Some owners are content for their pages to be used. Others would rather not. Neither is wrong, and OpenAI lists its training crawler and its search crawler separately, so you can treat them differently. If you are unsure, the cautious order is to allow the search crawlers first and decide about training deliberately.</p>
@@ -231,13 +233,13 @@ Sitemap: https://www.example.com/sitemap.xml</code></pre>
 <h2 id="questions">Questions owners ask</h2>
 
 <h3>Do I need special markup or files to appear in Google&#8217;s AI answers?</h3>
-<p>Google says no. Its documentation states that there are no additional requirements and no special optimisations, and that you do not need new machine-readable files, AI text files or markup. A page does need to be indexed and eligible to show in Google Search with a snippet.</p>
+<p>Google says no. Its documentation states that there are no additional requirements and no special optimizations, and that you do not need new machine-readable files, AI text files or markup. A page does need to be indexed and eligible to show in Google Search with a snippet.</p>
 
 <h3>If I block GPTBot, will ChatGPT stop recommending me?</h3>
 <p>OpenAI describes GPTBot as the crawler for training, and OAI-SearchBot as the one that surfaces sites in ChatGPT search. Disallowing GPTBot is about training. OpenAI says a site that disallows OAI-SearchBot will not be shown in ChatGPT search answers, so that is the one to leave alone if you want to be found there.</p>
 
 <h3>Can I stop an assistant reading my page altogether?</h3>
-<p>Not reliably with robots.txt alone. OpenAI says robots.txt rules may not apply to ChatGPT-User, and Perplexity says Perplexity-User generally ignores them because a person started the request. Anthropic says Claude-User honours robots.txt.</p>
+<p>Not reliably with robots.txt alone. OpenAI says robots.txt rules may not apply to ChatGPT-User, and Perplexity says Perplexity-User generally ignores them because a person started the request. Anthropic says Claude-User honors robots.txt.</p>
 
 <h3>How long until a change shows up?</h3>
 <p>Nobody has published a figure, and we will not invent one. Repeat the test every three months and judge by the pattern.</p>
@@ -258,7 +260,7 @@ Sitemap: https://www.example.com/sitemap.xml</code></pre>
 
 <div class="lf-cta"><h2>Want help with the first steps?</h2>
 <p>We can check your robots.txt and crawler access, tidy the pages and listings an assistant would read, and run the prompt test for you in the same way each quarter. We cannot promise to get you named, and we will say so before you pay anything.</p>
-<p><a href="/seo-service/">See how our SEO service works</a>, or start with the <a href="/free-website-audit/">free website audit</a>. We reply within 4 business hours.</p></div>
+<p><a href="/seo-service/">See how our SEO service works</a>, or start with the <a href="/growth-audit/">free Growth Audit</a> or ask for a <a href="/free-website-audit/">free teardown</a> of your website. We reply within 4 business hours.</p></div>
 
 <aside class="lf-related"><h2>Related reading</h2><ul>
 <li><a href="/check-whether-chatgpt-or-google-ai-names-your-business/">How to Check Whether ChatGPT or Google AI Names Your Business</a></li>

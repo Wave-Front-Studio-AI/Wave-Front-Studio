@@ -1,17 +1,17 @@
+import ConceptHomepages from '../components/ConceptHomepages.jsx'
 import { useEffect, useRef } from 'react'
 import Layout from '../components/Layout.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
-import { Breadcrumbs, CtaBand, EnquiryForm, FaqAccordion, SectionHeading, SupportCallout, TemplateShowcase, Testimonials, choosePlan } from '../components/shared.jsx'
-import { services } from '../data/services.js'
-import { customWorks } from '../data/customWorks.js'
-import { siteOrigin } from '../data/site.js'
-import { breadcrumbs, byOrganization, pageGraph, videoObject } from '../data/seo.js'
+import { Breadcrumbs, CtaBand, EnquiryForm, FaqAccordion, Testimonials, choosePlan } from '../components/shared.jsx'
+import { ActionLink } from '../components/ui.jsx'
 import VideoTranscript from '../components/VideoTranscript.jsx'
+import { DETAILS, SERVICES } from '../data/generated/packages.js'
+import { siteOrigin } from '../data/site.js'
+import { breadcrumbs, offersFor, pageGraph, serviceNode, videoObject, webPage } from '../data/seo.js'
 import { sizeOf } from '../data/imageSizes.js'
 
-// The studio's own promo videos. Pages without one show no hero media at all
-// rather than a stock photo. With autoPlay off, only the poster loads until
-// someone presses play, which keeps an ad landing page light on a phone.
+// The studio's own promo videos. With autoPlay off, only the poster loads until
+// someone presses play, which keeps a page light on a phone.
 export function ServiceHeroMedia({ hero, autoPlay = true }) {
   const videoRef = useRef(null)
 
@@ -49,299 +49,356 @@ export function ServiceHeroMedia({ hero, autoPlay = true }) {
   )
 }
 
-function PlanCard({ plan }) {
-  return (
-    <article className={`plan-card ${plan.popular ? 'is-popular' : ''}`}>
-      {plan.popular ? <span className="plan-flag">Most popular</span> : null}
-      <header>
-        <h3>{plan.name}</h3>
-        {plan.billing ? <span className="plan-billing">{plan.billing}</span> : null}
-      </header>
-      <p className="plan-copy">{plan.copy}</p>
-      {plan.bestFor ? (
-        <p className="plan-bestfor">
-          <strong>Best for:</strong> {plan.bestFor}
-        </p>
-      ) : null}
-      <ul className="plan-list">
-        {plan.included.map((item) => (
-          <li key={item} className="is-yes">
-            <span aria-hidden="true">✓</span>
-            {item}
-          </li>
-        ))}
-        {plan.excluded.map((item) => (
-          <li key={item} className="is-no">
-            <span aria-hidden="true">✗</span>
-            {/* Only the cross and the grey text show it is missing, so screen readers are told. */}
-            <span className="sr-only">Not included: </span>
-            {item}
-          </li>
-        ))}
-      </ul>
-      <a className="kinetic-button group plan-cta" href="#service-form" onClick={() => choosePlan(plan.name)}>
-        <span>Request pricing</span>
-        <span className="button-island">
-          <ArrowIcon className="size-4" />
-        </span>
-      </a>
-    </article>
-  )
-}
-
+// Plan cards for pages that publish named plans without prices (custom works).
 export function ServicePlans({ plans }) {
   return (
-    <section className="plans-chapter chapter" id="plans">
+    <section className="wf-band is-mist" id="plans">
       <div className="page-frame">
-        <SectionHeading title={plans.title} copy={plans.copy} />
-        <div className={`plan-grid count-${plans.items.length}`}>
+        <h2 className="wf-title is-wide">{plans.title}</h2>
+        <p className="wf-lede">{plans.copy}</p>
+        <div className="sp-plans">
           {plans.items.map((plan) => (
-            <PlanCard plan={plan} key={plan.name} />
+            <article className="sp-plan" key={plan.name}>
+              <h3>{plan.name}{plan.popular ? <span className="sp-plan-note">Most chosen</span> : null}</h3>
+              <p>{plan.copy}</p>
+              <ul>
+                {plan.included.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+                {plan.excluded.map((item) => (
+                  <li key={item} className="is-no">Not included: {item}</li>
+                ))}
+              </ul>
+              <a className="sp-link" href="#service-form" onClick={() => choosePlan(plan.name)}>Ask about {plan.name} pricing</a>
+            </article>
           ))}
         </div>
-        {plans.footnote ? <p className="plans-footnote">{plans.footnote}</p> : null}
+        {plans.footnote ? <p className="wf-note">{plans.footnote}</p> : null}
       </div>
     </section>
   )
 }
 
-// Cross-links to the other real service and custom-work pages, in the same
-// role the "related industries" block plays on an industry page.
-function RelatedServices({ current }) {
-  const siblings = [...services, ...customWorks].filter((item) => item.slug !== current)
+/* ------------------------------------------------------------------ */
+/* Pieces shared by the service, custom-work and place pages           */
+/* ------------------------------------------------------------------ */
+
+export const usd = (n) => `$${n.toLocaleString('en-US')}`
+
+export function Actions({ large = false, outlineOnDark = false }) {
   return (
-    <section className="related-chapter chapter">
-      <div className="page-frame">
-        <SectionHeading title="Other things we build" />
-        <div className="related-links">
-          {siblings.map((item) => (
-            <a href={item.href || `/${item.slug}/`} key={item.slug}>
-              {item.nav || item.name}
-              <ArrowIcon />
-            </a>
-          ))}
+    <div className="wf-actions">
+      <ActionLink href="/growth-audit/" tone="signal" large={large} cta="Run my Growth Audit">Run my Growth Audit</ActionLink>
+      <ActionLink href="/free-website-audit/" tone="outline" large={large} cta="Get a free teardown" className={outlineOnDark ? 'sp-on-dark' : ''}>Get a free teardown</ActionLink>
+    </div>
+  )
+}
+
+export function Shot({ image, alt, caption, eager = false }) {
+  return (
+    <figure className="wf-shot">
+      <img src={image} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" {...sizeOf(image)} />
+      {caption ? <figcaption>{caption}</figcaption> : null}
+    </figure>
+  )
+}
+
+export function Links({ links }) {
+  if (!links?.length) return null
+  return (
+    <ul className="sp-links">
+      {links.map(([label, href]) => (
+        <li key={href}>
+          <a className="sp-link" href={href} {...(href.startsWith('http') ? { rel: 'noopener' } : {})}>{label} <ArrowIcon className="size-4" /></a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+// Website, marketing, answering system. An illustration in words, so it reads
+// the same with no styles at all.
+export function Engine() {
+  const parts = [
+    ['Website', 'Shows the work and asks for the next step'],
+    ['Marketing', 'Search, ads, social and email bring people'],
+    ['Answering', 'Records each lead and alerts your team'],
+  ]
+  return (
+    <ol className="sp-engine" aria-label="The three connected parts of the growth engine">
+      {parts.map(([name, text]) => (
+        <li key={name}>
+          <span className="wf-dot" aria-hidden="true" />
+          <strong>{name}</strong>
+          <span>{text}</span>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+function Record() {
+  const rows = [['Job', 'Driveway resurfacing'], ['Town', 'Bradenton'], ['When', 'Next month'], ['Came from', 'Website form'], ['Sent to', 'Estimator, by text']]
+  return (
+    <figure className="sp-record">
+      <p className="sp-record-head"><span className="wf-dot" aria-hidden="true" /> New inquiry</p>
+      <dl>
+        {rows.map(([term, value]) => (
+          <div key={term}><dt>{term}</dt><dd>{value}</dd></div>
+        ))}
+      </dl>
+      <figcaption>An illustrated example, not a real customer.</figcaption>
+    </figure>
+  )
+}
+
+// A real table of what each tier includes, read from the package data.
+export function TierTable({ id, rows, caption }) {
+  const service = SERVICES.find((item) => item.id === id)
+  const clean = (value) => (value === '—' ? 'Not included' : value === '✓' ? 'Included' : String(value).replace(/–/g, ' to '))
+  const price = ({ s, m }) => (s && m ? `${usd(s)} setup, then ${usd(m)} a month` : m ? `${usd(m)} a month` : usd(s))
+  return (
+    <div className="sp-scroll" tabIndex={0} role="region" aria-label={caption}>
+      <table className="sp-table">
+        <caption className="sr-only">{caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span className="sr-only">What is included</span></th>
+            {service.tiers.map((tier) => (
+              <th scope="col" key={tier.n}>
+                {tier.n}
+                <span>{price(tier)}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((label) => {
+            const row = DETAILS[id].find((entry) => entry[0] === label)
+            return row ? (
+              <tr key={label}>
+                <th scope="row">{label.replace('/ mo', 'a month').replace('Est. delivery', 'Usual build time')}</th>
+                {row.slice(1).map((cell, index) => (
+                  <td key={index}>{clean(cell)}</td>
+                ))}
+              </tr>
+            ) : null
+          })}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Bands                                                               */
+/* ------------------------------------------------------------------ */
+
+function Rows({ items }) {
+  return (
+    <ul className="wf-rows sp-rows">
+      {items.map(([title, copy, link]) => (
+        <li key={title}>
+          <h3>{title}</h3>
+          <div>
+            <p>{copy}</p>
+            {link ? <a className="sp-link" href={link[1]}>{link[0]} <ArrowIcon className="size-4" /></a> : null}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function Head({ band }) {
+  return (
+    <div className="sp-head">
+      <h2 className="wf-title is-wide">{band.title}</h2>
+      {band.lede ? <p className="wf-lede">{band.lede}</p> : null}
+    </div>
+  )
+}
+
+function Band({ band, service, tone }) {
+  if (band.type === 'video') {
+    return (
+      <section className={`wf-band ${tone}`}>
+        <div className="page-frame sp-two">
+          <Head band={band} />
+          <div>
+            <ServiceHeroMedia hero={service.hero} autoPlay={false} />
+            <VideoTranscript video={service.hero.video} />
+          </div>
         </div>
+      </section>
+    )
+  }
+  if (band.type === 'limits' || band.type === 'engine') {
+    return (
+      <section className="wf-band is-ink">
+        <div className="page-frame">
+          <Head band={band} />
+          {band.type === 'engine' ? <Engine /> : <Rows items={band.items} />}
+          <Links links={band.links} />
+        </div>
+      </section>
+    )
+  }
+  if (band.type === 'compare') {
+    return (
+      <section className={`wf-band is-tight ${tone}`}>
+        <div className="page-frame wf-split">
+          <Head band={band} />
+          <Links links={[band.link]} />
+        </div>
+      </section>
+    )
+  }
+  if (band.type === 'split') {
+    return (
+      <section className={`wf-band ${tone}`}>
+        <div className="page-frame sp-two">
+          <div>
+            <Head band={band} />
+            <Links links={band.links} />
+          </div>
+          <Rows items={band.items} />
+        </div>
+      </section>
+    )
+  }
+  return (
+    <section className={`wf-band ${tone}`}>
+      <div className="page-frame">
+        <Head band={band} />
+        {band.type === 'tiers' ? (
+          <>
+            <TierTable id={band.service} rows={band.rows} caption={band.title} />
+            <Links links={[band.link]} />
+          </>
+        ) : null}
+        {band.type === 'steps' ? (
+          <ol className={`sp-steps${band.dots ? ' has-dots' : ''}`}>
+            {band.items.map(([title, copy]) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </li>
+            ))}
+          </ol>
+        ) : null}
+        {band.type === 'rows' ? (
+          <>
+            <Rows items={band.items} />
+            <Links links={band.links} />
+          </>
+        ) : null}
       </div>
     </section>
   )
 }
+
+const TONES = ['is-white', 'is-paper', 'is-mist']
 
 export default function ServicePage({ service }) {
   const canonical = `/${service.slug}/`
   const url = `${siteOrigin}${canonical}`
-  const trail = [['Home', '/'], ['Our Services', '/services/'], [service.name, canonical]]
+  const trail = [['Home', '/'], ['Services', '/services/'], [service.nav, canonical]]
+  const packageId = service.bands.find((band) => band.type === 'tiers')?.service
   const schema = pageGraph(
-    {
-      '@type': 'Service',
-      '@id': `${url}#service`,
+    webPage({ path: canonical, name: service.h1, description: service.metaDescription }),
+    serviceNode({
+      path: canonical,
       name: service.name,
-      serviceType: service.name,
       description: service.metaDescription,
-      url,
-      areaServed: 'Worldwide',
-      provider: byOrganization,
-    },
+      offers: packageId ? offersFor(SERVICES.find((item) => item.id === packageId).tiers) : undefined,
+    }),
     breadcrumbs(trail),
     service.hero.video ? videoObject(service.hero, canonical, service.hero.alt) : null,
-    service.faqs
+    service.faqs && service.faqSchema
       ? {
           '@type': 'FAQPage',
           '@id': `${url}#faq`,
           url,
-          mainEntity: service.faqs.map(([name, text]) => ({
-            '@type': 'Question',
-            name,
-            acceptedAnswer: { '@type': 'Answer', text },
-          })),
+          mainEntity: service.faqs.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
         }
       : null,
   )
 
-  const serviceForm = (
-    <EnquiryForm
-      heading={service.form?.heading || 'Tell us what you need'}
-      copy={service.form?.copy || 'A few lines about the business and the problem is enough. We reply within 4 business hours.'}
-      subjectDefault={service.name}
-      source={service.slug}
-      websiteField={service.form?.websiteField}
-      essentialOnly={service.form?.essentialOnly}
-      submitLabel={service.form?.submitLabel}
-    />
+  const visual = service.visual?.type === 'shot'
+    ? <Shot {...service.visual} eager />
+    : service.visual?.type === 'engine'
+      ? <Engine />
+      : service.visual?.type === 'record'
+        ? <Record />
+        : service.visual?.type === 'video'
+          ? <div><ServiceHeroMedia hero={service.hero} autoPlay={false} /><VideoTranscript video={service.hero.video} /></div>
+          : null
+
+  const facts = (
+    <dl className="sp-facts">
+      {service.facts.map(([term, value]) => (
+        <div key={term}><dt>{term}</dt><dd>{value}</dd></div>
+      ))}
+    </dl>
   )
 
+  let lightIndex = 0
+
   return (
-    <Layout
-      className={service.landing ? 'service-page is-landing-page' : 'service-page'}
-      seo={{ title: service.metaTitle, description: service.metaDescription, canonical, schema }}
-    >
-      <section className="service-entry chapter">
-        {service.landing ? (
-          // Ad landing layout: the form sits right under the headline (beside
-          // it on a wide screen), and the video waits below until played.
-          <div className="page-frame service-entry-grid is-landing">
-            <div className="service-landing-intro">
-              <Breadcrumbs trail={trail} />
-              <h1>{service.name}</h1>
-              <p className="service-subhead">{service.subhead}</p>
-              {service.landingNote ? <p className="service-landing-note">{service.landingNote}</p> : null}
-            </div>
-            <div id="service-form" className="service-landing-form">
-              {serviceForm}
-            </div>
-            {service.hero.video ? (
-              <div className="service-media service-landing-media">
-                <ServiceHeroMedia hero={service.hero} autoPlay={false} />
-              </div>
-            ) : null}
+    <Layout className={`sp-page sp-service-${service.slug}`} seo={{ title: service.metaTitle, description: service.metaDescription, canonical, schema }}>
+      <section className="wf-band is-tight is-paper sp-hero">
+        <div className={`page-frame sp-hero-grid${visual ? '' : ' is-plain'}`}>
+          <div className="sp-hero-copy">
+            <Breadcrumbs trail={trail} />
+            <h1 className="sp-h1">{service.h1}</h1>
+            <p className="wf-answer">{service.answer}</p>
+            <Actions />
           </div>
-        ) : (
-          <div className="page-frame service-entry-grid">
-            <div className="service-entry-intro">
-              {service.hero.video ? (
-                <div className="service-video">
-                  <div className="service-media">
-                    <ServiceHeroMedia hero={service.hero} />
-                  </div>
-                  <VideoTranscript video={service.hero.video} />
-                </div>
-              ) : null}
-              <div>
-                <Breadcrumbs trail={trail} />
-                <h1>{service.name}</h1>
-                <p className="service-subhead">{service.subhead}</p>
-                <div className="hero-actions">
-                  <a className="kinetic-button group" href={service.primaryCta?.href || '#service-form'}>
-                    <span>{service.primaryCta?.label || 'Get a free consultation'}</span>
-                    <span className="button-island">
-                      <ArrowIcon className="size-4" />
-                    </span>
-                  </a>
-                  <a className="text-link" href="#approach">
-                    See how we work <ArrowIcon />
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div id="service-form">{serviceForm}</div>
+          <div className="sp-hero-side">
+            {visual}
+            {facts}
           </div>
-        )}
-      </section>
-
-      {/* Images are optional: a section only gets one when there is a real
-          screenshot of client work to show, otherwise the text runs alone. */}
-      <section className="service-approach chapter" id="approach">
-        <div className={`page-frame ${service.approach.image ? 'service-split' : 'service-single'}`}>
-          <div>
-            <SectionHeading title={service.approach.title} align="stack" />
-            <div className="prose">
-              {service.approach.paragraphs.map((paragraph) => (
-                <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-              ))}
-            </div>
-          </div>
-          {service.approach.image ? (
-            <figure className="service-approach-media">
-              <img src={service.approach.image.image} alt={service.approach.image.alt} loading="lazy" {...sizeOf(service.approach.image.image)} />
-              {service.approach.image.caption ? <figcaption>{service.approach.image.caption}</figcaption> : null}
-            </figure>
-          ) : null}
         </div>
       </section>
 
-      {service.slug === 'web-development' ? (
-        <TemplateShowcase className="is-light" title="Homepages we have built for contractors" />
-      ) : null}
+      {service.bands.map((band) => {
+        const tone = band.type === 'limits' || band.type === 'engine' ? '' : TONES[lightIndex++ % TONES.length]
+        return <Band key={band.title} band={band} service={service} tone={tone} />
+      })}
 
-      <section className="service-capabilities chapter">
-        <div className="page-frame">
-          <SectionHeading
-            title={service.featuresHeading?.title || 'Included as standard'}
-            copy={service.featuresHeading?.copy || 'Every project covers this list. Anything specific to your business gets scoped on the call.'}
+      {service.slug === 'web-development' ? <ConceptHomepages /> : null}
+
+      <section className="wf-band is-mist" id="service-form">
+        <div className="page-frame sp-two">
+          <div className="sp-head">
+            <h2 className="wf-title">Rather just ask?</h2>
+            <p className="wf-lede">Send a note and a person replies. {service.form.copy}</p>
+          </div>
+          <EnquiryForm
+            heading={service.form.heading}
+            copy="We reply within 4 business hours, Monday to Friday, 8am to 5pm Eastern."
+            subjectDefault={service.name}
+            source={service.slug}
+            websiteField
           />
-          <ul className="tick-list is-columns">
-            {service.features.map((feature) => (
-              <li key={feature}>{feature}</li>
-            ))}
-          </ul>
         </div>
       </section>
-
-      {service.extra ? (
-        <section className="service-extra chapter">
-          <div className={`page-frame ${service.extra.image ? 'service-split is-reverse' : 'service-single'}`}>
-            {service.extra.image ? (
-              <div className="service-approach-media">
-                <img src={service.extra.image} alt={service.extra.alt} loading="lazy" {...sizeOf(service.extra.image)} />
-              </div>
-            ) : null}
-            <div>
-              <SectionHeading title={service.extra.title} align="stack" />
-              <div className="prose">
-                {service.extra.paragraphs.map((paragraph) => (
-                  <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-                ))}
-                {service.extra.link ? (
-                  <p>
-                    <a className="text-link" href={service.extra.link[1]}>
-                      {service.extra.link[0]} <ArrowIcon />
-                    </a>
-                  </p>
-                ) : null}
-              </div>
-              <ul className="tick-list">
-                {service.extra.features.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      <section className="service-deliver chapter">
-        <div className={`page-frame ${service.deliver.image ? 'service-deliver-grid' : 'service-single'}`}>
-          <div className="service-deliver-copy">
-            <SectionHeading title={service.deliver.title} dark align="stack" />
-            <div className="prose on-dark">
-              {service.deliver.paragraphs.map((paragraph) => (
-                <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-              ))}
-              {service.deliver.link ? (
-                <p>
-                  <a className="text-link on-dark" href={service.deliver.link[1]}>
-                    {service.deliver.link[0]} <ArrowIcon />
-                  </a>
-                </p>
-              ) : null}
-            </div>
-            <SupportCallout />
-          </div>
-          {service.deliver.image ? (
-            <figure className="service-deliver-media">
-              <img src={service.deliver.image} alt={service.deliver.alt} loading="lazy" {...sizeOf(service.deliver.image)} />
-              {service.deliver.caption ? <figcaption>{service.deliver.caption}</figcaption> : null}
-            </figure>
-          ) : null}
-        </div>
-      </section>
-
-      {service.plans ? <ServicePlans plans={service.plans} /> : null}
 
       {service.faqs ? (
-        <FaqAccordion
-          items={service.faqs}
-          heading={{
-            title: service.faqHeading || `Questions about ${service.nav}`,
-            copy: 'Worth settling before you decide what to do next.',
-          }}
-        />
+        <FaqAccordion items={service.faqs} heading={{ title: `Questions about ${service.name.toLowerCase().replace('search engine optimization', 'SEO')}` }} />
       ) : null}
 
       <Testimonials />
 
-      <RelatedServices current={service.slug} />
+      <section className="wf-band is-tight is-white">
+        <div className="page-frame sp-two">
+          <h2 className="wf-subtitle">Keep reading</h2>
+          <Links links={service.related} />
+        </div>
+      </section>
 
-      <CtaBand title={service.cta.title} copy={service.cta.copy} />
+      <CtaBand title={service.cta.title} copy={service.cta.copy} label="Run my Growth Audit" href="/growth-audit/" secondary={['Get a free teardown', '/free-website-audit/']} />
     </Layout>
   )
 }

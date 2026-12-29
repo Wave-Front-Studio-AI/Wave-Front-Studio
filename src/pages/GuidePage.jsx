@@ -56,6 +56,7 @@ export default function GuidePage({ slug }) {
         title={guide.cta.title}
         copy={guide.cta.copy}
         label={guide.cta.label}
+        href={guide.cta.href}
         secondary={guide.cta.secondary}
       />
     </Layout>

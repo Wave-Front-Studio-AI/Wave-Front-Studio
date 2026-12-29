@@ -13,7 +13,7 @@ const stops = [
   },
   {
     title: 'The nearest installer gets the job.',
-    copy: 'The details arrive while the homeowner is still thinking about it, so the first call is about their driveway and not about who they are.',
+    copy: 'The details go to the installer by email, with the address and the type of project, so the first call can be about the driveway.',
   },
   {
     title: 'No answer? It moves to the next one.',

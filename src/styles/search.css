@@ -1,1 +1,110 @@
-/* search.css: see DESIGN.md, "Bands". Everything here is prefixed so it cannot reach another page. */
+/* search.css: service, place, guide and comparison pages. See DESIGN.md, "Bands".
+   Everything here is prefixed sp- so it cannot reach another page. */
+
+.sp-h1 { margin: 14px 0 22px; max-width: 18ch; font-size: clamp(2rem, 4.6vw, 3.6rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+.sp-hero { padding-block: clamp(28px, 5vw, 72px) clamp(48px, 6vw, 88px); }
+.sp-hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(28px, 4.5vw, 72px); align-items: center; }
+.sp-hero-grid.is-plain { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); }
+.sp-hero-side { display: grid; gap: 28px; min-width: 0; }
+.sp-hero-side video, .sp-two video { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+
+.sp-facts { margin: 0; border-top: 1px solid var(--line-strong); }
+.sp-facts > div { display: grid; grid-template-columns: minmax(96px, 0.4fr) minmax(0, 1fr); gap: 14px; padding-block: 12px; border-bottom: 1px solid var(--line-strong); }
+.sp-facts dt { color: var(--muted); }
+.sp-facts dd { margin: 0; color: var(--ink); font-weight: 600; }
+
+.sp-head { margin-bottom: clamp(28px, 3.5vw, 48px); }
+.sp-head .wf-lede { margin-top: 18px; }
+.sp-two { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.sp-two > * { min-width: 0; }
+
+.sp-rows > li { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 8px 32px; padding-block: 22px; }
+.sp-two .sp-rows > li, .sp-rows.is-stacked > li { grid-template-columns: minmax(0, 1fr); }
+.sp-rows h3 { font-size: 1.2rem; line-height: 1.3; }
+.sp-rows p { max-width: 62ch; line-height: 1.65; }
+.sp-rows .sp-link { margin-top: 8px; }
+
+.sp-links { display: flex; flex-wrap: wrap; gap: 6px 32px; margin: 24px 0 0; padding: 0; list-style: none; }
+.sp-link { display: inline-flex; min-height: 32px; align-items: center; gap: 8px; color: var(--brand-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.is-ink .sp-link { color: var(--white); }
+
+.sp-steps { margin: 0; padding: 0; list-style: none; counter-reset: sp; border-top: 1px solid var(--line-strong); }
+.sp-steps > li { display: grid; grid-template-columns: 44px minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 6px 24px; padding-block: 24px; border-bottom: 1px solid var(--line-strong); counter-increment: sp; }
+.sp-steps > li::before { content: counter(sp); color: var(--ink); font-size: 1.6rem; font-weight: 600; line-height: 1.1; }
+.sp-steps.has-dots > li::before { content: ""; width: 14px; height: 14px; margin-top: 5px; border-radius: 50%; background: var(--cyan); }
+.sp-steps h3 { font-size: 1.2rem; line-height: 1.3; }
+.sp-steps p { max-width: 62ch; line-height: 1.65; }
+
+.sp-engine { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--cyan); }
+.sp-engine li { display: grid; align-content: start; gap: 8px; padding: 22px 24px 4px 0; }
+.sp-engine strong { font-size: 1.25rem; }
+.sp-engine li > .wf-dot { width: 14px; height: 14px; margin-top: -30px; margin-bottom: 8px; }
+.sp-hero .sp-engine { grid-template-columns: minmax(0, 1fr); border-top: 0; border-left: 2px solid var(--cyan); }
+.sp-hero .sp-engine li { position: relative; padding: 0 0 22px 28px; }
+.sp-hero .sp-engine li > .wf-dot { position: absolute; top: 5px; left: -8px; margin: 0; }
+.sp-hero .sp-engine strong { color: var(--ink); }
+
+.sp-record { margin: 0; padding: clamp(20px, 2.6vw, 32px); border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--white); }
+.sp-record-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--ink); font-size: 1.2rem; font-weight: 600; }
+.sp-record dl { margin: 0; }
+.sp-record dl > div { display: flex; justify-content: space-between; gap: 16px; padding-block: 11px; border-top: 1px solid var(--line); }
+.sp-record dt { color: var(--muted); }
+.sp-record dd { margin: 0; color: var(--ink); font-weight: 600; text-align: right; }
+.sp-record figcaption { margin-top: 10px; color: var(--muted); font-size: 0.9375rem; }
+
+.sp-scroll { overflow-x: auto; border-radius: var(--r-md); border: 1px solid var(--line-strong); background: var(--white); }
+.sp-table { width: 100%; min-width: 620px; border-collapse: collapse; color: var(--text); text-align: left; }
+.sp-table :is(th, td) { padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+.sp-table thead th { color: var(--ink); font-size: 1.15rem; }
+.sp-table thead th span { display: block; margin-top: 4px; font-size: 1rem; font-weight: 500; }
+.sp-table tbody th { width: 28%; font-weight: 600; color: var(--ink); }
+.sp-table tbody tr:last-child :is(th, td) { border-bottom: 0; }
+
+.sp-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 32px; margin-top: 36px; }
+.sp-plan { padding-block: 22px; border-top: 2px solid var(--ink); }
+.sp-plan h3 { font-size: 1.3rem; }
+.sp-plan-note { display: block; font-size: 0.9375rem; font-weight: 500; color: var(--muted); }
+.sp-plan p { margin-block: 10px; line-height: 1.6; }
+.sp-plan ul { margin: 0 0 12px; padding-left: 1.1em; list-style: disc; line-height: 1.6; }
+.sp-plan li.is-no { color: var(--muted); }
+
+.kinetic-button.outline.sp-on-dark { color: var(--white); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4); }
+
+@media (max-width: 860px) {
+  .sp-hero-grid, .sp-hero-grid.is-plain, .sp-two { grid-template-columns: minmax(0, 1fr); }
+  .sp-rows > li { grid-template-columns: minmax(0, 1fr); }
+  .sp-steps > li { grid-template-columns: 36px minmax(0, 1fr); }
+  .sp-steps > li p { grid-column: 2; }
+  .sp-engine { grid-template-columns: minmax(0, 1fr); border-top: 0; border-left: 2px solid var(--cyan); }
+  .sp-engine li { position: relative; padding: 0 0 22px 28px; }
+  .sp-engine li > .wf-dot { position: absolute; top: 5px; left: -8px; margin: 0; }
+}
+@media (max-width: 520px) {
+  .sp-h1 { font-size: 1.9rem; }
+}
+
+/* Trade pages */
+.sp-prices > li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; padding-block: 22px; }
+.sp-prices h3 { font-size: 1.2rem; }
+.sp-prices p { max-width: 58ch; line-height: 1.65; }
+.sp-prices strong { font-size: 1.1rem; }
+.sp-gap { margin-bottom: 18px; }
+
+/* Place pages: the guide is one readable column; the video waits lower down. */
+.sp-prose .longform { max-width: 68ch; }
+.sp-prose .longform > p:first-child { margin-top: 0; }
+.sp-video { max-width: 560px; }
+.sp-video .service-media { position: relative; }
+
+.sp-bullets { display: grid; gap: 10px; padding-left: 20px; list-style: disc; line-height: 1.6; max-width: 62ch; }
+.compare-page .sp-table { min-width: 640px; }
+
+/* Screen-reader text inside a scrolling table must not widen the page. */
+.sp-scroll, .sp-page .comparison-scroll { position: relative; }
+
+.sp-prose .longform { margin-inline: 0; }
+.sp-two .wf-subtitle { margin-bottom: 18px; }
+.sp-hero .sp-hero-copy + .wf-note, .compare-page .sp-hero .wf-note { margin-top: 20px; }
+
+.sp-swipe { margin-top: 10px; }
+@media (min-width: 700px) { .sp-swipe { display: none; } }

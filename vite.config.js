@@ -64,6 +64,11 @@ export default defineConfig({
   },
   // The day this build treats as today for scheduled pages (src/data/schedule.js),
 // and the exact moment, which decides whether the $1 Website deal is still on.
-  define: { __BUILD_DATE__: JSON.stringify(BUILD_DATE), __BUILD_TIME__: JSON.stringify(BUILD_TIME) },
+  define: {
+    __BUILD_DATE__: JSON.stringify(BUILD_DATE),
+    __BUILD_TIME__: JSON.stringify(BUILD_TIME),
+    // Hides work that is still waiting for a yes (src/lib/pending.js).
+    __LIVE_SITE__: JSON.stringify(process.env.VERCEL_ENV === 'production'),
+  },
   build: { outDir: 'dist', emptyOutDir: true },
 })
