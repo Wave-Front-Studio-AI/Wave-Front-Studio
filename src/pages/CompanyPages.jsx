@@ -1,6 +1,6 @@
 import Layout from '../components/Layout.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
-import { CtaBand, EnquiryForm, FaqAccordion, OfferingList, SectionHeading, SupportCallout, TemplateShowcase, Testimonials } from '../components/shared.jsx'
+import { ClientSites, CtaBand, EnquiryForm, FaqAccordion, OfferingList, SectionHeading, SupportCallout, TemplateShowcase, Testimonials } from '../components/shared.jsx'
 import { contact, offerings, projects, siteOrigin } from '../data/site.js'
 import { siteFaqs as faqItems } from '../data/faqs.js'
 import { pageGraph } from '../data/seo.js'
@@ -121,6 +121,8 @@ export function PortfolioPage() {
           <p>Every client project below is live. Follow the link to see it working. Further down are demo sites we built to show the range.</p>
         </div>
       </section>
+
+      <ClientSites />
 
       <section className="projects-chapter chapter">
         <div className="page-frame">

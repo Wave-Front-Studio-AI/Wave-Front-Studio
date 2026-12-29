@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowIcon, ChevronIcon } from './Icons.jsx'
+import { clientSites } from '../data/clientSites.js'
 import { contact, googleListingUrl, isHiddenReviewer, offeringGroups, testimonialsHeading } from '../data/site.js'
 import { deliverLead } from '../formSubmission.js'
 import { SMS_CONSENT_CURRENT, SMS_MARKETING_CONSENT_CURRENT } from '../data/smsConsent.js'
@@ -58,6 +59,51 @@ export function TemplateShowcase({ title = 'Homepages we have built for contract
             </span>
           </a>
         </div>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Client websites                                                     */
+/* ------------------------------------------------------------------ */
+
+// Real sites we built for clients, each linking to the live address.
+export function ClientSites({ className = '', animate = false }) {
+  const enter = animate ? { 'data-enter': 'up' } : {}
+  return (
+    <section className={`demo-sites chapter ${className}`} id="client-sites">
+      <div className="page-frame">
+        <div className="home-center-head" {...enter}>
+          <h2>Client websites you can open today</h2>
+          <p>We built all four. Three belong to installers of Resin Rock, our sister company.</p>
+        </div>
+        <ul className="demo-grid is-pairs">
+          {clientSites.map((site) => (
+            <li key={site.name} {...enter}>
+              <a className="demo-card" href={site.href} target="_blank" rel="noreferrer noopener">
+                <img
+                  src={site.image}
+                  srcSet={`${site.small} 720w, ${site.image} 1080w`}
+                  sizes="(max-width: 620px) calc(100vw - 36px), (max-width: 1280px) 47vw, 600px"
+                  alt={site.alt}
+                  width="1080"
+                  height="675"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="demo-card-body">
+                  <span className="demo-kind">{site.tie}</span>
+                  <strong>{site.name}</strong>
+                  <span className="demo-what">{site.what}</span>
+                  <span className="text-link">
+                    Visit the site <ArrowIcon />
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

@@ -143,8 +143,9 @@ of the rules above, and only in these ways:
   - **Loading:** three.js loads only when the section is near the screen, and frames run only while it is visible.
   - **Fallback:** phones, reduced motion and browsers without WebGL get the flat drawing and the four steps as a list, which is also what the prerendered page contains.
 - A review slider moved only by the visitor.
-- The page names no client in its own copy, so it doesn't read as an advert
-  for one business. Google reviews are shown as written.
+- The page names clients only in the client websites block, and only ones who
+  said yes (`src/data/clientSites.js`). Show several, so it doesn't read as an
+  advert for one business. Google reviews are shown as written.
 
 Everything else still applies: no invented numbers, no
 gradients or glows on surfaces, and every effect stops under
