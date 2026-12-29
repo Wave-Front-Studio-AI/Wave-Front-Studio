@@ -2,7 +2,7 @@ import Layout from '../components/Layout.jsx'
 import PageOpen from '../components/PageOpen.jsx'
 import { CtaBand, EnquiryForm, FaqAccordion, Testimonials } from '../components/shared.jsx'
 import { useNewYearEnded } from '../components/NewYearDeal.jsx'
-import { contact } from '../data/site.js'
+import { contact, siteManager } from '../data/site.js'
 import {
   FREE_SETUP_ENDS,
   firstYearTotal,
@@ -112,6 +112,13 @@ export default function WebsitePlan() {
               </li>
             ))}
           </ol>
+          <p className="plan-book">
+            Rather build it yourself?{' '}
+            <a href={siteManager.home} data-cta="Build your own website">
+              Start free on one of our designs
+            </a>{' '}
+            and pay the same {money(monthly)} a month when it goes live.
+          </p>
         </div>
       </section>
 

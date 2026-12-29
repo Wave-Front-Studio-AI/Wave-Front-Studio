@@ -29,6 +29,17 @@ export const promise = {
 // The sister site that covers AI systems in depth. AI pages here link to it.
 export const aiSite = { name: 'wavefrontstudio.ai', href: 'https://www.wavefrontstudio.ai/' }
 
+// Site Manager: people build their own website there for free and pay when it
+// goes live. The public pages are on `sites.`; clients sign in on `sitemanager.`.
+const sitesOrigin = 'https://sites.wavefrontstudiollc.com'
+export const siteManager = {
+  home: `${sitesOrigin}/`,
+  designs: `${sitesOrigin}/templates`,
+  // One page per trade, listed in its sitemap.xml.
+  trade: (slug) => `${sitesOrigin}/for/${slug}`,
+  signIn: 'https://sitemanager.wavefrontstudiollc.com/',
+}
+
 export const contact = {
   phone: '+1 (941) 415-2595',
   phoneHref: 'tel:+19414152595',
@@ -170,6 +181,8 @@ export const footerNav = {
     ['Custom Calculators', '/custom-calculators/'],
     ['Build Your Package', '/package-builder/'],
     ['Monthly Website Plan', '/website-plan/'],
+    ['Website designs', siteManager.designs],
+    ['Client sign in', siteManager.signIn],
     ['Agency, Freelancer or Builder?', '/compare/agency-freelancer-or-website-builder/'],
     ['Contact Us', '/contact/'],
     ['FAQs', '/faqs/'],

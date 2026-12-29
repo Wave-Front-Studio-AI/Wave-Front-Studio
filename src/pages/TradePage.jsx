@@ -78,7 +78,7 @@ export default function TradePage({ page }) {
               </li>
             ))}
           </ul>
-          <Links links={[['Build a package and see the total', '/package-builder/']]} />
+          <Links links={[['Build a package and see the total', '/package-builder/'], ...(page.designs ?? [])]} />
         </div>
       </section>
 

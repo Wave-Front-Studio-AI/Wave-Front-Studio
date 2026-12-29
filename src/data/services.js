@@ -4,7 +4,8 @@
 // changes these pages.
 
 import { SERVICES } from './generated/packages.js'
-import { aiSite } from './site.js'
+import { aiSite, siteManager } from './site.js'
+import { WEBSITE_PLAN, WEBSITE_PLAN_PATH } from './websitePlan.js'
 
 const pack = (id) => SERVICES.find((item) => item.id === id)
 const tierOf = (id, index = 0) => pack(id).tiers[index]
@@ -95,7 +96,12 @@ export const services = [
         type: 'compare',
         title: 'Agency, freelancer or website builder?',
         lede: 'A builder can be the right choice for a new business with one service and more time than budget. Read the comparison before you hire anyone, us included.',
-        link: ['See the full comparison', '/compare/agency-freelancer-or-website-builder/'],
+        more: `You can also build your own for free on one of our designs. Once it goes live, it is on our ${usd(WEBSITE_PLAN.monthly)} a month website plan, with a ${WEBSITE_PLAN.minMonths} month minimum.`,
+        links: [
+          ['See the full comparison', '/compare/agency-freelancer-or-website-builder/'],
+          ['Build your own website for free', siteManager.home],
+          ['What the website plan includes', WEBSITE_PLAN_PATH],
+        ],
       },
       {
         type: 'statement',
@@ -199,7 +205,7 @@ export const services = [
         type: 'compare',
         title: 'SEO or ads first?',
         lede: 'Ads can bring calls this week and stop when you stop paying. SEO is slower and its pages stay up. If cash is tight and you need work now, ads or a fixed Google profile may come first.',
-        link: ['Read how to choose by cash flow', '/google-ads-or-seo/'],
+        links: [['Read how to choose by cash flow', '/google-ads-or-seo/']],
       },
       {
         type: 'limits',

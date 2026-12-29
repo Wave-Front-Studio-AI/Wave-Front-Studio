@@ -4,6 +4,7 @@
 // copy says is an example; nothing here promises rankings, a lead count or a result.
 import { SERVICES } from './generated/packages.js'
 import { money } from '../packageQuote.js'
+import { siteManager } from './site.js'
 
 const service = (id) => SERVICES.find((item) => item.id === id)
 const tier = (id, name) => service(id).tiers.find((item) => item.n === name)
@@ -44,6 +45,10 @@ export const tradePages = [
       { name: 'AI chatbot', price: priceOf('bot', 'Launch'), key: 'bot', copy: 'Answers questions at any hour and takes the customer’s name and number while you are busy.' },
       { name: 'Quote calculator', price: `from ${money(calc.s)}`, key: 'calc', copy: 'Customers get a ballpark before you drive out, so you visit people who already know the range.' },
     ],
+    designs: [
+      ['Concrete website designs you can edit yourself', siteManager.trade('concrete')],
+      ['Epoxy and resin floor website designs', siteManager.trade('flooring')],
+    ],
     payback: {
       title: 'Put your job value next to the price',
       body: [
@@ -78,6 +83,10 @@ export const tradePages = [
       { name: 'Website SEO', price: priceOf('seo', 'Launch'), key: 'seo', copy: 'Local search and Google Business Profile work, month by month.' },
       { name: 'AI chatbot', price: priceOf('bot', 'Launch'), key: 'bot', copy: 'Catches the inquiry after hours and passes it to you.' },
       { name: 'Lead capture system', price: priceOf('lead', 'Launch'), key: 'lead', copy: 'Every form and chat goes straight to the right person and gets logged, so nothing sits unread.' },
+    ],
+    designs: [
+      ['Roofing website design you can edit yourself', siteManager.trade('roofing')],
+      ['Plumbing and HVAC website design you can edit yourself', siteManager.trade('plumbing')],
     ],
     payback: {
       title: 'A quick check with your average job',
