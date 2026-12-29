@@ -3,8 +3,11 @@
 // business loses at that stop; the page calls the whole thing an example.
 export const leadStory = {
   title: 'It is 9:14 p.m. and a roof is leaking in Bradenton.',
-  copy: 'Dana reaches for a phone. The teal dot is Dana. The pale ones are other people with a leak tonight. Watch where they drop out.',
-  note: 'An example we made up to show the path. The dots are an illustration, not a statistic.',
+  // The 3D version has the dots; the list for phones has only the screens.
+  copy: 'Dana reaches for a phone. So do other people with a leak tonight. At every step, some of them give up.',
+  copy3d: 'Dana reaches for a phone. The teal dot is Dana. The pale ones are other people with a leak tonight. Watch where they drop out.',
+  note: 'An example we made up to show the path.',
+  note3d: 'An example we made up to show the path. The dots are an illustration, not a statistic.',
 }
 
 export const leadStops = [

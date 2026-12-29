@@ -39,7 +39,7 @@ function MegaPanel({ item, path }) {
       {item.feature && item.href ? (
         <a className="nav-dropdown-feature" href={item.href}>
           <span className="nav-dropdown-feature-brand">
-            <img src="/images/wave-mark.webp" alt="" width="208" height="208" loading="lazy" />
+            <img src="/wave-logo-white.webp" alt="" width="480" height="150" loading="lazy" />
           </span>
           <span>{item.feature.kicker}</span>
           <strong>{item.feature.title}</strong>

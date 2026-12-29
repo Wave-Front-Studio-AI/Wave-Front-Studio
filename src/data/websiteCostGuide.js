@@ -113,7 +113,7 @@ export const websiteCostGuide = {
 
 <p>A website built outright comes in one of three tiers. The price is a one-time build fee, and the build time is the estimate we publish for that tier. If you would rather pay by the month, there is also <a href="/website-plan/">a website at $199 a month</a>, with up to 5 pages and a 12 month minimum.</p>
 
-<div class="lf-table-scroll"><table>
+<div class="lf-table-scroll" tabindex="0" role="group" aria-label="Table: Our three website tiers and their prices"><table>
 <thead><tr><th>Tier</th><th>Build price (one time)</th><th>Pages included</th><th>Design approach</th><th>Build time</th></tr></thead>
 <tbody>
 <tr><td>${launch.n} (${lower(launch.note)})</td><td>${money(launch.s)}</td><td>${pages[0]}</td><td>${design[0]}</td><td>${delivery[0]}</td></tr>
@@ -161,7 +161,7 @@ export const websiteCostGuide = {
 
 <p>SEO is not part of a website tier beyond the on-page setup listed above. It is a monthly service with its own three tiers, also shown on our <a href="/seo-service/">SEO service page</a>.</p>
 
-<div class="lf-table-scroll"><table>
+<div class="lf-table-scroll" tabindex="0" role="group" aria-label="Table: What SEO costs per month"><table>
 <thead><tr><th>Tier</th><th>Per month</th><th>Keywords targeted</th><th>Pages optimized</th><th>Articles per month</th><th>Reporting</th></tr></thead>
 <tbody>
 <tr><td>${seoLaunch.n}</td><td>${money(seoLaunch.m)}</td><td>${seoKeywords[0]}</td><td>${seoPages[0]}</td><td>${seoArticles[0]}</td><td>${seoReporting[0]}</td></tr>

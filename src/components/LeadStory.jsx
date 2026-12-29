@@ -122,8 +122,8 @@ export default function LeadStory() {
           {leadStory.title}
         </h2>
         <div>
-          <p className="wf-lede">{leadStory.copy}</p>
-          <p className="wf-note">{leadStory.note}</p>
+          <p className="wf-lede">{mode === '3d' ? leadStory.copy3d : leadStory.copy}</p>
+          <p className="wf-note">{mode === '3d' ? leadStory.note3d : leadStory.note}</p>
         </div>
       </div>
 

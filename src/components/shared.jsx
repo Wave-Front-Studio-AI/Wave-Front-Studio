@@ -86,7 +86,7 @@ export function Testimonials() {
             {testimonialsHeading.title}
           </h2>
           <div>
-            <p className="wf-body">{testimonialsHeading.copy}</p>
+            <p className="wf-body">{reviews.length ? testimonialsHeading.copy : testimonialsHeading.copyEmpty}</p>
             <a className="text-link" href={listing} target="_blank" rel="noreferrer noopener">
               Read them all on Google <ArrowIcon />
             </a>

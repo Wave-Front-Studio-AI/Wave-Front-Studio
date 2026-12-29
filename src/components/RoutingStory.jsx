@@ -75,7 +75,7 @@ export default function RoutingStory() {
     let visible = false
     const update = (instant) => {
       const progress = pinProgress(story)
-      setActive(Math.min(stops.length - 1, Math.floor(progress * stops.length)))
+      setActive(Math.min(stops.length - 1, Math.floor(progress * stops.length + 0.05)))
       scene?.setProgress(progress, instant === true)
     }
     const onScroll = () => visible && update()

@@ -206,6 +206,8 @@ export const footerCopy = {
 export const testimonialsHeading = {
   title: 'What customers wrote about us on Google.',
   copy: 'Copied word for word. Reviews written by our own team are left out here.',
+  // Shown when Google cannot be reached and no review is on the page.
+  copyEmpty: 'They are on our Google listing, where we cannot change a word.',
 }
 
 // Reviewers the studio has chosen not to show (the team's own reviews),

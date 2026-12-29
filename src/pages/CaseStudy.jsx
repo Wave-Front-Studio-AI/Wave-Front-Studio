@@ -70,14 +70,14 @@ function Journey({ steps }) {
             </div>
             {step.phone ? (
               <>
-                <PfShot name={step.shot} alt={step.alt} caption={step.source} className="pf-wide-only" sizes="(max-width: 1100px) 100vw, 880px" />
+                <PfShot name={step.shot} crop={step.crop} alt={step.alt} caption={step.source} className="pf-wide-only" sizes="(max-width: 1100px) 100vw, 880px" />
                 <figure className="wf-shot pf-phone-only">
                   <img src={`/images/work/${step.phone}.webp`} alt={step.alt} loading="lazy" {...sizeOf(`/images/work/${step.phone}.webp`)} />
                   <figcaption>{step.source}</figcaption>
                 </figure>
               </>
             ) : (
-              <PfShot name={step.shot} alt={step.alt} caption={step.source} sizes="(max-width: 1100px) 100vw, 880px" />
+              <PfShot name={step.shot} crop={step.crop} alt={step.alt} caption={step.source} sizes="(max-width: 1100px) 100vw, 880px" />
             )}
           </div>
         ))}
@@ -115,6 +115,7 @@ export default function CaseStudy() {
           </div>
           <PfShot
             name="rr-find"
+            crop={664}
             eager
             className="pf-hero-shot"
             alt="The find an installer page on resinrock.com, with a driveway photo and the request form"
@@ -180,23 +181,17 @@ export default function CaseStudy() {
 
       <section className="wf-band is-white" aria-labelledby="pf-search-title">
         <div className="page-frame wf-split is-top">
-          <figure className="wf-shot">
-            <img
-              src="/images/work/resinrock-search-results.webp"
-              alt="Brave Search results for resin bound products, with resinrock.com listed between an Amazon listing and AeroMarine"
-              loading="lazy"
-              {...sizeOf('/images/work/resinrock-search-results.webp')}
-            />
-            <figcaption>Brave Search, September 2026.</figcaption>
-          </figure>
+          <h2 className="wf-title" id="pf-search-title">
+            Then people have to find it
+          </h2>
           <div>
-            <h2 className="wf-title" id="pf-search-title">
-              Then people have to find it
-            </h2>
-            <p className="wf-body">
-              We did the technical fixes, keyword research, page changes and a restructure of the content. This is Brave Search, not Google, and it lists
-              resinrock.com for resin bound products just below Amazon.
+            <p className="wf-lede">
+              A homeowner cannot ask on a page they never see. So we fixed the technical faults, researched what people type, rewrote pages to answer it and
+              put the content in an order that makes sense.
             </p>
+            <a className="text-link pf-more" href="/seo-service/" data-cta="SEO from the case study">
+              What our SEO covers <ArrowIcon />
+            </a>
           </div>
         </div>
       </section>

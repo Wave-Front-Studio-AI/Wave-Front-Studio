@@ -48,7 +48,7 @@ function Hero() {
           </div>
         </div>
       </div>
-      <div className="hm-path" aria-hidden="true">
+      <div className="page-frame hm-path" aria-hidden="true">
         {[1, 2, 3, 4, 5].map((n) => (
           <img key={n} src={`/images/story/${n}b-520.webp`} alt="" width="520" height="693" decoding="async" />
         ))}
@@ -72,13 +72,14 @@ function FirstQuestion() {
       <form className="page-frame hm-ask-grid" onSubmit={start} action="/growth-audit/">
         <div>
           <h2 className="wf-title" id="hm-ask-title">
-            <label htmlFor="hm-inquiries">How many people asked you for work last month?</label>
+            How many people asked you for work last month?
           </h2>
           <p className="wf-body" id="hm-ask-help">
             Calls, texts, forms and messages. A guess is fine. Six more short questions and you will see which step loses you the most work and roughly what it costs, before we ask who you are.
           </p>
         </div>
         <div className="hm-ask-row">
+          <label htmlFor="hm-inquiries">Number of people</label>
           <input
             id="hm-inquiries"
             type="number"
@@ -86,7 +87,7 @@ function FirstQuestion() {
             min="0"
             max="100000"
             step="1"
-            placeholder="?"
+            placeholder="e.g. 40"
             value={value}
             onChange={(event) => setValue(event.target.value)}
             aria-describedby="hm-ask-help"

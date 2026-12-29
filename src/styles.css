@@ -212,7 +212,7 @@ p { margin: 0; text-wrap: pretty; }
 .nav-dropdown {
   position: absolute; top: calc(100% - 10px); left: 50%; z-index: 30; display: grid; overflow: hidden;
   width: min(920px, 100vw - 48px); border: 1px solid var(--line); border-radius: 24px; color: var(--ink);
-  background: rgba(255, 255, 255, 0.98); box-shadow: 0 30px 90px rgba(13, 27, 42, 0.18);
+  background: var(--white); box-shadow: 0 30px 90px rgba(13, 27, 42, 0.18);
   transform: translateX(-50%); animation: nav-dropdown-in 220ms var(--ease-out) both;
 }
 /* Bridges the gap under the link so the pointer can travel into the panel. */
@@ -234,18 +234,17 @@ p { margin: 0; text-wrap: pretty; }
 .nav-dropdown-column > a:hover, .nav-dropdown-column > a:focus-visible, .nav-dropdown-column > a.is-current { color: var(--brand-deep); }
 
 .nav-dropdown-feature { display: flex; flex-direction: column; justify-content: flex-end; min-height: 100%; padding: 26px; color: var(--white); background: var(--ink-2); }
-.nav-dropdown-feature-brand { display: grid; width: 150px; height: 150px; margin: auto; place-items: center; border-radius: 50%; background: var(--white); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.25); transition: transform 300ms var(--ease-out); }
-.nav-dropdown-feature-brand img { display: block; width: 104px; height: 104px; }
+.nav-dropdown-feature-brand { margin-bottom: auto; }
+.nav-dropdown-feature-brand img { display: block; width: 176px; height: auto; }
 .nav-dropdown-feature > span:not(.nav-dropdown-feature-brand) { margin-top: 26px; color: rgba(255, 255, 255, 0.86); }
 .nav-dropdown-feature strong { margin-top: 10px; font-family: var(--display); font-size: 1.65rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
 .nav-dropdown-feature small { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 0.8125rem; font-weight: 700; }
-.nav-dropdown-feature:hover .nav-dropdown-feature-brand { transform: scale(1.04); }
 
 .nav-dropdown-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(680px, 100vw - 48px); padding: 8px; }
 /* Four cards sit two by two rather than three and a straggler. */
 .nav-dropdown-cards:has(> a:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(520px, 100vw - 48px); }
 .nav-dropdown-cards > a {
-  display: flex; min-height: 180px; flex-direction: column; justify-content: space-between; padding: 22px; border-radius: 17px;
+  display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 17px;
   transition: color 180ms ease, background-color 180ms ease, transform 180ms var(--ease-out);
 }
 .nav-dropdown-cards > a strong { max-width: 190px; font-family: var(--display); font-size: 1.12rem; font-weight: 600; line-height: 1.12; }
@@ -292,7 +291,7 @@ p { margin: 0; text-wrap: pretty; }
 /* The menu on tablets and phones: one flat list in large type. */
 .mobile-menu {
   position: fixed; inset: 0; z-index: 40; display: grid; overflow-y: auto; align-content: space-between;
-  padding: 92px 28px 40px; color: var(--white); background: rgba(13, 27, 42, 0.97);
+  padding: 92px 28px 40px; color: var(--white); background: var(--ink);
   visibility: hidden; opacity: 0; overscroll-behavior: contain;
   transition: opacity 220ms var(--ease-out), visibility 0ms 220ms;
 }
@@ -1134,7 +1133,7 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
   .point-list.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .offer-grid, .offer-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hub-row.has-media > a { grid-template-columns: minmax(0, 1fr) minmax(180px, 240px); }
-  .cta-band-actions { grid-column: auto; grid-row: auto; }
+  .cta-band-actions { grid-column: auto; grid-row: auto; margin-top: 28px; }
   .footer-directory { grid-template-columns: 1fr; }
 }
 
@@ -1155,6 +1154,7 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
   .package-from { grid-column: 2 / -1; text-align: left; }
   .footer-directory { grid-template-columns: 1fr; }
   .footer-links { grid-template-columns: 1fr 1fr; }
+  .footer-links > :last-child { grid-column: 1 / -1; }
 }
 
 /* ==========================================================================

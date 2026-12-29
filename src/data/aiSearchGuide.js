@@ -69,7 +69,7 @@ export const aiSearchGuide = {
 
 <p>The table below lists only what the companies themselves state in their documentation, with the source for each. Where the honest answer is that nobody has published one, the row says so. We checked every row on 7 October 2026. Documentation of this kind changes, so treat the date as part of the claim.</p>
 
-<div class="lf-table-scroll"><table>
+<div class="lf-table-scroll" tabindex="0" role="group" aria-label="Table: What is known, and what is not"><table>
 <thead><tr><th>Claim</th><th>Source</th><th>Status</th></tr></thead>
 <tbody>
 <tr><td>Google says there are no additional requirements, special optimizations, new machine-readable files, AI text files or markup needed to appear in AI Overviews or AI Mode.</td><td><a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener">Google Search Central, AI features and your website</a></td><td>Confirmed</td></tr>
@@ -113,7 +113,7 @@ export const aiSearchGuide = {
 
 <h3>What to write down for each answer</h3>
 
-<div class="lf-table-scroll"><table>
+<div class="lf-table-scroll" tabindex="0" role="group" aria-label="Table: What to write down for each answer"><table>
 <thead><tr><th>Column</th><th>What goes in it</th></tr></thead>
 <tbody>
 <tr><td>Date and engine</td><td>For example &#8220;7 October, ChatGPT with search on&#8221;, and whether the window was private</td></tr>
@@ -135,7 +135,7 @@ export const aiSearchGuide = {
 
 <p>The crawlers fall into three groups by purpose, and the useful way to think about them is by what you are agreeing to.</p>
 
-<div class="lf-table-scroll"><table>
+<div class="lf-table-scroll" tabindex="0" role="group" aria-label="Table: Step 2: let the right crawlers in"><table>
 <thead><tr><th>Purpose</th><th>Crawlers</th><th>What blocking them does</th></tr></thead>
 <tbody>
 <tr><td>Search and answers: surfaces your pages in a product&#8217;s search results</td><td>Googlebot, OAI-SearchBot, Claude-SearchBot, PerplexityBot</td><td>OpenAI says a site that disallows OAI-SearchBot will not be shown in ChatGPT search answers. For the others, expect the same direction of effect, though the exact result is the vendor&#8217;s to define.</td></tr>

@@ -3,6 +3,7 @@
 // everywhere else). Like three/leadScene.js it is worked out from the scroll
 // position alone and draws nothing while the visitor is still.
 import {
+  CatmullRomCurve3,
   AmbientLight,
   CircleGeometry,
   Color,
@@ -18,6 +19,8 @@ import {
   RingGeometry,
   Scene,
   SphereGeometry,
+  TubeGeometry,
+  Vector3,
   WebGLRenderer,
 } from 'three'
 import { home, mapDots, pins } from '../data/usOutline.js'
@@ -82,6 +85,22 @@ export function createRoutingScene(canvas, { onReady } = {}) {
   const [first, second] = pins
   const reach = far(pins[2]) + 0.25
   const LIFT = 0.62 // pin height
+  const TRAIL = 48 // steps along a path
+
+  // The same arc `hop` follows, as a thin line that draws itself.
+  const trails = [
+    [[home[0], home[1], 0.17], [first[0], first[1], LIFT], 0.9],
+    [[first[0], first[1], LIFT], [second[0], second[1], LIFT], 1],
+  ].map(([from, to, high]) => {
+    const points = Array.from({ length: 25 }, (_, step) => {
+      const t = step / 24
+      return new Vector3(mix(from[0], to[0], t), mix(from[2], to[2], t) + Math.sin(t * Math.PI) * high, mix(from[1], to[1], t))
+    })
+    const trail = new Mesh(new TubeGeometry(new CatmullRomCurve3(points), TRAIL, 0.022, 3), new MeshBasicMaterial({ color: '#ffffff' }))
+    trail.frustumCulled = false
+    scene.add(trail)
+    return trail
+  })
 
   // Where the camera looks, how far back and at what angle, at each stop.
   const views = [
@@ -110,17 +129,22 @@ export function createRoutingScene(canvas, { onReady } = {}) {
 
     // 1 the lead lands, 2 the search goes out, 3 the nearest gets it, 4 no
     // answer, so the next one does.
-    const landed = span(p, 0.12, 0.46)
-    const search = span(p, 1.05, 1.55)
-    const sent = span(p, 2.08, 2.5)
-    const quiet = span(p, 3.05, 3.2)
-    const moved = span(p, 3.24, 3.68)
+    const landed = span(p, -0.12, 0.2)
+    const search = span(p, 0.98, 1.34)
+    const sent = span(p, 1.98, 2.3)
+    const quiet = span(p, 2.94, 3.08)
+    const moved = span(p, 3.06, 3.42)
     const ground0 = [home[0], home[1], 0.17]
     const top = (pin) => [pin[0], pin[1], LIFT]
     lead.visible = landed > 0
     if (sent <= 0) lead.position.set(home[0], mix(17, 0.17, landed), home[1])
     else if (moved <= 0) hop(ground0, top(first), sent, 0.9)
     else hop(top(first), top(second), moved, 1)
+
+    // The path each hand-over took stays on the map, so the change shows.
+    trails[0].geometry.setDrawRange(0, Math.round(TRAIL * sent) * 18)
+    trails[1].geometry.setDrawRange(0, Math.round(TRAIL * moved) * 18)
+    trails[0].material.color.copy(LIT).lerp(LAND, quiet)
 
     ring.visible = search > 0 && sent < 1
     ring.scale.setScalar(Math.max(0.001, search * reach))
@@ -129,7 +153,7 @@ export function createRoutingScene(canvas, { onReady } = {}) {
     pins.forEach((pin, index) => {
       const near = far(pin) < reach ? span(search * reach - far(pin), -0.05, 0.15) : 0
       let color = tint.copy(REST).lerp(LIT, near)
-      if (index === 0) color = color.lerp(TEAL, sent * (1 - quiet)).lerp(REST, quiet)
+      if (index === 0) color = color.lerp(TEAL, sent * (1 - quiet)).lerp(LAND, quiet)
       if (index === 1) color = color.lerp(TEAL, span(moved, 0.8, 1))
       // The lead takes the place of the pin's head for as long as it is there.
       const holds = index === 0 ? span(sent, 0.8, 1) * (1 - span(moved, 0, 0.2)) : index === 1 ? span(moved, 0.8, 1) : 0
@@ -210,7 +234,7 @@ export function createRoutingScene(canvas, { onReady } = {}) {
     dispose() {
       disposed = true
       cancelAnimationFrame(frame)
-      for (const mesh of [ground, heads, stems, lead, ring]) {
+      for (const mesh of [ground, heads, stems, lead, ring, ...trails]) {
         mesh.geometry.dispose()
         mesh.material.dispose()
         mesh.dispose?.()

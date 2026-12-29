@@ -148,9 +148,9 @@ export const services = [
     },
     visual: {
       type: 'shot',
-      image: '/images/work/resinrock-search-results.webp',
-      alt: 'A search results page that lists the Resin Rock website among other results',
-      caption: 'Brave Search listing Resin Rock, a related company, September 2026. Google results differ.',
+      image: '/images/story/1b.webp',
+      alt: 'A drawn phone screen: a search for roof leak repair near me, with Your business first in the list and a pin on the map',
+      caption: 'A drawing, not a real result. It shows what we are working toward: the right job, in the right town, with your name on it.',
     },
     bands: [
       {

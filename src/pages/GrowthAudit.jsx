@@ -305,7 +305,9 @@ function Money({ result, share, setShare }) {
             <>
               <h2 className="ga-figure-title">
                 Missed leads could be costing you up to
-                <strong>{roughMoney(ceiling)} a year</strong>
+                <strong>
+                  {roughMoney(ceiling)} <span>a year</span>
+                </strong>
               </h2>
               <p className="ga-sum">
                 {times(missed)} missed × {percent} of the leads you reach become customers × {money(value)} × 12 months
@@ -334,7 +336,7 @@ function Money({ result, share, setShare }) {
             <caption>Your numbers, so you can check them</caption>
             <tbody>
               <tr>
-                <th scope="row">Customers you reach a month</th>
+                <th scope="row">Leads you reach a month</th>
                 <td>
                   {missed ? `${times(inquiries)} inquiries, less ${times(missed)} missed, is ${times(answered)}` : `${times(inquiries)} inquiries`}
                 </td>
@@ -418,7 +420,7 @@ function Result({ answers, result, share, setShare, onBack, onRestart }) {
     <div className="ga-ask is-calendar">
       <BookingPanel
         place="growth-audit"
-        autoLoad={false}
+        autoLoad
         title={call ? 'Go through your numbers with us in 30 minutes' : 'Prefer to talk? Pick a 30 minute time'}
         copy="Bring this page. We look at your website before the call, so we can start on what to fix."
       />

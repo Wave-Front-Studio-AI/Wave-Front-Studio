@@ -2,18 +2,18 @@
    system.css. */
 
 /* Opening ---------------------------------------------------------------- */
-.hm-hero { overflow: hidden; padding-block: clamp(34px, 4.6vw, 72px) 0; }
+.hm-hero { overflow: hidden; padding-block: clamp(34px, 4.6vw, 72px) clamp(40px, 5vw, 80px); }
 .hm-hero h1 { color: var(--white); font-size: clamp(2.7rem, 9.5vw, 8.5rem); line-height: 0.93; letter-spacing: -0.042em; }
 .hm-second { display: block; }
 .hm-word { white-space: nowrap; }
 .hm-hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px clamp(32px, 6vw, 96px); align-items: end; margin-top: clamp(24px, 3vw, 40px); }
 .hm-hero-foot .wf-actions { margin-top: 0; }
 
-/* The headline's full stop is the lead: it falls out of the first sentence,
-   leaves an empty ring, and turns up at the end of the second. Plays once, in
-   under two seconds. */
+/* The headline's full stop is the lead: teal at first, it falls out of the first
+   sentence, a plain white stop takes its place, and it turns up at the end of
+   the second. Plays once, in under two seconds. */
 .hm-stop { position: relative; display: inline-block; width: 0.17em; height: 0.17em; margin-left: 0.05em; border-radius: 50%; }
-.hm-stop.is-lost { box-shadow: inset 0 0 0 max(2px, 0.022em) rgba(255, 255, 255, 0.6); }
+.hm-stop.is-lost { background: var(--white); }
 .hm-stop.is-lost::after { content: none; position: absolute; inset: 0; border-radius: 50%; background: var(--cyan); }
 .hm-stop.is-kept { background: var(--cyan); }
 @media (prefers-reduced-motion: no-preference) {
@@ -23,8 +23,8 @@
 @keyframes hm-fall { 0% { transform: none; opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(9em); opacity: 0; } }
 @keyframes hm-land { from { transform: translateY(-1.1em); opacity: 0; } to { transform: none; opacity: 1; } }
 
-/* The five screens of the story ahead, cut off by the edge of the band. */
-.hm-path { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); width: min(100% - 44px, 1560px); height: clamp(190px, 21vw, 330px); margin: clamp(38px, 5vw, 72px) auto 0; }
+/* The five screens of the story ahead. */
+.hm-path { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); margin-top: clamp(38px, 5vw, 72px); }
 .hm-path img { width: 100%; height: auto; border-radius: 7.1% / 5.33%; outline: 1px solid rgba(255, 255, 255, 0.24); outline-offset: -1px; }
 
 /* Follow one lead -------------------------------------------------------- */
@@ -59,16 +59,16 @@
 .ls-list .ls-time { margin: 0; color: var(--white); font-family: var(--display); font-size: 1.15rem; font-weight: 600; }
 
 /* The first question ----------------------------------------------------- */
-.hm-ask label { cursor: text; }
 .hm-ask-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(32px, 6vw, 110px); align-items: end; }
 .hm-ask .wf-title { max-width: 13ch; font-size: clamp(2.4rem, 5.9vw, 5.2rem); }
 .hm-ask .wf-body { max-width: 50ch; margin-top: 28px; }
-.hm-ask-row { display: grid; gap: 30px; }
-.hm-ask input { width: 100%; padding: 14px 24px 4px; border: 0; border-bottom: 6px solid var(--ink); border-radius: var(--r-sm) var(--r-sm) 0 0; background: var(--mist); color: var(--ink); font-family: var(--display); font-size: clamp(6.5rem, 17vw, 15rem); font-weight: 600; line-height: 0.95; letter-spacing: -0.05em; appearance: textfield; }
-.hm-ask input::placeholder { color: #7d93a6; opacity: 1; }
+.hm-ask-row { display: grid; gap: 12px; }
+.hm-ask-row label { color: var(--ink); font-size: 1.1rem; font-weight: 600; }
+.hm-ask input { width: 100%; padding: 14px 24px 10px; border: 2px solid var(--ink); border-radius: var(--r-md); background: var(--white); color: var(--ink); font-family: var(--display); font-size: clamp(4.4rem, 10vw, 8.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.045em; appearance: textfield; }
+.hm-ask input::placeholder { color: #64798c; font-size: 0.5em; letter-spacing: -0.02em; opacity: 1; }
 .hm-ask input::-webkit-outer-spin-button, .hm-ask input::-webkit-inner-spin-button { margin: 0; appearance: none; }
-.hm-ask input:focus-visible { outline: 0; border-color: var(--cyan-deep); box-shadow: 0 6px 0 var(--cyan); }
-.hm-ask .kinetic-button { justify-self: start; }
+.hm-ask input:focus-visible { outline: 3px solid var(--brand-deep); outline-offset: 3px; }
+.hm-ask .kinetic-button { justify-self: start; margin-top: 16px; }
 
 /* Resin Rock ------------------------------------------------------------- */
 .hm-proof { overflow: hidden; }
@@ -110,7 +110,7 @@
 
 @media (max-width: 959px) {
   .hm-hero-foot, .ls-head, .hm-close-grid, .hm-ask-grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
-  .hm-path { grid-template-columns: repeat(5, 44vw); width: auto; height: 58vw; margin-inline: 22px 0; }
+  .hm-path { grid-template-columns: repeat(5, 44vw); }
 }
 @media (max-width: 720px) {
   .hm-hero h1 { font-size: clamp(2.6rem, 14vw, 5rem); }
