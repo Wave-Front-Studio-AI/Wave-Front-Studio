@@ -24,6 +24,16 @@ export default function GuidePage({ slug }) {
       breadcrumb: { '@id': `${absoluteUrl(guide.path)}#breadcrumb` },
     }),
     { ...breadcrumbs(trail), '@id': `${absoluteUrl(guide.path)}#breadcrumb` },
+    {
+      '@type': 'Article',
+      '@id': `${absoluteUrl(guide.path)}#article`,
+      headline: guide.title,
+      author: byOrganization,
+      publisher: byOrganization,
+      datePublished: guide.published,
+      dateModified: guide.modified,
+      mainEntityOfPage: absoluteUrl(guide.path),
+    },
   )
 
   return (

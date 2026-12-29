@@ -45,11 +45,26 @@ export async function readDrafts(folders = ['drafts', 'queue']) {
 
 // Older posts end by pointing at the lost lead calculator, which the Growth
 // Audit replaced. The old address still forwards; this saves readers the hop.
+// Their teardown link also takes the one name the site uses for it.
 const currentLinks = (html) =>
-  html.replace(
-    /<a href="\/lost-lead-calculator\/">[^<]*<\/a>: it takes under a minute, no signup\./g,
-    '<a href="/growth-audit/">Run the Growth Audit</a>, our free calculator: seven short questions, and you see the result before any sign-up.',
-  )
+  html
+    .replace(
+      /<a href="\/lost-lead-calculator\/">[^<]*<\/a>: it takes under a minute, no signup\./g,
+      '<a href="/growth-audit/">Run the Growth Audit</a>, our free calculator: seven short questions, and you see the result before any sign-up.',
+    )
+    .replaceAll('Request the free website audit', 'Get a free teardown')
+
+// Sentences added to one post here, because posts.js is not edited by hand.
+const additions = {
+  'missed-call-text-back': [
+    'and the job is still alive when she dries her hands.',
+    ' Our other site covers <a href="https://www.wavefrontstudio.ai/ai-lead-follow-up/">AI lead follow-up</a> for what can happen after that first text.',
+  ],
+}
+const withAdditions = (slug, html) => {
+  const [after, extra] = additions[slug] ?? []
+  return after ? html.replace(after, after + extra) : html
+}
 
 const textOf = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&#?\w+;/g, ' ')
 export const readingMinutes = (html) => Math.max(1, Math.round(textOf(html).split(/\s+/).filter(Boolean).length / 225))
@@ -112,7 +127,7 @@ export async function splitPosts({ showDrafts = showDraftsFor(process.env) } = {
 
   const all = [...posts.map((post) => ({ post })), ...new Map(drafts.map(({ post }) => [post.slug, { post, draft: true }])).values()]
     .map(({ post, draft }) => {
-      const content = americanize(currentLinks(post.content))
+      const content = americanize(withAdditions(post.slug, currentLinks(post.content)))
       const entry = {
         slug: post.slug,
         title: americanize(post.title),

@@ -55,7 +55,7 @@ export const serviceLinks = [
   ['Social Media', '/social-media-strategy/'],
   ['Graphic Design', '/graphic-design/'],
   ['Digital Marketing', '/digital-marketing/'],
-  ['Free Website Teardown', '/free-website-audit/'],
+  ['Get a free teardown', '/free-website-audit/'],
   ['Lead Capture', '/lead-capture/'],
 ]
 
@@ -127,7 +127,7 @@ export const primaryNav = [
     layout: 'cards',
     children: [
       ['Blog', '/blog/', 'Plain advice on websites, search and answering leads.'],
-      ['Free website teardown', '/free-website-audit/', 'We go through your site and send you the fixes that matter.'],
+      ['Get a free teardown', '/free-website-audit/', 'We go through your site and send you the fixes that matter.'],
       ['FAQs', '/faqs/', 'Straight answers on timelines, platforms and support.'],
       ['About us', '/about/', 'Who we are and where to find us in Sarasota.'],
     ],
@@ -161,7 +161,7 @@ export const footerNav = {
     ['Search Engine Optimization', '/seo-service/'],
     ['Lead Capture Systems', '/lead-capture/'],
     ['Growth Audit', '/growth-audit/'],
-    ['Free Website Teardown', '/free-website-audit/'],
+    ['Get a free teardown', '/free-website-audit/'],
   ],
   quickLinks: [
     ['All Custom Works', '/custom-works/'],

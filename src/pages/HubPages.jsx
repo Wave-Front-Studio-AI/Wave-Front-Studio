@@ -75,7 +75,7 @@ export function ServicesHubPage() {
     <HubPage
       canonical="/services/"
       title="Web, search, design and marketing services"
-      intro="Websites and SEO, marketing, design and the systems that answer leads. Start with one and add the others when you need them."
+      intro="Wavefront Studio is a Sarasota, Florida studio. Websites and SEO, marketing, design and the systems that answer leads. Start with one and add the others when you need them."
       also={['Looking for a chatbot, visualizer or calculator? See custom work', '/custom-works/']}
       items={services}
       seoTitle="Web Design, SEO & Marketing Services | Wavefront Studio"

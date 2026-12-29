@@ -122,7 +122,7 @@ const companyEntries = [
   {
     id: 'company-portfolio', title: 'Our work and portfolio', url: '/portfolio/', kind: 'company',
     keywords: ['portfolio', 'work', 'examples', 'case study', 'case studies', 'projects', 'proof', 'results', 'clients', 'resinrock'],
-    body: `Live work: ${projects.map((project) => `${project.title} (${project.client})`).join('; ')}. Websites we built: ${ourSites.map((site) => `${site.name} (${site.tie})`).join('; ')}. The portfolio also has four concept homepages for trades. We designed those ourselves, and the businesses in them are made up.`,
+    body: `Live work: ${projects.map((project) => `${project.title} (${project.client})`).join('; ')}. Websites and apps we built: ${ourSites.map((site) => `${site.name} (${site.tie})`).join('; ')}. The portfolio also has four concept homepages for trades. We designed those ourselves, and the businesses in them are made up.`,
   },
   {
     id: 'company-testimonials', title: 'What clients say', url: '/', kind: 'company',

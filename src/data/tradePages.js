@@ -29,7 +29,7 @@ export const tradePages = [
     metaTitle: 'Websites for Concrete and Surfacing Contractors',
     metaDescription: 'Websites for concrete coating and surfacing contractors across the US, with a clear way for customers to reach you while your crew is on a job.',
     h1: 'Your crew is on a job, and the next customer is calling someone else.',
-    lede: 'Many concrete and surfacing owners get work from referrals and miss calls while they pour, seal and lay. We build websites and inquiry paths for contractors anywhere in the US.',
+    lede: `Many concrete and surfacing owners get work from referrals and miss calls while they pour, seal and lay. We build websites and inquiry paths for contractors anywhere in the US. Websites start at ${money(tier('web', 'Launch').s)}.`,
     links: [['Web design for contractors', '/web-development/'], ['Local SEO', '/seo-service/'], ['Lead capture', '/lead-capture/'], ['A product visualizer for your finishes', '/live-visualizer/']],
     leaksHeading: 'Where a pour day costs you the next job',
     leaks: [
@@ -63,7 +63,7 @@ export const tradePages = [
     metaTitle: 'Websites for Roofers, HVAC and Plumbing Companies',
     metaDescription: 'Websites for US roofing, HVAC and plumbing companies: a fast site, a Google profile that works and a form someone actually reads.',
     h1: 'The roof leaks at night. Your website should not wait until Monday to tell you.',
-    lede: 'When a roof leaks or the heat goes out, people call whoever answers. We build websites, Google profiles and after-hours capture for home-service companies across the US.',
+    lede: `When a roof leaks or the heat goes out, people call whoever answers. Wavefront Studio in Sarasota, Florida, builds websites, Google profiles and after-hours capture for home-service companies across the US. Websites start at ${money(tier('web', 'Launch').s)}.`,
     links: [['Web design for contractors', '/web-development/'], ['Local SEO', '/seo-service/'], ['Lead capture', '/lead-capture/'], ['AI chatbot', '/ai-chatbot/']],
     leaksHeading: 'What happens between the search and your callback',
     leaks: [
@@ -98,7 +98,7 @@ export const tradePages = [
     metaTitle: 'Websites and Lead Systems for Distributors',
     metaDescription: 'Connect your sites, locations and leads. We built that system for a related surfacing company and its installer network. Working across the US.',
     h1: 'Half-empty training classes, and leads that go cold in a spreadsheet.',
-    lede: 'Distributors often run several sites and territories with no clear picture of which one brought in a booking. We connect the sites, route the leads and show where inquiries come from.',
+    lede: `Distributors often run several sites and territories with no clear picture of which one brought in a booking. We connect the sites, route the leads and show where inquiries come from. Websites start at ${money(tier('web', 'Launch').s)}.`,
     links: [['Lead capture systems', '/lead-capture/'], ['Digital marketing', '/digital-marketing/'], ['Quote calculators', '/custom-calculators/'], ['Web design', '/web-development/']],
     leaksHeading: 'Where territories lose track of leads',
     leaks: [

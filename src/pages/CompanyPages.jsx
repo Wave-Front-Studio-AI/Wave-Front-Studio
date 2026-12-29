@@ -167,18 +167,18 @@ export function PortfolioPage() {
       seo={{
         title: 'Our Work: Websites and Lead Systems | Wavefront Studio',
         description:
-          'Live websites and a lead routing system built by Wavefront Studio, with a case study on our sister company Resin Rock, plus four concept homepages.',
+          'Live websites, two apps and a lead routing system built by Wavefront Studio, with a case study on our sister company Resin Rock.',
         canonical: '/portfolio/',
       }}
     >
       <PageOpen {...pagePictures.portfolio} title="Work you can open right now">
-        <p className="wf-lede">Every site here is live. We built them for companies related to ours and for businesses that work with our sister company, and each one says which.</p>
+        <p className="wf-lede">Everything here is live and we built it. Each website says how that company relates to us, and our apps are marked as apps.</p>
         <div className="wf-actions">
-          <ActionLink href="#sites" cta="See the sites">See the sites</ActionLink>
+          <ActionLink href="#sites" cta="See the sites">See the work</ActionLink>
         </div>
       </PageOpen>
 
-      <section className="wf-band is-white" id="sites" aria-label="Sites we built">
+      <section className="wf-band is-white" id="sites" aria-label="Sites and apps we built">
         <div className="page-frame">
           <ul className="pf-wall">
             {ourSites.map((site, index) => (
@@ -291,6 +291,14 @@ export function ContactPage() {
     >
       <PageOpen {...pagePictures.about} short title="Book a time or send a message">
         <p className="wf-lede">{promise.reply}</p>
+        <div className="wf-actions">
+          <ActionLink href={contact.booking} cta="Contact: book a call" target="_blank" rel="noreferrer noopener">
+            Book a 30 minute call
+          </ActionLink>
+          <a className="text-link" href={contact.phoneHref}>
+            Call {contact.phone}
+          </a>
+        </div>
       </PageOpen>
 
       <section className="wf-band is-tight is-paper">
@@ -337,6 +345,8 @@ export function ContactPage() {
           </div>
         </div>
       </section>
+
+      <Testimonials />
     </Layout>
   )
 }

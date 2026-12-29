@@ -1,6 +1,6 @@
 import Layout from '../components/Layout.jsx'
 import PageOpen from '../components/PageOpen.jsx'
-import { EnquiryForm, FaqAccordion } from '../components/shared.jsx'
+import { CtaBand, EnquiryForm, FaqAccordion, Testimonials } from '../components/shared.jsx'
 import { useNewYearEnded } from '../components/NewYearDeal.jsx'
 import { contact } from '../data/site.js'
 import {
@@ -31,18 +31,21 @@ export default function WebsitePlan() {
       <PageOpen
         title={`A website for your business, ${money(monthly)} a month`}
         side={
-          <EnquiryForm
-            heading={freeSetup ? 'Claim your free setup' : 'Get started'}
-            copy="Nothing to pay now."
-            subjectDefault={`${money(monthly)} a month website`}
-            source="website-plan"
-            submitLabel={freeSetup ? 'Claim my free setup' : 'Get started'}
-            essentialOnly
-            extraFields={[
-              ['Plan', `${money(monthly)} a month, ${minMonths} month minimum`],
-              ['Setup shown', freeSetup ? `Free (sign up by ${FREE_SETUP_ENDS}, 2026)` : money(setup)],
-            ]}
-          />
+          <div id="plan-form">
+            <EnquiryForm
+              heading={freeSetup ? 'Claim your free setup' : 'Get started'}
+              copy="Nothing to pay now."
+              subjectDefault={`${money(monthly)} a month website`}
+              source="website-plan"
+              submitLabel={freeSetup ? 'Claim my free setup' : 'Get started'}
+              essentialOnly
+              nextStep="Next we talk through your business and send you the agreement. You read and sign it before you pay anything."
+              extraFields={[
+                ['Plan', `${money(monthly)} a month, ${minMonths} month minimum`],
+                ['Setup shown', freeSetup ? `Free (sign up by ${FREE_SETUP_ENDS}, 2026)` : money(setup)],
+              ]}
+            />
+          </div>
         }
       >
         <p className="wf-lede">We build it, host it and keep it up to date. You pay monthly, not thousands of dollars up front.</p>
@@ -112,7 +115,17 @@ export default function WebsitePlan() {
         </div>
       </section>
 
+      <Testimonials />
+
       <FaqAccordion items={websitePlanFaq(freeSetup)} heading={{ title: 'Questions about the plan' }} />
+
+      <CtaBand
+        title="Ready for your website"
+        copy="Nothing to pay now."
+        label={freeSetup ? 'Claim my free setup' : 'Get started'}
+        href="#plan-form"
+        secondary={['Book a 30 minute call', contact.booking]}
+      />
     </Layout>
   )
 }

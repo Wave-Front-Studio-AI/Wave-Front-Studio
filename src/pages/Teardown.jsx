@@ -1,7 +1,7 @@
 import Layout from '../components/Layout.jsx'
 import PageOpen from '../components/PageOpen.jsx'
 import TeardownForm from '../components/TeardownForm.jsx'
-import { FaqAccordion } from '../components/shared.jsx'
+import { FaqAccordion, Testimonials } from '../components/shared.jsx'
 import { ActionLink } from '../components/ui.jsx'
 import { absoluteUrl, pageGraph, webPage } from '../data/seo.js'
 
@@ -36,7 +36,7 @@ const FAQ = [
   ],
   [
     'Will I get chased with phone calls?',
-    'No. You get one short call to confirm what to look at, then the fixes by email. If you would rather keep it to email, tell us and we will.',
+    'No. If you leave a number, we make one short call to confirm what to look at, then email the fixes. Leave the phone box empty to keep it to email.',
   ],
 ]
 
@@ -61,7 +61,7 @@ export default function Teardown() {
         side={
           <div className="td-panel" id="teardown-form" data-place="teardown-form">
             <h2 className="td-sr">Request your teardown</h2>
-            <TeardownForm />
+            <TeardownForm phoneOptional />
           </div>
         }
       >
@@ -124,6 +124,8 @@ export default function Teardown() {
           </article>
         </div>
       </section>
+
+      <Testimonials />
 
       <FaqAccordion items={FAQ} heading={{ title: 'Before you send it' }} />
 

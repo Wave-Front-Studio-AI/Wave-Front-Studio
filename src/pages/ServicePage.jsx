@@ -3,6 +3,7 @@ import { Fragment, useEffect, useRef } from 'react'
 import Layout from '../components/Layout.jsx'
 import { pagePictures } from '../data/pagePictures.js'
 import PageOpen from '../components/PageOpen.jsx'
+import { ourApps } from '../data/ourSites.js'
 import { CtaBand, EnquiryForm, FaqAccordion, Testimonials, choosePlan } from '../components/shared.jsx'
 import { ActionLink } from '../components/ui.jsx'
 import VideoTranscript from '../components/VideoTranscript.jsx'
@@ -385,6 +386,33 @@ function Band({ band, service, tone }) {
   )
 }
 
+// The two apps the studio built, on their own home pages.
+function AppProof() {
+  return (
+    <section className="wf-band is-white" aria-labelledby="sp-apps">
+      <div className="page-frame">
+        <div className="sp-head">
+          <h2 className="wf-title is-wide" id="sp-apps">Two apps we built</h2>
+          <p className="wf-lede">Both are live. Open them and look around.</p>
+        </div>
+        <ul className="pf-wall is-pair">
+          {ourApps.map((app) => (
+            <li key={app.name}>
+              <figure>
+                <img src={app.image} srcSet={`${app.small} 720w, ${app.image} 1080w, ${app.large} 2160w`} sizes="(max-width: 860px) calc(100vw - 36px), 46vw" width="1080" height="675" alt={app.alt} loading="lazy" decoding="async" />
+                <figcaption>
+                  <a href={app.href} data-cta={`Open ${app.name}`} rel="noopener">{app.name}</a>
+                  <span>{app.about}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
 export default function ServicePage({ service }) {
   const canonical = `/${service.slug}/`
   const url = `${siteOrigin}${canonical}`
@@ -455,6 +483,9 @@ export default function ServicePage({ service }) {
       ))}
 
       {service.slug === 'web-development' ? <ConceptHomepages /> : null}
+      {service.slug === 'mobile-app-development' ? <AppProof /> : null}
+
+      <Testimonials />
 
       <section className="wf-band is-mist" id="service-form">
         <div className="page-frame sp-two">
@@ -474,8 +505,6 @@ export default function ServicePage({ service }) {
       {service.faqs ? (
         <FaqAccordion items={service.faqs} heading={{ title: `Questions about ${service.name.toLowerCase().replace('search engine optimization', 'SEO')}` }} />
       ) : null}
-
-      <Testimonials />
 
       <section className="wf-band is-tight is-white">
         <div className="page-frame sp-two">

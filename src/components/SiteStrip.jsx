@@ -10,7 +10,7 @@ function Arrow({ back = false }) {
 
 // Real homepages in a row that scrolls sideways. Touch and trackpads scroll it as
 // they scroll anything else; a mouse can drag it, and lets go with a short glide.
-export default function SiteStrip({ sites, label = 'Websites we built' }) {
+export default function SiteStrip({ sites, label = 'Websites and apps we built' }) {
   const row = useRef(null)
   const held = useRef(null)
   const [ends, setEnds] = useState({ start: true, end: false })
@@ -100,10 +100,10 @@ export default function SiteStrip({ sites, label = 'Websites we built' }) {
         ))}
       </ul>
       <div className="page-frame st-turn">
-        <button type="button" aria-label="Previous website" aria-disabled={ends.start || undefined} onClick={() => ends.start || turn(-1)}>
+        <button type="button" aria-label="Previous" aria-disabled={ends.start || undefined} onClick={() => ends.start || turn(-1)}>
           <Arrow back />
         </button>
-        <button type="button" aria-label="Next website" aria-disabled={ends.end || undefined} onClick={() => ends.end || turn(1)}>
+        <button type="button" aria-label="Next" aria-disabled={ends.end || undefined} onClick={() => ends.end || turn(1)}>
           <Arrow />
         </button>
       </div>

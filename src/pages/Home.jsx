@@ -46,7 +46,7 @@ function Work() {
     <section className="wf-band is-ink fl-work" aria-labelledby="hm-work-title" data-place="work">
       <div className="page-frame fl-head">
         <h2 className="wf-title" id="hm-work-title">
-          Sites you can visit today
+          Sites and apps you can visit today
         </h2>
         <ActionLink href="/portfolio/" tone="outline" cta="See all our work">
           See all our work

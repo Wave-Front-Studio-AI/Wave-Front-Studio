@@ -282,6 +282,8 @@ export default function CustomWorkPage({ work }) {
         />
       ) : null}
 
+      <Testimonials />
+
       <section className="wf-band is-white" id="service-form">
         <div className="page-frame sp-two">
           <div className="sp-head">
@@ -296,8 +298,6 @@ export default function CustomWorkPage({ work }) {
           />
         </div>
       </section>
-
-      <Testimonials />
 
       <CtaBand title={work.cta.title} copy={work.cta.copy} label="Run my Growth Audit" href="/growth-audit/" secondary={['Get a free teardown', '/free-website-audit/']} />
     </Layout>

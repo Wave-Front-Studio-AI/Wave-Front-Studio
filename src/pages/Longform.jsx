@@ -97,6 +97,18 @@ const ACTIONS = {
 
 const actionFor = (topic) => (topic === 'marketing' || topic === 'answering-leads' ? ACTIONS.audit : ACTIONS.teardown)
 
+function PostAction({ action, place = 'Post' }) {
+  return (
+    <div className="bl-action">
+      <div>
+        <p className="bl-action-title">{action.title}</p>
+        <p>{action.copy}</p>
+      </div>
+      <ActionLink href={action.href} cta={`${place}: ${action.label}`}>{action.label}</ActionLink>
+    </div>
+  )
+}
+
 // Cuts the body in two at the first section heading past one third of the way,
 // so the action sits between sections and never inside one.
 export function splitBody(html) {
@@ -197,14 +209,13 @@ export function BlogPost({ post }) {
 
           <article className="bl-article">
             <Prose html={before} />
-            <div className="bl-action">
-              <div>
-                <p className="bl-action-title">{action.title}</p>
-                <p>{action.copy}</p>
-              </div>
-              <ActionLink href={action.href} cta={`Post: ${action.label}`}>{action.label}</ActionLink>
-            </div>
-            {after ? <Prose html={after} /> : null}
+            <PostAction action={action} />
+            {after ? (
+              <>
+                <Prose html={after} />
+                <PostAction action={action} place="Post end" />
+              </>
+            ) : null}
             {post.sources.length ? (
               <section className="bl-sources" aria-labelledby="bl-sources">
                 <h2 id="bl-sources">Sources</h2>

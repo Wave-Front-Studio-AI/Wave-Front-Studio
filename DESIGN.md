@@ -21,8 +21,9 @@ needs an ornament to look finished, it needs a better picture or fewer words.
   job site.
 - **What is on a screen is real.** Pages and reels come from sites and accounts
   the studio runs, with a small line in the corner saying whose they are. The
-  alert on the phone is a plain email alert, because that is what gets sent. No
-  app of ours appears, because we do not sell one.
+  alert on the phone is a plain email alert, because that is what gets sent.
+  Meeting Center and CallDeck may be shown as apps we built (the owner's call,
+  December 29, 2026), always with their real screens.
 
 ## The first screen
 

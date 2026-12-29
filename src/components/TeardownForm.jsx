@@ -13,14 +13,14 @@ const FIELDS = [
   { name: 'website', label: 'Website', type: 'text', inputMode: 'url', autoComplete: 'url', autoCapitalize: 'none', spellCheck: false, placeholder: 'yourbusiness.com' },
 ]
 
-function problems(data, { phoneOptional }) {
+function problems(data, { phoneOptional, websiteOptional }) {
   const value = (key) => String(data.get(key) || '').trim()
   const out = {}
   if (value('name').length < 2) out.name = 'Type your name.'
   const digits = value('phone').replace(/\D/g, '').length
   if (digits < 7 && !(phoneOptional && !value('phone'))) out.phone = 'Type a phone number with at least 7 digits.'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value('email'))) out.email = 'Type an email address, such as you@business.com.'
-  if (!/\.[a-z]{2,}/i.test(value('website'))) out.website = 'Type your website address, such as yourbusiness.com.'
+  if (!websiteOptional && !/\.[a-z]{2,}/i.test(value('website'))) out.website = 'Type your website address, such as yourbusiness.com.'
   return out
 }
 
@@ -38,6 +38,8 @@ export default function TeardownForm({
   onSent,
 }) {
   const id = useId()
+  // A Growth Audit result is worth sending from somebody who has no website yet.
+  const websiteOptional = source === 'growth-audit'
   const [errors, setErrors] = useState({})
   const [phase, setPhase] = useState('idle')
   const [failure, setFailure] = useState(null)
@@ -58,7 +60,7 @@ export default function TeardownForm({
     if (phase === 'sending') return
     const form = event.currentTarget
     const data = new FormData(form)
-    const found = problems(data, { phoneOptional })
+    const found = problems(data, { phoneOptional, websiteOptional })
     setErrors(found)
     const first = Object.keys(found)[0]
     if (first) {
@@ -130,7 +132,7 @@ export default function TeardownForm({
       }}
     >
       {FIELDS.map(({ name, label, half, ...input }) => {
-        const optional = name === 'phone' && phoneOptional
+        const optional = (name === 'phone' && phoneOptional) || (name === 'website' && websiteOptional)
         return (
           <div className={`td-field ${half ? 'is-half' : ''}`} key={name}>
             <label htmlFor={`${id}${name}`}>

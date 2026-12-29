@@ -13,7 +13,7 @@ export const films = [
     href: '/growth-audit/',
     label: 'Run my Growth Audit',
     cta: 'Run my Growth Audit',
-    note: 'Based in Sarasota, Florida',
+    note: 'Wavefront Studio is a web design, SEO and marketing studio in Sarasota, Florida',
     alt: 'A phone on black leather in low light. Its screen says a new quote request has just come in from the website.',
   },
   {
@@ -21,6 +21,7 @@ export const films = [
     film: 'site',
     title: ['The website'],
     copy: 'Loads fast on a phone and gets a call, a message or a booking.',
+    price: `Websites from ${from('web', 's')}. Marketing from ${from('seo', 'm')} a month.`,
     href: '/web-development/',
     label: 'See websites',
     cta: 'The website',

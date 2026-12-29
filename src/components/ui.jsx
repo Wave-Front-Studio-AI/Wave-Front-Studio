@@ -55,7 +55,7 @@ export function BookingPanel({ place, title = 'Pick a time for a 30 minute call'
               setOpen(true)
             }}
           >
-            <span>Show the calendar</span>
+            <span>Book a 30 minute call</span>
           </button>
         </div>
       )}
