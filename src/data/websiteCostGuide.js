@@ -15,6 +15,7 @@
 import { DETAILS, SERVICES } from './generated/packages.js'
 import { freeSetupTerms } from './faqs.js'
 import { money } from '../packageQuote.js'
+import { WEBSITE_PLAN, WEBSITE_PLAN_PATH } from './websitePlan.js'
 
 const service = (id) => {
   const found = SERVICES.find((item) => item.id === id)
@@ -72,9 +73,9 @@ export const websiteCostGuide = {
     'What a small business website costs from us: published prices and build times, what changes the price, what is left out, and how to compare quotes.',
   excerpt:
     'The prices and build times we publish for small business websites and SEO, what moves a quote up or down, what is left out, and the questions to ask any studio. Prices as shown on our package builder on December 28, 2026.',
-  metaLabel: 'Prices as published December 28, 2026',
+  metaLabel: 'Prices as published December 28, 2026. Updated December 29, 2026',
   published: '2026-10-07',
-  modified: '2026-12-28',
+  modified: '2026-12-29',
   keywords: [
     'website cost', 'website design cost', 'how much does a website cost', 'website price', 'sarasota website cost',
     'lakewood ranch website cost', 'seo pricing', 'seo cost', 'website development cost', 'quote', 'package prices', 'guide',
@@ -88,7 +89,9 @@ export const websiteCostGuide = {
     secondary: ['Build your package', '/package-builder/'],
   },
   content: `<div class="lf-article">
-<p class="lf-standfirst"><strong>A price range with no source is hard to act on. We would rather show you our own price list, say what it covers, and be plain about what we cannot tell you.</strong></p>
+<p class="lf-standfirst"><strong>A website from us costs ${money(launch.s)}, ${money(grow.s)} or ${money(scale.s)} to build, paid once, depending on the tier. Our monthly website plan is ${money(WEBSITE_PLAN.monthly)} a month with a ${WEBSITE_PLAN.minMonths} month minimum.</strong></p>
+
+<p>A price range with no source is hard to act on. We would rather show you our own price list, say what it covers, and be plain about what we cannot tell you.</p>
 
 <p>This page is for owners of local service businesses anywhere in the United States who are comparing quotes. We are a studio in Sarasota, Florida, so Sarasota and Lakewood Ranch appear as our worked examples. Our published prices do not change with your location. Every figure below is one we publish on our <a href="/package-builder/">package builder</a>, which calculates a total as you tick options. The page is built from the same data, so the two cannot disagree.</p>
 
@@ -111,7 +114,7 @@ export const websiteCostGuide = {
 
 <h2 id="tiers">Our three website tiers and their prices</h2>
 
-<p>A website built outright comes in one of three tiers. The price is a one-time build fee, and the build time is the estimate we publish for that tier. If you would rather pay by the month, there is also <a href="/website-plan/">a website at $199 a month</a>, with up to 5 pages and a 12 month minimum.</p>
+<p>A website built outright comes in one of three tiers. The price is a one-time build fee, and the build time is the estimate we publish for that tier. If you would rather pay by the month, there is also <a href="${WEBSITE_PLAN_PATH}">a website at ${money(WEBSITE_PLAN.monthly)} a month</a>, with up to 5 pages and a ${WEBSITE_PLAN.minMonths} month minimum.</p>
 
 <div class="lf-table-scroll" tabindex="0" role="group" aria-label="Table: Our three website tiers and their prices"><table>
 <thead><tr><th>Tier</th><th>Build price (one time)</th><th>Pages included</th><th>Design approach</th><th>Build time</th></tr></thead>

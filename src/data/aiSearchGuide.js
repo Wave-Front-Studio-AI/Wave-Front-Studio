@@ -16,11 +16,11 @@ export const aiSearchGuide = {
   description:
     'What Google, OpenAI, Anthropic and Perplexity say about how AI finds local businesses, what nobody outside them knows, and four steps to take first.',
   excerpt:
-    'What the vendors have said in their own documentation, what nobody outside them can know, and the order we would fix things in. Sources checked October 7, 2026.',
+    'To show up in AI answers, a local business needs pages search engines can index, accurate business details and plain answers on its own site. Nobody can guarantee a mention.',
   published: '2026-10-07',
-  modified: '2026-10-07',
+  modified: '2026-12-29',
   checked: 'October 7, 2026',
-  metaLabel: 'Sources checked October 7, 2026',
+  metaLabel: 'Sources checked October 7, 2026. Updated December 29, 2026',
   keywords: ['ai search', 'chatgpt', 'google ai overviews', 'ai mode', 'perplexity', 'claude', 'robots.txt', 'llms.txt', 'ai answers', 'guide'],
   linkLabel: 'Read the guide',
   cta: {

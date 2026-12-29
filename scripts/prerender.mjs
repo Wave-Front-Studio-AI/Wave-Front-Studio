@@ -8,7 +8,7 @@ import { contact, siteOrigin } from '../src/data/site.js'
 import { waitingPictures, waitingVideos } from '../src/lib/pending.js'
 import { services } from '../src/data/services.js'
 import { postIndex as posts } from '../src/data/generated/split/index.js'
-import { blogSeo, postShareImage } from '../src/data/seo.js'
+import { blogSeo, organization, postShareImage } from '../src/data/seo.js'
 
 // A post is never live before its date: a future date would show on the page,
 // in the feed and in the sitemap. blog-agent/publish-post.mjs holds such drafts
@@ -226,10 +226,29 @@ const videoTag = (path) => {
   const seconds = Number(/PT(\d+)S/.exec(hero.duration)?.[1])
   return `<video:video><video:thumbnail_loc>${siteOrigin}${hero.poster}</video:thumbnail_loc><video:title>${xml(hero.alt)}</video:title><video:description>${xml(hero.description)}</video:description><video:content_loc>${siteOrigin}${hero.video}</video:content_loc><video:duration>${seconds}</video:duration><video:publication_date>${hero.uploadDate}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>`
 }
+// The redesign of December 29, 2026 and the changes that followed it that day.
+// A fixed date: a page gets a newer one only when somebody changes it.
+const CHANGED = '2026-12-29'
+const untouched = new Set(['legal', 'platform', 'do-not-sell', 'data-deletion', 'one-dollar-terms'])
+const changedPosts = new Set(`
+  website-making-or-costing-you-money do-you-need-a-mobile-app why-ai-follow-up-beats-working-harder
+  build-a-calculator-that-sells-for-you seo-keeps-working-after-you-stop-paying posting-is-not-a-social-media-strategy
+  why-cheap-design-costs-more google-business-profile-does-more-than-your-website nobody-waits-for-a-slow-website
+  your-contact-form-is-losing-enquiries seo-company-that-guarantees-page-one what-a-monthly-marketing-report-should-show
+  check-whether-chatgpt-or-google-ai-names-your-business homepage-first-screen which-ai-bots-to-allow-in-robots-txt
+  brand-is-more-than-a-logo do-you-need-an-llms-txt-file one-page-per-service search-console-in-fifteen-minutes
+  pick-one-social-platform contact-form-fields schema-markup-what-it-does google-ads-or-seo missed-call-text-back
+  quote-request-questions is-a-business-blog-worth-it how-long-a-website-takes click-to-call-buttons why-a-page-is-not-on-google
+`.trim().split(/\s+/))
+const lastmod = ({ path, kind, modified }) =>
+  (kind === 'post' ? changedPosts.has(path.slice(1, -1)) : !untouched.has(kind)) ? CHANGED : modified
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 ${[...pages.filter((page) => !page.noindex), ...staticPages.map((path) => ({ path }))]
-  .map(({ path, modified }) => `  <url><loc>${siteOrigin}${path}</loc>${modified ? `<lastmod>${modified}</lastmod>` : ''}${videoTag(path)}</url>`)
+  .map((page) => {
+    const date = lastmod(page)
+    return `  <url><loc>${siteOrigin}${page.path}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}${videoTag(page.path)}</url>`
+  })
   .join('\n')}
 </urlset>
 `
@@ -291,7 +310,7 @@ const ofKind = (kind) => pages.filter((page) => page.kind === kind)
 const llms = [
   '# Wavefront Studio LLC',
   '',
-  '> Wavefront Studio LLC is a full-service digital agency based in Sarasota, Florida and serving clients worldwide. The company builds websites, mobile apps, search strategies, digital marketing systems, AI-assisted customer experiences, and custom business tools.',
+  `> ${organization.description}`,
   '',
   `Address: 4363 Independence Ct, Sarasota, FL 34234, United States. Phone: ${contact.supportPhone}. Email: ${contact.email}.`,
   '',

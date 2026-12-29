@@ -32,7 +32,7 @@ export const services = [
     metaTitle: 'Web Design for Contractors and Small Businesses',
     metaDescription: `Small business website design for contractors and service companies across the US. Sites from ${usd(tierOf('web').s)}, usually built in 1 to 8 weeks.`,
     h1: 'Web design for contractors and small service businesses',
-    answer: `We design and build websites for roofers, pavers, HVAC, floor coating, landscaping and other local service businesses across the United States. A site starts at ${usd(tierOf('web').s)} and the usual build takes 1 to 8 weeks, depending on how many pages you need.`,
+    answer: `Wavefront Studio, in Sarasota, Florida, designs and builds websites for roofers, pavers, HVAC, floor coating, landscaping and other local service businesses across the United States. A site starts at ${usd(tierOf('web').s)} and the usual build takes 1 to 8 weeks, depending on how many pages you need.`,
     facts: [
       ['Starts at', `${usd(tierOf('web').s)}, one-time`],
       ['Build time', '1 to 8 weeks by size'],
@@ -131,7 +131,7 @@ export const services = [
     metaTitle: 'SEO for Local Service Businesses | Wavefront Studio',
     metaDescription: `Local SEO for contractors and service businesses across the US: technical fixes, service pages and Google Business Profile work, from ${usd(tierOf('seo').m)} a month.`,
     h1: 'SEO for local service businesses',
-    answer: `SEO is the monthly work that helps people nearby find you when they search for what you do: fixing the site, writing clear service and town pages, and keeping your Google Business Profile accurate. It starts at ${usd(tierOf('seo').m)} a month. Search takes time, so we recommend at least three months.`,
+    answer: `SEO is the monthly work that helps people nearby find you when they search for what you do: fixing the site, writing clear service and town pages, and keeping your Google Business Profile accurate. It starts at ${usd(tierOf('seo').m)} a month. Search takes time, so we recommend at least three months. Wavefront Studio does this from Sarasota, Florida, for service businesses across the United States.`,
     facts: [
       ['Starts at', `${usd(tierOf('seo').m)} a month`],
       ['How long', '3 month minimum recommended'],
