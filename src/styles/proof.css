@@ -51,6 +51,8 @@
 .pf-wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(36px, 4vw, 64px) var(--gap); margin: 0; padding: 0; list-style: none; }
 .pf-wall > li { grid-column: span 6; }
 .pf-wall > li:is(:first-child, :last-child:nth-child(even)) { grid-column: 1 / -1; }
+/* Two of a kind, side by side. */
+@media (min-width: 861px) { .pf-wall.is-pair > li:is(:first-child, :last-child) { grid-column: span 6; } }
 .pf-wall figure { margin: 0; }
 .pf-wall img { display: block; width: 100%; height: auto; background: var(--mist); box-shadow: 0 0 0 1px var(--line); }
 .pf-wall figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding-top: 12px; line-height: 1.4; }
