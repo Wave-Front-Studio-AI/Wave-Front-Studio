@@ -1,7 +1,33 @@
 /* Wavefront Studio ad landing pages: sends each lead to the Wavefront Studio CRM
-   (captureLandingPageLead) and runs the mobile CTA bar. No libraries, no third-party requests. */
+   (captureLandingPageLead), counts it in Google Analytics and runs the mobile CTA bar. */
 (function () {
   "use strict";
+
+  // Google Analytics, the same two tags and the same rule as the rest of the site (index.html):
+  // an opted-out visitor is still counted, and nothing goes to Google for ads.
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () {
+    window.dataLayer.push(arguments);
+  };
+  var choice = null;
+  try {
+    choice = localStorage.getItem("wf-privacy-opt-out");
+  } catch (e) {
+    /* storage blocked: treated as no choice on record */
+  }
+  var ads = choice === "1" || (navigator.globalPrivacyControl === true && choice !== "0") ? "denied" : "granted";
+  window.gtag("consent", "default", { ad_storage: ads, ad_user_data: ads, ad_personalization: ads, analytics_storage: "granted" });
+  window.gtag("js", new Date());
+  window.gtag("config", "G-1FYC3V0JYT");
+  window.gtag("config", "G-CXSTQ52QRB");
+  var tag = document.createElement("script");
+  tag.async = true;
+  tag.src = "https://www.googletagmanager.com/gtag/js?id=G-1FYC3V0JYT";
+  document.head.appendChild(tag);
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (link) window.gtag("event", link.getAttribute("href").indexOf("tel:") === 0 ? "phone_click" : "email_click", { place: location.pathname });
+  }, true);
 
   var MAIL_TO = "info@wavefrontstudiollc.com";
   var PHONE = "(941) 415-2595";
@@ -23,11 +49,12 @@
   var sticky = document.getElementById("sticky");
   var page = window.location.pathname.split("/").filter(Boolean).pop() || "";
 
-  // Tracking hook. Does nothing until a Meta pixel or Google tag is added to the page.
+  // One lead, once the CRM has it. Google gets which page it was and nothing personal.
+  // Meta hears about it too if its pixel is ever added to these pages.
   window.wfTrack = function (name, data) {
     try {
       if (typeof window.fbq === "function") window.fbq("track", name, data || {});
-      if (typeof window.gtag === "function") window.gtag("event", name.toLowerCase(), data || {});
+      if (name === "Lead") window.gtag("event", "generate_lead", { form: "lp-" + page });
     } catch (e) {
       /* tracking must never break the form */
     }

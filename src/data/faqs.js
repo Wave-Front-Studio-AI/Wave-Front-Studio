@@ -40,6 +40,10 @@ export const siteFaqs = [
     'Yes. It can work out materials or price, show an itemized breakdown, export a PDF and take the order. We build it around how you actually quote.',
   ],
   [
+    'Do I own my website?',
+    'Yes. It is yours, and you can take it with you if you leave. Our hosting stops when you go, so the site is offline until you set it up with a new host. The $1 website has its own terms: you keep your text, photos, logo and domain, and the design and code stay with us.',
+  ],
+  [
     'How do I get started?',
     'Run the Growth Audit on this site, call +1 (941) 415-2595 or email info@wavefrontstudiollc.com. We reply within 4 business hours, Monday to Friday, 8am to 5pm Eastern.',
   ],
