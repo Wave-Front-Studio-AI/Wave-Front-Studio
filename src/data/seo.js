@@ -283,9 +283,11 @@ export const blogSeo = {
   description: 'Practical writing on websites, SEO, marketing and automation for small businesses that sell by inquiry and want the work to pay for itself.',
 }
 
-// Search titles for posts whose on-page headline is longer than Google shows.
-// Same idea for a post whose excerpt is too long for a search result.
+// A shorter search description for posts whose excerpt is too long for a result.
 export const postSeoDescriptions = {
+  'business-email-on-your-own-domain': 'Your email address is part of your brand. What sending from your own domain changes, and what SPF, DKIM and DMARC mean in plain English.',
+  'three-numbers-in-analytics': 'Most owners open Google Analytics, see a wall of charts and close it. Three things to check once a month, and where to find them.',
+  'a-marketing-budget-without-a-percentage': 'Percent-of-revenue rules ignore your margins and your capacity. How to set a marketing budget from what one customer is worth.',
   'quote-request-questions': 'The right quote request questions save a site visit and spare the customer a chase. Photos, address, timing and budget, trade by trade.',
   'red-flags-in-an-agency-contract': 'Six things to check before you sign with a marketing agency: who holds the accounts, how long you are tied in, and what reporting you get.',
   'start-an-email-list': 'Social reach and rankings belong to someone else, but your email list is yours. How to start one and what the FTC says to include.',
@@ -297,6 +299,12 @@ export const postSeoDescriptions = {
 
 // The headline stays as written; only the search result title is shorter.
 export const postSeoTitles = {
+  'three-numbers-in-analytics': 'Three Google Analytics Numbers to Check Every Month',
+  'a-spreadsheet-is-a-fine-crm': 'When a Spreadsheet Stops Working as Your CRM',
+  'redesign-without-losing-rankings': 'How to Redesign a Website Without Losing Rankings',
+  'not-secure-warning': 'How to Fix the “Not Secure” Warning on Your Website',
+  'year-end-website-checklist': 'A Year-End Website Checklist for One Hour',
+  'a-marketing-budget-without-a-percentage': 'Set a Marketing Budget From What a Customer Is Worth',
   'wordpress-builder-or-custom': 'WordPress, Site Builder or Custom Code: How to Choose',
   'quote-request-questions': 'What Your Quote Request Form Should Ask',
   'colours-and-fonts-guide': 'Two Colors and Two Fonts Beat a Clever Palette',
