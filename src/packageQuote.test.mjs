@@ -1,3 +1,4 @@
+import { oneDollarActive } from './data/oneDollarSite.js'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { calculateQuote as quoteAt, customLandingQuote, customQuoteItem, holidayDealActive, landingPageBundle, money, tierQty } from './packageQuote.js'
@@ -367,7 +368,9 @@ test('custom items and credits are not discounted by the deals', () => {
 })
 
 // The $1 Website: $1 to set up, $99 a month hosting, and it stays out of every discount.
-test('the $1 website is $1 setup and $99 a month, with no bundle count or deals', () => {
+// The builder drops it once the holiday offer ends, so there is nothing to price after that.
+const offerOnly = { skip: oneDollarActive() ? false : 'the $1 website offer has ended' }
+test('the $1 website is $1 setup and $99 a month, with no bundle count or deals', offerOnly, () => {
   const alone = calculateQuote({ site1: { tiers: [0], addons: [], opts: {} } })
   assert.equal(alone.one, 1)
   assert.equal(alone.monthly, 99)
@@ -381,7 +384,7 @@ test('the $1 website is $1 setup and $99 a month, with no bundle count or deals'
   assert.match(alone.rows[0].description, /12 month minimum/)
 })
 
-test('the $1 website does not count toward the bundle or take its discount', () => {
+test('the $1 website does not count toward the bundle or take its discount', offerOnly, () => {
   const web = { tiers: [0], addons: [], opts: {} }
   const without = calculateQuote({ web })
   const withSite = calculateQuote({ web, site1: { tiers: [0], addons: [], opts: {} } })
@@ -395,7 +398,7 @@ test('the $1 website does not count toward the bundle or take its discount', () 
   assert.equal(two.firstMonthsFree, 0)
 })
 
-test('the $1 website gets no Black Friday deal lines', () => {
+test('the $1 website gets no Black Friday deal lines', offerOnly, () => {
   const quote = calculateQuote({ site1: { tiers: [0], addons: [], opts: {} } }, new Date('2026-11-27T12:00:00-05:00'))
   assert.equal(quote.deals.length, 0)
   assert.equal(quote.oneAfter, 1)

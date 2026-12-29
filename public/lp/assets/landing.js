@@ -1,5 +1,5 @@
-/* Wavefront Studio ad landing pages: sends each lead to the Wavefront Studio CRM
-   (captureLandingPageLead), counts it in Google Analytics and runs the mobile CTA bar. */
+/* Wavefront Studio ad landing pages: sends each lead to the site's own lead service
+   (/api/lead/, like every other form), counts it in Google Analytics and runs the mobile CTA bar. */
 (function () {
   "use strict";
 
@@ -31,7 +31,8 @@
 
   var MAIL_TO = "info@wavefrontstudiollc.com";
   var PHONE = "(941) 415-2595";
-  var TIMEOUT_MS = 15000;
+  // Longer than the lead service's own two tries, so nobody sends twice.
+  var TIMEOUT_MS = 30000;
 
   var body = document.body;
   var ad = body.getAttribute("data-ad") || "";
@@ -133,22 +134,18 @@
     return PROFILE_HOSTS.test(host) ? v : host;
   }
 
-  // Builds the JSON the CRM's captureLandingPageLead function expects. Everything extra
-  // (website, trade, city, ad, offer, page, utm_*) lands in the lead's notes.
+  // The same shape every form on the site sends. The labelled answers are what the team reads.
   function buildPayload(data) {
-    var now = new Date().toISOString();
     var smsOn = !!data.get("sms_consent");
-    var consentLabel = form.querySelector("label[for=sms]");
     var payload = {
       email: field(data, "email"),
-      message: "Ad " + ad + " landing page (" + page + "). Offer: " + offer + ".",
+      source: "lp-" + page,
+      subject: "Ad landing page",
       ad: ad,
       offer: offer,
-      page: page,
+      page: window.location.pathname,
     };
-    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
-      if (field(data, k)) payload[k] = field(data, k);
-    });
+    var labelled = { "Ad": ad };
 
     if (kind === "audit") {
       payload.name = field(data, "name");
@@ -160,22 +157,26 @@
       payload.company = companyFrom(website);
       payload.trade = field(data, "trade");
       payload.city = field(data, "city");
+      labelled["Website"] = website;
+      labelled["What they do"] = payload.trade;
+      labelled["Where they work"] = payload.city;
       // The mobile box is for texts. Without the text consent ticked the form promises
       // "we'll only email you", so the number is not sent.
       if (smsOn) payload.phone = field(data, "phone");
     }
 
-    payload.consent = {
-      sms_consent: smsOn,
-      email_marketing_consent: false,
-      terms_accepted: false,
-      // The words the person saw, as shown next to the box (the CRM keeps them as proof).
-      consent_text_shown: consentLabel ? consentLabel.textContent.replace(/\s+/g, " ").trim() : "",
-      sms_consent_text: consentLabel && smsOn ? consentLabel.textContent.replace(/\s+/g, " ").trim() : "",
-      consent_url: window.location.href.split("#")[0],
-      consent_captured_at: now,
-    };
-    if (smsOn) payload.consent.sms_consent_at = now;
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+      if (field(data, k)) labelled[k] = field(data, k);
+    });
+    ["fbclid", "gclid"].forEach(function (k) {
+      if (params.get(k)) labelled[k] = String(params.get(k)).slice(0, 200);
+    });
+    payload.labelled = labelled;
+    // The server records the wording it holds for this version (src/data/smsConsent.js), the same words as next to the box.
+    if (smsOn) {
+      payload.sms_consent = "yes";
+      payload.sms_consent_version = "service-2026-09";
+    }
     return payload;
   }
 
@@ -183,10 +184,10 @@
     var lines = [];
     Object.keys(payload).forEach(function (key) {
       var value = payload[key];
-      if (key === "consent" || !value) return;
+      if (key === "labelled" || key === "sms_consent" || key === "sms_consent_version" || !value) return;
       lines.push(key.replace(/_/g, " ") + ": " + value);
     });
-    if (payload.consent && payload.consent.sms_consent) lines.push("sms consent: yes");
+    if (payload.sms_consent) lines.push("sms consent: yes");
     var subject = "Landing page lead (ad " + ad + ")";
     window.location.href =
       "mailto:" + MAIL_TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
@@ -245,8 +246,8 @@
         return response.json();
       })
       .then(function (result) {
-        // Only the CRM's own success flag counts. A 200 from a proxy or error page does not.
-        if (!result || result.ok !== true) throw new Error("rejected");
+        // Only the lead service's own word that it is saved counts. A 200 from a proxy or error page does not.
+        if (!result || result.ok !== true || result.stored !== true) throw new Error("rejected");
         window.clearTimeout(timer);
         done("sent");
       })

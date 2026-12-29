@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
 import { contact } from '../data/site.js'
-import { STEPS, callCalculator, readContext, stepError } from '../lostLeadAnalysis.js'
+import { STEPS, callCalculator, readContext, sendToStudio, stepError, studioLead } from '../lostLeadAnalysis.js'
 
 // /lost-leads/: the four-step Lost Lead Analysis that the trade show QR codes
 // open (?rep=…&event=…). The scoring, the emailed report, the show offer and
@@ -163,6 +163,7 @@ export default function LostLeadAnalysis() {
   const cardRef = useRef(null)
   const headingRef = useRef(null)
   const moved = useRef(false)
+  const toldStudio = useRef(false)
 
   // Which rep and show the QR code was for, and the "Calculator started" row
   // the app counts as a scan. Automated browsers aren't counted.
@@ -210,8 +211,9 @@ export default function LostLeadAnalysis() {
       return
     }
     setSending(true)
+    let data = null
     try {
-      const data = await callCalculator({
+      data = await callCalculator({
         action: 'complete',
         answers: { ...form, sms_consent: smsReport, sms_marketing_consent: smsMarketing },
         event: ctx.event,
@@ -224,6 +226,11 @@ export default function LostLeadAnalysis() {
       setError(failure.message)
     } finally {
       setSending(false)
+      // Once per visitor, and also when the calculator could not answer: their details should still reach us.
+      if (!toldStudio.current) {
+        toldStudio.current = true
+        sendToStudio(studioLead({ form, result: data, ctx, texts: smsReport, offers: smsMarketing }))
+      }
     }
   }
 

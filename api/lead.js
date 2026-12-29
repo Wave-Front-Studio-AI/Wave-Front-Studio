@@ -69,7 +69,7 @@ export default async function handler(request, response) {
   if (!allowed) return response.status(403).json({ ok: false, error: 'Origin not allowed.' })
   if (request.method === 'OPTIONS') return response.status(204).end()
   if (request.method === 'GET') {
-    return response.status(200).json({ ok: Boolean(config.base44AppId && config.base44Key), entity: config.base44Entity })
+    return response.status(200).json({ ok: Boolean(config.pipelineLeadUrl && config.pipelineLeadSecret), entity: config.base44Entity })
   }
   if (request.method !== 'POST') return response.status(405).json({ ok: false, error: 'Method not allowed.' })
 

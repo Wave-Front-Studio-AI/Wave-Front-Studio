@@ -1,5 +1,7 @@
 import { consentWording, emailConsentWording } from '../../src/data/smsConsent.js'
 import { attributionFrom } from './attribution.mjs'
+import { bookingAnswers, isMeetingEvent } from './booking.mjs'
+import { describeEnquiry } from './enquiry.mjs'
 import { interestsFor, repFor } from './repReferral.mjs'
 
 const text = (value) => (typeof value === 'string' ? value.trim() : value == null ? '' : String(value))
@@ -18,7 +20,8 @@ const website = (value) => {
   }
 }
 
-export function normalizeLead(body = {}) {
+export function normalizeLead(input = {}) {
+  const body = isMeetingEvent(input) ? bookingAnswers(input) : input
   const pick = (...keys) => {
     for (const key of keys) {
       const value = text(body[key])
@@ -65,10 +68,14 @@ export function normalizeLead(body = {}) {
   const emailMarketingConsent = emailWording ? true : undefined
   const smsConsent = service.given
   const smsMarketingConsent = marketing.given
-  const pageUrl = page ? `https://wavefrontstudiollc.com${page}` : undefined
+  const pageUrl = page.startsWith('/') ? `https://wavefrontstudiollc.com${page}` : undefined
   const consentNote = [service, marketing].some((box) => box.unverified)
     ? 'A text-message box was ticked, but the form did not send a wording this site shows, so no permission to text was recorded. Ask before texting.'
     : ''
+
+  const attribution = attributionFrom(labelled, page, submittedAt)
+  // The chat and the Meeting Center name each conversation or booking, so one sent twice is saved once.
+  const submissionId = /^(chat|booking)-[\w-]{6,80}$/.test(pick('submission_id')) ? pick('submission_id') : undefined
 
   return {
     name: pick('name', 'full_name'),
@@ -97,7 +104,11 @@ export function normalizeLead(body = {}) {
     consentUrl: pageUrl,
     consentCapturedAt: submittedAt,
     // The ad or email that brought them: UTM fields, first and last touch, and a Lead source when one fits.
-    ...attributionFrom(labelled, page, submittedAt),
+    ...attribution,
+    // The form, the page and what they asked about, in plain words for the team (server/lib/enquiry.mjs).
+    enquiry: describeEnquiry({ body, source, page, labelled, message, attribution, rep, submittedAt }),
+    consentNote,
+    submissionId,
     ...(rep
       ? {
           // The CRM's own referral fields: lead source Referral, and who sent it. Command Center holds it for the owner.
