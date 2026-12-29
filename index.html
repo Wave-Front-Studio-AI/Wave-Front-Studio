@@ -123,6 +123,9 @@
       });
       gtag('js', new Date());
       gtag('config', 'G-1FYC3V0JYT');
+      // The Analytics property the studio can open itself, since December 2026.
+      // Every event below goes to both.
+      gtag('config', 'G-CXSTQ52QRB');
     </script>
     <!-- Meta Pixel -->
     <script>
@@ -178,11 +181,10 @@
       // Contact on a click of any phone or email link, anywhere on the site.
       document.addEventListener('click', function (e) {
         var link = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
-        if (!link || typeof window.fbq !== 'function') return;
-
-        window.fbq('track', 'Contact', {
-          content_name: link.getAttribute('href').indexOf('tel:') === 0 ? 'Phone' : 'Email'
-        });
+        if (!link) return;
+        var phone = link.getAttribute('href').indexOf('tel:') === 0;
+        gtag('event', phone ? 'phone_click' : 'email_click', { place: location.pathname });
+        if (typeof window.fbq === 'function') window.fbq('track', 'Contact', { content_name: phone ? 'Phone' : 'Email' });
       }, true);
     </script>
   </head>

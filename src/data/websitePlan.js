@@ -39,6 +39,10 @@ export const websitePlanFaq = (freeSetup) => [
     `Why is there a ${WEBSITE_PLAN.minMonths} month minimum?`,
     'We do most of the work before your site goes live. The plan spreads that cost over the year, so you do not pay for the whole website up front. Our other monthly services are different: for most of them we recommend three months, so there is time to see the results.',
   ],
+  [
+    'Is the website mine if I leave?',
+    'Yes. Our hosting ends with your plan, so the site is offline until you set it up with a new host.',
+  ],
   ['Do I pay anything on this page?', 'No. The form only tells us you are interested. You read and sign an agreement before you pay anything.'],
   [
     'What if I need more than 5 pages, or SEO and ads?',

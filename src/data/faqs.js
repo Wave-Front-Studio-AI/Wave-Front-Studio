@@ -40,6 +40,10 @@ export const siteFaqs = [
     'Yes. We build fully custom web calculators with real-time calculations, itemized breakdowns, PDF export, and built-in ordering systems. Whether you need a material estimator, a pricing tool, or a quoting calculator, we design it from scratch to match your exact products and business logic.',
   ],
   [
+    'Do I own my website?',
+    'Yes. It is yours, and you can take it with you if you leave. Our hosting stops when you go, so the site is offline until you set it up with a new host. The $1 website has its own terms: you keep your text, photos, logo and domain, and the design and code stay with us.',
+  ],
+  [
     'How do I get started?',
     'Simply reach out to us through our contact page, give us a call at +1 (941) 415-2595, or email us at info@wavefrontstudiollc.com. We’ll schedule a free consultation to discuss your project, understand your goals, and recommend the best solution for your business, no commitment required.',
   ],
