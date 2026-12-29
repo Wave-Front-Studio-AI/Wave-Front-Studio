@@ -1,0 +1,337 @@
+/* ==========================================================================
+   Site assistant
+   ========================================================================== */
+
+.chat-agent {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.chat-launcher {
+  display: inline-flex;
+  order: 2;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 20px 13px 16px;
+  color: var(--white);
+  background: var(--ink);
+  box-shadow: 0 18px 44px rgba(11, 15, 19, 0.3);
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: background-color 220ms ease, transform 260ms var(--ease-out), box-shadow 260ms ease;
+}
+/* The mobile nav drawer covers the page; the launcher must not float over it. */
+body.menu-open .chat-agent { display: none; }
+.chat-launcher:focus-visible { outline: 3px solid var(--brand-deep); outline-offset: 3px; }
+.chat-launcher-icon { display: grid; width: 24px; height: 24px; place-items: center; }
+.chat-launcher-icon svg { width: 23px; height: 23px; }
+
+.chat-panel {
+  display: flex;
+  overflow: hidden;
+  width: min(408px, calc(100vw - 32px));
+  max-height: min(640px, calc(var(--chat-viewport, 100vh) - 132px));
+  flex-direction: column;
+  order: 1;
+  border-radius: var(--r-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-lift);
+  animation: chat-panel-in 260ms var(--ease-out) both;
+}
+.chat-panel[hidden] { display: none; }
+@keyframes chat-panel-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes chat-sheet-in { from { opacity: 0; } to { opacity: 1; } }
+
+.chat-panel-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 14px;
+  color: var(--white);
+  background: var(--ink);
+}
+.chat-mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--white);
+}
+.chat-mark svg { display: block; width: 24px; height: 24px; color: var(--ink); }
+.chat-panel-head strong { display: block; font-family: var(--display); font-size: 0.96rem; }
+.chat-panel-head small { display: block; margin-top: 2px; color: rgba(255, 255, 255, 0.86); font-size: 0.875rem; }
+.chat-close {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+}
+.chat-close svg { width: 18px; height: 18px; }
+/* Focus rings in the assistant: white on the dark head, deep teal on the light
+   body. The bright teal is under the 3:1 a ring needs on white. */
+.chat-close:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+
+.chat-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 12px 16px 0; background: var(--wall); }
+.chat-tabs button {
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 8px;
+  color: var(--text);
+  background: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color var(--base) ease, background-color var(--base) ease;
+}
+.chat-tabs button.is-active { color: var(--ink); background: var(--white); }
+.chat-tabs button:focus-visible { outline: 2px solid var(--cyan-deep); outline-offset: -3px; }
+
+.chat-panel-head, .chat-tabs, .chat-chips, .chat-composer { flex: none; }
+.chat-tab-panel { display: flex; min-height: 0; flex: 1 1 auto; flex-direction: column; }
+
+.chat-log {
+  display: flex;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 16px;
+  background: var(--wall);
+  overscroll-behavior: contain;
+}
+.chat-message { max-width: 90%; border-radius: var(--r-lg); padding: 12px 16px; font-size: 0.9375rem; line-height: 1.5; }
+.chat-message p { margin: 0; }
+.chat-message-agent {
+  align-self: flex-start;
+  color: var(--ink);
+  background: var(--white);
+}
+.chat-message-visitor { align-self: flex-end; color: var(--ink); background: var(--cyan); }
+.chat-links { display: grid; gap: 6px; margin-top: 11px; }
+.chat-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+  color: var(--ink);
+  background: var(--wall);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color var(--base) ease;
+}
+.chat-links a svg { width: 13px; height: 13px; flex: none; }
+.chat-links a:focus-visible { outline: 2px solid var(--cyan-deep); outline-offset: 2px; }
+
+.chat-typing { display: inline-flex; gap: 5px; padding: 15px 14px; }
+.chat-typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan-deep); animation: chat-blink 1.1s infinite ease-in-out; }
+.chat-typing span:nth-child(2) { animation-delay: 0.16s; }
+.chat-typing span:nth-child(3) { animation-delay: 0.32s; }
+@keyframes chat-blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+
+.chat-chips { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 16px 14px; background: var(--wall); }
+.chat-chips button {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  color: var(--ink);
+  background: var(--white);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color var(--base) ease, background-color var(--base) ease;
+}
+.chat-chips button:focus-visible { outline: 2px solid var(--cyan-deep); outline-offset: 2px; }
+
+.chat-composer { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 12px; background: var(--white); }
+.chat-composer input {
+  width: 100%;
+  border: 1px solid var(--line-control);
+  border-radius: var(--r-sm);
+  outline: 0;
+  padding: 11px 13px;
+  color: var(--ink);
+  background: var(--white);
+  font-size: 0.9375rem;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.chat-composer input:focus { border-color: var(--cyan-deep); box-shadow: 0 0 0 4px rgba(43, 179, 200, 0.16); }
+.chat-composer button {
+  display: grid;
+  width: 46px;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-sm);
+  color: var(--white);
+  background: var(--ink);
+  cursor: pointer;
+  transition: background-color 180ms ease, opacity 180ms ease;
+}
+.chat-composer button svg { width: 19px; height: 19px; }
+.chat-composer button:disabled, .chat-composer button[aria-disabled='true'] { color: var(--white); background: #66717b; cursor: not-allowed; }
+.chat-composer button:focus-visible { outline: 2px solid var(--cyan-deep); outline-offset: 2px; }
+
+.chat-form-view {
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 16px;
+  background: var(--wall);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.chat-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.chat-form-intro, .chat-form-wide, .chat-form button, .chat-form .form-status { grid-column: 1 / -1; }
+.chat-form-intro { margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.55; }
+.chat-form label { display: grid; gap: 6px; }
+.chat-form label span { color: var(--ink); font-size: 0.8125rem; font-weight: 500; }
+.chat-form .sms-consent { grid-column: 1 / -1; }
+/* The consent tick box: `.chat-form input` above would stretch it to the full
+   row (and give it a text field's padding and border), leaving the words a
+   sliver beside it. This keeps it a small box. */
+.chat-form .sms-consent-label input {
+  width: 18px; min-width: 18px; height: 18px; flex: 0 0 18px; margin-top: 2px;
+  border-radius: 4px; padding: 0; box-shadow: none; font-size: inherit;
+}
+.chat-form .sms-consent-label > span { min-width: 0; flex: 1 1 auto; }
+.chat-form .sms-consent .sms-consent-label > span { font-size: 0.75rem; font-weight: 400; line-height: 1.5; }
+.chat-form label small { color: var(--muted); font-weight: 500; }
+.chat-form input, .chat-form select, .chat-form textarea {
+  width: 100%;
+  border: 1px solid var(--line-control);
+  border-radius: var(--r-sm);
+  outline: 0;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: var(--white);
+  font: inherit;
+  font-size: 0.9375rem;
+  resize: vertical;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.chat-form input:focus, .chat-form select:focus, .chat-form textarea:focus {
+  border-color: var(--cyan-deep);
+  box-shadow: 0 0 0 4px rgba(43, 179, 200, 0.16);
+}
+.chat-form button[type='submit'] { width: fit-content; }
+
+.chat-form-done { display: grid; gap: 9px; border-radius: var(--r-lg); padding: 20px; background: var(--white); }
+.chat-form-done strong { font-family: var(--display); font-size: 0.98rem; }
+/* Focus lands here only so the thank-you is read out; it is not a control. */
+.chat-form-done strong:focus { outline: none; }
+.chat-form-done p { margin: 0; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+.chat-text-link { width: fit-content; border: 0; padding: 0; color: var(--ink); background: none; cursor: pointer; font-size: 0.875rem; font-weight: 500; text-decoration: underline; }
+
+.chat-direct { display: grid; gap: 6px; margin-top: 20px; }
+.chat-direct a { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: 0.875rem; font-weight: 500; }
+.chat-direct a svg { width: 16px; height: 16px; color: var(--cyan-deep); }
+.chat-direct a:focus-visible { outline: 2px solid var(--cyan-deep); outline-offset: 3px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .chat-launcher:hover { color: var(--ink); background: var(--cyan); }
+  .chat-links a:hover { background: var(--cyan); }
+  .chat-chips button:hover { background: var(--cyan); }
+  .chat-composer button:not(:disabled):not([aria-disabled='true']):hover { background: var(--ink-2); }
+  .chat-direct a:hover { color: var(--ink); }
+}
+
+/* Phones get a bottom sheet: the header's close button replaces the floating
+   launcher, so the panel keeps the ~66px the launcher would have taken. */
+@media (max-width: 560px), (max-height: 480px) and (max-width: 900px) {
+  /* Anchored to the visible viewport, so the keyboard pushes the sheet up
+     instead of covering it. */
+  .chat-agent { right: 0; bottom: var(--chat-offset, 0px); left: 0; gap: 0; align-items: stretch; }
+  .chat-launcher { position: absolute; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); padding: 15px; }
+  /* Hidden from view only: it is the button's name for screen readers. */
+  .chat-launcher-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .chat-agent.is-open .chat-launcher { display: none; }
+  .chat-panel {
+    width: 100%;
+    height: calc(var(--chat-viewport, 100vh) * 0.9);
+    max-height: none;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  /* One scrolling row instead of several stacked ones: on a 320px phone the
+     wrapped chips were taller than the conversation. */
+  .chat-chips {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .chat-chips::-webkit-scrollbar { display: none; }
+  .chat-chips button { flex: none; padding: 10px 15px; white-space: nowrap; }
+  .chat-form { grid-template-columns: 1fr; }
+  /* 16px, or iOS zooms the whole page in when a field is focused. */
+  .chat-composer input,
+  .chat-form input,
+  .chat-form select,
+  .chat-form textarea { font-size: 16px; }
+  .chat-composer button { width: 48px; }
+  /* Comfortable touch targets. */
+  .chat-close { width: 42px; height: 42px; }
+  .chat-close svg { width: 21px; height: 21px; }
+  .chat-tabs button { padding: 16px 8px; }
+  body.chat-open { overflow: hidden; }
+
+  /* Fade only. A transform-based entrance leaves the sheet mispositioned if the
+     animation is throttled, because fill-mode holds the opening frame. */
+  .chat-panel { animation: chat-sheet-in 220ms var(--ease-out) both; }
+
+  /* While typing, every pixel goes to the conversation and the composer: the
+     suggestions and the subtitle can wait until the keyboard closes. */
+  .chat-agent.keyboard-open .chat-panel { height: calc(var(--chat-viewport, 100vh) - 4px); }
+  .chat-agent.keyboard-open .chat-chips,
+  .chat-agent.keyboard-open .chat-mark,
+  .chat-agent.keyboard-open .chat-panel-head small { display: none; }
+  .chat-agent.keyboard-open .chat-panel-head { padding: 9px 14px; }
+  .chat-agent.keyboard-open .chat-tabs button { padding: 8px; }
+}
+
+/* Landscape phones: the sheet fills the screen, and the header shrinks so the
+   conversation is not squeezed into a single line. */
+@media (max-height: 480px) and (max-width: 900px) {
+  .chat-panel { height: calc(var(--chat-viewport, 100vh) - 6px); max-height: none; }
+  .chat-panel-head { padding: 9px 14px; }
+  .chat-mark, .chat-panel-head small { display: none; }
+  .chat-tabs button { padding: 7px 8px; }
+  .chat-log { gap: 8px; padding: 12px 14px; }
+  .chat-composer { padding: 8px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-panel { animation: none; }
+  .chat-typing span { animation: none; opacity: 0.6; }
+}
+
+/* The phone bar takes the bottom of the screen: the closed button sits above it.
+   The open assistant is a bottom sheet that places itself (and follows the
+   keyboard), so the bar steps aside. */
+@media (max-width: 760px) {
+  .chat-agent:not(.is-open) { bottom: calc(78px + env(safe-area-inset-bottom)); }
+  body.chat-open .nav-dock { display: none; }
+}

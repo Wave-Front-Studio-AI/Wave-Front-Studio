@@ -1,7 +1,6 @@
 import ConceptHomepages from '../components/ConceptHomepages.jsx'
 import { useEffect, useRef } from 'react'
 import Layout from '../components/Layout.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
 import { Breadcrumbs, CtaBand, EnquiryForm, FaqAccordion, Testimonials, choosePlan } from '../components/shared.jsx'
 import { ActionLink } from '../components/ui.jsx'
 import VideoTranscript from '../components/VideoTranscript.jsx'
@@ -85,22 +84,22 @@ export function ServicePlans({ plans }) {
 
 export const usd = (n) => `$${n.toLocaleString('en-US')}`
 
-export function Actions({ large = false, outlineOnDark = false }) {
+export function Actions({ large = false }) {
   return (
     <div className="wf-actions">
       <ActionLink href="/growth-audit/" tone="signal" large={large} cta="Run my Growth Audit">Run my Growth Audit</ActionLink>
-      <ActionLink href="/free-website-audit/" tone="outline" large={large} cta="Get a free teardown" className={outlineOnDark ? 'sp-on-dark' : ''}>Get a free teardown</ActionLink>
+      <ActionLink href="/free-website-audit/" tone="outline" large={large} cta="Get a free teardown">Get a free teardown</ActionLink>
     </div>
   )
 }
 
 // `crop` is how much of a 1440 by 900 screen to show, so it ends at a clean edge.
-export function Shot({ image, alt, caption, eager = false, crop }) {
+export function Shot({ image, large, alt, caption, eager = false, crop }) {
   const size = sizeOf(image)
   return (
     // An upright picture is a phone screen, so it is held to a phone's width.
     <figure className={`wf-shot${size.height > size.width ? ' sp-upright' : ''}`}>
-      <img {...srcSetOf(image)} src={image} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" {...size} style={crop ? { aspectRatio: `1440 / ${crop}`, objectFit: 'cover', objectPosition: 'top' } : undefined} />
+      <img {...(large ? { srcSet: `${image} 1080w, ${large} 2160w`, sizes: '(max-width: 960px) 100vw, 58vw' } : srcSetOf(image))} src={image} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" {...size} style={crop ? { aspectRatio: `1440 / ${crop}`, objectFit: 'cover', objectPosition: 'top' } : undefined} />
       {caption ? <figcaption>{caption}</figcaption> : null}
     </figure>
   )
@@ -112,7 +111,7 @@ export function Links({ links }) {
     <ul className="sp-links">
       {links.map(([label, href]) => (
         <li key={href}>
-          <a className="sp-link" href={href} {...(href.startsWith('http') ? { rel: 'noopener' } : {})}>{label} <ArrowIcon className="size-4" /></a>
+          <a className="sp-link" href={href} {...(href.startsWith('http') ? { rel: 'noopener' } : {})}>{label}</a>
         </li>
       ))}
     </ul>
@@ -131,7 +130,6 @@ export function Engine() {
     <ol className="sp-engine" aria-label="The three connected parts of the growth engine">
       {parts.map(([name, text]) => (
         <li key={name}>
-          <span className="wf-dot" aria-hidden="true" />
           <strong>{name}</strong>
           <span>{text}</span>
         </li>
@@ -144,7 +142,7 @@ function Record() {
   const rows = [['Job', 'Driveway resurfacing'], ['Town', 'Bradenton'], ['When', 'Next month'], ['Came from', 'Website form'], ['Sent to', 'Estimator, by text']]
   return (
     <figure className="sp-record">
-      <p className="sp-record-head"><span className="wf-dot" aria-hidden="true" /> New inquiry</p>
+      <p className="sp-record-head">New inquiry</p>
       <dl>
         {rows.map(([term, value]) => (
           <div key={term}><dt>{term}</dt><dd>{value}</dd></div>
@@ -223,7 +221,7 @@ function Rows({ items }) {
           <h3>{title}</h3>
           <div>
             <p>{copy}</p>
-            {link ? <a className="sp-link" href={link[1]}>{link[0]} <ArrowIcon className="size-4" /></a> : null}
+            {link ? <a className="sp-link" href={link[1]}>{link[0]}</a> : null}
           </div>
         </li>
       ))}
@@ -256,7 +254,7 @@ function Band({ band, service, tone }) {
   }
   if (band.type === 'limits' || band.type === 'engine') {
     return (
-      <section className="wf-band is-ink">
+      <section className={`wf-band ${tone}`}>
         <div className="page-frame">
           <Head band={band} />
           {band.type === 'engine' ? <Engine /> : <Rows items={band.items} />}
@@ -265,16 +263,15 @@ function Band({ band, service, tone }) {
       </section>
     )
   }
-  // The path of one lead, drawn as one connected line with the dot at each stop.
+  // The path of one lead, a stop per column.
   if (band.type === 'steps' && band.dots) {
     return (
-      <section className="wf-band is-ink">
+      <section className={`wf-band ${tone}`}>
         <div className="page-frame">
           <Head band={band} />
           <ol className="sp-path">
             {band.items.map(([title, copy]) => (
               <li key={title}>
-                <span className="wf-dot" aria-hidden="true" />
                 <h3>{title}</h3>
                 <p>{copy}</p>
               </li>
@@ -313,7 +310,7 @@ function Band({ band, service, tone }) {
   // One plain sentence said large, where a list would only repeat itself.
   if (band.type === 'statement') {
     return (
-      <section className="wf-band is-ink">
+      <section className={`wf-band ${tone}`}>
         <div className="page-frame wf-split">
           <h2 className="wf-title">{band.title}</h2>
           <div>
@@ -381,8 +378,6 @@ function Band({ band, service, tone }) {
   )
 }
 
-const TONES = ['is-white', 'is-paper', 'is-mist']
-
 export default function ServicePage({ service }) {
   const canonical = `/${service.slug}/`
   const url = `${siteOrigin}${canonical}`
@@ -426,7 +421,8 @@ export default function ServicePage({ service }) {
     </dl>
   )
 
-  let lightIndex = 0
+  // One dark band a page, at most: the first that asks for it.
+  const darkBand = service.bands.find((band) => ['limits', 'statement', 'engine'].includes(band.type) || band.dots)
 
   return (
     <Layout className={`sp-page sp-service-${service.slug}`} seo={{ title: service.metaTitle, description: service.metaDescription, canonical, schema }}>
@@ -445,10 +441,9 @@ export default function ServicePage({ service }) {
         </div>
       </section>
 
-      {service.bands.map((band) => {
-        const tone = ['limits', 'statement', 'engine'].includes(band.type) || band.dots ? '' : TONES[lightIndex++ % TONES.length]
-        return <Band key={band.title} band={band} service={service} tone={tone} />
-      })}
+      {service.bands.map((band) => (
+        <Band key={band.title} band={band} service={service} tone={band === darkBand ? 'is-ink' : 'is-paper'} />
+      ))}
 
       {service.slug === 'web-development' ? <ConceptHomepages /> : null}
 
@@ -460,7 +455,6 @@ export default function ServicePage({ service }) {
           </div>
           <EnquiryForm
             heading={service.form.heading}
-            copy="We reply within 4 business hours, Monday to Friday, 8am to 5pm Eastern."
             subjectDefault={service.name}
             source={service.slug}
             websiteField

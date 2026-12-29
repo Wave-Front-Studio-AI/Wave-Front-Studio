@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { ArrowIcon, ChatIcon, CloseIcon, MailIcon, PhoneIcon, SendIcon, WaveGlyph } from './Icons.jsx'
+import { ChatIcon, CloseIcon, MailIcon, PhoneIcon, SendIcon, WaveGlyph } from './Icons.jsx'
 import { contact, customWorkLinks, serviceLinks } from '../data/site.js'
 import { deliverLead } from '../formSubmission.js'
 import { CHIPS, HANDOFF_PHRASES, SUPPORTED_LANGUAGES, strings } from '../chatLocale.js'
 import { Honeypot, SmsConsentField } from './shared.jsx'
+import '../styles/chat.css'
 
 const STORAGE_KEY = 'wavefront-chat-session'
 const MAX_TRANSCRIPT_LENGTH = 5_000
@@ -384,7 +385,6 @@ export default function ChatAgent() {
                       {message.links.map((link) => (
                         <a key={`${message.id}-${link.href}-${link.label}`} href={link.href}>
                           <span>{link.label}</span>
-                          <ArrowIcon />
                         </a>
                       ))}
                     </div>
@@ -504,9 +504,6 @@ export default function ChatAgent() {
                 <input type="hidden" name="transcript" value={transcriptOf(messages) || 'No chat before this request.'} />
                 <button className="kinetic-button group" type="submit" aria-disabled={status === 'sending' || undefined}>
                   <span>{status === 'sending' ? copy.sending : copy.submit}</span>
-                  <span className="button-island">
-                    <ArrowIcon className="size-4" />
-                  </span>
                 </button>
                 <p className="form-status" role="status" aria-live="polite">
                   {status === 'error' ? copy.error : ''}

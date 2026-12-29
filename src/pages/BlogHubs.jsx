@@ -4,7 +4,7 @@ import { Breadcrumbs } from '../components/shared.jsx'
 import { blogTopics } from '../data/blogTopics.js'
 import { postIndex } from '../data/generated/split/index.js'
 import { absoluteUrl, blogSeo, breadcrumbs, byOrganization, pageGraph, webPage, withBrand } from '../data/seo.js'
-import { ClosingBand, Cover, PostRows, formatDate, topicBySlug } from './Longform.jsx'
+import { ClosingBand, PostRows, formatDate, topicBySlug } from './Longform.jsx'
 
 const inTopic = (slug) => postIndex.filter((post) => post.topic === slug)
 
@@ -89,15 +89,14 @@ export function BlogIndex() {
 
           <article className="bl-lead">
             <a href={`/${lead.slug}/`}>
-              <Cover post={lead} eager />
+              <h2>{lead.title}</h2>
               <span className="bl-lead-text">
+                <span className="bl-row-excerpt">{lead.excerpt}</span>
                 <span className="bl-meta">
                   <time dateTime={lead.date}>{formatDate(lead.date)}</time>
                   <span>{lead.minutes} min read</span>
                   <span>{topicBySlug[lead.topic].short}</span>
                 </span>
-                <h2>{lead.title}</h2>
-                <span className="bl-row-excerpt">{lead.excerpt}</span>
                 <span className="bl-more">Read the newest article</span>
               </span>
             </a>
@@ -129,7 +128,7 @@ export function BlogIndex() {
             <h2 className="wf-subtitle">Recently published</h2>
             <a href="#every-article">See every article</a>
           </div>
-          <PostRows items={latest} covers className="is-two" />
+          <PostRows items={latest} className="is-two" />
         </div>
       </section>
 
@@ -221,7 +220,7 @@ export function BlogTopic({ slug }) {
 
   return (
     <Layout className="bl-page bl-topic" seo={{ title, description: copy.description, canonical: path, schema }}>
-      <header className="wf-band is-ink is-tight bl-head">
+      <header className="wf-band is-hero is-paper bl-head">
         <div className="page-frame">
           <Breadcrumbs trail={trail} />
           <h1>{topic.name}</h1>
@@ -249,14 +248,13 @@ export function BlogTopic({ slug }) {
             <h2 className="wf-subtitle">{posts.length} articles, newest first</h2>
             <article className="bl-lead is-second">
               <a href={`/${first.slug}/`}>
-                <Cover post={first} eager />
+                <h3>{first.title}</h3>
                 <span className="bl-lead-text">
+                  <span className="bl-row-excerpt">{first.excerpt}</span>
                   <span className="bl-meta">
                     <time dateTime={first.date}>{formatDate(first.date)}</time>
                     <span>{first.minutes} min read</span>
                   </span>
-                  <h3>{first.title}</h3>
-                  <span className="bl-row-excerpt">{first.excerpt}</span>
                 </span>
               </a>
             </article>

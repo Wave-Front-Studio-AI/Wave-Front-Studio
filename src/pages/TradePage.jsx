@@ -40,7 +40,7 @@ export default function TradePage({ page }) {
           <div className="sp-hero-side">
             <EnquiryForm
               heading="Tell us what is happening"
-              copy="A few lines is enough. We reply within 4 business hours."
+              copy="A few lines is enough."
               subjectDefault={`Inquiry from the ${page.short} page`}
               source={page.slug}
               essentialOnly

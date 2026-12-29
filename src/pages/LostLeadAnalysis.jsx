@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
 import { contact } from '../data/site.js'
 import { STEPS, callCalculator, readContext, stepError } from '../lostLeadAnalysis.js'
 
@@ -133,9 +132,6 @@ function Results({ result, email, headingRef }) {
       <div className="lla-actions">
         <a className="kinetic-button group" href="/contact/">
           <span>Book a free growth call</span>
-          <span className="button-island">
-            <ArrowIcon className="size-4" />
-          </span>
         </a>
         <a className="text-link" href={contact.phoneHref}>
           Or call {contact.phone}
@@ -318,9 +314,6 @@ export default function LostLeadAnalysis() {
                   {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
                   <button className="kinetic-button group" type="submit" aria-disabled={sending || undefined}>
                     <span>{last ? 'See my results' : 'Continue'}</span>
-                    <span className="button-island">
-                      <ArrowIcon className="size-4" />
-                    </span>
                   </button>
                 </div>
               </form>

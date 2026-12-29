@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
 import ServiceVideo from '../components/ServiceVideo.jsx'
 import UpgradePicker from '../components/UpgradePicker.jsx'
 import { DealBar, DealProvider, useDeal } from '../components/DealProvider.jsx'
@@ -142,9 +141,6 @@ function AskButton({ onClick, children, className = 'kinetic-button group' }) {
   return (
     <button className={className} type="button" onClick={onClick}>
       <span>{children}</span>
-      <span className="button-island">
-        <ArrowIcon className="size-4" />
-      </span>
     </button>
   )
 }
@@ -178,7 +174,7 @@ function UpgradePage() {
   const close = useCallback(() => setPicker((now) => ({ ...now, open: false })), [])
   return (
     <Layout className="uw-page" seo={upgradeSeo}>
-      <section className="uw-hero wf-band is-tight is-ink">
+      <section className="uw-hero wf-band is-hero is-paper">
         <div className="page-frame uw-hero-grid">
           <div className="wu-hero-intro">
             <h1>Your package site has five pages. Add what your business needs next.</h1>
@@ -220,7 +216,7 @@ function UpgradePage() {
                 ))}
               </ul>
               <a className="wu-outline-button" href={basicDemo.href}>
-                See the demo <ArrowIcon />
+                See the demo
               </a>
             </div>
           </div>
@@ -242,7 +238,7 @@ function UpgradePage() {
               <p className="wf-body">We design your site from scratch around your business instead of starting from the standard layout.</p>
               <p>
                 <a className="text-link" href={customDesignExample.href} target="_blank" rel="noopener noreferrer">
-                  {customDesignExample.text} <ArrowIcon />
+                  {customDesignExample.text}
                 </a>
               </p>
               <AskButton onClick={() => ask(['web'])}>Ask about this</AskButton>
@@ -309,7 +305,7 @@ function UpgradePage() {
             <p className="uw-pro-tag">{resinRockPro.tag} from Resin Rock, a related company.</p>
             <p className="wf-body">{resinRockPro.line}</p>
             <a className="wu-outline-button" href={resinRockPro.link.href} target="_blank" rel="noopener noreferrer">
-              {resinRockPro.link.text} <ArrowIcon />
+              {resinRockPro.link.text}
             </a>
           </div>
           <div>
@@ -335,17 +331,17 @@ function UpgradePage() {
           <ul>
             <li>
               <a className="text-link" href={contact.phoneHref}>
-                Call {contact.phone} <ArrowIcon />
+                Call {contact.phone}
               </a>
             </li>
             <li>
               <a className="text-link" href="/contact/">
-                Speak to the studio <ArrowIcon />
+                Speak to the studio
               </a>
             </li>
             <li>
               <a className="text-link" href="/package-builder/">
-                Build a package <ArrowIcon />
+                Build a package
               </a>
             </li>
           </ul>

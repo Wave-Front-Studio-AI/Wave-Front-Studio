@@ -1,5 +1,4 @@
 import Layout from '../components/Layout.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
 import { CtaBand } from '../components/shared.jsx'
 import { customWorks } from '../data/customWorks.js'
 import { services } from '../data/services.js'
@@ -13,7 +12,7 @@ function HubRow({ item }) {
     <li>
       <a href={item.href || `/${item.slug}/`}>
         <h2>
-          {item.nav || item.name} <ArrowIcon />
+          {item.nav || item.name}
         </h2>
         <p>{item.metaDescription}</p>
       </a>
@@ -43,21 +42,21 @@ function HubPage({ canonical, title, intro, also, items, columns = 2, seoTitle, 
 
   return (
     <Layout className="sp-page hub-page" seo={{ title: seoTitle, description: seoDescription, canonical, schema }}>
-      <section className="wf-band is-tight is-ink">
+      <section className="wf-band is-hero is-paper">
         <div className="page-frame wf-split">
-          <h1 className="sp-h1">{title}</h1>
+          <h1 className="wf-display">{title}</h1>
           <div>
             <p className="wf-lede">{intro}</p>
             {also ? (
               <a className="sp-link sp-also" href={also[1]}>
-                {also[0]} <ArrowIcon className="size-4" />
+                {also[0]}
               </a>
             ) : null}
           </div>
         </div>
       </section>
 
-      <section className="wf-band is-tight is-paper">
+      <section className="wf-band is-paper">
         <div className="page-frame">
           <ul className={`sp-hub cols-${columns}`}>
             {items.map((item) => (

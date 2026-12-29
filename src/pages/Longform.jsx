@@ -40,38 +40,18 @@ export function Avatar({ large = false }) {
   )
 }
 
-export function Cover({ post, eager = false, className = '' }) {
-  if (!post.image) return null
-  // The cards are drawn motifs with no words in them, and the title is always
-  // beside them, so they are decoration to a screen reader.
-  return (
-    <img
-      className={`bl-cover ${className}`.trim()}
-      src={post.image}
-      alt=""
-      width="1200"
-      height="630"
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-    />
-  )
-}
-
-// A ruled list of posts: the blog's default way to show more than one.
-export function PostRows({ items, level: Heading = 'h3', excerpts = true, covers = false, className = '' }) {
+// A list of posts, told apart by their titles: the blog shows words, never drawn covers.
+export function PostRows({ items, level: Heading = 'h3', excerpts = true, className = '' }) {
   return (
     <ul className={`wf-rows bl-rows ${className}`.trim()}>
       {items.map((post) => (
         <li key={post.slug}>
-          <a className={covers && post.image ? 'has-cover' : ''} href={`/${post.slug}/`}>
-            {covers ? <Cover post={post} /> : null}
-            <span className="bl-row-text">
-              <Heading>{post.title}</Heading>
-              {excerpts ? <span className="bl-row-excerpt">{post.excerpt}</span> : null}
-              <span className="bl-meta">
-                <time dateTime={post.date}>{formatDate(post.date)}</time>
-                <span>{post.minutes} min read</span>
-              </span>
+          <a href={`/${post.slug}/`}>
+            <Heading>{post.title}</Heading>
+            {excerpts ? <span className="bl-row-excerpt">{post.excerpt}</span> : null}
+            <span className="bl-meta">
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              <span>{post.minutes} min read</span>
             </span>
           </a>
         </li>
@@ -82,15 +62,13 @@ export function PostRows({ items, level: Heading = 'h3', excerpts = true, covers
 
 export function ClosingBand({ title, copy }) {
   return (
-    <section className="wf-band is-ink is-tight bl-closing">
-      <div className="page-frame wf-split">
-        <h2 className="wf-title">{title}</h2>
-        <div>
-          <p className="wf-lede">{copy}</p>
-          <div className="wf-actions">
-            <ActionLink href="/growth-audit/" tone="signal" cta="Blog: Growth Audit">Run my Growth Audit</ActionLink>
-            <ActionLink href="/free-website-audit/" tone="outline" cta="Blog: teardown">Get a free teardown</ActionLink>
-          </div>
+    <section className="cta-band">
+      <div className="page-frame">
+        <h2>{title}</h2>
+        <p>{copy}</p>
+        <div className="cta-band-actions">
+          <ActionLink href="/growth-audit/" tone="signal" large cta="Blog: Growth Audit">Run my Growth Audit</ActionLink>
+          <a className="text-link" href="/free-website-audit/" data-cta="Blog: teardown">Get a free teardown</a>
         </div>
       </div>
     </section>
@@ -180,29 +158,26 @@ export function BlogPost({ post }) {
         </p>
       ) : null}
 
-      <header className="wf-band is-ink bl-head">
+      <header className="wf-band is-hero is-paper bl-head">
         <div className="page-frame">
           <Breadcrumbs trail={trail} />
           <h1>{post.title}</h1>
-          <div className={`bl-head-grid${post.image ? '' : ' is-text'}`}>
-            <div>
-              <p className="wf-lede">{post.excerpt}</p>
-              <div className="bl-byline">
-                <Avatar />
-                <p>
-                  <span>
-                    By <a href={blogAuthor.path} rel="author">{blogAuthor.name}</a>
-                  </span>
-                  <span className="bl-meta">
-                    <time dateTime={post.date}>{formatDate(post.date)}</time>
-                    {post.updated ? <span>Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time></span> : null}
-                    <span>{post.minutes} min read</span>
-                    <a href={topicPath}>{topic.short}</a>
-                  </span>
-                </p>
-              </div>
+          <div className="bl-head-text">
+            <p className="wf-lede">{post.excerpt}</p>
+            <div className="bl-byline">
+              <Avatar />
+              <p>
+                <span>
+                  By <a href={blogAuthor.path} rel="author">{blogAuthor.name}</a>
+                </span>
+                <span className="bl-meta">
+                  <time dateTime={post.date}>{formatDate(post.date)}</time>
+                  {post.updated ? <span>Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time></span> : null}
+                  <span>{post.minutes} min read</span>
+                  <a href={topicPath}>{topic.short}</a>
+                </span>
+              </p>
             </div>
-            <Cover post={post} eager />
           </div>
         </div>
       </header>
@@ -256,7 +231,7 @@ export function BlogPost({ post }) {
               <h2 className="wf-subtitle">Read next</h2>
               <a href={topicPath}>All articles on {topic.short.toLowerCase()}</a>
             </div>
-            <PostRows items={post.related} covers />
+            <PostRows items={post.related} />
           </div>
         </section>
       ) : null}

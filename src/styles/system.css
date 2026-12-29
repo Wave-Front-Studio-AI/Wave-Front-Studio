@@ -1,97 +1,95 @@
 /* ==========================================================================
-   The band system (December 2026 redesign). DESIGN.md explains the rules.
-   A page is a stack of full-width bands that switch hard between navy and
-   light. Inside a band: one big idea, one real thing to look at, one action.
-   Page files (home.css, audit.css, search.css, blog.css, proof.css) build on
-   these classes and never redefine them.
+   Bands, type sizes and shared pieces. DESIGN.md explains the rules.
+   Every light band is the same wall, so sections are told apart by space and
+   by what hangs in them. Each page gets at most one dark band before the footer.
+   Page files (home.css, audit.css, search.css, blog.css, proof.css, upgrade.css)
+   build on these classes and never redefine them.
    ========================================================================== */
 
-.wf-band { position: relative; padding-block: clamp(80px, 10.5vw, 168px); }
-.wf-band.is-tight { padding-block: clamp(56px, 6.5vw, 96px); }
-.wf-band.is-ink { color: rgba(255, 255, 255, 0.86); background: var(--ink); --focus-ring: var(--white); }
-.wf-band.is-paper { color: var(--text); background: var(--paper); }
-.wf-band.is-white { color: var(--text); background: var(--white); }
-.wf-band.is-mist { color: var(--text); background: var(--mist); }
+.wf-band { position: relative; padding-block: var(--band); color: var(--text); background: var(--paper); }
+.wf-band.is-tight { padding-block: clamp(56px, 6vw, 104px); }
+.wf-band.is-hero { padding-block: clamp(30px, 4.4vw, 72px) clamp(56px, 6vw, 104px); }
+/* Two light bands share one wall: the space between them counts once. */
+:is(.wf-band:not(.is-ink), .chapter, .page-hero) + :is(.wf-band:not(.is-ink), .chapter) { padding-top: 0; }
+
+/* Dark: the roles swap here, so everything inside follows. */
+.wf-band.is-ink {
+  --text: rgba(255, 255, 255, 0.88); --muted: rgba(255, 255, 255, 0.78);
+  --line: rgba(255, 255, 255, 0.18); --line-strong: rgba(255, 255, 255, 0.3);
+  --brand: var(--white); --brand-deep: var(--white);
+  --btn: var(--white); --btn-text: var(--ink); --focus-ring: var(--white);
+}
+.wf-band.is-ink { background: var(--slate); }
+.wf-band :is(h1, h2, h3, h4, strong) { color: var(--ink); }
 .wf-band.is-ink :is(h1, h2, h3, h4, strong) { color: var(--white); }
-.wf-band:is(.is-paper, .is-white, .is-mist) :is(h1, h2, h3, h4) { color: var(--ink); }
+
+/* White panels swap them back, wherever they hang. */
+.wf-panel, .booking-panel, .enquiry-form, .claim-form, .audit-form, .sp-record, .sp-scroll, .sp-tier, .sp-plan, .hm-tile {
+  --text: #323b43; --muted: #4a545d; --line: rgba(11, 15, 19, 0.14); --line-strong: rgba(11, 15, 19, 0.24);
+  --brand: var(--cyan-deep); --brand-deep: var(--cyan-deep); --btn: var(--ink); --btn-text: var(--white); --focus-ring: var(--ink);
+}
+.wf-band :is(.wf-panel, .booking-panel, .enquiry-form, .claim-form, .audit-form, .sp-record, .sp-scroll, .sp-tier, .sp-plan) :is(h1, h2, h3, h4, strong) { color: var(--ink); }
+.wf-panel { padding: var(--tile); border-radius: var(--r-lg); color: var(--text); background: var(--white); }
 
 /* Three sizes of heading. Display is for one line per page. */
-.wf-display { max-width: none; font-size: clamp(2.7rem, 7.3vw, 6.1rem); font-weight: 600; line-height: 0.97; letter-spacing: -0.035em; }
-.wf-title { max-width: 19ch; font-size: clamp(2.15rem, 5vw, 4.25rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
-.wf-title.is-wide { max-width: 26ch; }
-.wf-subtitle { max-width: 26ch; font-size: clamp(1.45rem, 2.4vw, 2.1rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
-.wf-lede { max-width: 54ch; font-size: clamp(1.08rem, 1.45vw, 1.3rem); line-height: 1.55; }
-.wf-body { max-width: 62ch; font-size: 1.05rem; line-height: 1.7; }
-.wf-note { max-width: 62ch; font-size: 0.9375rem; line-height: 1.55; color: var(--muted); }
-.wf-band.is-ink .wf-note { color: rgba(255, 255, 255, 0.86); }
-.wf-title + .wf-lede, .wf-display + .wf-lede { margin-top: clamp(20px, 2.4vw, 32px); }
+.wf-display { max-width: 15em; font-size: clamp(2.625rem, 6.5vw, 6.5rem); line-height: 0.96; letter-spacing: -0.04em; }
+.wf-title { max-width: 15em; font-size: clamp(2.125rem, 4.4vw, 4.5rem); line-height: 1; letter-spacing: -0.035em; }
+.wf-title.is-wide { max-width: 18em; }
+.wf-subtitle { max-width: 22em; font-size: clamp(1.5rem, 2.3vw, 2.25rem); line-height: 1.08; letter-spacing: -0.03em; }
+.wf-lede { max-width: 50ch; font-size: clamp(1.125rem, 1.45vw, 1.375rem); line-height: 1.45; }
+.wf-body { max-width: 62ch; font-size: 1.125rem; line-height: 1.55; }
+.wf-note { max-width: 62ch; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
+:is(.wf-title, .wf-display) + :is(.wf-lede, .wf-body) { margin-top: clamp(20px, 2vw, 32px); }
 
-/* A heading on the left, the words that go with it on the right. */
-.wf-split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
-.wf-split.is-top { align-items: start; }
+/* The words sit under their heading. Only real pairs (.is-top: a heading with a
+   list or a picture beside it) take two columns. */
+.wf-split { display: grid; gap: clamp(20px, 2vw, 32px); }
+.wf-split.is-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
 
-.wf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin-top: clamp(26px, 3vw, 40px); }
+.wf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: clamp(28px, 3vw, 44px); }
 
-/* The main action on any screen: a teal pill with navy words. One per view. */
-.kinetic-button.signal { color: var(--ink); background: var(--cyan); --sweep-fill: var(--white); --sweep-label: var(--ink); }
-.kinetic-button.signal .button-island { color: var(--white); background: var(--ink); }
-.kinetic-button.outline { color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1.5px var(--line-strong); --sweep-label: var(--ink); }
-.kinetic-button.outline .button-island { color: var(--white); background: var(--ink); }
-.is-ink .kinetic-button.outline { color: var(--white); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4); }
-.is-ink .kinetic-button.outline .button-island { color: var(--ink); background: var(--white); }
-.is-ink .kinetic-button.outline:is(:hover, :focus-visible) { color: var(--ink); }
-.kinetic-button.is-large { min-height: 62px; padding: 8px 9px 8px 28px; font-size: 1.08rem; }
-.kinetic-button.is-large .button-island { width: 46px; height: 46px; }
-
-/* The dot: one lead. It is the same teal dot in the 3D story, the audit's
-   progress and the case study, and it is never used as decoration. */
-.wf-dot { display: inline-block; width: 0.72em; height: 0.72em; border-radius: 50%; background: var(--cyan); vertical-align: baseline; }
-
-/* A real screen, shown whole. The frame is a border, never a glow. */
+/* A real screen, shown whole, with nothing drawn around it. */
 .wf-shot { margin: 0; }
-.wf-shot img { display: block; width: 100%; height: auto; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--white); }
-.is-ink .wf-shot img { border-color: rgba(255, 255, 255, 0.16); }
-.wf-shot figcaption { margin-top: 12px; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
-.is-ink .wf-shot figcaption { color: rgba(255, 255, 255, 0.86); }
+.wf-shot img { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: var(--white); }
+.wf-shot figcaption { margin-top: 12px; font-size: 1rem; line-height: 1.4; color: var(--muted); }
 
-/* Ruled rows: the default way to show a list of things on this site. */
-.wf-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
-.wf-rows > li { border-bottom: 1px solid var(--line-strong); }
-.is-ink .wf-rows, .is-ink .wf-rows > li { border-color: rgba(255, 255, 255, 0.24); }
+/* Lists of things: large titles and air between them, no lines. */
+.wf-rows { display: grid; gap: clamp(28px, 3vw, 48px); margin: 0; padding: 0; list-style: none; }
 
 /* Direct answers for people in a hurry, and for search and AI answers. */
-.wf-answer { max-width: 68ch; padding-left: 22px; border-left: 4px solid var(--cyan); color: var(--ink); font-size: clamp(1.08rem, 1.3vw, 1.2rem); line-height: 1.6; }
+.wf-answer { max-width: 40ch; color: var(--ink); font-size: clamp(1.25rem, 1.75vw, 1.625rem); letter-spacing: -0.015em; line-height: 1.35; }
+.is-ink .wf-answer { color: var(--white); }
 
 /* The booking calendar (BookingPanel in components/ui.jsx). */
-.booking-panel { overflow: hidden; border-radius: var(--r-lg); color: var(--text); background: var(--white); --focus-ring: var(--brand-deep); }
+.booking-panel { overflow: hidden; border-radius: var(--r-lg); color: var(--text); background: var(--white); }
 .booking-panel iframe { display: block; width: 100%; height: 760px; border: 0; background: var(--white); }
-.booking-wait { display: grid; min-height: 420px; align-content: center; justify-items: start; gap: 18px; padding: clamp(26px, 4vw, 52px); }
-.booking-wait h3 { color: var(--ink); font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
-.booking-foot { padding: 14px 22px 18px; border-top: 1px solid var(--line); font-size: 0.9375rem; }
-.booking-foot a { color: var(--brand-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.wf-band .booking-panel h3 { color: var(--ink); }
+.booking-wait { display: grid; align-content: start; justify-items: start; gap: 18px; padding: var(--tile); }
+.booking-wait h3 { font-size: clamp(1.75rem, 3vw, 3rem); letter-spacing: -0.03em; line-height: 1.02; }
+.booking-wait p { max-width: 48ch; }
+.booking-wait .kinetic-button { margin-top: 8px; }
+.booking-foot { padding: 0 var(--tile) 22px; font-size: 0.9375rem; }
+.booking-foot a { display: inline-block; min-height: 24px; color: var(--brand-deep); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.booking-panel iframe + .booking-foot { padding-top: 16px; }
 
-/* Google reviews (Testimonials in components/shared.jsx). The first is set large,
-   the rest follow beside each other as ruled columns. */
-.rv-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 24px clamp(28px, 5vw, 80px); align-items: end; }
-.rv .text-link { margin-top: 14px; color: var(--brand-deep); }
-.rv-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(28px, 5vw, 80px); margin-top: clamp(36px, 5vw, 72px); }
-.rv-list figure { display: grid; align-content: space-between; gap: 22px; margin: 0; padding-top: 24px; border-top: 1px solid var(--line-strong); }
-.rv-list blockquote { margin: 0; color: var(--ink); font-size: 1.1rem; line-height: 1.65; white-space: pre-line; }
-.rv-list figure:first-child { grid-column: 1 / -1; padding-top: 32px; border-top-width: 4px; border-top-color: var(--ink); }
-.rv-list figure:first-child blockquote { max-width: 34ch; font-family: var(--display); font-size: clamp(1.6rem, 3.3vw, 2.9rem); font-weight: 500; line-height: 1.16; letter-spacing: -0.02em; }
+/* Google reviews (Testimonials in components/shared.jsx). The first is set as
+   large as a heading; the rest are white tiles under it. */
+.rv-head { display: grid; gap: 14px; justify-items: start; }
+.rv-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(36px, 4vw, 64px); }
+.rv-list figure { display: grid; align-content: space-between; gap: 28px; margin: 0; padding: var(--tile); border-radius: var(--r-lg); background: var(--white); }
+.rv-list blockquote { margin: 0; color: var(--ink); font-size: 1.125rem; line-height: 1.55; white-space: pre-line; }
+.rv-list figure:first-child { grid-column: 1 / -1; padding: 0 0 clamp(28px, 3vw, 48px); background: none; }
+.rv-list figure:first-child blockquote { max-width: 26em; font-size: clamp(1.625rem, 3.1vw, 3.125rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; }
 .rv-list figcaption { display: flex; align-items: center; gap: 14px; font-size: 0.9375rem; line-height: 1.4; }
-.rv-list figcaption strong { display: block; color: var(--ink); font-size: 1rem; }
-.rv-list figcaption a { color: var(--brand-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.rv-list figcaption strong { display: block; color: var(--ink); font-size: 1rem; font-weight: 500; }
+.rv-list figcaption a { color: var(--brand-deep); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .rv-list img, .rv-initials { width: 44px; height: 44px; flex: none; border-radius: 50%; }
-.rv-initials { display: grid; place-items: center; color: var(--white); background: var(--ink); font-weight: 600; }
+.rv-initials { display: grid; place-items: center; color: var(--white); background: var(--ink); font-weight: 500; }
 
 .form-promise { margin: 0; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
-.form-status a { color: var(--brand-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.form-status a { color: var(--brand-deep); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 860px) {
-  .rv-head, .rv-list { grid-template-columns: minmax(0, 1fr); align-items: start; }
-  .wf-split { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .rv-list, .wf-split.is-top { grid-template-columns: minmax(0, 1fr); }
   .booking-panel iframe { height: 1200px; }
 }
 @media (max-width: 520px) {

@@ -204,7 +204,7 @@ export const footerCopy = {
 // written testimonials of our own. Until they load, or if Google cannot be
 // reached, the sections point to the Google listing instead.
 export const testimonialsHeading = {
-  title: 'What customers wrote about us on Google.',
+  title: 'What customers wrote about us on Google',
   copy: 'Copied word for word. Reviews written by our own team are left out here.',
   // Shown when Google cannot be reached and no review is on the page.
   copyEmpty: 'They are on our Google listing, where we cannot change a word.',

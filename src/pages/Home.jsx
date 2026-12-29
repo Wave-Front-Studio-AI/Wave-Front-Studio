@@ -1,58 +1,90 @@
 import { useState } from 'react'
 import Layout from '../components/Layout.jsx'
 import ConceptHomepages from '../components/ConceptHomepages.jsx'
-import LeadStory from '../components/LeadStory.jsx'
-import PfShot from '../components/PfShot.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
+import SiteStrip from '../components/SiteStrip.jsx'
 import { Testimonials } from '../components/shared.jsx'
 import { ActionLink, BookingPanel, ReplyPromise } from '../components/ui.jsx'
-import { engineParts, homeElevated, homeResinRock } from '../data/home.js'
+import { engineParts, homeTrip } from '../data/home.js'
+import { ourSites } from '../data/ourSites.js'
 import { byOrganization, homeSeo, pageGraph, webPage } from '../data/seo.js'
 import { saveAuditStart } from '../lib/auditStart.js'
-import { showElevated } from '../lib/pending.js'
 
-// The home page follows the plan the studio approved on December 28, 2026: see
-// where leads are lost, answer one question, see real work, then book a call or
-// ask for a teardown. DESIGN.md has the rules. No offers and no prices with a
-// deadline live here.
+// The home page, in the "gallery" direction the studio picked on December 29,
+// 2026: large plain words, then the real work as big as it fits. DESIGN.md has
+// the rules. No offers and no prices with a deadline live here.
 
 function Hero() {
   return (
-    <section className="hm-hero wf-band is-ink" data-place="hero">
+    <section className="hm-hero wf-band is-paper" data-place="hero">
       <div className="page-frame">
-        <h1 className="wf-display" aria-label="See where your business loses leads. Then fix it.">
-          See where your business loses{' '}
-          <span className="hm-word">
-            leads<span className="hm-stop is-lost" aria-hidden="true" />
-          </span>
-          <span className="sr-only">.</span>{' '}
-          <span className="hm-second">
-            Then fix{' '}
-            <span className="hm-word">
-              it<span className="hm-stop is-kept" aria-hidden="true" />
-            </span>
-            <span className="sr-only">.</span>
-          </span>
-        </h1>
-        <div className="hm-hero-foot">
-          <p className="wf-lede">
-            Wavefront builds the website, the marketing and the follow-up system for local service businesses. Based in Sarasota, Florida.
-          </p>
+        <h1 className="wf-display">See where your business loses leads. Then fix it.</h1>
+        <div className="hm-foot">
+          <p className="wf-lede">Websites, marketing and lead follow{'\u2011'}up for local service businesses. Based in Sarasota, Florida.</p>
           <div className="wf-actions">
-            <ActionLink href="/growth-audit/" tone="signal" large cta="Run my Growth Audit">
+            <ActionLink href="/growth-audit/" cta="Run my Growth Audit">
               Run my Growth Audit
             </ActionLink>
-            <a className="text-link on-dark" href="/free-website-audit/" data-cta="Get a free teardown">
-              Get a free teardown <ArrowIcon />
-            </a>
+            <ActionLink href="/free-website-audit/" tone="outline" cta="Get a free teardown">
+              Get a free teardown
+            </ActionLink>
           </div>
         </div>
       </div>
-      <div className="page-frame hm-path" aria-hidden="true">
-        {[1, 2, 3, 4, 5].map((n) => (
-          <img key={n} src={`/images/story/${n}b-520.webp`} alt="" width="520" height="693" decoding="async" fetchPriority="low" />
-        ))}
+      <SiteStrip sites={ourSites} />
+    </section>
+  )
+}
+
+// One real lead, on the real screens: the finder on resinrock.com, and the same
+// form on a phone.
+function LeadTrip() {
+  return (
+    <section className="hm-trip wf-band is-ink" aria-labelledby="hm-trip-title" data-place="resin-rock">
+      <div className="hm-trip-top">
+        <div className="hm-trip-words">
+          <h2 className="wf-title" id="hm-trip-title">
+            {homeTrip.title}
+          </h2>
+          <p className="wf-lede">{homeTrip.copy}</p>
+          <ActionLink href="/resin-rock-case-study/" cta="Resin Rock case study">
+            See how it was built
+          </ActionLink>
+        </div>
+        <div className="hm-trip-shots">
+          <div>
+            <img
+              className="hm-trip-wide wf-glide"
+              src="/images/gallery/find-1080.webp"
+              srcSet="/images/gallery/find-720.webp 720w, /images/gallery/find-1080.webp 1080w, /images/gallery/find-2160.webp 2160w"
+              sizes="(max-width: 860px) 100vw, 69vw"
+              width="1080"
+              height="675"
+              loading="lazy"
+              decoding="async"
+              alt="The installer finder on resinrock.com, with a headline, a photo of a finished driveway and a short form"
+            />
+          </div>
+          <img
+            className="hm-trip-phone"
+            src="/images/work/rr-form-m.webp"
+            srcSet="/images/work/rr-form-m-400.webp 400w, /images/work/rr-form-m.webp 780w"
+            sizes="(max-width: 860px) 36vw, 17vw"
+            width="780"
+            height="1688"
+            loading="lazy"
+            decoding="async"
+            alt="The same request form on a phone, asking for a name, contact details and an address"
+          />
+        </div>
       </div>
+      <ol className="page-frame hm-steps">
+        {homeTrip.steps.map(([title, copy]) => (
+          <li key={title}>
+            <h3 className="wf-subtitle">{title}</h3>
+            <p>{copy}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }
@@ -69,15 +101,13 @@ function FirstQuestion() {
   }
   return (
     <section className="hm-ask wf-band is-white" aria-labelledby="hm-ask-title" data-place="first-question">
-      <form className="page-frame hm-ask-grid" onSubmit={start} action="/growth-audit/">
-        <div>
-          <h2 className="wf-title" id="hm-ask-title">
-            How many people asked you for work last month?
-          </h2>
-          <p className="wf-body" id="hm-ask-help">
-            Calls, texts, forms and messages. A guess is fine. Six more short questions and you will see which step loses you the most work and roughly what it costs, before we ask who you are.
-          </p>
-        </div>
+      <form className="page-frame" onSubmit={start} action="/growth-audit/">
+        <h2 className="wf-title" id="hm-ask-title">
+          How many people asked you for work last month?
+        </h2>
+        <p className="wf-lede" id="hm-ask-help">
+          Calls, texts, forms and messages. A guess is fine. Six more short questions and you will see which step loses you the most work and roughly what it costs, before we ask who you are.
+        </p>
         <div className="hm-ask-row">
           <label htmlFor="hm-inquiries">Number of people</label>
           <input
@@ -92,11 +122,8 @@ function FirstQuestion() {
             onChange={(event) => setValue(event.target.value)}
             aria-describedby="hm-ask-help"
           />
-          <button type="submit" className="kinetic-button group is-large signal" data-cta="Start the audit from home">
+          <button type="submit" className="kinetic-button is-large" data-cta="Start the audit from home">
             <span>See what happens to them</span>
-            <span className="button-island">
-              <ArrowIcon className="size-4" />
-            </span>
           </button>
         </div>
       </form>
@@ -104,74 +131,27 @@ function FirstQuestion() {
   )
 }
 
-function ResinRock() {
+function Prices() {
   return (
-    <section className="hm-proof wf-band is-ink" aria-labelledby="hm-proof-title" data-place="resin-rock">
+    <section className="wf-band is-paper" aria-labelledby="hm-prices-title" data-place="engine">
       <div className="page-frame">
-        <div className="wf-split is-top">
-          <h2 className="wf-title" id="hm-proof-title">
-            {homeResinRock.title}
-          </h2>
-          <div>
-            <p className="wf-lede">{homeResinRock.copy}</p>
-            <div className="wf-actions">
-              <ActionLink href="/resin-rock-case-study/" tone="light" cta="Resin Rock case study">
-                See how it was built
-              </ActionLink>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="hm-sites">
-        {homeResinRock.sites.map((site) => (
-          <figure className="wf-shot" key={site.image}>
-            <img src={site.image} alt={site.alt} width={site.width} height={site.height} loading="lazy" decoding="async" />
-            <figcaption>{site.caption}</figcaption>
-          </figure>
-        ))}
-      </div>
-      <ol className="page-frame hm-flow">
-        {homeResinRock.flow.map(([title, copy]) => (
-          <li key={title}>
-            <h3 className="wf-subtitle">{title}</h3>
-            <p>{copy}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  )
-}
-
-function Engine() {
-  return (
-    <section className="hm-engine wf-band is-paper" aria-labelledby="hm-engine-title" data-place="engine">
-      <div className="page-frame">
-        <div className="wf-split">
-          <h2 className="wf-title" id="hm-engine-title">
-            One growth engine. Three parts you can buy separately.
-          </h2>
-          <p className="wf-lede">
-            “Growth engine” is our name for the full package: a website, the marketing that sends people to it, and a system that answers them. Start with the part that is leaking.
-          </p>
-        </div>
-        <ul className="hm-parts">
+        <h2 className="wf-title" id="hm-prices-title">
+          What we do, and what it costs
+        </h2>
+        <ul className="hm-tiles">
           {engineParts.map((part) => (
             <li key={part.name}>
-              <a href={part.href} data-cta={part.name}>
-                <div className="hm-part-words">
-                  <h3>{part.name}</h3>
-                  <p>{part.copy}</p>
-                  <p className="hm-price">{part.price}</p>
-                  <span className="text-link">
-                    {part.label} <ArrowIcon />
-                  </span>
-                </div>
-                <img src={part.image} alt={part.alt} width={part.width} height={part.height} loading="lazy" decoding="async" className={part.fit} />
+              <a className="hm-tile" href={part.href} data-cta={part.name}>
+                <h3>{part.name}</h3>
+                <p>{part.copy}</p>
+                <p className="hm-price">{part.price}</p>
+                <span className="text-link">{part.label}</span>
+                {part.image ? <img src={part.image} srcSet={`${part.image.replace('.webp', '-400.webp')} 400w, ${part.image} 780w`} sizes="(max-width: 860px) 40vw, 21vw" alt={part.alt} width="780" height="1688" loading="lazy" decoding="async" /> : null}
               </a>
             </li>
           ))}
         </ul>
-        <p className="wf-note">
+        <p className="hm-after wf-body">
           Those are our published prices. <a href="/package-builder/">Build your own package</a> and the total changes as you pick.
         </p>
       </div>
@@ -179,39 +159,18 @@ function Engine() {
   )
 }
 
-function Elevated() {
-  const [curbs, resin] = homeElevated.sites
-  return (
-    <section className="hm-elevated wf-band is-white" aria-labelledby="hm-elevated-title" data-place="elevated">
-      <div className="page-frame hm-elevated-grid">
-        <PfShot name={curbs.image} alt={curbs.alt} caption={curbs.caption} sizes="(max-width: 860px) 100vw, 760px" className="is-first" />
-        <div className="hm-elevated-words">
-          <h2 className="wf-title" id="hm-elevated-title">
-            {homeElevated.title}
-          </h2>
-          <p className="wf-body">{homeElevated.copy}</p>
-          <a className="text-link" href="/elevated-case-study/" data-cta="Elevated case study">
-            See both sites up close <ArrowIcon />
-          </a>
-        </div>
-        <PfShot name={resin.image} alt={resin.alt} caption={resin.caption} sizes="(max-width: 860px) 100vw, 620px" className="is-second" />
-      </div>
-    </section>
-  )
-}
-
 function Close() {
   return (
-    <section className="hm-close wf-band is-ink" aria-labelledby="hm-close-title" data-place="close">
+    <section className="wf-band is-paper" aria-labelledby="hm-close-title" data-place="close">
       <div className="page-frame">
         <h2 className="wf-title is-wide" id="hm-close-title">
-          Thirty minutes on the phone, or a list of fixes in your inbox.
+          Thirty minutes on the phone, or a list of fixes in your inbox
         </h2>
         <div className="hm-close-grid">
           <BookingPanel place="home" autoLoad title="Talk it through" copy="Bring your website address and one number: how many people contacted you last month. We will tell you where we would start, and if that is something you can do yourself, we will say so." />
           <div className="hm-teardown">
             <h3 className="wf-subtitle">Not ready to talk?</h3>
-            <p>
+            <p className="wf-body">
               Send us your website. A person here opens it on a phone, times it, looks you up on Google and checks what happens after somebody presses send. You get the fixes in order, in writing.
             </p>
             <ActionLink href="/free-website-audit/" tone="outline" cta="Get a free teardown">
@@ -231,11 +190,9 @@ export default function Home() {
   return (
     <Layout className="home-page" seo={{ ...homeSeo, canonical: '/', schema }}>
       <Hero />
-      <LeadStory />
+      <LeadTrip />
       <FirstQuestion />
-      <ResinRock />
-      <Engine />
-      {showElevated ? <Elevated /> : null}
+      <Prices />
       <ConceptHomepages
         title="How we would lay out yours"
         copy="Four homepages we drew up for four trades. The businesses are made up, the pages are real, and you can click around in them."

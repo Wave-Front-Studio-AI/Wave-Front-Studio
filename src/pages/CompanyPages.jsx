@@ -1,22 +1,22 @@
 import Layout from '../components/Layout.jsx'
 import ConceptHomepages from '../components/ConceptHomepages.jsx'
 import PfShot from '../components/PfShot.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
 import { CtaBand, EnquiryForm, FaqAccordion, Testimonials } from '../components/shared.jsx'
 import { ActionLink, BookingPanel } from '../components/ui.jsx'
 import { aiSite, blogAuthor, contact, promise, siteOrigin } from '../data/site.js'
 import { siteFaqs as faqItems } from '../data/faqs.js'
+import { ourSites } from '../data/ourSites.js'
 import { pageGraph } from '../data/seo.js'
 import { showElevated } from '../lib/pending.js'
 
-function TwoActions({ dark = false }) {
+function TwoActions() {
   return (
     <div className="wf-actions">
       <ActionLink href="/growth-audit/" tone="signal" large cta="Run my Growth Audit">
         Run my Growth Audit
       </ActionLink>
-      <a className={`text-link ${dark ? 'on-dark' : ''}`} href="/free-website-audit/" data-cta="Get a free teardown">
-        Get a free teardown <ArrowIcon />
+      <a className="text-link" href="/free-website-audit/" data-cta="Get a free teardown">
+        Get a free teardown
       </a>
     </div>
   )
@@ -45,7 +45,7 @@ export function AboutPage() {
         canonical: '/about/',
       }}
     >
-      <section className="wf-band is-ink pf-hero">
+      <section className="wf-band is-paper is-hero pf-hero">
         <div className="page-frame">
           <h1 className="wf-display pf-display-small">Built on Independence Court in Sarasota, by the people you talk to</h1>
           <div className="wf-split pf-hero-split">
@@ -53,7 +53,7 @@ export function AboutPage() {
               Wavefront Studio is a web and marketing studio in Sarasota, Florida. We build websites, marketing and lead follow-up for local service businesses,
               and we keep looking after them once they are live.
             </p>
-            <TwoActions dark />
+            <TwoActions />
           </div>
         </div>
       </section>
@@ -88,7 +88,7 @@ export function AboutPage() {
         <div className="page-frame wf-split is-top">
           <div>
             <h2 className="wf-title" id="pf-where-title">
-              On Independence Court in Sarasota
+              Where to find us
             </h2>
             <p className="wf-body">
               We meet in person across Sarasota, Manatee and Tampa Bay, and work remotely with everyone else. <a href="/locations/">See the areas we serve</a>.
@@ -137,17 +137,17 @@ export function AboutPage() {
           <ul className="wf-rows pf-links">
             <li>
               <a href={blogAuthor.path}>
-                {blogAuthor.name}, who writes our guides <ArrowIcon />
+                {blogAuthor.name}, who writes our guides
               </a>
             </li>
             <li>
               <a href={aiSite.href} target="_blank" rel="noreferrer noopener">
-                Our AI work, at wavefrontstudio.ai <ArrowIcon />
+                Our AI work, at wavefrontstudio.ai
               </a>
             </li>
             <li>
               <a href="/portfolio/">
-                Work we have built <ArrowIcon />
+                Work we have built
               </a>
             </li>
           </ul>
@@ -174,50 +174,74 @@ export function PortfolioPage() {
         canonical: '/portfolio/',
       }}
     >
-      <section className="wf-band is-ink pf-hero">
+      <section className="wf-band is-paper is-hero pf-hero">
         <div className="page-frame">
-          <h1 className="wf-display pf-display-small">Work you can open, starting with our sister company</h1>
+          <h1 className="wf-display pf-display-small">Work you can open right now</h1>
           <p className="wf-lede">The client sites on this page are live. Where a client is a company related to ours, we say so.</p>
-          <article className="pf-feature" aria-labelledby="pf-rr">
-            <PfShot
-              name="rr-find"
-              eager
-              alt="The find an installer page on resinrock.com, with a driveway photo and the request form"
-              sizes="(max-width: 860px) 100vw, 800px"
-            />
-            <div>
-              <h2 className="wf-subtitle" id="pf-rr">
-                Resin Rock: many websites, one lead system
-              </h2>
-              <p className="wf-body">
-                For our sister company we built a set of connected websites, their material calculators and the system that passes each homeowner to an
-                installer nearby.
-              </p>
-              <ActionLink href="/resin-rock-case-study/" tone="signal" cta="Read the Resin Rock case study">
-                Read the case study
-              </ActionLink>
-            </div>
-          </article>
+          <ul className="pf-wall">
+            {ourSites.map((site, index) => (
+              <li key={site.name}>
+                <figure>
+                  <img
+                    className={index ? 'wf-glide' : undefined}
+                    src={site.image}
+                    srcSet={`${site.small} 720w, ${site.image} 1080w, ${site.large} 2160w`}
+                    sizes={index ? '(max-width: 860px) calc(100vw - 36px), 46vw' : '(max-width: 860px) calc(100vw - 36px), (max-width: 1700px) 96vw, 1640px'}
+                    width="1080"
+                    height="675"
+                    alt={site.alt}
+                    decoding="async"
+                    loading={index ? 'lazy' : 'eager'}
+                    fetchPriority={index ? undefined : 'high'}
+                  />
+                  <figcaption>
+                    <a href={site.href} data-cta={site.cta || `Open ${site.name}`} rel={site.href.startsWith('http') ? 'noopener' : undefined}>
+                      {site.name}
+                    </a>
+                    <span>{site.tie}</span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="wf-band is-ink" aria-labelledby="pf-rr">
+        <div className="page-frame pf-feature">
+          <div>
+            <h2 className="wf-title" id="pf-rr">
+              Resin Rock: many websites, one lead system
+            </h2>
+            <p className="wf-body">
+              For our sister company we built a set of connected websites, their material calculators and the system that passes each homeowner to an
+              installer nearby.
+            </p>
+            <ActionLink href="/resin-rock-case-study/" cta="Read the Resin Rock case study">
+              Read the case study
+            </ActionLink>
+          </div>
+          <PfShot
+            name="rr-find"
+            alt="The find an installer page on resinrock.com, with a driveway photo and the request form"
+            sizes="(max-width: 860px) 100vw, 60vw"
+          />
         </div>
       </section>
 
       {showElevated ? (
         <section className="wf-band is-white" aria-labelledby="pf-el">
           <div className="page-frame">
-            <div className="wf-split pf-head-split">
+            <div className="wf-split">
               <h2 className="wf-title" id="pf-el">
                 Elevated: one contractor, two trades
               </h2>
               <div>
                 <p className="wf-body">A curbing site and a resin surfacing site for a business in Menasha, Wisconsin.</p>
                 <a className="text-link" href="/elevated-case-study/">
-                  Read the Elevated case study <ArrowIcon />
+                  Read the Elevated case study
                 </a>
               </div>
-            </div>
-            <div className="pf-two">
-              <PfShot name="elevated-curbs-home" alt="The Elevated Curb Creations homepage" sizes="(max-width: 860px) 100vw, 610px" />
-              <PfShot name="elevated-resin-home" alt="The Elevated Resin Creations homepage" sizes="(max-width: 860px) 100vw, 610px" />
             </div>
           </div>
         </section>
@@ -235,13 +259,13 @@ export function PortfolioPage() {
               cities have their own pages, and we handle the technical SEO.
             </p>
             <a className="text-link" href="https://resinrocksaudi.com/" target="_blank" rel="noreferrer noopener">
-              Visit resinrocksaudi.com <ArrowIcon />
+              Visit resinrocksaudi.com
             </a>
           </div>
         </div>
       </section>
 
-      <ConceptHomepages className="is-paper" />
+      <ConceptHomepages />
 
       <Testimonials />
 
@@ -264,7 +288,7 @@ export function ContactPage() {
         canonical: '/contact/',
       }}
     >
-      <section className="wf-band is-tight is-ink pf-hero">
+      <section className="wf-band is-paper is-hero pf-hero">
         <div className="page-frame">
           <h1 className="wf-display pf-display-small">Book a time or send a message</h1>
           <p className="wf-lede">{promise.reply}</p>
@@ -345,7 +369,7 @@ export function FaqsPage() {
         schema,
       }}
     >
-      <section className="wf-band is-tight is-ink pf-hero">
+      <section className="wf-band is-paper is-hero pf-hero">
         <div className="page-frame">
           <h1 className="wf-display pf-display-small">Questions people ask before we start</h1>
           <p className="wf-lede">

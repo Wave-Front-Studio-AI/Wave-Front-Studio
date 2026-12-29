@@ -30,7 +30,7 @@ export default function WebsitePlan() {
       <section className="offer-hero ny-hero">
         <div className="page-frame ny-hero-grid">
           <div className="ny-copy">
-            <h1>A website for your business, {money(monthly)} a month.</h1>
+            <h1>A website for your business, {money(monthly)} a month</h1>
             <p className="ny-lede">We build it, host it and keep it up to date. You pay monthly, not thousands of dollars up front.</p>
 
             <dl className="plan-price">
@@ -75,7 +75,7 @@ export default function WebsitePlan() {
 
           <EnquiryForm
             heading={freeSetup ? 'Claim your free setup' : 'Get started'}
-            copy="Nothing to pay now. We reply within 4 business hours."
+            copy="Nothing to pay now."
             subjectDefault={`${money(monthly)} a month website`}
             source="website-plan"
             submitLabel={freeSetup ? 'Claim my free setup' : 'Get started'}

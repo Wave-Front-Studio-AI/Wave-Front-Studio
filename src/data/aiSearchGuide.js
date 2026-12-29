@@ -16,11 +16,11 @@ export const aiSearchGuide = {
   description:
     'What Google, OpenAI, Anthropic and Perplexity say about how AI finds local businesses, what nobody outside them knows, and four steps to take first.',
   excerpt:
-    'What the vendors have said in their own documentation, what nobody outside them can know, and the order we would fix things in. Sources checked 7 October 2026.',
+    'What the vendors have said in their own documentation, what nobody outside them can know, and the order we would fix things in. Sources checked October 7, 2026.',
   published: '2026-10-07',
   modified: '2026-10-07',
-  checked: '7 October 2026',
-  metaLabel: 'Sources checked 7 October 2026',
+  checked: 'October 7, 2026',
+  metaLabel: 'Sources checked October 7, 2026',
   keywords: ['ai search', 'chatgpt', 'google ai overviews', 'ai mode', 'perplexity', 'claude', 'robots.txt', 'llms.txt', 'ai answers', 'guide'],
   linkLabel: 'Read the guide',
   cta: {
@@ -37,7 +37,7 @@ export const aiSearchGuide = {
 
 <p>If you run a local business, you will want to know whether you were one of the three. You will also be offered a great deal of advice on the subject, much of it confident and little of it sourced. We are a studio in Sarasota that does <a href="/seo-service/">SEO work</a>, so we have a stake in this, and we would rather tell you plainly where the knowledge runs out.</p>
 
-<p>Every statement about a company&#8217;s crawlers or features comes from that company&#8217;s own documentation, which we read on 7 October 2026.</p>
+<p>Every statement about a company&#8217;s crawlers or features comes from that company&#8217;s own documentation, which we read on October 7, 2026.</p>
 
 <nav aria-label="On this page"><h2>On this page</h2>
 <ul>
@@ -67,7 +67,7 @@ export const aiSearchGuide = {
 
 <h2 id="known-and-unknown">What is known, and what is not</h2>
 
-<p>The table below lists only what the companies themselves state in their documentation, with the source for each. Where the honest answer is that nobody has published one, the row says so. We checked every row on 7 October 2026. Documentation of this kind changes, so treat the date as part of the claim.</p>
+<p>The table below lists only what the companies themselves state in their documentation, with the source for each. Where the honest answer is that nobody has published one, the row says so. We checked every row on October 7, 2026. Documentation of this kind changes, so treat the date as part of the claim.</p>
 
 <div class="lf-table-scroll" tabindex="0" role="group" aria-label="Table: What is known, and what is not"><table>
 <thead><tr><th>Claim</th><th>Source</th><th>Status</th></tr></thead>
@@ -116,7 +116,7 @@ export const aiSearchGuide = {
 <div class="lf-table-scroll" tabindex="0" role="group" aria-label="Table: What to write down for each answer"><table>
 <thead><tr><th>Column</th><th>What goes in it</th></tr></thead>
 <tbody>
-<tr><td>Date and engine</td><td>For example &#8220;7 October, ChatGPT with search on&#8221;, and whether the window was private</td></tr>
+<tr><td>Date and engine</td><td>For example &#8220;October 7, ChatGPT with search on&#8221;, and whether the window was private</td></tr>
 <tr><td>Question and run number</td><td>Which of the five questions, and which attempt</td></tr>
 <tr><td>Cited</td><td>Yes or no: is your website listed as a source or linked?</td></tr>
 <tr><td>Mentioned</td><td>Yes or no: does your business name appear in the text?</td></tr>
@@ -249,7 +249,7 @@ Sitemap: https://www.example.com/sitemap.xml</code></pre>
 
 <h2 id="sources">Sources and check date</h2>
 
-<p>All checked on <strong>7 October 2026</strong>. If you are reading this much later, open the pages again before relying on any row of the table.</p>
+<p>All checked on <strong>October 7, 2026</strong>. If you are reading this much later, open the pages again before relying on any row of the table.</p>
 
 <ul>
 <li>Google Search Central: <a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener">AI features and your website</a></li>

@@ -1,5 +1,4 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { ArrowIcon } from './Icons.jsx'
 import { Honeypot, SendAnotherWay, SmsConsentField } from './shared.jsx'
 import ServiceVideo from './ServiceVideo.jsx'
 import { DealBar, DealPrice, useDeal } from './DealProvider.jsx'
@@ -229,9 +228,6 @@ export default function UpgradePicker({ open, initial = [], heading = '', expand
             <p>We read every request ourselves and will come back within 4 business hours.</p>
             <button className="kinetic-button group" type="button" onClick={onClose}>
               <span>Close</span>
-              <span className="button-island">
-                <ArrowIcon className="size-4" />
-              </span>
             </button>
           </div>
         ) : (
@@ -274,9 +270,6 @@ export default function UpgradePicker({ open, initial = [], heading = '', expand
                 </p>
                 <button className="kinetic-button group" type="button" onClick={next}>
                   <span>Next</span>
-                  <span className="button-island">
-                    <ArrowIcon className="size-4" />
-                  </span>
                 </button>
               </div>
             </div>
@@ -321,9 +314,6 @@ export default function UpgradePicker({ open, initial = [], heading = '', expand
                 {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
                 <button className="kinetic-button group" type="submit" aria-disabled={sending || undefined}>
                   <span>{sending ? 'Sending…' : 'Send my request'}</span>
-                  <span className="button-island">
-                    <ArrowIcon className="size-4" />
-                  </span>
                 </button>
               </div>
             </form>

@@ -148,9 +148,10 @@ export const services = [
     },
     visual: {
       type: 'shot',
-      image: '/images/story/1b.webp',
-      alt: 'A drawn phone screen: a search for roof leak repair near me, with Your business first in the list and a pin on the map',
-      caption: 'A drawing, not a real result. It shows what we are working toward: the right job, in the right town, with your name on it.',
+      image: '/images/gallery/saudi-1080.webp',
+      large: '/images/gallery/saudi-2160.webp',
+      alt: 'The Resin Rock Saudi Arabia homepage, with a globe and a button for Arabic',
+      caption: 'Resin Rock Saudi Arabia, a distributor of our sister company. Its major cities have their own pages, and we handle the technical SEO.',
     },
     bands: [
       {

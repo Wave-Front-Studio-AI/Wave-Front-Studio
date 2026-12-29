@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
 import PfShot from '../components/PfShot.jsx'
 import RoutingStory from '../components/RoutingStory.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
 import { Breadcrumbs, CtaBand } from '../components/shared.jsx'
 import { ActionLink } from '../components/ui.jsx'
 import { caseStudy } from '../data/caseStudy.js'
@@ -93,11 +92,11 @@ export default function CaseStudy() {
 
   return (
     <Layout className="pf-case" seo={{ title: caseStudy.metaTitle, description: caseStudy.metaDescription, canonical: caseStudy.path }}>
-      <section className="wf-band is-ink pf-hero">
+      <section className="wf-band is-paper is-hero pf-hero">
         <div className="page-frame">
           <Breadcrumbs trail={trail} />
           <h1 className="wf-display">
-            A homeowner asks. An installer nearby hears about it<span className="wf-dot pf-dot" aria-hidden="true" />
+            A homeowner asks. An installer nearby hears about it.
           </h1>
           <div className="wf-split pf-hero-split">
             <p className="wf-lede">
@@ -108,8 +107,8 @@ export default function CaseStudy() {
               <ActionLink href="/growth-audit/" tone="signal" large cta="Run my Growth Audit">
                 Run my Growth Audit
               </ActionLink>
-              <a className="text-link on-dark" href="/free-website-audit/" data-cta="Get a free teardown">
-                Get a free teardown <ArrowIcon />
+              <a className="text-link" href="/free-website-audit/" data-cta="Get a free teardown">
+                Get a free teardown
               </a>
             </div>
           </div>
@@ -119,7 +118,7 @@ export default function CaseStudy() {
             eager
             className="pf-hero-shot"
             alt="The find an installer page on resinrock.com, with a driveway photo and the request form"
-            sizes="(max-width: 1280px) 100vw, 1240px"
+            sizes="(max-width: 1700px) 100vw, 1640px"
           />
         </div>
       </section>
@@ -180,7 +179,7 @@ export default function CaseStudy() {
       </section>
 
       <section className="wf-band is-white" aria-labelledby="pf-search-title">
-        <div className="page-frame wf-split is-top">
+        <div className="page-frame wf-split">
           <h2 className="wf-title" id="pf-search-title">
             Then people have to find it
           </h2>
@@ -190,7 +189,7 @@ export default function CaseStudy() {
               put the content in an order that makes sense.
             </p>
             <a className="text-link pf-more" href="/seo-service/" data-cta="SEO from the case study">
-              What our SEO covers <ArrowIcon />
+              What our SEO covers
             </a>
           </div>
         </div>

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
 import { FaqAccordion, Honeypot, SmsConsentField, SendAnotherWay } from '../components/shared.jsx'
 import { REP_CHOICES, REP_FAQ, REP_KEYS, REP_REFERRAL_PATH, REP_SERVICES, REP_STEPS } from '../data/repReferral.js'
 import { deliverLead, mailtoFallback } from '../formSubmission.js'
@@ -114,9 +113,6 @@ function Request({ rep, onDone }) {
       {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
       <button className="kinetic-button group" type="submit" aria-disabled={sending || undefined}>
         <span>{sending ? 'Sending…' : 'Send my request'}</span>
-        <span className="button-island">
-          <ArrowIcon className="size-4" />
-        </span>
       </button>
       <p className="form-status" role="status" aria-live="polite">
         {status}
@@ -143,7 +139,7 @@ export default function RepReferral() {
       <section className="offer-hero fifteen-off-hero">
         <div className="page-frame fifteen-off-hero-grid">
           <div className="fifteen-off-copy">
-            <h1>Marketing help for contractors and small businesses.</h1>
+            <h1>Marketing help for contractors and small businesses</h1>
             <p className="fifteen-off-lede">
               Wavefront Studio runs ads, designs brands, manages social media, builds websites and does SEO. Tell us what you need and a person gets back to you.
             </p>

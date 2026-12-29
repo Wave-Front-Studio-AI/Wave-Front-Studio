@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import Layout from '../components/Layout.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
 import { Breadcrumbs, CtaBand, EnquiryForm, FaqAccordion, SectionHeading, Testimonials } from '../components/shared.jsx'
 import { Actions, Links, ServicePlans, TierTable, tierPrice, tierValue } from './ServicePage.jsx'
 import { siteOrigin } from '../data/site.js'
 import { breadcrumbs, offersFor, pageGraph, serviceNode, webPage } from '../data/seo.js'
 import { DETAILS, SERVICES } from '../data/generated/packages.js'
 import { sizeOf } from '../data/imageSizes.js'
+import SampleCalculator from '../components/SampleCalculator.jsx'
 
 // The AI chatbot page ships no photography, so its entry panel lists what the
 // first plan includes, straight from the package data.
@@ -135,118 +135,32 @@ function ComparisonTable({ comparison }) {
   )
 }
 
-function VisualizerShowcase({ showcase }) {
-  const [revealed, setRevealed] = useState(60)
-
+// The customer's photo with the product laid over it. The whole picture is the
+// slider: drag it, or use the arrow keys.
+function CompareSlider({ showcase }) {
+  const [revealed, setRevealed] = useState(55)
+  const { before, after } = showcase
   return (
-    <section className="showcase-chapter chapter">
-      <div className="page-frame">
-        <SectionHeading title={showcase.title} copy={showcase.copy} dark />
-        <div className="compare-stage">
-          <figure>
-            <img className="compare-base" src={showcase.before.image} alt={showcase.before.caption} loading="lazy" {...sizeOf(showcase.before.image)} />
-            <span className="compare-overlay" style={{ '--reveal': `${revealed}%` }}>
-              <img src={showcase.after.image} alt={showcase.after.caption} loading="lazy" {...sizeOf(showcase.after.image)} />
-            </span>
-            <span className="compare-divider" style={{ left: `${revealed}%` }} aria-hidden="true" />
-            <span className="compare-tag is-before">{showcase.before.tag}</span>
-            <span className="compare-tag is-after">{showcase.after.tag}</span>
-          </figure>
-          <label className="compare-control">
-            <span className="sr-only">Reveal the product preview</span>
-            <input
-              type="range"
-              min="0"
-              max="100"
-              value={revealed}
-              onChange={(event) => setRevealed(Number(event.target.value))}
-              aria-label="Reveal the product preview"
-            />
-          </label>
-          <div className="compare-captions">
-            <span>
-              <strong>{showcase.before.label}</strong>
-              {showcase.before.caption}
-            </span>
-            <span>
-              <strong>{showcase.after.label}</strong>
-              {showcase.after.caption}
-            </span>
-          </div>
-        </div>
+    <figure className="compare" style={{ '--reveal': `${revealed}%` }}>
+      <div className="compare-stage">
+        <img src={before.image} alt={before.caption} loading="eager" {...sizeOf(before.image)} />
+        <img className="compare-after" src={after.image} alt={after.caption} loading="eager" fetchPriority="high" {...sizeOf(after.image)} />
+        <span className="compare-divider" aria-hidden="true" />
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value={revealed}
+          onChange={(event) => setRevealed(Number(event.target.value))}
+          aria-label="Show more or less of the product on the photo"
+        />
       </div>
-    </section>
-  )
-}
-
-function CalculatorDemo({ demo }) {
-  return (
-    <section className="showcase-chapter chapter">
-      <div className="page-frame">
-        <SectionHeading title={demo.title} copy={demo.copy} dark />
-        <div className="calc-demo">
-          <div className="calc-demo-panel">
-            <header>
-              <h3>{demo.panelTitle}</h3>
-              <p>{demo.panelCopy}</p>
-            </header>
-            <div className="calc-fields">
-              {demo.inputs.map((field) => (
-                <div key={field.label}>
-                  <span>{field.label}</span>
-                  <b>{field.value}</b>
-                </div>
-              ))}
-            </div>
-            <div className="calc-chips">
-              <span className="calc-chips-label">Depth</span>
-              <div>
-                {demo.depths.map((depth) => (
-                  <span key={depth} className={depth === demo.depthSelected ? 'is-on' : ''}>
-                    {depth}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="calc-chips">
-              <span className="calc-chips-label">Wastage</span>
-              <div>
-                {demo.wastages.map((item) => (
-                  <span key={item} className={item === demo.wastageSelected ? 'is-on' : ''}>
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <span className="calc-action">{demo.calcLabel}</span>
-          </div>
-
-          <div className="calc-demo-result">
-            <h3>{demo.breakdownTitle}</h3>
-            <dl>
-              {demo.lines.map(([label, value]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="calc-total">
-              <span>{demo.totalLabel}</span>
-              <strong>{demo.total}</strong>
-            </div>
-            <div className="calc-actions">
-              {demo.actions.map((action) => (
-                <span key={action}>{action}</span>
-              ))}
-            </div>
-            <span className="calc-cart">
-              {demo.cartLabel} <ArrowIcon />
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
+      <figcaption>
+        <span><strong>{after.label}</strong> on the left</span>
+        <span><strong>{before.label}</strong> on the right</span>
+      </figcaption>
+      <p className="wf-note">{showcase.copy}</p>
+    </figure>
   )
 }
 
@@ -275,25 +189,9 @@ export default function CustomWorkPage({ work }) {
       : null,
   )
 
-  const entryVisual = (() => {
-    if (work.showcase) {
-      return (
-        <div className="service-media is-frame">
-          <img src={work.showcase.after.image} alt={work.showcase.after.caption} loading="eager" fetchPriority="high" {...sizeOf(work.showcase.after.image)} />
-          <span className="service-media-tag">{work.showcase.after.tag}</span>
-        </div>
-      )
-    }
-    if (work.demo) {
-      return (
-        <div className="service-media is-frame">
-          <img src={work.demo.image} alt={work.demo.panelTitle} loading="eager" fetchPriority="high" {...sizeOf(work.demo.image)} />
-          <span className="service-media-tag">{work.demo.panelTitle}</span>
-        </div>
-      )
-    }
-    return <FirstPlan pack={pack} rows={work.priceRows} />
-  })()
+  let entryVisual = <FirstPlan pack={pack} rows={work.priceRows} />
+  if (work.showcase) entryVisual = <CompareSlider showcase={work.showcase} />
+  if (work.demo) entryVisual = <SampleCalculator {...work.demo} />
 
   const [launch] = pack.tiers
   const price = launch.s && launch.m
@@ -323,11 +221,7 @@ export default function CustomWorkPage({ work }) {
         </section>
       ) : null}
 
-      {work.showcase ? <VisualizerShowcase showcase={work.showcase} /> : null}
-      {work.demo ? <CalculatorDemo demo={work.demo} /> : null}
-
-      {/* A tool with a guide below shows its points on a light band; the
-          chatbot, which has none, switches to navy before the prices. */}
+      {/* One dark band a page: the guide where there is one, else this. */}
       <section className={`wf-band ${work.guide ? 'is-mist' : 'is-ink'}`}>
         <div className="page-frame">
           <Head title={work.features.title} copy={work.features.copy} />
@@ -358,17 +252,17 @@ export default function CustomWorkPage({ work }) {
       {work.comparison ? <ComparisonTable comparison={work.comparison} /> : null}
 
       {work.integrations ? (
-        <section className="integrations-chapter chapter">
+        <section className="wf-band is-paper">
           <div className="page-frame">
-            <SectionHeading title={work.integrations.title} copy={work.integrations.copy} dark />
-            <div className="integration-row">
+            <Head title={work.integrations.title} copy={work.integrations.copy} />
+            <ul className="wf-rows sp-rows">
               {work.integrations.items.map((item) => (
-                <div key={item.title}>
+                <li key={item.title}>
                   <h3>{item.title}</h3>
                   <p>{item.copy}</p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
       ) : null}
@@ -385,7 +279,7 @@ export default function CustomWorkPage({ work }) {
       {work.faqs ? (
         <FaqAccordion
           items={work.faqs}
-          heading={{ title: `Questions about ${work.nav.toLowerCase()}`, copy: 'Worth settling before you decide what to do next.' }}
+          heading={{ title: `Questions about ${work.faqAbout}`, copy: 'Worth settling before you decide what to do next.' }}
         />
       ) : null}
 
@@ -397,7 +291,6 @@ export default function CustomWorkPage({ work }) {
           </div>
           <EnquiryForm
             heading="Tell us what you need"
-            copy="We reply within 4 business hours, Monday to Friday, 8am to 5pm Eastern."
             subjectDefault={work.nav}
             source={work.slug}
             websiteField

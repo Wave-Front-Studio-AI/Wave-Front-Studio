@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
 import { BookCallButton, Honeypot, SmsConsentField } from '../components/shared.jsx'
 import { LANDING_PAGE_BUNDLES, OFFER, PAIRS } from '../data/generated/packages.js'
 import { ONE_DOLLAR_TERMS_PATH, ONE_DOLLAR_TERMS_VERSION } from '../data/oneDollarTerms.js'
@@ -944,7 +943,7 @@ export default function BuildYourPackage() {
               </label>
             ) : null}
             {!hasItems ? (
-              <p className="package-empty">No services selected yet. Pick some on the left, or add a custom quote.</p>
+              <p className="package-empty">No services selected yet. Tick one to start, or add a custom quote.</p>
             ) : (
               <>
                 <div className="package-lines">
@@ -1020,11 +1019,9 @@ export default function BuildYourPackage() {
               aria-describedby={quote.errors?.length ? 'custom-quote-errors' : pdfStatus === 'error' ? 'quote-pdf-error' : undefined}
             >
               <span>{pdfStatus === 'loading' ? 'Preparing PDF...' : 'Download PDF'}</span>
-              <span className="button-island">
-                <svg className="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <svg className="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M10 3v9m-4-4 4 4 4-4M4 13v4h12v-4" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-              </span>
             </button>
             {pdfFile ? (
               <p className="package-pdf-fallback">
@@ -1047,9 +1044,6 @@ export default function BuildYourPackage() {
               aria-describedby={quote.errors?.length ? 'custom-quote-errors' : undefined}
             >
               <span>Send this quote to the studio</span>
-              <span className="button-island">
-                <ArrowIcon className="size-4" />
-              </span>
             </button>
 
             {/* Sends the quote through the same lead pipeline as the site's other forms, so it reaches the CRM
@@ -1075,7 +1069,7 @@ export default function BuildYourPackage() {
                       setSentName('')
                     }}
                   >
-                    Send another quote <ArrowIcon />
+                    Send another quote
                   </button>
                 </div>
               ) : (
@@ -1115,9 +1109,6 @@ export default function BuildYourPackage() {
                   {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
                   <button className="kinetic-button group" type="submit" aria-disabled={sendPhase === 'sending' || undefined}>
                     <span>{sendPhase === 'sending' ? 'Sending…' : 'Send my quote'}</span>
-                    <span className="button-island">
-                      <ArrowIcon className="size-4" />
-                    </span>
                   </button>
                   <p className="form-status" role="status" aria-live="polite">
                     {sendStatus}
@@ -1131,11 +1122,9 @@ export default function BuildYourPackage() {
 
             <button ref={customButtonRef} className="kinetic-button light group package-custom-button" type="button" onClick={() => setCustomEditor({ id: null })} aria-haspopup="dialog">
               <span>Custom quote</span>
-              <span className="button-island">
-                <svg className="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <svg className="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
                 </svg>
-              </span>
             </button>
 
             <p className="package-note">
@@ -1189,7 +1178,7 @@ export default function BuildYourPackage() {
                     setToast(`${suggestion.name} added`)
                   }}
                 >
-                  Add it &amp; save <ArrowIcon />
+                  Add it &amp; save
                 </button>
               </div>
             ) : null}

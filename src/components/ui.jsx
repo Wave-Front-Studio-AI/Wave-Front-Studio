@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowIcon } from './Icons.jsx'
 import { contact, promise } from '../data/site.js'
 import { track } from '../lib/track.js'
 
@@ -9,9 +8,6 @@ export function ActionLink({ href, children, tone = '', large = false, cta, clas
   return (
     <a className={`kinetic-button group ${tone} ${large ? 'is-large' : ''} ${className}`.replace(/\s+/g, ' ').trim()} href={href} data-cta={cta} {...rest}>
       <span>{children}</span>
-      <span className="button-island">
-        <ArrowIcon className="size-4" />
-      </span>
     </a>
   )
 }
@@ -61,9 +57,6 @@ export function BookingPanel({ place, title = 'Pick a time for a 30 minute call'
             }}
           >
             <span>Show the calendar</span>
-            <span className="button-island">
-              <ArrowIcon className="size-4" />
-            </span>
           </button>
         </div>
       )}

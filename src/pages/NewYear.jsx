@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
 import { BookCallButton, FaqAccordion, Honeypot, SmsConsentField, SendAnotherWay } from '../components/shared.jsx'
 import { NewYearCountdown, useNewYearEnded } from '../components/NewYearDeal.jsx'
 import ServiceVideo from '../components/ServiceVideo.jsx'
@@ -102,9 +101,6 @@ function Request() {
       {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
       <button className="kinetic-button group" type="submit" aria-disabled={sending || undefined}>
         <span>{sending ? 'Sending…' : `Get my ${NEW_YEAR_PCT}% off quote`}</span>
-        <span className="button-island">
-          <ArrowIcon className="size-4" />
-        </span>
       </button>
       <p className="form-status" role="status" aria-live="polite">
         {status}
@@ -201,14 +197,11 @@ function Prices({ ended }) {
 function Ended() {
   return (
     <div className="ny-ended">
-      <h1>The New Year offer has ended.</h1>
+      <h1>The New Year offer has ended</h1>
       <p>The 20% off closed at 11:59 PM Eastern on December 31, 2026. You can still get a quote at our regular prices. Build a package or send us a request and we reply within 4 business hours.</p>
       <div className="ny-actions">
         <a className="kinetic-button group" href="/package-builder/">
           <span>Build a package</span>
-          <span className="button-island">
-            <ArrowIcon className="size-4" />
-          </span>
         </a>
         <a className="text-link" href="/contact/">
           Talk to us
@@ -238,7 +231,7 @@ export default function NewYear() {
           <section className="offer-hero ny-hero">
             <div className="page-frame ny-hero-grid">
               <div className="ny-copy">
-                <h1>Book by December 31 and take {NEW_YEAR_PCT}% off.</h1>
+                <h1>Book by December 31 and take {NEW_YEAR_PCT}% off</h1>
                 <p className="ny-lede">
                   Any Wavefront website or marketing package is {NEW_YEAR_PCT}% off when you book before the year ends. You book in December and we start in January.
                 </p>
@@ -254,9 +247,6 @@ export default function NewYear() {
                     }}
                   >
                     <span>Claim {NEW_YEAR_PCT}% off</span>
-                    <span className="button-island">
-                      <ArrowIcon className="size-4" />
-                    </span>
                   </a>
                   <a className="text-link" href="#prices">
                     See the prices

@@ -1,4 +1,4 @@
-// Shared by the scroll stories (LeadStory, RoutingStory).
+// Used by the map on the Resin Rock case study (components/RoutingStory.jsx).
 
 // 3D is for larger screens, people who have not asked for less motion, and
 // browsers that can draw it. Everyone else gets the illustrated version.

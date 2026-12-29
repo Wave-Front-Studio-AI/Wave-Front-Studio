@@ -6,7 +6,7 @@ import { routes, staticPages } from '../src/routes.js'
 import { freeSetupFaqs, siteFaqs } from '../src/data/faqs.js'
 import { siteOrigin } from '../src/data/site.js'
 import { posts } from '../src/data/generated/posts.js'
-import { ELEVATED_PICTURES, showElevated } from '../src/lib/pending.js'
+import { showElevated, showMichigan, waitingPictures } from '../src/lib/pending.js'
 
 const dist = resolve(import.meta.dirname, '../dist')
 const routePaths = new Set([...routes.map(({ path }) => path), ...staticPages])
@@ -164,13 +164,21 @@ for (const { path, kind } of routes) {
 
 // Work waiting for a yes must leave no trace in a live build. To check one:
 //   VERCEL_ENV=production npm run build && VERCEL_ENV=production node scripts/site-audit.mjs
-if (!showElevated) {
+if (waitingPictures.length) {
+  const waitingWords = [
+    ...(showElevated ? [] : ['elevated-case-study', '(work|gallery)\\/elevated-', 'Jason Lone', 'Elevated (Curb|Resin)']),
+    ...(showMichigan ? [] : ['gallery\\/michigan-', 'Resin Bound of Northern Michigan', 'resinboundofnorthernmichigan']),
+  ]
+  const waitingText = new RegExp(waitingWords.join('|'), 'i')
   for (const name of await readdir(dist, { recursive: true })) {
     if (/^demos[\\/]/.test(name)) continue
-    if (name.includes(`work/${ELEVATED_PICTURES}`)) failures.push(`${name}: picture of work that is not approved yet`)
+    if (/images[\\/](work|gallery)[\\/]/.test(name) && waitingPictures.some((start) => name.split(/[\\/]/).pop().startsWith(start))) failures.push(`${name}: picture of work that is not approved yet`)
     if (!/\.(html|js|json|xml|txt|css)$/.test(name)) continue
-    const text = await readFile(resolve(dist, name), 'utf8')
-    if (/elevated-case-study|work\/elevated-|Jason Lone|Elevated (Curb|Resin)/i.test(text)) failures.push(`${name}: mentions work that is not approved yet`)
+    let text = await readFile(resolve(dist, name), 'utf8')
+    // The upgrade page has linked to this one site, unnamed, since before the
+    // gallery existed. That link may stay; anything more still fails.
+    if (/website-?upgrade/i.test(name)) text = text.replaceAll('https://resinboundofnorthernmichigan.com', '')
+    if (waitingText.test(text)) failures.push(`${name}: mentions work that is not approved yet`)
   }
 }
 

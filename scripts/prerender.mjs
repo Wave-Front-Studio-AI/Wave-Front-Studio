@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url'
 import sharp from 'sharp'
 import { endedOffers, routes, staticPages } from '../src/routes.js'
 import { contact, siteOrigin } from '../src/data/site.js'
-import { ELEVATED_PICTURES, showElevated } from '../src/lib/pending.js'
+import { waitingPictures } from '../src/lib/pending.js'
 import { services } from '../src/data/services.js'
 import { postIndex as posts } from '../src/data/generated/split/index.js'
 import { blogSeo, postShareImage } from '../src/data/seo.js'
@@ -345,10 +345,9 @@ await rm(resolve(root, 'dist-ssr'), { recursive: true, force: true })
 
 // Vite copies everything in public/. Pictures of work still waiting for a yes
 // come back out of a live build (src/lib/pending.js).
-if (!showElevated) {
-  const work = resolve(dist, 'images/work')
-  const waiting = (await readdir(work)).filter((name) => name.startsWith(ELEVATED_PICTURES))
-  await Promise.all(waiting.map((name) => rm(resolve(work, name))))
+for (const folder of waitingPictures.length ? ['images/work', 'images/gallery'] : []) {
+  const waiting = (await readdir(resolve(dist, folder))).filter((name) => waitingPictures.some((start) => name.startsWith(start)))
+  await Promise.all(waiting.map((name) => rm(resolve(dist, folder, name))))
 }
 
 // Offers that have ended (src/routes.js): the old address becomes a page that

@@ -9,5 +9,11 @@ const liveSite = typeof __LIVE_SITE__ === 'boolean' ? __LIVE_SITE__ : globalThis
 // Set to true once Jason Lone has said yes to being named.
 const elevatedApproved = false
 export const showElevated = elevatedApproved || !liveSite
-// Its pictures in public/images/work/ all start with this.
-export const ELEVATED_PICTURES = 'elevated-'
+
+// Set to true once the owner of Resin Bound of Northern Michigan has said yes.
+const michiganApproved = false
+export const showMichigan = michiganApproved || !liveSite
+
+// How the pictures of each start, in public/images/work/ and public/images/gallery/.
+// Whatever is still waiting comes back out of a live build.
+export const waitingPictures = [...(showElevated ? [] : ['elevated-']), ...(showMichigan ? [] : ['michigan-'])]

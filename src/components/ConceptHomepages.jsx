@@ -1,42 +1,40 @@
+import { useState } from 'react'
 import { conceptHomepages } from '../data/conceptHomepages.js'
-import { ArrowIcon } from './Icons.jsx'
 
-// Four whole screens, deliberately uneven so they read as four designs and not as
-// a product grid. Safe to drop on any page: no page-specific assumptions.
+// Four sample homepages as a list of large names. On a wide screen the picture
+// beside the list belongs to the name under the pointer or the keyboard; on a
+// phone every picture sits over its own name. Safe to drop on any page.
 export default function ConceptHomepages({
-  title = 'Concept homepages',
-  copy = 'We designed these to show how we would lay out a trade homepage. The businesses in them are made up.',
-  className = 'is-paper',
+  title = 'Sample homepages for four trades',
+  copy = 'We designed these to show how we would lay out a trade homepage. The businesses in them are made up. The pages are real, so click around.',
 }) {
+  const [on, setOn] = useState(conceptHomepages[0].slug)
   return (
-    <section className={`wf-band pf-concepts ${className}`} aria-labelledby="pf-concepts-title" data-place="concepts">
+    <section className="wf-band is-paper cx" aria-labelledby="cx-title" data-place="concepts">
       <div className="page-frame">
-        <div className="pf-head">
-          <h2 className="wf-title" id="pf-concepts-title">
-            {title}
-          </h2>
-          <p className="wf-body">{copy}</p>
-        </div>
-        <ul className="pf-concept-list">
+        <h2 className="wf-title" id="cx-title">
+          {title}
+        </h2>
+        <p className="wf-lede">{copy}</p>
+        <ul className="cx-list">
           {conceptHomepages.map((item) => (
-            <li key={item.slug}>
-              <a href={item.href} data-cta="Open concept homepage">
-                <span className="pf-screen">
+            <li key={item.slug} className={item.slug === on ? 'is-on' : undefined}>
+              <a href={item.href} data-cta="Open concept homepage" onPointerEnter={() => setOn(item.slug)} onFocus={() => setOn(item.slug)}>
+                <span className="cx-name">{item.trade}</span>
+                <figure>
                   <img
                     src={item.image}
                     srcSet={`${item.small} 760w, ${item.image} 1440w`}
-                    sizes="(max-width: 860px) 100vw, 720px"
+                    sizes="(max-width: 860px) 100vw, 60vw"
                     width="1440"
                     height="900"
                     loading="lazy"
+                    decoding="async"
                     alt={item.alt}
                   />
-                </span>
-                <span className="pf-concept-name">
-                  {item.title} <ArrowIcon />
-                </span>
+                  <figcaption>{item.note}</figcaption>
+                </figure>
               </a>
-              <p className="wf-note">{item.note}</p>
             </li>
           ))}
         </ul>

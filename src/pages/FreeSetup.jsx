@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import Layout from '../components/Layout.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
 import { BookCallButton, CtaBand, FaqAccordion, Honeypot, SmsConsentField, Testimonials, SendAnotherWay } from '../components/shared.jsx'
 import { ActionLink } from '../components/ui.jsx'
 import { contact, promise } from '../data/site.js'
@@ -138,9 +137,6 @@ function ClaimForm() {
       {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
       <button className="kinetic-button group" type="submit" aria-disabled={sending || undefined}>
         <span>{sending ? 'Sending…' : 'Ask for a place'}</span>
-        <span className="button-island">
-          <ArrowIcon className="size-4" />
-        </span>
       </button>
 
       <p className="form-status" role="status" aria-live="polite">
@@ -171,29 +167,25 @@ export default function FreeSetup() {
         canonical: '/free-setup/',
       }}
     >
-      <section className="fs-hero wf-band is-tight is-ink" data-place="hero">
-        <div className="page-frame wf-split">
-          <div>
-            <h1 className="wf-display">Five businesses a quarter pay no setup fee.</h1>
-            <div className="wf-actions">
-              <ActionLink href="#claim" tone="signal" large cta="Ask for a free setup place">
-                Ask for a place
-              </ActionLink>
-              <a className="text-link on-dark" href="#terms">
-                Read the terms <ArrowIcon />
-              </a>
-            </div>
+      <section className="fs-hero wf-band is-hero is-paper" data-place="hero">
+        <div className="page-frame">
+          <h1 className="wf-display">Five businesses a quarter pay no setup fee</h1>
+          <p className="wf-lede">
+            It covers three services: AI chatbots, websites and SEO. Setup is the part that takes our time, so five is as many as we can do properly.
+          </p>
+          <div className="wf-actions">
+            <ActionLink href="#claim" tone="signal" large cta="Ask for a free setup place">
+              Ask for a place
+            </ActionLink>
+            <a className="text-link" href="#terms">
+              Read the terms
+            </a>
           </div>
-          <div>
-            <p className="wf-lede">
-              It covers three services: AI chatbots, websites and SEO. Setup is the part that takes our time, so five is as many as we can do properly.
-            </p>
-            {/* No running count of places: nobody updates one, and a number that
-                may be wrong is worse than none. */}
-            <p className="wf-note">
-              This round closes {closes ? `on ${closes}` : 'at the end of the quarter'}, or when the five are taken. Ask us whether one is still open.
-            </p>
-          </div>
+          {/* No running count of places: nobody updates one, and a number that
+              may be wrong is worse than none. */}
+          <p className="wf-note">
+            This round closes {closes ? `on ${closes}` : 'at the end of the quarter'}, or when the five are taken. Ask us whether one is still open.
+          </p>
         </div>
       </section>
 
@@ -209,7 +201,7 @@ export default function FreeSetup() {
                 <div>
                   <p>{item.copy}</p>
                   <a className="text-link" href={item.href}>
-                    What it includes <ArrowIcon />
+                    What it includes
                   </a>
                 </div>
                 <p>

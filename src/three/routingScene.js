@@ -1,6 +1,6 @@
 // The Resin Rock case study's scene: a lead lands on a map and the system finds
 // who is near. Desktop only (components/RoutingStory.jsx has the drawing used
-// everywhere else). Like three/leadScene.js it is worked out from the scroll
+// everywhere else). It is worked out from the scroll
 // position alone and draws nothing while the visitor is still.
 import {
   CatmullRomCurve3,
@@ -25,10 +25,10 @@ import {
 } from 'three'
 import { home, mapDots, pins } from '../data/usOutline.js'
 
-const INK = '#0d1b2a'
+const INK = '#22303a'
 const TEAL = new Color('#2bb3c8')
-const LAND = new Color('#3b617e')
-const REST = new Color('#8fa9bd')
+const LAND = new Color('#52707f')
+const REST = new Color('#a9bfcc')
 const LIT = new Color('#ffffff')
 const STOPS = 4
 

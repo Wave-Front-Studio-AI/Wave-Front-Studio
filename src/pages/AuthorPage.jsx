@@ -21,7 +21,7 @@ export default function AuthorPage() {
 
   return (
     <Layout className="bl-page bl-author" seo={{ title, description, canonical: path, schema }}>
-      <header className="wf-band is-ink is-tight bl-head">
+      <header className="wf-band is-hero is-paper bl-head">
         <div className="page-frame">
           <Breadcrumbs trail={trail} />
           <div className="bl-profile">

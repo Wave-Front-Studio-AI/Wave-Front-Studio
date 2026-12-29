@@ -23,9 +23,8 @@ const elevatedSizes = {
 const sizes = {
   '/images/After-Visuilize.webp': [1200, 800],
   '/images/Before-Visuilize.webp': [1200, 746],
-  '/images/calc.webp': [1036, 528],
   '/images/work/resinrocksaudi-site.webp': [1440, 900],
-  '/images/story/1b.webp': [900, 1200],
+  '/images/gallery/saudi-1080.webp': [1080, 675],
   '/images/work/abs-auto-demo.webp': [1440, 900],
   '/images/work/brunetti-dental-demo.webp': [1440, 900],
   '/images/work/carla-louise-demo.webp': [1440, 900],

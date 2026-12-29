@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowIcon, ChevronIcon } from './Icons.jsx'
+import { ChevronIcon } from './Icons.jsx'
 import { contact, mobileNav, navCta, primaryNav } from '../data/site.js'
 import { useCurrentPath } from '../routeContext.js'
 
@@ -31,7 +31,6 @@ function MegaPanel({ item, path }) {
           {item.secondary.links.map(([label, href]) => (
             <a key={href} href={href} className={isActive(href, path) ? 'is-current' : ''}>
               {label}
-              <ArrowIcon />
             </a>
           ))}
         </div>
@@ -44,7 +43,7 @@ function MegaPanel({ item, path }) {
           <span>{item.feature.kicker}</span>
           <strong>{item.feature.title}</strong>
           <small>
-            {item.feature.label} <ArrowIcon />
+            {item.feature.label}
           </small>
         </a>
       ) : null}
@@ -56,8 +55,8 @@ function MegaPanel({ item, path }) {
 function CardPanel({ item, path }) {
   return item.children.map(([label, href, note]) => (
     <a key={href} href={href} className={isActive(href, path) ? 'is-current' : ''}>
-      <span>{label}</span>
-      <strong>{note}</strong>
+      <strong>{label}</strong>
+      <small>{note}</small>
     </a>
   ))
 }
@@ -205,24 +204,18 @@ export default function Navigation() {
           })}
         </nav>
 
-        {/* Many trade buyers would rather call; wide screens have room for the number. */}
-        <a className="nav-phone" href={contact.phoneHref}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
-            <path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L17 13l4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3Z" />
-          </svg>
-          {contact.phone}
-        </a>
-
-        <a className="nav-cta group" href={navCta.href} data-cta={navCta.label}>
-          <span>{navCta.label}</span>
-          <span className="button-island">
-            <ArrowIcon className="size-4" />
-          </span>
-        </a>
-
-        <button className="menu-toggle" type="button" aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu" onClick={toggleMenu}>
-          <MenuBars open={false} />
-        </button>
+        <div className="nav-side">
+          {/* Many trade buyers would rather call; wide screens have room for the number. */}
+          <a className="nav-phone" href={contact.phoneHref}>
+            {contact.phone}
+          </a>
+          <a className="nav-cta" href={navCta.href} data-cta={navCta.label}>
+            {navCta.label}
+          </a>
+          <button className="menu-toggle" type="button" aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu" onClick={toggleMenu}>
+            <MenuBars open={false} />
+          </button>
+        </div>
       </div>
 
       <div id="mobile-menu" className={`mobile-menu ${open ? 'is-open' : ''}`} inert={open ? undefined : true}>
@@ -230,12 +223,11 @@ export default function Navigation() {
           <MenuBars open />
         </button>
         <nav aria-label="Mobile menu">
-          {mobileNav.map(([label, href], index) => (
+          {mobileNav.map(([label, href]) => (
             <a
               key={href}
               href={href}
               className={isActive(href, path) ? 'is-current' : ''}
-              style={{ '--delay': `${70 + index * 40}ms` }}
               onClick={() => setOpen(false)}
             >
               {label}

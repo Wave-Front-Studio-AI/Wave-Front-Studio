@@ -2,97 +2,91 @@
 
 How this site looks, moves and reads, written down so every change (by a person
 or an AI tool) starts from the same decisions. Values live in `:root` in
-`src/styles.css`. Shared layout classes live in `src/styles/system.css`.
+`src/styles.css`. Shared layout classes live in `src/styles/system.css`. What
+the studio sells and to whom is in `PRODUCT.md`.
 
-Rewritten in December 2026 for the growth engine redesign. The studio's brief:
-people should find the site exciting and informative. Every rule below serves
-one of those two words.
+Rewritten on December 29, 2026 for the Gallery look, which the owner picked
+because the earlier version felt cheap and machine-made.
 
 ## The idea
 
-**Follow one lead.** The site shows how a stranger's search becomes a booked
-job, and where a normal business loses them on the way. One teal dot stands for
-one lead. It appears in the 3D story, the Growth Audit's progress, and the
-Resin Rock case study. It is never decoration.
+**A gallery wall.** A cool light grey page, very large plain lettering, and the
+websites the studio built, shown as big as the screen allows. The work is the
+decoration. If a section needs an ornament to look finished, it needs a better
+picture or fewer words.
 
 ## Bands
 
-- A page is a stack of full-width bands (`.wf-band`) that switch hard between
-  navy (`.is-ink`) and light (`.is-white`, `.is-paper`, `.is-mist`). At least
-  every third band changes side.
-- One band holds one idea, one real thing to look at, and at most one main
-  action.
-- No two bands in a row share a layout. If the last one was words left and
-  picture right, the next one is not.
-- A list is ruled rows (`.wf-rows`) before it is anything else. Cards are for
-  things you click. Never a row of three icon boxes, and never a card inside a
-  card.
-- Controls and content use the width they have. No cramped block beside an
-  empty half.
+- A page is a stack of full-width bands (`.wf-band`). Every light band is the
+  same grey wall, so sections are told apart by space and by what hangs in them.
+- At most **one** dark band (`.is-ink`, slate) per page before the footer.
+- The page closes on `.cta-band`: teal, wall to wall. Not on the home page,
+  which closes on the calendar.
+- One band holds one idea and at most one main action.
+- Two light bands in a row share their space, so the gap counts once. That rule
+  is at the top of `system.css`. Keep it when adding a new kind of band.
 
 ## Type
 
-- **Headings:** Outfit 600. `.wf-display` once per page, `.wf-title` for a
-  band's heading, `.wf-subtitle` below that.
-- **Body and UI:** IBM Plex Sans, self-hosted. Body is at least `1rem`; small
-  print never goes under `0.875rem`.
-- Sentence case. No all-caps, letter-spaced labels. (The small labels in the
-  header's dropdown panels are the one exception.)
-- No small label above a heading. The heading does that job.
-- A page's H1 is in view on a phone before any scrolling.
+- **Host Grotesk** for everything, self-hosted, weight 500 for headings and 600
+  for strong words in text. No second typeface.
+- `.wf-display` once per page, `.wf-title` for a band's heading, `.wf-subtitle`
+  below that. Letter spacing never goes tighter than -0.045em.
+- A headline in the first band fits two lines on a desktop where the words
+  allow it, and it is in view on a phone before any scrolling.
+- Headings end without a period unless they are two sentences.
+- Body is at least `1rem`; small print never goes under `0.875rem`. Lines stay
+  under about 70 characters.
+- Sentence case. No all-caps labels, no small label above a heading, no section
+  numbers. Numbers appear only on real steps.
 
 ## Color
 
 | Token | Use it for |
 | --- | --- |
-| `--ink` | text, dark bands, plain buttons |
-| `--text` | paragraphs |
-| `--muted` | secondary text on light bands |
-| `--brand-deep` | links and small blue text on white |
-| `--brand` | focus rings and hover borders |
-| `--cyan` | the lead dot and the main button, always as a fill with navy on it |
-| `--cyan-deep` | teal text and ticks on white |
-| `--paper`, `--white`, `--mist` | light bands |
+| `--wall` (also `--paper`) | the page |
+| `--white` | tiles, forms, anything you can press or fill in |
+| `--ink` | words, main buttons, the footer |
+| `--slate` | the one dark band |
+| `--cyan` | the closing band, the chosen option, a tile being hovered |
+| `--cyan-deep` | links inside white panels and ticks |
+| `--text`, `--muted` | paragraphs, secondary text |
+| `--line-control` | edges of fields and unticked boxes |
 
-- `--cyan` is never text, a thin line or an icon on navy: it reads dim there.
-- Text on navy is white at 85% or stronger, and at least 14px.
-- No gradients, glows, blurred blobs, grid lines, dot patterns or colored
-  shadows. Depth comes from the hard light and dark switch, from scale, and from
-  the 3D scenes.
+- `--cyan` is a fill with ink on it, never small text on a light page.
+- Text is at least 4.5:1 on what it sits on, large text and control edges 3:1.
+- No gradients, glows, blurred blobs, patterns or colored shadows.
 
 ## Shape
 
-- Radius: 8px for inputs, 12px for screens, 16px for big panels, pills for
-  buttons. Nothing else.
-- Things on the page get a border. Only things that float (menus, dialogs) get
-  a shadow.
+- 10px for pictures and fields, 14px for tiles, pills for buttons. Nothing else.
+- No borders around tiles and no line under every row of a list. Lines belong
+  in tables and form fields.
+- Only things that float over the page (menus, dialogs) get a shadow.
 - Logos never sit in a box or on a chip.
 
 ## Pictures
 
-- Real screens first: sites and tools the studio built, shown whole, with a
-  caption saying whose they are.
-- Illustrated screens are allowed when a page follows an example lead, and the
-  page says in words that it is an example.
-- No stock photos of people. No AI-made people or places.
-- Designs made for a business that never hired us are "concept homepages" and
-  carry no real business name.
+- Real screens first: sites the studio built, shown large, with a caption saying
+  whose they are. Nothing is drawn around them and nothing is laid over them.
+- `src/data/ourSites.js` lists the sites. `src/lib/pending.js` has a switch for
+  each client who has not said yes to being shown. While it is off, their work
+  and its files stay out of the live site and still show in previews.
+- Sample homepages come after real work and always say the business is made up.
+- No stock photos, no AI-made people or places, no drawn screens that pretend to
+  be a product.
 
-## Motion and 3D
+## Movement
 
-- Motion explains or answers. It explains where a lead goes, or it answers a
-  press, a hover or a change of step.
-- A 3D scene must teach something the words alone cannot. It is driven by the
-  visitor's own scrolling, so it draws nothing while they are still.
-- 3D loads only at 960px and wider, only when it is about to be seen, and never
-  on the first screen. Phones, reduced motion and browsers without WebGL get
-  the illustrated version, which is also what the prerendered page contains.
-- Important words are always real HTML. Nothing is readable only inside a
-  canvas.
-- Nothing moves by itself for more than five seconds. No marquees, counters,
-  cursor effects, or panels that change on their own.
-- UI transitions stay under 300ms and use the easings in `:root`. Animate
-  `transform` and `opacity` only.
+- Smooth and restrained. Pictures glide in and grow slightly as they are
+  scrolled to, and the row of sites can be dragged or stepped through.
+- No 3D on the home page. The one 3D scene is the map on the Resin Rock case
+  study. It draws only while the visitor scrolls, loads at 960px and wider, and
+  has a still version for phones, reduced motion and browsers without WebGL.
+- Important words are always real HTML and never wait for a script to appear.
+- Nothing moves by itself for more than five seconds.
+- Times are `--fast` 120ms, `--base` 200ms, `--slow` 320ms. Animate `transform`
+  and `opacity` only.
 - `prefers-reduced-motion` removes movement and keeps the content.
 
 ## Proof
@@ -100,7 +94,7 @@ Resin Rock case study. It is never decoration.
 - A figure appears only when a named person has approved it for publishing, and
   its source and dates sit next to it.
 - Related companies (Resin Rock, Resin Rubber, Glow Surfaces, Resin Rock Leads,
-  Epitrite) are always labeled as related.
+  Epitrite) are always labeled as related, and distributors as distributors.
 - Google reviews are shown word for word with a link. No star score and no
   review count, because some reviews on the listing come from the team.
 - A quote is the person's own words, sent by them. Until then the space stays
@@ -115,10 +109,12 @@ Resin Rock case study. It is never decoration.
   teardown** (second). A page can lead with booking a call when the visitor has
   already done the audit.
 - One reply promise, from `promise` in `src/data/site.js`: a reply within 4
-  business hours, a teardown within 48 hours, Monday to Friday.
+  business hours, a teardown within 48 hours, Monday to Friday. Say it once per
+  form, under the button.
 - Calls are 30 minutes, everywhere.
 - No timed pop-ups. Offers live on their own pages and never on the home page.
 - Ask for contact details after giving something useful, never before.
+- In a form, the last of an odd number of boxes takes the whole row.
 
 ## Copy
 
@@ -147,5 +143,6 @@ This site is the one that carries the LocalBusiness details.
 
 - `npm run build`, `npm run check`, `npm test`.
 - `node scripts/site-audit.mjs` after a build: links, titles, em dashes, banned
-  phrases, structured data.
-- `npm run blog:audit` for posts.
+  phrases, structured data. Run it on a preview build and on a live-style build
+  (`VERCEL_ENV=production`), because pending work must be missing from the second.
+- Look at 1440px, 390px and 320px, with the menus and dialogs open.

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { ArrowIcon, ChevronIcon } from './Icons.jsx'
+import { ChevronIcon } from './Icons.jsx'
 import { contact, googleListingUrl, isHiddenReviewer, promise, testimonialsHeading } from '../data/site.js'
 import { deliverLead, mailtoFallback } from '../formSubmission.js'
 import { track } from '../lib/track.js'
@@ -9,9 +9,9 @@ import { SMS_CONSENT_CURRENT, SMS_MARKETING_CONSENT_CURRENT } from '../data/smsC
 /* Headings                                                            */
 /* ------------------------------------------------------------------ */
 
-export function SectionHeading({ title, copy, as: Heading = 'h2', dark = false, align = 'split', children }) {
+export function SectionHeading({ title, copy, as: Heading = 'h2', align = 'split', children }) {
   return (
-    <div className={`section-head ${dark ? 'is-dark' : ''} is-${align}`}>
+    <div className={`section-head is-${align}`}>
       <Heading>{title}</Heading>
       {copy || children ? (
         <div className="section-head-aside">
@@ -98,7 +98,7 @@ export function Testimonials() {
           <div>
             <p className="wf-body">{reviews.length ? testimonialsHeading.copy : testimonialsHeading.copyEmpty}</p>
             <a className="text-link" href={listing} target="_blank" rel="noreferrer noopener">
-              Read them all on Google <span className="sr-only"> (opens in a new tab)</span> <ArrowIcon />
+              Read them all on Google <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
         </div>
@@ -143,10 +143,10 @@ export function Testimonials() {
 /* CTA band                                                            */
 /* ------------------------------------------------------------------ */
 
-// The dark band that closes a page: one main action, and the teardown beside it
+// The cyan band that closes a page: one main action, and the teardown beside it
 // for anyone not ready. `secondary={null}` leaves the second one out.
 export function CtaBand({
-  title = 'See which step is losing you work.',
+  title = 'See which step is losing you work',
   copy = 'Seven short questions. You get the answer on the page before we ask who you are.',
   label = 'Run my Growth Audit',
   href = '/growth-audit/',
@@ -160,13 +160,10 @@ export function CtaBand({
         <div className="cta-band-actions">
           <a className="kinetic-button signal is-large group" href={href} data-cta={label}>
             <span>{label}</span>
-            <span className="button-island">
-              <ArrowIcon className="size-4" />
-            </span>
           </a>
           {secondary && secondary[1] !== href ? (
-            <a className="text-link on-dark" href={secondary[1]} data-cta={secondary[0]}>
-              {secondary[0]} <ArrowIcon />
+            <a className="text-link" href={secondary[1]} data-cta={secondary[0]}>
+              {secondary[0]}
             </a>
           ) : null}
         </div>
@@ -226,9 +223,6 @@ export function BookCallButton({ label = 'Book a 30 minute call' }) {
   return (
     <a className="kinetic-button group" href={contact.booking} target="_blank" rel="noreferrer noopener">
       <span>{label}</span>
-      <span className="button-island">
-        <ArrowIcon className="size-4" />
-      </span>
     </a>
   )
 }
@@ -413,7 +407,7 @@ export function EnquiryForm({
             setConfirmationName('')
           }}
         >
-          Send another message <ArrowIcon />
+          Send another message
         </button>
       </section>
     )
@@ -467,12 +461,13 @@ export function EnquiryForm({
           placeholder="(941) 555-0123"
         />
       </label>
-      <label>
+      {/* The last of an odd number of boxes takes the whole row. */}
+      <label className={essentialOnly && !websiteField ? 'enquiry-wide' : undefined}>
         <span>Email</span>
         <input required name="email" type="email" autoComplete="email" placeholder="you@company.com" />
       </label>
       {websiteField ? (
-        <label>
+        <label className={essentialOnly ? undefined : 'enquiry-wide'}>
           <span>Website URL</span>
           <input
             required
@@ -501,9 +496,6 @@ export function EnquiryForm({
       {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
       <button className="kinetic-button group enquiry-wide" type="submit" aria-disabled={phase === 'sending' || undefined}>
         <span>{phase === 'sending' ? 'Sending…' : submitLabel}</span>
-        <span className="button-island">
-          <ArrowIcon className="size-4" />
-        </span>
       </button>
       <p className="form-status enquiry-wide" role="status" aria-live="polite">
         {status}

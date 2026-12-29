@@ -1,6 +1,5 @@
 import Layout from '../components/Layout.jsx'
 import PfShot from '../components/PfShot.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
 import { Breadcrumbs, CtaBand } from '../components/shared.jsx'
 import { elevatedCaseStudy as study } from '../data/elevatedCaseStudy.js'
 import { sizeOf } from '../data/imageSizes.js'
@@ -45,7 +44,7 @@ export default function ElevatedCaseStudy() {
                 ))}
               </ul>
               <a className="text-link" href={site.href} target="_blank" rel="noreferrer noopener">
-                Visit {site.domain} <ArrowIcon />
+                Visit {site.domain}
               </a>
             </article>
           ))}

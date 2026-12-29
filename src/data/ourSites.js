@@ -1,0 +1,29 @@
+import { showElevated, showMichigan } from '../lib/pending.js'
+
+// Real websites the studio built, for the row on the home page and the portfolio.
+// `tie` says how each company relates to us, every time. The two clients that
+// have not said yes yet are left out of a live build (src/lib/pending.js).
+const picture = (name) => ({
+  small: `/images/gallery/${name}-720.webp`,
+  image: `/images/gallery/${name}-1080.webp`,
+  large: `/images/gallery/${name}-2160.webp`,
+})
+
+const elevated = showElevated
+  ? [
+      { name: 'Elevated Curb Creations', tie: 'Concrete curbing in Wisconsin', href: '/elevated-case-study/', cta: 'Elevated case study', alt: 'The Elevated Curb Creations homepage, with a photo of poured curbing beside a white fence', ...picture('elevated-curbs') },
+      { name: 'Elevated Resin Creations', tie: 'A Resin Rock installer in Wisconsin', href: '/elevated-case-study/', cta: 'Elevated case study', alt: 'The Elevated Resin Creations homepage, with a resin bound driveway photo and estimate buttons', ...picture('elevated-resin') },
+    ]
+  : []
+const michigan = showMichigan
+  ? [{ name: 'Resin Bound of Northern Michigan', tie: 'A Resin Rock installer in Michigan', href: 'https://resinboundofnorthernmichigan.com/', alt: 'The Resin Bound of Northern Michigan homepage, with a photo of water running through a piece of resin bound stone', ...picture('michigan') }]
+  : []
+
+export const ourSites = [
+  { name: 'Resin Rubber', tie: 'Related company', href: 'https://resin-rubber.com/', alt: 'The Resin Rubber homepage, with a photo of a blue rubber basketball court in a garden', ...picture('rubber') },
+  { name: 'Glow Surfaces', tie: 'Related company', href: 'https://glowsurfaces.com/', alt: 'The Glow Surfaces homepage, with jars of glowing blue and green stone', ...picture('glow') },
+  ...michigan,
+  { name: 'Resin Rock Saudi Arabia', tie: 'Our sister company’s distributor', href: 'https://resinrocksaudi.com/', alt: 'The Resin Rock Saudi Arabia homepage, with a globe and a button for Arabic', ...picture('saudi') },
+  ...elevated,
+  { name: 'Resin Rock', tie: 'Our sister company', href: 'https://resinrock.com/', alt: 'The Resin Rock homepage, with a rake pulling through mixed stone and a button to find an installer', ...picture('resinrock') },
+]

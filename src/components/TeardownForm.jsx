@@ -1,5 +1,4 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { ArrowIcon } from './Icons.jsx'
 import { SmsConsentField } from './shared.jsx'
 import { contact, promise } from '../data/site.js'
 import { EMAIL_CONSENT_CURRENT } from '../data/smsConsent.js'
@@ -170,9 +169,6 @@ export default function TeardownForm({
       {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
       <button className="kinetic-button signal is-large group td-send" type="submit" aria-disabled={phase === 'sending' || undefined}>
         <span>{phase === 'sending' ? 'Sending…' : submitLabel}</span>
-        <span className="button-island">
-          <ArrowIcon className="size-4" />
-        </span>
       </button>
       <p className="td-live" role="status">
         {phase === 'sending' ? 'Sending your details.' : ''}

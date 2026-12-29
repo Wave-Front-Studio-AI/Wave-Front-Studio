@@ -42,7 +42,7 @@ const schema = pageGraph(
 export default function Teardown() {
   return (
     <Layout className="td-page" seo={{ title: TITLE, description: DESCRIPTION, canonical: PATH, schema }}>
-      <section className="wf-band is-ink td-hero">
+      <section className="wf-band is-hero is-paper td-hero">
         <div className="page-frame td-hero-grid">
           <div className="td-hero-words">
             <h1 className="td-title">See where your website loses the call</h1>
@@ -109,17 +109,15 @@ export default function Teardown() {
         </div>
       </section>
 
-      <section className="wf-band is-ink is-tight">
-        <div className="page-frame td-next">
-          <div>
-            <h2 className="wf-title">Want the numbers before the website?</h2>
-            <p className="wf-lede">The Growth Audit asks seven questions and shows what unanswered leads may cost you in a year. No email needed to see it.</p>
-          </div>
-          <div className="wf-actions">
+      <section className="cta-band">
+        <div className="page-frame">
+          <h2>Want the numbers before the website?</h2>
+          <p>The Growth Audit asks seven questions and shows what unanswered leads may cost you in a year. No email needed to see it.</p>
+          <div className="cta-band-actions">
             <ActionLink href="/growth-audit/" tone="signal" large cta="Run my Growth Audit">
               Run my Growth Audit
             </ActionLink>
-            <a className="td-jump" href="#teardown-form">
+            <a className="text-link" href="#teardown-form">
               Back to the teardown form
             </a>
           </div>
