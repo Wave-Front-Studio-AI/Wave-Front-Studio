@@ -2007,8 +2007,9 @@ body.menu-open .chat-agent { display: none; }
 .demo-card .text-link { margin-top: 8px; color: var(--brand-deep); }
 .demo-card:hover, .demo-card:focus-visible { box-shadow: var(--shadow-lift); transform: translateY(-3px); }
 .demo-card:hover .text-link svg { transform: translateX(3px); }
+.demo-grid.is-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 980px) { .demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 620px) { .demo-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) { .demo-grid, .demo-grid.is-pairs { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .demo-card { transition: none; } .demo-card:hover, .demo-card:focus-visible { transform: none; } }
 
 /* Black Friday deals popup and slide-in banner (shown only Nov 12 to Dec 1, 2026). */

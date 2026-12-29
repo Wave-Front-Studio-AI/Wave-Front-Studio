@@ -3,7 +3,7 @@ import Layout from '../components/Layout.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
 import VideoTranscript from '../components/VideoTranscript.jsx'
 import FunnelStory from '../components/FunnelStory.jsx'
-import { FaqAccordion, Stars, TemplateShowcase, initials, useGoogleReviews } from '../components/shared.jsx'
+import { ClientSites, FaqAccordion, Stars, TemplateShowcase, initials, useGoogleReviews } from '../components/shared.jsx'
 import { contact, googleListingUrl, offerings } from '../data/site.js'
 import { siteFaqs } from '../data/faqs.js'
 import { services } from '../data/services.js'
@@ -14,7 +14,8 @@ import { byOrganization, homeSeo, pageGraph, videoObject, webPage } from '../dat
 // counters, a funnel, photo tiles, a routing diagram and a review slider.
 // DESIGN.md records it as the one page allowed the louder effects and stock
 // photography. Every figure and quote on it is still one the studio can back up,
-// and it names no client in its own copy (Google reviews are shown as written).
+// and the only clients it names said yes to it (src/data/clientSites.js). Google
+// reviews are shown as written.
 
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -754,6 +755,7 @@ export default function Home() {
         <Intro />
         <Advantage />
         <ServiceTiles />
+        <ClientSites className="is-light" animate />
         <TemplateShowcase animate />
         <Routing />
         <Reviews />
