@@ -20,6 +20,7 @@ const draftsDir = resolve(import.meta.dirname, 'drafts')
 export const START = '2027-01-11'
 export const BRANCH_PREFIX = 'blog/'
 export const EMPTY_TITLE = 'Blog queue is empty'
+const BLOCKED_TITLE = 'Blog drafts cannot be offered for approval'
 
 const addDays = (iso, days) => new Date(Date.parse(`${iso}T12:00:00Z`) + days * 86400000).toISOString().slice(0, 10)
 
@@ -124,7 +125,10 @@ async function main() {
   }
 
   const { draft, date } = result
-  const branch = `${BRANCH_PREFIX}${draft.slug}-${date}`
+  // A closed pull request can leave its branch behind, so the name may be taken.
+  const wanted = `${BRANCH_PREFIX}${draft.slug}-${date}`
+  const taken = !dryRun && run('git', ['ls-remote', '--heads', 'origin', wanted]).trim()
+  const branch = taken ? `${wanted}-${Date.now().toString(36)}` : wanted
   const from = `blog-agent/queue/${draft.file}`
   const to = `blog-agent/drafts/${date}-${draft.slug}.mjs`
   console.log(`Next draft: ${from}\nPublish date: ${date}\nBranch: ${branch}`)
@@ -156,7 +160,18 @@ async function main() {
   step('git', ['push', 'origin', branch])
   if (!dryRun) await writeFile(resolve(root, '.blog-pr.md'), checklist({ draft, date }), 'utf8')
   else console.log(`\n--- pull request text ---\n${checklist({ draft, date })}`)
-  step('gh', ['pr', 'create', '--draft', '--base', 'main', '--head', branch, '--title', `Blog: ${draft.title}`, '--body-file', '.blog-pr.md'])
+  try {
+    step('gh', ['pr', 'create', '--draft', '--base', 'main', '--head', branch, '--title', `Blog: ${draft.title}`, '--body-file', '.blog-pr.md'])
+  } catch (error) {
+    // Usually the repository setting below is off. Take back the branch pushed a
+    // moment ago, so the next run starts clean, and say what to switch on.
+    step('git', ['push', 'origin', '--delete', branch])
+    const open = JSON.parse(run('gh', ['issue', 'list', '--state', 'open', '--search', `in:title "${BLOCKED_TITLE}"`, '--json', 'number']))
+    if (!open.length) {
+      step('gh', ['issue', 'create', '--title', BLOCKED_TITLE, '--body', 'GitHub refused to open the pull request for the next blog draft. In the repository, open Settings, Actions, General, and tick "Allow GitHub Actions to create and approve pull requests". The draft is still in the queue and will be offered on the next run.'])
+    }
+    throw error
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) await main()

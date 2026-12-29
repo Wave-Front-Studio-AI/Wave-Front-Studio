@@ -14,7 +14,7 @@ export default {
   ],
   content: [
     '<div class="lf-article">',
-    '<p class="lf-standfirst"><strong>Take the leads you miss in a month, multiply by the share of leads that become customers, then multiply by what a job is worth. That is roughly what not answering costs you each month.</strong></p>',
+    '<p class="lf-standfirst"><strong>Take the leads you miss in a month, multiply by the share of leads that become customers, then multiply by what a job is worth. That is roughly the sales at risk each month. Multiply by your margin to see what you would have kept.</strong></p>',
     '<p>It is a crude sum. It is still better than the two answers people usually carry around, which are &#8220;not much&#8221; and &#8220;probably a fortune&#8221;. You can do it on the back of a material receipt, and it tells you whether this problem deserves your money or only your attention.</p>',
 
     '<h2>The sum, with an example</h2>',

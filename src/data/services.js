@@ -15,11 +15,9 @@ const priceText = ({ s, m }) => (s && m ? `${usd(s)} setup, then ${usd(m)} a mon
 const web = pack('web')
 const carePlan = web.addons.find((item) => item.l === 'Website care plan').p
 
-const teardownBand = 'Run the free Growth Audit to see which part of your business is losing inquiries before you buy anything.'
-
 const sisterSite = {
-  image: '/images/work/resinrock-site.webp',
-  alt: 'The Resin Rock homepage in a desktop browser',
+  image: '/images/work/rr-bound.webp',
+  alt: 'The resin bound page on resinrock.com, with buttons to shop kits or find an installer',
   caption: 'Resin Rock is a related company. We built this site and the others in its network.',
 }
 
@@ -100,16 +98,13 @@ export const services = [
         link: ['See the full comparison', '/compare/agency-freelancer-or-website-builder/'],
       },
       {
-        type: 'limits',
-        title: 'What we will not promise',
-        items: [
-          ['A place on Google', 'Nobody controls search results. We build clean pages and tell you what we see.'],
-          ['A number of leads', 'Leads depend on your market, your prices, your reviews and how fast you answer.'],
-          ['An unlimited scope', 'A page or feature that is not in the written quote is quoted before we build it.'],
-        ],
+        type: 'statement',
+        title: 'We can’t tell you how many leads you will get.',
+        lede: 'That depends on your market, your prices, your reviews and how fast you answer. What we do put in writing is the build: the pages, the price and the timeline. Anything extra gets its own quote before we start on it.',
+        links: [['Work out what your missed inquiries are worth', '/growth-audit/']],
       },
     ],
-    form: { heading: 'Tell us about your website', copy: 'Your trade, your towns and what the current site is not doing. That is enough to start.' },
+    form: { heading: 'Tell us about your website', copy: 'Your web address and what bugs you about it. That is enough to start.' },
     faqs: [
       ['How long does a website take?', 'Our published estimates are 1 to 2 weeks for a Launch site, 3 to 5 weeks for Grow and 6 to 8 weeks for Scale. Content that arrives late can move a build.'],
       ['Do you work with businesses outside Florida?', 'Yes. We are in Sarasota and work by phone and video with clients elsewhere in the United States.'],
@@ -122,7 +117,7 @@ export const services = [
       ['Web design in Sarasota', '/web-design-sarasota-fl/'],
       ['What a website costs', '/website-design-cost/'],
     ],
-    cta: { title: 'Find where your current site loses inquiries', copy: teardownBand },
+    cta: { title: 'Find where your current site loses inquiries', copy: 'Seven questions about calls, forms and follow-up. If the website is not the weak spot, it will say so.' },
   },
 
   {
@@ -155,7 +150,7 @@ export const services = [
       type: 'shot',
       image: '/images/work/resinrock-search-results.webp',
       alt: 'A search results page that lists the Resin Rock website among other results',
-      caption: 'A search results page listing Resin Rock, a related company. Results differ by search engine, place and day.',
+      caption: 'Brave Search listing Resin Rock, a related company, September 2026. Google results differ.',
     },
     bands: [
       {
@@ -213,9 +208,9 @@ export const services = [
           ['That an AI tool will name you', 'We can make you easy to find and describe. The answer is theirs.'],
         ],
       },
-      { type: 'video', title: 'Showing up on Google, in half a minute', lede: 'A short video about where customers look. It has captions and a transcript.' },
+      { type: 'video', title: 'Showing up on Google, in half a minute', lede: 'A short video about where customers look. The assessment it mentions is our free Growth Audit.' },
     ],
-    form: { heading: 'Ask about SEO', copy: 'Your website address, your trade and the towns you want work from.' },
+    form: { heading: 'Ask about SEO', copy: 'Your web address and the towns you want work from.' },
     faqs: [
       ['How long before SEO shows results?', 'It varies with your competition and where you start. We recommend at least three months before you judge it, and we report what moved along the way.'],
       ['Can you do SEO on a site you did not build?', 'Often, yes. We audit it first and tell you if the site itself is holding it back.'],
@@ -227,7 +222,7 @@ export const services = [
       ['SEO and web design in Sarasota', '/web-design-sarasota-fl/'],
       ['SEO prices in our cost guide', '/website-design-cost/#seo'],
     ],
-    cta: { title: 'See where search is losing you work', copy: teardownBand },
+    cta: { title: 'See where search is losing you work', copy: 'Seven questions with your own numbers. You see the answer before we ask who you are.' },
   },
 
   {
@@ -290,7 +285,7 @@ export const services = [
       ['Lead capture systems', '/lead-capture/'],
       ['Websites for distributors', '/distributor-websites/'],
     ],
-    cta: { title: 'Start with the problem, not the app', copy: teardownBand },
+    cta: { title: 'Start with the problem, not the app', copy: 'Run the Growth Audit first. An app is a big spend, and a form that gets answered may do the same job.' },
   },
 
   {
@@ -337,7 +332,7 @@ export const services = [
       ['Digital marketing and ads', '/digital-marketing/'],
       ['Websites for concrete and surfacing contractors', '/concrete-surfacing-contractor-websites/'],
     ],
-    cta: { title: 'Find out if social is the thing to fix', copy: teardownBand },
+    cta: { title: 'Find out if social is the thing to fix', copy: 'The Growth Audit asks where your inquiries come from now and what happens to them.' },
   },
 
   {
@@ -384,7 +379,7 @@ export const services = [
       ['Web design', '/web-development/'],
       ['Why cheap design costs more', '/why-cheap-design-costs-more/'],
     ],
-    cta: { title: 'See the rest of what customers see', copy: teardownBand },
+    cta: { title: 'See the rest of what customers see', copy: 'The Growth Audit looks past the logo, at calls, forms and replies.' },
   },
 
   {
@@ -438,23 +433,20 @@ export const services = [
         link: ['Build a package with all three parts', '/package-builder/'],
       },
       {
-        type: 'limits',
-        title: 'What we will not promise',
-        items: [
-          ['A set cost per lead', 'It depends on your market, your competitors and your offer.'],
-          ['Sales', 'Marketing brings people to you. Closing the job is your team.'],
-          ['Results from a slow reply', 'If inquiries wait until tomorrow, more ads will not fix it.'],
-        ],
+        type: 'statement',
+        title: 'If inquiries wait until tomorrow, more ads will not fix it.',
+        lede: 'So we look at how fast you reply before we suggest a budget. We will not quote you a cost per lead up front either. It depends on your market, your competitors and your offer, and once the ads run, your report shows the real one.',
+        links: [['How lead capture works', '/lead-capture/']],
       },
     ],
-    form: { heading: 'Tell us where you spend now', copy: 'What you run today, roughly what you spend and what happens to the leads.' },
+    form: { heading: 'Tell us where you spend now', copy: 'What you spend now and what came of it.' },
     related: [
       ['AI chatbot', '/ai-chatbot/'],
       ['Websites for roofing, HVAC and plumbing companies', '/home-service-contractor-websites/'],
       ['Marketing in Sarasota', '/web-design-sarasota-fl/'],
       ['What a website costs', '/website-design-cost/'],
     ],
-    cta: { title: 'Find the leak before buying more traffic', copy: teardownBand },
+    cta: { title: 'Find the leak before buying more traffic', copy: 'The free Growth Audit takes about two minutes and uses the numbers in your head.' },
   },
 
   {
@@ -532,9 +524,9 @@ export const services = [
         items: [['Your version', 'Smaller or larger, the path is the same: capture, sort, alert, follow up.']],
         links: [['See the work', '/portfolio/'], [`How AI agents handle replies, at ${aiSite.name}`, aiSite.href]],
       },
-      { type: 'video', title: 'Why the reply matters more than the click', lede: 'A 12 second video with captions and a transcript.' },
+      { type: 'video', title: 'What happens after somebody presses send', lede: 'A 12 second video with captions and a transcript.' },
     ],
-    form: { heading: 'Tell us where leads go cold', copy: 'How inquiries arrive now, who should get them and what should happen next.' },
+    form: { heading: 'Tell us where leads go cold', copy: 'Who is supposed to call people back, and when it goes wrong.' },
     faqs: [
       ['What channels can feed the lead capture system?', 'Website forms, landing pages, chatbots, email, text and social entry points, when those platforms support a secure connection.'],
       ['Can leads be assigned automatically?', 'Yes. Rules can use service type, location, availability, urgency or a named owner. Each lead can also trigger an alert and create a task for follow-up.'],
@@ -550,7 +542,7 @@ export const services = [
       ['Web design', '/web-development/'],
       ['Sarasota web design and lead systems', '/web-design-sarasota-fl/'],
     ],
-    cta: { title: 'See how many inquiries slip away', copy: teardownBand },
+    cta: { title: 'See how many inquiries slip away', copy: 'Put in how many you get and how many nobody answers. The Growth Audit does the rest.' },
   },
 ]
 

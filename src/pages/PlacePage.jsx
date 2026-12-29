@@ -191,7 +191,7 @@ function PlaceLayout({ slug, title, heading, place, reach, description, content,
 
       <CtaBand
         title="Find where your inquiries are going"
-        copy="The free Growth Audit shows which part of your business is losing them. The free teardown is a written look at your website."
+        copy="Seven questions, answered with your own numbers. You see the result before we ask for a name."
         label="Run my Growth Audit"
         href="/growth-audit/"
         secondary={['Get a free teardown', '/free-website-audit/']}

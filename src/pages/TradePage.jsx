@@ -109,7 +109,7 @@ export default function TradePage({ page }) {
 
       <CtaBand
         title="Find where your inquiries are going"
-        copy="The free Growth Audit shows which part of your business is losing them. The free teardown is a written look at your website."
+        copy="Run the Growth Audit between jobs. It takes about two minutes and works on a phone."
         label="Run my Growth Audit"
         href="/growth-audit/"
         secondary={['Get a free teardown', '/free-website-audit/']}

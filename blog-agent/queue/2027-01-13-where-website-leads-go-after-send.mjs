@@ -26,11 +26,10 @@ export default {
     '<p>Then check the address itself. A form can keep sending to the old office manager, the web designer who built the site, or a mailbox created once and never opened.</p>',
 
     '<h2>3. It arrives and nobody owns it</h2>',
-    '<p>Delivery is where software stops and habits start. An email to a shared inbox can be read by three people and answered by none, because each assumes another did it. An email to the owner only gets seen at night.</p>',
+    '<p>An email to a shared inbox can be read by three people and answered by none, because each assumes another did it. An email to the owner only gets seen at night.</p>',
     '<p>Give every lead one name. The person on duty gets it on their phone, with a sound, and replies or passes it on. If they are on a roof until four, someone else has it until four. Write down who.</p>',
 
     '<h2>4. Your reply never reaches the customer</h2>',
-    '<p>This one stings, because you did everything right.</p>',
     '<p>If software sends your texts from an ordinary 10-digit number, US carriers expect that business and that use to be registered first. The system is called A2P 10DLC. Twilio, one of the large providers behind texting tools, blocks messages to US numbers from a 10-digit number that is not tied to an approved campaign. Your dashboard may be the only place that says so.</p>',
     '<p>Ask your texting or CRM provider whether your number is registered and the campaign approved, and look at the delivery status on a few recent messages.</p>',
     '<p>Email has the same trap in reverse. A reply from an unauthenticated domain can sit in the customer&#8217;s spam folder while you wonder why they went quiet. Text or call as well when they have given you a number and asked to be contacted that way.</p>',
@@ -62,8 +61,8 @@ export default {
     '<blockquote class="lf-callout"><p><strong>Test it again every month</strong></p>',
     '<p>A form that works today can break with the next plugin update, password change or staff departure. Put the test on the calendar. It costs fifteen minutes, and the alternative is learning about it from a neighbor who says they wrote to you weeks ago.</p></blockquote>',
 
-    '<h2>One good test proves one good test</h2>',
-    '<p>One good test does not prove every message gets through. Mail providers and carriers filter by their own rules, and you cannot see all of them. Keep your phone number easy to find for people who would rather call, and treat the form as one door among several.</p>',
+    '<h2>A form that passed today can fail next month</h2>',
+    '<p>One good test does not mean every message gets through. Mail providers and carriers filter by their own rules, and you cannot see all of them. Keep your phone number easy to find for people who would rather call, and treat the form as one door among several.</p>',
     '<p>Fixing the path also will not create demand. If nobody is filling in the form, look at traffic and at the page before the form.</p>',
 
     '<div class="lf-cta"><h2>Find out what else is leaking</h2>',

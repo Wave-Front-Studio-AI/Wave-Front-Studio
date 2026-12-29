@@ -183,12 +183,21 @@ export async function deliverTeardown(formElement, { source = 'free-audit', subj
   const data = new FormData(formElement)
   const value = (key) => String(data.get(key) || '').trim()
   const visit = { utm_source: 'direct', ...attribution() }
+  // The sheet has no columns for the boxes a visitor ticks, so they travel in
+  // the message: if only the sheet gets through, the consent is still on record.
+  const ticked = [
+    ['email newsletter', 'email_marketing_consent'],
+    ['texts about this request', 'sms_consent'],
+    ['marketing texts', 'sms_marketing_consent'],
+  ]
+    .filter(([, key]) => value(key))
+    .map(([label, key]) => `${label} (wording ${value(`${key}_version`)})`)
   const sheetPayload = {
     name: value('name'),
     email: value('email'),
     phone: value('phone'),
     website: normalizeWebsite(value('website')),
-    message,
+    message: [message, ticked.length ? `Ticked: ${ticked.join(', ')}` : ''].filter(Boolean).join('\n\n'),
     subject: 'Free Website Performance Audit',
     source,
     pageUrl: typeof window === 'undefined' ? '' : `${window.location.origin}${window.location.pathname}`,
@@ -208,9 +217,9 @@ export async function deliverTeardown(formElement, { source = 'free-audit', subj
       ['Phone', 'phone'],
       ['Email', 'email'],
       ['Website', 'website'],
-      ['Subject', null, 'Free Website Performance Audit'],
       ['Message', null, message],
-      ['Landing page', null, 'Free Website Audit - v3'],
+      // Only the teardown page's own leads carry its name.
+      ...(source === 'free-audit' ? [['Subject', null, 'Free Website Performance Audit'], ['Landing page', null, 'Free Website Audit - v3']] : []),
       ['Newsletter', 'email_marketing_consent'],
       ...extraFields.map(([label, fixed]) => [label, null, fixed]),
     ],
@@ -223,13 +232,16 @@ export async function deliverTeardown(formElement, { source = 'free-audit', subj
       )
     : Promise.reject(new Error('This form does not use the sheet.'))
 
-  const [api, sheet] = await Promise.allSettled([toApi, toSheet])
-  if (api.status === 'fulfilled') return 'submitted'
-  if (sheet.status === 'fulfilled' && sheet.value.ok && sheet.value.body?.ok === true && sheet.value.body?.stored === true) {
+  // Once the lead API has it, nobody needs to wait for the slower sheet. The
+  // sheet only decides the answer when the API could not store the lead.
+  const sheetDone = toSheet.then(({ ok, body }) => ok && body?.ok === true && body?.stored === true).catch(() => false)
+  try {
+    return await toApi
+  } catch (error) {
+    if (!(await sheetDone)) throw error
     countLead(source)
     formElement.reset()
     rememberLeadSent()
     return 'submitted'
   }
-  throw api.reason
 }

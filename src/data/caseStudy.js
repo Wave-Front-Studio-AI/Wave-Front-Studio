@@ -56,7 +56,7 @@ export const caseStudy = {
       key: 'fallback',
       tab: 'If the form fails',
       title: 'There is still a way to reach a person',
-      body: 'If the form does not load, the page says so and gives a phone number, so the team can take the details by phone. A broken script should not cost anyone a job.',
+      body: 'If the form does not load, the page says so and gives a phone number, so the team can take the details by phone.',
       facts: ['Phone number under the form', 'A person takes the details'],
       shot: 'rr-form',
       phone: 'rr-form-m',

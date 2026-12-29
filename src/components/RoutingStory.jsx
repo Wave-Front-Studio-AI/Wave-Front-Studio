@@ -17,7 +17,7 @@ const stops = [
   },
   {
     title: 'No answer? It moves to the next one.',
-    copy: 'A lead that sits is a lead that is lost. If the first installer goes quiet, the system reminds them, then passes the homeowner on.',
+    copy: 'If the first installer goes quiet, the system reminds them, then passes the homeowner on.',
   },
 ]
 const note = 'The places on this map are made up. They are not real homeowners or installers.'

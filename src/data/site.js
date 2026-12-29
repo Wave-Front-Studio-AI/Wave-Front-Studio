@@ -30,7 +30,7 @@ export const promise = {
 export const aiSite = { name: 'wavefrontstudio.ai', href: 'https://www.wavefrontstudio.ai/' }
 
 export const contact = {
-  phone: '+1 (941) 415 2595',
+  phone: '+1 (941) 415-2595',
   phoneHref: 'tel:+19414152595',
   supportPhone: '+1 (941) 415-2595',
   email: 'info@wavefrontstudiollc.com',
@@ -225,7 +225,7 @@ export const googleListingUrl = 'https://www.google.com/maps?cid=136381682474817
 // Live client work, as the site chat describes it. The portfolio and case
 // study pages have their own words (pages/CompanyPages.jsx, data/caseStudy.js).
 export const projects = [
-  { title: 'More than 12 connected websites, with product pages, material calculators and a separate site for the rubber division', client: 'Resin Rock, our sister company', href: 'https://resinrock.com/' },
+  { title: 'Connected websites with product pages, material calculators and a separate site for the rubber division', client: 'Resin Rock, our sister company', href: 'https://resinrock.com/' },
   { title: 'A system that sends each inquiry to the nearest available installer', client: 'Resin Rock, our sister company', href: 'https://resinrockleads.com/' },
   { title: 'An English and Arabic website for the Saudi market', client: 'Resin Rock Saudi Arabia, a Resin Rock distributor', href: 'https://resinrocksaudi.com/' },
 ]

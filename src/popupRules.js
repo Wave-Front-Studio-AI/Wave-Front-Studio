@@ -15,6 +15,7 @@ export const noPopupPaths = new Set([
   '/website-upgrade',
   '/new-year',
   '/website-plan',
+  '/marketing-help',
   '/resin-rock-case-study',
   '/elevated-case-study',
 ])

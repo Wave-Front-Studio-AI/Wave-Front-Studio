@@ -97,9 +97,7 @@ export default function CaseStudy() {
         <div className="page-frame">
           <Breadcrumbs trail={trail} />
           <h1 className="wf-display">
-            Many websites.
-            <br />
-            One lead system<span className="wf-dot pf-dot" aria-hidden="true" />
+            A homeowner asks. An installer nearby hears about it<span className="wf-dot pf-dot" aria-hidden="true" />
           </h1>
           <div className="wf-split pf-hero-split">
             <p className="wf-lede">
@@ -143,11 +141,10 @@ export default function CaseStudy() {
         <div className="page-frame">
           <div className="pf-head">
             <h2 className="wf-title" id="pf-sites-title">
-              More than 12 connected websites feed it
+              Its websites feed it
             </h2>
             <p className="wf-body">
-              Product pages, material calculators for trade accounts, a separate site for the rubber division and landing pages for campaigns. Each one is built
-              to load fast and to be found on Google.
+              Product pages, material calculators for trade accounts, a separate site for the rubber division and landing pages for campaigns.
             </p>
           </div>
           <div className="pf-sites">
@@ -197,8 +194,8 @@ export default function CaseStudy() {
               Then people have to find it
             </h2>
             <p className="wf-body">
-              We did the technical fixes, keyword research, page changes and a restructure of the content. This screenshot shows resinrock.com listed for resin
-              bound products, alongside Amazon.
+              We did the technical fixes, keyword research, page changes and a restructure of the content. This is Brave Search, not Google, and it lists
+              resinrock.com for resin bound products just below Amazon.
             </p>
           </div>
         </div>

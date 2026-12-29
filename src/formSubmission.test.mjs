@@ -100,6 +100,27 @@ test('either place confirming counts as sent, and counts once', async () => {
   }
 })
 
+test('a slow sheet does not hold up a lead the API has stored', async () => {
+  setup((url) => (url === SHEET_ENDPOINT ? new Promise(() => {}) : stored()))
+  assert.equal(await deliverTeardown(newForm(), {}), 'submitted')
+  assert.equal(events.filter(([name]) => name === 'generate_lead').length, 1)
+})
+
+test('ticked consent boxes reach the sheet, and only the teardown page carries its name', async () => {
+  setup(stored)
+  const form = newForm()
+  Object.assign(form.values, { sms_consent: 'yes', sms_consent_version: 'v9', sms_marketing_consent_version: 'v9' })
+  await deliverTeardown(form, { message: 'Slow site' })
+  const sheet = calls.find((call) => call.url === SHEET_ENDPOINT)
+  assert.equal(sheet.body.message, 'Slow site\n\nTicked: texts about this request (wording v9)')
+  assert.equal(calls.find((call) => call.url === '/api/lead/').body.labelled['Landing page'], 'Free Website Audit - v3')
+
+  setup(stored)
+  await deliverTeardown(newForm(), { source: 'growth-audit' })
+  assert.equal(calls.some((call) => call.url === SHEET_ENDPOINT), false)
+  assert.equal(calls[0].body.labelled['Landing page'], undefined)
+})
+
 test('both down: it throws, keeps the answers and counts nothing', async () => {
   setup(down)
   const form = newForm()

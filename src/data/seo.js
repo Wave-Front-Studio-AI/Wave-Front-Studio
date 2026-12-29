@@ -242,7 +242,7 @@ export function locationSeoTitle(title) {
 }
 
 // The on-page heading for a place page: the full range, in plain words.
-export const placeHeadline = (title) => title.replace(/^Web Design (?:&|and) SEO /, 'Web design and SEO ')
+export const placeHeadline = (title) => title.replace(/^Web Design (?:&|and) SEO /, 'Web design and SEO ').replace(/ Businesses$/, ' businesses')
 
 // Search Console (Sep to Oct 2026) showed these four pages sitting on page two
 // or three for the wording below, so each gets its own title and heading in the

@@ -47,8 +47,8 @@ export const tradePages = [
     payback: {
       title: 'Put your job value next to the price',
       body: [
-        `Take what one booked job is worth to you. Say it is $3,000. Two extra jobs would cover the Grow website (${priceOf('web', 'Grow')}).`,
-        'That is an example, not a forecast. No honest studio can promise you a number of leads or a place on Google. What we can promise is the build: a fast site on phones, clean search foundations, an active Google profile, and a way for every visitor to reach you at any hour.',
+        `Take what one booked job is worth to you. Say it is $3,000. Two extra jobs would bring in more than the Grow website costs (${priceOf('web', 'Grow')}).`,
+        'That is an example, not a forecast, and it counts sales. Check it against what you keep from a job. No honest studio can promise you a number of leads or a place on Google. What we can promise is the build: pages that load fast on a phone, clear titles and headings, and a form that works at 9 at night. Google profile upkeep is part of monthly SEO.',
       ],
     },
     faqs: [
@@ -62,7 +62,7 @@ export const tradePages = [
     short: 'roofing, HVAC, plumbing and other home-service trades',
     metaTitle: 'Websites for Roofers, HVAC and Plumbing Companies',
     metaDescription: 'Websites for US roofing, HVAC and plumbing companies: a fast site, a Google profile that works and a form someone actually reads.',
-    h1: 'Referrals slow down every year. The form on your website should not be where inquiries go to wait.',
+    h1: 'The roof leaks at night. Your website should not wait until Monday to tell you.',
     lede: 'When a roof leaks or the heat goes out, people call whoever answers. We build websites, Google profiles and after-hours capture for home-service companies across the US.',
     links: [['Web design for contractors', '/web-development/'], ['Local SEO', '/seo-service/'], ['Lead capture', '/lead-capture/'], ['AI chatbot', '/ai-chatbot/']],
     leaksHeading: 'What happens between the search and your callback',
@@ -82,8 +82,8 @@ export const tradePages = [
     payback: {
       title: 'A quick check with your average job',
       body: [
-        `Say an average job brings you $1,500. Two extra jobs would cover a Launch website (${priceOf('web', 'Launch')}).`,
-        'That is an example with a made-up job value. We do not promise a ranking or a set number of inquiries. We do promise the work: a fast site, a clear next step on every page and a way to catch inquiries at any hour.',
+        `Say an average job brings you $1,500. Two extra jobs would bring in more than a Launch website costs (${priceOf('web', 'Launch')}).`,
+        'That is an example with a made-up job value, and it counts sales, so check it against what you keep from a job. We do not promise a ranking or a set number of inquiries. We do promise the work: a fast site, a clear next step on every page and a way to catch inquiries at any hour.',
       ],
     },
     faqs: [
@@ -117,7 +117,7 @@ export const tradePages = [
       title: 'Compare it with a filled seat',
       body: [
         'Work out what one filled seat, or one booked installer, is worth to you each month. Then compare that with the monthly cost of the lead system, which you can see above.',
-        'We cannot promise a number of inquiries or a ranking. We built this kind of setup for our sister company: more than 12 connected sites, material calculators, and a lead system that passes each inquiry to the nearest available installer. You can see it on our portfolio page.',
+        'We cannot promise a number of inquiries or a ranking. We built this kind of setup for our sister company: connected sites, material calculators, and a lead system that passes each homeowner to an installer nearby. You can see it on our portfolio page.',
       ],
     },
     faqs: [

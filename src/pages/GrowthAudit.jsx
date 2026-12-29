@@ -21,6 +21,7 @@ import {
   auditFields,
   computeAudit,
   money,
+  rateWords,
   roughMoney,
   scenario,
   validateStep,
@@ -52,6 +53,15 @@ const schema = pageGraph(
 /* The words for each result                                         */
 /* ---------------------------------------------------------------- */
 
+// Moves without adding to the browser's history: an ordinary #link would, and
+// then "Change an answer" would need two presses.
+function jumpToNext(event) {
+  event.preventDefault()
+  const target = document.getElementById('ga-next')
+  target?.scrollIntoView({ block: 'start' })
+  target?.focus({ preventScroll: true })
+}
+
 const tradeWords = (a) => (a.trade === OTHER_TRADE ? a.tradeOther.trim() : a.trade).toLowerCase() || 'your trade'
 const townWords = (a) => a.area.trim() || 'your town'
 const times = (n) => n.toLocaleString('en-US')
@@ -62,13 +72,13 @@ const DIAGNOSES = {
     happening: (a, r) =>
       `About ${times(r.missed)} of your ${times(r.inquiries)} inquiries a month go unanswered or get an answer too late. That is ${Math.round((r.missed / r.inquiries) * 100)}% of the people who already wanted to talk to you.`,
     matters: (r) =>
-      `You have already done the hard part, which is getting them to reach out. At your rate, about ${Math.max(1, Math.round(r.closeRate * 10))} in 10 of the ones you reach buy something worth ${money(r.value)}.`,
+      `You have already done the hard part, which is getting them to reach out. At your rate, ${rateWords(r.closeRate)} of the ones you reach buy something worth ${money(r.value)}.`,
     fixes: [
       ['Text back every missed call', 'Many business phone systems can send an automatic text when nobody picks up. Say who you are and when you will call, then keep that time.'],
-      ['Give the phone an owner for every hour', 'Write down who answers in the morning, the afternoon and after hours, with one backup each. A phone everybody covers is a phone nobody covers.'],
+      ['Give the phone an owner for every hour', 'Write down who answers in the morning, the afternoon and after hours, with one backup each. If everyone is supposed to answer it, put one name on each shift.'],
       ['Keep one list and close it daily', 'Put every call, text and form on one sheet with a column for “answered”. Before you go home, call the blank rows.'],
     ],
-    service: ['/lead-capture/', 'Lead capture', 'Every call, form and message lands in one place and reaches a named person.'],
+    service: ['/lead-capture/', 'Lead capture', 'Each inquiry is recorded in one place and goes to a named person.'],
   },
   slow: {
     headline: () => 'You answer, but often after the customer has talked to somebody else.',
@@ -77,7 +87,7 @@ const DIAGNOSES = {
     matters: (r) => `Each customer you win is worth about ${money(r.value)}. A faster first reply costs you no extra advertising.`,
     fixes: [
       ['Confirm every message at once', 'Set your form and phone to send an automatic reply that says a person will call, and by when.'],
-      ['Send new inquiries to a pocket', 'Forward form alerts to the phone of whoever can call back, not to an inbox that gets opened at night. Aim for the same hour during the workday.'],
+      ['Send new inquiries to somebody’s phone', 'Forward form alerts to the phone of whoever can call back, not to an inbox that gets opened at night. Aim for the same hour during the workday.'],
       ['Save three replies', 'Write short texts for your three most common questions, such as price range, timing and service area. Sending one takes seconds from a job site.'],
     ],
     service: ['/ai-chatbot/', 'AI chat assistant', 'Answers questions on your site at any hour, collects the details and books the appointment.'],
@@ -91,7 +101,7 @@ const DIAGNOSES = {
     fixes: [
       ['Use a fixed schedule', 'Follow up the same day, then on day 2, day 5 and day 10. Then stop, politely.'],
       ['Never leave a quote without a date', 'Before you leave the visit, tell the customer which day you will check back, and put it on your calendar.'],
-      ['Make no easy to say', 'Your last message can be: “Should I close your file, or would later in the year suit you better?” It is an easy one to answer.'],
+      ['Make it easy for them to say no', 'Your last message can be: “Should I close your file, or would later in the year suit you better?” It is an easy one to answer.'],
     ],
     service: ['/lead-capture/', 'Lead capture', 'Keeps a record of each lead and reminds you who is still waiting.'],
   },
@@ -436,7 +446,7 @@ function Result({ answers, result, share, setShare, onBack, onRestart }) {
             </div>
           </div>
           <p className="ga-noprint ga-jump">
-            <a href="#ga-next">{call ? 'Skip to booking a call' : 'Skip to emailing this result'}</a>
+            <a href="#ga-next" onClick={jumpToNext}>{call ? 'Skip to booking a call' : 'Skip to emailing this result'}</a>
           </p>
         </div>
       </section>
@@ -460,7 +470,7 @@ function Result({ answers, result, share, setShare, onBack, onRestart }) {
         </div>
       </section>
 
-      <section className="wf-band is-ink ga-next ga-noprint" id="ga-next">
+      <section className="wf-band is-ink ga-next ga-noprint" id="ga-next" tabIndex={-1}>
         <div className="page-frame">
           <h2 className="wf-title is-wide">{call ? 'Your next step is a short call' : 'Your next step is a free teardown'}</h2>
           <div className={`ga-next-grid ${call ? 'is-call' : ''}`}>

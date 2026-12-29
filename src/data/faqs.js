@@ -48,11 +48,11 @@ export const siteFaqs = [
 export const freeSetupFaqs = [
   [
     'What exactly is free?',
-    'The setup and onboarding fee: the one-off cost of building and configuring the thing. Ongoing monthly subscription or project fees still apply, and we will quote those clearly before you commit to anything. There is no catch buried in the small print.',
+    'The setup and onboarding fee: the one-time cost of setting the thing up. Ongoing monthly subscription or project fees still apply, and we will quote those clearly before you commit to anything.',
   ],
   [
     'Why only five?',
-    'Because setup is the part that takes our team’s time rather than software’s. We can onboard five businesses properly in a quarter alongside existing client work. Taking ten would mean doing all ten badly, which helps nobody.',
+    'Because setup is the part that takes our team’s time rather than software’s. Five is what we can fit beside current client work in a quarter.',
   ],
   [
     'What happens when the five are gone?',
@@ -72,7 +72,7 @@ export const freeSetupFaqs = [
 // offer (the website cost guide) quote the same sentences.
 export const freeSetupTerms = [
   'Free setup applies to AI Chatbot & Business Automation, Web Development and Website SEO only.',
-  'The waived amount is the one-off setup/onboarding fee. Monthly subscription and project fees still apply and are quoted separately in writing.',
+  'The waived amount is the one-time setup/onboarding fee. Monthly subscription and project fees still apply and are quoted separately in writing.',
   '5 places per calendar quarter in total, across all three services combined, not 5 per service.',
   'A place is allocated when an agreement is signed, not when an inquiry is received.',
   'We may decline an inquiry where we do not believe we are the right fit. We will tell you why.',

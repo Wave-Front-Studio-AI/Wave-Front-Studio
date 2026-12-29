@@ -99,7 +99,7 @@ export const websiteCostGuide = {
 <li><a href="#tiers">Our three website tiers and their prices</a></li>
 <li><a href="#included">What each tier includes</a></li>
 <li><a href="#price-changes">What changes the price</a></li>
-<li><a href="#one-off-monthly">One-off and monthly costs</a></li>
+<li><a href="#one-time-monthly">One-time and monthly costs</a></li>
 <li><a href="#seo">What SEO costs per month</a></li>
 <li><a href="#not-included">What is not included</a></li>
 <li><a href="#compare-quotes">How to compare quotes</a></li>
@@ -111,10 +111,10 @@ export const websiteCostGuide = {
 
 <h2 id="tiers">Our three website tiers and their prices</h2>
 
-<p>A business website from us is one of three tiers. The price is a one-off build fee, and the build time is the estimate we publish for that tier.</p>
+<p>A website built outright comes in one of three tiers. The price is a one-time build fee, and the build time is the estimate we publish for that tier. If you would rather pay by the month, there is also <a href="/website-plan/">a website at $199 a month</a>, with up to 5 pages and a 12 month minimum.</p>
 
 <div class="lf-table-scroll"><table>
-<thead><tr><th>Tier</th><th>Build price (one-off)</th><th>Pages included</th><th>Design approach</th><th>Build time</th></tr></thead>
+<thead><tr><th>Tier</th><th>Build price (one time)</th><th>Pages included</th><th>Design approach</th><th>Build time</th></tr></thead>
 <tbody>
 <tr><td>${launch.n} (${lower(launch.note)})</td><td>${money(launch.s)}</td><td>${pages[0]}</td><td>${design[0]}</td><td>${delivery[0]}</td></tr>
 <tr><td>${grow.n} (${lower(grow.note)})</td><td>${money(grow.s)}</td><td>${pages[1]}</td><td>${design[1]}</td><td>${delivery[1]}</td></tr>
@@ -151,9 +151,9 @@ export const websiteCostGuide = {
 <h3>Integrations and custom tools</h3>
 <p>Forms are the simplest example: ${launch.n} has ${forms[0]} form, ${grow.n} has ${lower(forms[1])} forms and ${scale.n} has ${forms[2]}. Connecting a site to your customer records, adding an AI chatbot, a quote calculator or a product visualizer is separate work. Those have their own entries in the package builder, and they are scoped and timed on their own rather than folded into a website tier.</p>
 
-<h2 id="one-off-monthly">One-off and monthly costs</h2>
+<h2 id="one-time-monthly">One-time and monthly costs</h2>
 
-<p><strong>One-off.</strong> The website build itself is one-off: ${money(launch.s)}, ${money(grow.s)} or ${money(scale.s)} depending on the tier, plus any add-ons above. Our package builder notes that one-time builds are typically billed 50% to start and 50% on delivery. Your written quote states the schedule that applies to you.</p>
+<p><strong>One time.</strong> You pay for the build once: ${money(launch.s)}, ${money(grow.s)} or ${money(scale.s)} depending on the tier, plus any add-ons above. Our package builder notes that one-time builds are typically billed 50% to start and 50% on delivery. Your written quote states the schedule that applies to you.</p>
 
 <p><strong>Monthly.</strong> A website needs looking after: updates, security monitoring and fixes. Our website care plan is ${carePlan} per month and is optional, so you can see the running cost separately from the build. SEO, if you want it, is a separate monthly service and is covered next.</p>
 

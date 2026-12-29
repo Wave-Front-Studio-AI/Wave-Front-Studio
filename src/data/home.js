@@ -5,7 +5,7 @@ import { SERVICES } from './generated/packages.js'
 const from = (id, key) => `$${Math.min(...SERVICES.find((s) => s.id === id).tiers.map((tier) => tier[key])).toLocaleString('en-US')}`
 
 export const homeResinRock = {
-  title: 'One surfacing company, a dozen websites, and a system that sorts the leads.',
+  title: 'One surfacing company, several websites, and a system that sorts the leads.',
   copy: 'Resin Rock is our sister company, so we live with what we build. Homeowners find one of its websites and ask about a driveway. The system works out who installs near them and passes the job on.',
   sites: [
     { image: '/images/work/rr-bound.webp', width: 1440, height: 900, alt: 'The resin bound page on resinrock.com, with buttons to shop kits or find an installer', caption: 'resinrock.com, the main store' },
@@ -45,7 +45,7 @@ export const engineParts = [
   },
   {
     name: 'The replies',
-    copy: 'Every call, form and chat lands in one list, gets an answer, and gets chased if the person goes quiet.',
+    copy: 'Every form lands in one place and alerts the right person. On the bigger plans it also shares leads out and follows up with the quiet ones.',
     price: `Lead capture from ${from('lead', 's')} to set up, then ${from('lead', 'm')} a month`,
     href: '/lead-capture/',
     label: 'How lead capture works',

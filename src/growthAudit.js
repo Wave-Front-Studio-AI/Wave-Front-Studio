@@ -123,7 +123,10 @@ export function validateStep(step, a) {
     const M = parseAmount(a.missed)
     if (M === null || Number.isNaN(M)) return problem('missed', 'Type a number, or choose “I don’t know”.')
     if (M < 0) return problem('missed', 'This cannot be below zero.')
-    if (M >= E) return problem('missed', `You won ${count(C)} customers, so fewer than all ${count(E)} can have gone unanswered. Check the number.`)
+    // The people who bought did get an answer, so only the rest can be missed.
+    if (M > E - C) {
+      return problem('missed', `You won ${count(C)} of those ${count(E)}, so no more than ${count(E - C)} can have gone unanswered. Check the number.`)
+    }
   }
   if (step === 5) {
     if (!a.speed) return problem('speed', 'Choose how soon someone replies.')
@@ -151,6 +154,12 @@ export function roundMoney(n) {
 
 export const money = (n) => `$${Math.round(n).toLocaleString('en-US')}`
 export const roughMoney = (n) => money(roundMoney(n))
+
+// "about 2 in 10", or "about 1 in 80" when the rate is low.
+export function rateWords(rate) {
+  if (rate >= 0.95) return 'nearly all'
+  return rate >= 0.1 ? `about ${Math.round(rate * 10)} in 10` : `about 1 in ${Math.round(1 / rate).toLocaleString('en-US')}`
+}
 
 export function leakBand(ceiling) {
   if (ceiling === null) return 'unknown'
@@ -193,7 +202,7 @@ export function computeAudit(a) {
   const spend = parseAmount(a.spend)
   // The rate is measured on the people who did get an answer.
   const answered = inquiries - (missed ?? 0)
-  const closeRate = Math.min(1, customers / answered)
+  const closeRate = customers / answered
   // An upper bound: every missed lead closing at the normal rate, for a year.
   const ceiling = missed === null ? null : missed * closeRate * value * 12
   return {

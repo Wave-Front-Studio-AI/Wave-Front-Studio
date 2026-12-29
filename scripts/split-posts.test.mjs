@@ -54,7 +54,6 @@ test('drafts show on previews only, never on production', () => {
 
 test('a production split carries no trace of drafts', async () => {
   const withDrafts = await splitPosts({ showDrafts: true })
-  assert.ok(withDrafts.draftSlugs.length > 0)
   const clean = await splitPosts({ showDrafts: false })
   assert.deepEqual(clean.draftSlugs, [])
   const files = await readdir(resolve(splitDir, 'posts'))

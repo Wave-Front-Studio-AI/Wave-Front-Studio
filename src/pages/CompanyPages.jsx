@@ -47,7 +47,7 @@ export function AboutPage() {
     >
       <section className="wf-band is-ink pf-hero">
         <div className="page-frame">
-          <h1 className="wf-display pf-display-small">You talk to the people doing the work</h1>
+          <h1 className="wf-display pf-display-small">Built on Independence Court in Sarasota, by the people you talk to</h1>
           <div className="wf-split pf-hero-split">
             <p className="wf-lede">
               Wavefront Studio is a web and marketing studio in Sarasota, Florida. We build websites, marketing and lead follow-up for local service businesses,
@@ -176,7 +176,7 @@ export function PortfolioPage() {
     >
       <section className="wf-band is-ink pf-hero">
         <div className="page-frame">
-          <h1 className="wf-display pf-display-small">Open the work and try it</h1>
+          <h1 className="wf-display pf-display-small">Work you can open, starting with our sister company</h1>
           <p className="wf-lede">The client sites on this page are live. Where a client is a company related to ours, we say so.</p>
           <article className="pf-feature" aria-labelledby="pf-rr">
             <PfShot
@@ -190,7 +190,7 @@ export function PortfolioPage() {
                 Resin Rock: many websites, one lead system
               </h2>
               <p className="wf-body">
-                For our sister company we built more than 12 connected websites, their material calculators and the system that passes each homeowner to an
+                For our sister company we built a set of connected websites, their material calculators and the system that passes each homeowner to an
                 installer nearby.
               </p>
               <ActionLink href="/resin-rock-case-study/" tone="signal" cta="Read the Resin Rock case study">

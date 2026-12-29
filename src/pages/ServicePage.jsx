@@ -244,6 +244,20 @@ function Band({ band, service, tone }) {
       </section>
     )
   }
+  // One plain sentence said large, where a list would only repeat itself.
+  if (band.type === 'statement') {
+    return (
+      <section className="wf-band is-ink">
+        <div className="page-frame wf-split">
+          <h2 className="wf-title">{band.title}</h2>
+          <div>
+            <p className="wf-lede">{band.lede}</p>
+            <Links links={band.links} />
+          </div>
+        </div>
+      </section>
+    )
+  }
   if (band.type === 'compare') {
     return (
       <section className={`wf-band is-tight ${tone}`}>
@@ -363,7 +377,7 @@ export default function ServicePage({ service }) {
       </section>
 
       {service.bands.map((band) => {
-        const tone = band.type === 'limits' || band.type === 'engine' ? '' : TONES[lightIndex++ % TONES.length]
+        const tone = ['limits', 'statement', 'engine'].includes(band.type) ? '' : TONES[lightIndex++ % TONES.length]
         return <Band key={band.title} band={band} service={service} tone={tone} />
       })}
 

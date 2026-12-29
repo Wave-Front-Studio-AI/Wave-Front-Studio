@@ -162,7 +162,7 @@ export default function FreeSetup() {
       seo={{
         title: 'Free Setup This Quarter | Wavefront Studio',
         description:
-          'We waive the one-off setup fee on AI chatbots, web development and SEO for five businesses a quarter. Monthly fees still apply, quoted before you commit.',
+          'We waive the one-time setup fee on AI chatbots, web development and SEO for five businesses a quarter. Monthly fees still apply, quoted before you commit.',
         canonical: '/free-setup/',
       }}
     >
@@ -214,7 +214,7 @@ export default function FreeSetup() {
             ))}
           </ul>
           <p className="wf-answer">
-            Only the setup fee is free. Monthly fees and project fees still apply, and you get them in writing before you agree to anything.
+            Only the setup fee is free. A website still has its build price and the other two still have a monthly fee. You get both in writing before you agree to anything.
           </p>
         </div>
       </section>

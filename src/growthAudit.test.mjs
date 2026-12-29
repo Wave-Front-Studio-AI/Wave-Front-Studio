@@ -7,6 +7,7 @@ import {
   computeAudit,
   leakBand,
   parseAmount,
+  rateWords,
   roundMoney,
   routeFor,
   scenario,
@@ -88,9 +89,19 @@ test('nonsense asks for a correction and names the field', () => {
   assert.equal(validateStep(0, EMPTY_ANSWERS).field, 'trade')
 })
 
-test('the close rate is capped at 100%', () => {
-  const r = run({ inquiries: '10', customers: '8', missed: '5' })
-  assert.equal(r.closeRate, 1)
+test('customers and missed inquiries cannot add up to more than everyone who asked', () => {
+  const tooMany = run({ inquiries: '40', customers: '30', missed: '20' })
+  assert.equal(tooMany.ok, false)
+  assert.equal(tooMany.field, 'missed')
+  assert.match(tooMany.message, /no more than 10 /)
+  assert.equal(run({ inquiries: '40', customers: '30', missed: '10' }).closeRate, 1)
+})
+
+test('the rate reads true at both ends', () => {
+  assert.equal(rateWords(1), 'nearly all')
+  assert.equal(rateWords(0.286), 'about 3 in 10')
+  assert.equal(rateWords(0.1), 'about 1 in 10')
+  assert.equal(rateWords(10 / 800), 'about 1 in 80')
 })
 
 test('"I don\'t know" means no missed-lead estimate', () => {
