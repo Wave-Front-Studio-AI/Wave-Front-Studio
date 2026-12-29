@@ -1,10 +1,12 @@
 // "Follow one lead", drawn with three.js for the home page (desktop only; phones
 // and reduced motion get the illustrated list in components/LeadStory.jsx).
 //
-// Five phone screens stand in a line like gates. The teal ball is one lead, the
-// pale balls are everyone else who went looking. At each gate the lead does what
-// the screen asks, the gate swings open and the camera follows it through. The
-// people that step usually loses drop to the floor and stay there.
+// Five phones stand one behind the other. The teal dot is one lead, the pale dots
+// are everyone else who went looking. The lead lands on a phone as it arrives and
+// the screen fills in straight away, so what the words say is what you see. Then
+// the phone turns aside like a page and the camera goes on to the next. The other
+// dots travel around the outside, never across a screen, and the ones that step
+// usually loses drop to the floor and stay there.
 //
 // Everything is worked out from one number, how far the visitor has scrolled, so
 // scrolling back rewinds it exactly, and no frame is drawn while they are still.
@@ -18,6 +20,7 @@ import {
   InstancedMesh,
   Mesh,
   MeshBasicMaterial,
+  BackSide,
   MeshLambertMaterial,
   Object3D,
   Path,
@@ -42,6 +45,7 @@ const H = 4.8
 const GAP = 22 // from one gate to the next
 const FLOOR = -2.86
 const FOV = 30
+const SMALL = 0.062 // a pale dot
 
 // x and turn of each gate, so the way ahead is a gentle S and not a corridor.
 const gates = [
@@ -52,18 +56,19 @@ const gates = [
   { x: 0, turn: 0.04 },
 ].map((gate, index) => ({ ...gate, z: -index * GAP }))
 
-// Where the lead touches each screen, in the 900 by 1200 picture, and when (as a
-// share of that stop) the screen changes and the lead lands on it.
+// Where the lead lands on each screen, in the 900 by 1200 picture, and when (as a
+// share of that stop). The first stop is slower: the visitor has just arrived.
 const touch = [
-  { at: [770, 700], change: 0.42, land: 0.4 },
-  { at: [660, 818], change: 0.2, land: 0.44 },
-  { at: [660, 1026], change: 0.36, land: 0.46 },
-  { at: [560, 880], change: 0.3, land: 0.46 },
-  { at: [830, 520], change: 0.44, land: 0.42 },
-].map(({ at, change, land }) => ({ x: (at[0] / 900 - 0.5) * W, y: (0.5 - at[1] / 1200) * H, change, land }))
+  { at: [800, 700], land: 0.26 },
+  { at: [590, 818], land: 0.1 },
+  { at: [700, 1026], land: 0.12 },
+  { at: [760, 1010], land: 0.12 },
+  { at: [830, 520], land: 0.12 },
+].map(({ at, land }) => ({ x: (at[0] / 900 - 0.5) * W, y: (0.5 - at[1] / 1200) * H, land }))
+const FILL = 0.06 // how long the screen takes to change once the lead is there
 
-const OPEN = 0.6 // the gate starts to swing
-const GO = 0.66 // the camera starts to move
+const OPEN = 0.64 // the phone starts to turn aside
+const GO = 0.68 // the camera starts to move
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const mix = (a, b, t) => a + (b - a) * t
@@ -124,10 +129,10 @@ export function createLeadScene(canvas, { images, onReady }) {
   scene.add(floor)
 
   /* The gates ------------------------------------------------------------- */
-  const frameShape = roundedRect(new Shape(), W + 0.62, H + 0.62, 0.46)
-  frameShape.holes.push(roundedRect(new Path(), W + 0.1, H + 0.1, 0.29))
-  const frameGeometry = new ExtrudeGeometry(frameShape, { depth: 0.42, bevelEnabled: false, curveSegments: 10 })
-  const frameMaterial = new MeshLambertMaterial({ color: '#24506f' })
+  const frameShape = roundedRect(new Shape(), W + 0.32, H + 0.32, 0.4)
+  frameShape.holes.push(roundedRect(new Path(), W + 0.02, H + 0.02, 0.26))
+  const frameGeometry = new ExtrudeGeometry(frameShape, { depth: 0.3, bevelEnabled: false, curveSegments: 14 })
+  const frameMaterial = new MeshLambertMaterial({ color: '#2b5a7c' })
   const doorGeometry = new ExtrudeGeometry(roundedRect(new Shape(), W, H, 0.256), { depth: 0.1, bevelEnabled: false, curveSegments: 10 })
   const doorMaterial = new MeshLambertMaterial({ color: '#b9cbd8' })
   const screenGeometry = new PlaneGeometry(W, H)
@@ -150,12 +155,11 @@ export function createLeadScene(canvas, { images, onReady }) {
     const group = new Group()
     group.position.set(gate.x, 0, gate.z)
     group.rotation.y = gate.turn
-    const frame = new Mesh(frameGeometry, frameMaterial)
-    frame.position.z = -0.3
-    group.add(frame)
-    // The door turns around its right edge, away from the words on the left.
+    // The whole phone turns around its right edge, away from the words.
     const hinge = new Group()
     hinge.position.x = W / 2
+    const frame = new Mesh(frameGeometry, frameMaterial)
+    frame.position.set(-W / 2, 0, -0.24)
     const slab = new Mesh(doorGeometry, doorMaterial)
     slab.position.set(-W / 2, 0, -0.1)
     const before = new MeshBasicMaterial({ transparent: true })
@@ -164,7 +168,7 @@ export function createLeadScene(canvas, { images, onReady }) {
     beforeMesh.position.set(-W / 2, 0, 0.004)
     const afterMesh = new Mesh(screenGeometry, after)
     afterMesh.position.set(-W / 2, 0, 0.012)
-    hinge.add(slab, beforeMesh, afterMesh)
+    hinge.add(frame, slab, beforeMesh, afterMesh)
     group.add(hinge)
     scene.add(group)
     load(images[index][0], before, index === 0)
@@ -173,11 +177,12 @@ export function createLeadScene(canvas, { images, onReady }) {
   })
 
   /* The people ------------------------------------------------------------ */
-  const COUNT = 110
-  const lostAt = [26, 22, 18, 14] // how many drop at each of the first four gates
+  const COUNT = 58
+  const lostAt = [15, 12, 10, 8] // how many drop at each of the first four gates
   const random = seeded(41)
-  const ball = new SphereGeometry(0.085, 18, 14)
-  const crowd = new InstancedMesh(ball, new MeshLambertMaterial({ color: '#ffffff' }), COUNT)
+  const ball = new SphereGeometry(SMALL, 16, 12)
+  // Unlit, so they read as flat dots and not as bubbles.
+  const crowd = new InstancedMesh(ball, new MeshBasicMaterial({ color: '#ffffff' }), COUNT)
   crowd.frustumCulled = false
   scene.add(crowd)
   const people = Array.from({ length: COUNT }, (_, index) => {
@@ -189,30 +194,45 @@ export function createLeadScene(canvas, { images, onReady }) {
     // wait above it, so nobody falls across the screen.
     const stays = fate === lostAt.length
     const ring = random()
-    const beside = ring < 0.24 ? -1 : ring < (stays ? 0.45 : 0.66) ? 1 : 0
+    const beside = ring < (stays ? 0.4 : 0.6)
     const above = stays && random() < 0.7
     return {
       fate: stays ? 9 : fate,
-      x: beside === 0 ? -1.9 + random() * 4.9 : beside < 0 ? -2.42 - random() * 0.62 : 2.42 + random() * 1.15,
-      y: beside === 0 ? (above ? 1 : -1) * (2.86 + random() * 0.5) : (random() - 0.5) * 6.2,
+      x: beside ? 2.42 + random() * 1.15 : -1.7 + random() * 4.7,
+      y: beside ? (random() - 0.5) * 6.2 : (above ? 1 : -1) * (2.86 + random() * 0.5),
       z: 0.1 + random() * 0.9,
-      nearX: (random() - 0.5) * 2.5,
-      nearY: (random() - 0.5) * 3.7,
       late: random(),
       drop: 0.22 + random() * 0.32,
-      drift: beside < 0 ? random() * 0.5 : (random() - 0.5) * 1.5,
-      size: 0.75 + random() * 0.6,
+      drift: (random() - 0.5) * 1.5,
+      size: 0.8 + random() * 0.5,
     }
   })
-  const lead = new Mesh(new SphereGeometry(0.2, 32, 24), new MeshLambertMaterial({ color: TEAL, emissive: TEAL, emissiveIntensity: 0.12 }))
+  // The thin white rim keeps the lead visible on the teal parts of a screen.
+  const lead = new Mesh(new SphereGeometry(0.15, 32, 24), new MeshBasicMaterial({ color: TEAL }))
+  const rim = new Mesh(new SphereGeometry(0.185, 32, 24), new MeshBasicMaterial({ color: '#ffffff', side: BackSide }))
+  lead.add(rim)
   scene.add(lead)
 
   /* Working out one frame -------------------------------------------------- */
   let distance = 13
   const point = { x: 0, z: 0 }
   const holder = new Object3D()
-  const nextSpot = new Vector3()
+  const here = new Vector3()
+  const there = new Vector3()
   const tint = new Color()
+
+  // Where the lead sits on a phone, in the scene. `off` lifts it off the glass.
+  function onScreen(index, out, off = 0) {
+    const { group } = doors[index]
+    group.updateMatrixWorld()
+    return out.set(touch[index].x, touch[index].y, 0.2 + off).applyMatrix4(group.matrixWorld)
+  }
+  // The landing: from just off the glass onto it.
+  function flight(index, t) {
+    onScreen(index, there, 1.1)
+    onScreen(index, here)
+    lead.position.lerpVectors(there, here, t)
+  }
 
   function place(p) {
     const i = Math.min(Math.floor(p), gates.length - 1)
@@ -221,8 +241,9 @@ export function createLeadScene(canvas, { images, onReady }) {
 
     doors.forEach(({ hinge, after }, index) => {
       const local = p - index
-      after.opacity = span(local, touch[index].change, touch[index].change + 0.07)
-      hinge.rotation.y = index === gates.length - 1 ? 0 : -span(local, OPEN, 0.8) * 1.88
+      const { land } = touch[index]
+      after.opacity = span(local, land - 0.01, land - 0.01 + FILL)
+      hinge.rotation.y = index === gates.length - 1 ? 0 : -span(local, OPEN, 0.84) * 1.75
     })
 
     // Camera: square on to each gate, then through the middle of it.
@@ -241,55 +262,45 @@ export function createLeadScene(canvas, { images, onReady }) {
     camera.position.set(line, 0.05, point.z)
     camera.rotation.y = turn
 
-    // The lead waits by the gate, lands on the screen, then goes through first.
-    const spot = touch[i]
-    const g = doors[i].group
-    const land = span(t, spot.land - 0.2, spot.land)
-    const settle = last ? 0 : span(t, OPEN, 0.74)
-    g.updateMatrixWorld()
-    holder.position
-      .set(
-        mix(mix(-2.75, spot.x, land), 0, settle),
-        mix(mix(1.3 - Math.sin(land * Math.PI) * 0.4, spot.y, land), 0, settle),
-        mix(mix(0.8, 0.2, land), 0.9, settle),
+    // The lead: on this phone while the visitor reads, then ahead of the camera
+    // and straight onto the next one.
+    onScreen(i, here)
+    if (t < touch[i].land && i > 0) {
+      // Still arriving: the last part of the trip from the phone before.
+      flight(i, span(t, touch[i].land - 0.12, touch[i].land))
+    } else if (t < touch[i].land) {
+      const land = span(t, touch[0].land - 0.2, touch[0].land)
+      lead.position.set(mix(-2.6, here.x, land), mix(1.5, here.y, land), mix(0.8, here.z, land))
+    } else if (!last && t > OPEN - 0.04) {
+      onScreen(i + 1, there, 1.1)
+      const lift = span(t, OPEN - 0.04, OPEN + 0.08)
+      const run = span(t, 0.72, 1)
+      lead.position.set(
+        mix(mix(here.x, gates[i].x, lift), there.x, run),
+        mix(mix(here.y, 0.2, lift), there.y, run),
+        mix(here.z + lift * 1.1, there.z, run),
       )
-      .applyMatrix4(g.matrixWorld)
-    if (!last) {
-      const run = span(t, 0.72, 0.98)
-      const aside = span(t, 0.84, 1)
-      const at = doors[i + 1].group
-      at.updateMatrixWorld()
-      nextSpot.set(-2.75, 1.3, 0.8).applyMatrix4(at.matrixWorld)
-      holder.position.set(
-        mix(holder.position.x, nextSpot.x, aside),
-        mix(holder.position.y, nextSpot.y, aside),
-        mix(holder.position.z, nextSpot.z, run),
-      )
-    }
-    lead.position.copy(holder.position)
+    } else lead.position.copy(here)
 
-    // Everyone else: in from the right at the start, then through each gate in
-    // a bunch, a little behind the lead. The ones a gate loses stay behind.
+    // Everyone else goes past the outside of each phone, a little behind the
+    // lead. The ones a step loses stay behind.
     people.forEach((person, index) => {
       const lostFrom = person.fate + person.drop
       const falling = Math.max(0, p - lostFrom)
       const when = Math.min(p, lostFrom)
       const at = Math.min(Math.floor(when), gates.length - 1)
-      const moment = when - at
-      const leaving = at < gates.length - 1
       const late = person.late * 0.06
-      const bunch = leaving ? span(moment, 0.64 + late, 0.76 + late) - span(moment, 0.86 + late, 0.94 + late) : 0
-      const run = leaving ? span(moment, 0.74 + late, 0.94 + late) : 0
-      const arrive = at === 0 ? 1 - span(moment, person.late * 0.12, 0.16 + person.late * 0.12) : 0
+      const run = at < gates.length - 1 ? span(when - at, 0.7 + late, 0.94 + late) : 0
+      const size = person.size * (at === 0 ? span(when, person.late * 0.08, 0.08 + person.late * 0.08) : 1)
       way(at + run, point)
-      let x = point.x + mix(person.x, person.nearX, bunch) + arrive * 7
-      let y = mix(person.y, person.nearY, bunch)
-      const rest = FLOOR + 0.085 * person.size
-      const fallen = clamp((falling * falling * 62) / Math.max(0.4, y - rest))
-      y = Math.max(rest, mix(y, rest, fallen))
-      x += person.drift * clamp(falling * 5) * 0.4
-      holder.position.set(x, y, point.z + person.z + Math.abs(person.drift) * clamp(falling * 5))
-      holder.scale.setScalar(person.size)
+      const rest = FLOOR + SMALL * person.size
+      const fallen = clamp((falling * falling * 62) / Math.max(0.4, person.y - rest))
+      holder.position.set(
+        point.x + person.x + person.drift * clamp(falling * 5) * 0.4,
+        Math.max(rest, mix(person.y, rest, fallen)),
+        point.z + person.z + Math.abs(person.drift) * clamp(falling * 5),
+      )
+      holder.scale.setScalar(size)
       holder.updateMatrix()
       crowd.setMatrixAt(index, holder.matrix)
       crowd.setColorAt(index, tint.copy(PALE).lerp(LOST, clamp(falling * 7)))
@@ -364,8 +375,8 @@ export function createLeadScene(canvas, { images, onReady }) {
           material.dispose()
         }
       })
-      for (const thing of [frameGeometry, doorGeometry, screenGeometry, ball, floor.geometry, lead.geometry]) thing.dispose()
-      for (const material of [frameMaterial, doorMaterial, floor.material, crowd.material, lead.material]) material.dispose()
+      for (const thing of [frameGeometry, doorGeometry, screenGeometry, ball, floor.geometry, lead.geometry, rim.geometry]) thing.dispose()
+      for (const material of [frameMaterial, doorMaterial, floor.material, crowd.material, lead.material, rim.material]) material.dispose()
       crowd.dispose()
       renderer.dispose()
       renderer.forceContextLoss()

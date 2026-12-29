@@ -58,7 +58,7 @@ export default function LeadStory() {
       const progress = pinProgress(story)
       // The words change as the camera goes through the gate, just before the
       // next stop begins.
-      const index = Math.min(leadStops.length - 1, Math.floor(progress * leadStops.length + 0.14))
+      const index = Math.min(leadStops.length - 1, Math.floor(progress * leadStops.length + 0.08))
       setActive(index)
       if (progress > 0 && !seen.has(index)) {
         seen.add(index)

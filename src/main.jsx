@@ -9,6 +9,7 @@ import './styles/home.css'
 import './styles/audit.css'
 import './styles/routing.css'
 import './styles/proof.css'
+import './styles/upgrade.css'
 import './styles/search.css'
 import './styles/blog.css'
 
