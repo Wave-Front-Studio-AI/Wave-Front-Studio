@@ -1,8 +1,7 @@
-import { SERVICES } from './generated/packages.js'
+import { startingPrices } from './startingPrices.js'
 
-// Words and pictures for the home page's proof and package bands. Prices are
-// read from the package builder's own data, so the two can never disagree.
-const from = (id, key) => `$${Math.min(...SERVICES.find((s) => s.id === id).tiers.map((tier) => tier[key])).toLocaleString('en-US')}`
+// Words and pictures for the home page's proof and package bands.
+const from = (id, key) => `$${startingPrices[id][key].toLocaleString('en-US')}`
 
 export const homeResinRock = {
   title: 'One surfacing company, several websites, and a system that sorts the leads.',

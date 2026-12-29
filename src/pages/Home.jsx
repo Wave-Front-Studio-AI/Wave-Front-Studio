@@ -50,7 +50,7 @@ function Hero() {
       </div>
       <div className="page-frame hm-path" aria-hidden="true">
         {[1, 2, 3, 4, 5].map((n) => (
-          <img key={n} src={`/images/story/${n}b-520.webp`} alt="" width="520" height="693" decoding="async" />
+          <img key={n} src={`/images/story/${n}b-520.webp`} alt="" width="520" height="693" decoding="async" fetchPriority="low" />
         ))}
       </div>
     </section>
