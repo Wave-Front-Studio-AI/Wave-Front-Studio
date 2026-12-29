@@ -2,7 +2,14 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App.jsx'
 import { rememberAttribution } from './formSubmission.js'
+import { listenForClicks } from './lib/track.js'
 import './styles.css'
+import './styles/system.css'
+import './styles/home.css'
+import './styles/audit.css'
+import './styles/proof.css'
+import './styles/search.css'
+import './styles/blog.css'
 
 // Scroll reveals only hide content once JavaScript is running, so the
 // prerendered HTML stays readable if the bundle never loads.
@@ -28,6 +35,7 @@ window.addEventListener('vite:preloadError', (event) => {
 
 // Note which ad or site brought the visitor, before anything can change the URL.
 rememberAttribution()
+listenForClicks()
 
 const root = document.getElementById('root')
 const app = (

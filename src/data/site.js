@@ -7,9 +7,25 @@
 // is built from this, so it has to name the host that answers with a 200.
 export const siteOrigin = 'https://www.wavefrontstudiollc.com'
 
-// The byline on every blog post. First name only until the surname is
-// confirmed for publishing.
-export const blogAuthor = { name: 'Daniel', role: 'Wavefront Studio' }
+// The byline on every blog post, with a page of its own. `photo` stays null until
+// a real photo of Daniel arrives; the page shows initials until then.
+export const blogAuthor = {
+  name: 'Daniel Michaelis',
+  role: 'Wavefront Studio, Sarasota',
+  path: '/about/daniel-michaelis/',
+  photo: null,
+}
+
+// The one reply promise. Every page and form uses these words, so no two pages
+// promise different things. Office hours are contact.hours below.
+export const promise = {
+  reply: 'We reply within 4 business hours, Monday to Friday, 8am to 5pm Eastern.',
+  teardown: 'Your teardown arrives by email within 48 hours, Monday to Friday.',
+  short: 'Reply within 4 business hours',
+}
+
+// The sister site that covers AI systems in depth. AI pages here link to it.
+export const aiSite = { name: 'wavefrontstudio.ai', href: 'https://www.wavefrontstudio.ai/' }
 
 export const contact = {
   phone: '+1 (941) 415 2595',
@@ -37,7 +53,7 @@ export const serviceLinks = [
   ['Social Media', '/social-media-strategy/'],
   ['Graphic Design', '/graphic-design/'],
   ['Digital Marketing', '/digital-marketing/'],
-  ['Free Website Audit', '/free-website-audit/'],
+  ['Free Website Teardown', '/free-website-audit/'],
   ['Lead Capture', '/lead-capture/'],
 ]
 
@@ -60,69 +76,78 @@ export const primaryNav = [
     label: 'Services',
     href: '/services/',
     layout: 'mega',
-    title: 'Core services',
+    title: 'What we do',
     children: [
-      ['Website development', '/web-development/', 'Fast sites built to turn visits into enquiries.'],
+      ['Website development', '/web-development/', 'Fast sites that turn visits into calls and quote requests.'],
       ['SEO', '/seo-service/', 'Get found on Google Search and Maps.'],
-      ['Lead capture systems', '/lead-capture/', 'Every enquiry reaches the right person while they are still keen.'],
-      ['Digital marketing', '/digital-marketing/', 'Ads, email and content tied to the enquiries they bring.'],
+      ['Lead capture systems', '/lead-capture/', 'Every inquiry reaches the right person right away.'],
+      ['Digital marketing', '/digital-marketing/', 'The full growth engine: website, marketing and follow-up.'],
       ['Social media', '/social-media-strategy/', 'Managed accounts and content that keep you in view.'],
       ['Graphic design', '/graphic-design/', 'Logos, brand identities and print-ready files.'],
       ['Mobile apps', '/mobile-app-development/', 'iOS and Android apps for your customers or your team.'],
     ],
     secondary: {
-      title: 'Custom work',
+      title: 'Built for one job',
       links: [
         ['AI chatbots', '/ai-chatbot/'],
-        ['Live visualiser', '/live-visualizer/'],
+        ['Live visualizer', '/live-visualizer/'],
         ['Custom calculators', '/custom-calculators/'],
         ['All custom work', '/custom-works/'],
-        ['Free website audit', '/free-website-audit/'],
+        ['For contractors', '/home-service-contractor-websites/'],
       ],
     },
-    feature: { kicker: 'Everything we build', title: 'Find the service that fits the work.', label: 'See all services' },
+    feature: { kicker: 'Everything we build', title: 'Find the part of the job you need done.', label: 'See all services' },
   },
   {
-    label: 'Resources',
+    label: 'Work',
+    href: null,
+    layout: 'cards',
+    children: [
+      ['Resin Rock', '/resin-rock-case-study/', 'A network of sites feeding one lead system, for our sister company.'],
+      ['Elevated', '/elevated-case-study/', 'Two sites for a curbing and resin contractor.'],
+      ['All our work', '/portfolio/', 'Live sites, tools and lead systems we have built.'],
+    ],
+  },
+  {
+    label: 'Pricing',
     href: null,
     layout: 'cards',
     children: [
       ['Build your package', '/package-builder/', 'Pick the services you need and see the cost as you go.'],
-      ['Lost lead calculator', '/lost-lead-calculator/', 'Work out what slow or missed replies cost you each month.'],
-      ['Free setup this quarter', '/free-setup/', 'Setup fees waived for five businesses this quarter.'],
-      ['Website for $199 a month', '/website-plan/', 'A website we build, host and look after, with a 12 month minimum.'],
-      ['FAQs', '/faqs/', 'Straight answers on timelines, platforms and support.'],
+      ['What a website costs', '/website-design-cost/', 'Our published prices and what changes them.'],
+      ['Monthly website plan', '/website-plan/', 'A website we build, host and look after for a monthly fee.'],
+      ['Free setup places', '/free-setup/', 'Setup fees waived for five businesses.'],
     ],
   },
   {
-    label: 'Who we are',
+    label: 'Learn',
     href: null,
     layout: 'cards',
     children: [
-      ['About us', '/about/', '25 people in Sarasota who build sites that bring in work.'],
-      ['Portfolio', '/portfolio/', 'Live sites, tools and lead systems we have built.'],
-      ['Blog', '/blog/', 'Plain advice on websites, search and enquiries.'],
+      ['Blog', '/blog/', 'Plain advice on websites, search and answering leads.'],
+      ['Free website teardown', '/free-website-audit/', 'We go through your site and send you the fixes that matter.'],
+      ['FAQs', '/faqs/', 'Straight answers on timelines, platforms and support.'],
+      ['About us', '/about/', 'Who we are and where to find us in Sarasota.'],
     ],
   },
   { label: 'Contact', href: '/contact/' },
 ]
 
-// The phone menu is one flat list in large type; the last line is the audit.
+// The phone menu is one flat list in large type; the last line is the teardown.
 export const mobileNav = [
+  ['Growth Audit', '/growth-audit/'],
   ['Services', '/services/'],
-  ['Custom work', '/custom-works/'],
-  ['Build your package', '/package-builder/'],
-  ['Website for $199 a month', '/website-plan/'],
-  ['Portfolio', '/portfolio/'],
-  ['About us', '/about/'],
+  ['Our work', '/portfolio/'],
+  ['Resin Rock case study', '/resin-rock-case-study/'],
+  ['Prices', '/package-builder/'],
   ['Blog', '/blog/'],
-  ['Lost lead calculator', '/lost-lead-calculator/'],
+  ['About us', '/about/'],
   ['Contact us', '/contact/'],
-  ['Get a free site audit', '/free-website-audit/'],
+  ['Get a free teardown', '/free-website-audit/'],
 ]
 
 // The button at the right of the header.
-export const navCta = { label: 'Speak to the studio', href: '/contact/' }
+export const navCta = { label: 'Run my Growth Audit', href: '/growth-audit/' }
 
 export const footerNav = {
   popularServices: [
@@ -132,8 +157,9 @@ export const footerNav = {
     ['Digital Marketing', '/digital-marketing/'],
     ['Graphic Design', '/graphic-design/'],
     ['Search Engine Optimization', '/seo-service/'],
-    ['Free Website Audit', '/free-website-audit/'],
     ['Lead Capture Systems', '/lead-capture/'],
+    ['Growth Audit', '/growth-audit/'],
+    ['Free Website Teardown', '/free-website-audit/'],
   ],
   quickLinks: [
     ['All Custom Works', '/custom-works/'],
@@ -141,6 +167,8 @@ export const footerNav = {
     ['Live Visualizer', '/live-visualizer/'],
     ['Custom Calculators', '/custom-calculators/'],
     ['Build Your Package', '/package-builder/'],
+    ['Monthly Website Plan', '/website-plan/'],
+    ['Agency, Freelancer or Builder?', '/compare/agency-freelancer-or-website-builder/'],
     ['Contact Us', '/contact/'],
     ['FAQs', '/faqs/'],
     ['Where We Work', '/locations/'],
@@ -166,7 +194,7 @@ export const footerNav = {
 }
 
 export const footerCopy = {
-  tagline: 'A 25-person web, SEO and AI studio in Sarasota, Florida, building sites and tools that bring in enquiries.',
+  tagline: 'Websites, marketing and lead follow-up for local service businesses. Based in Sarasota, Florida.',
   copyright: 'Copyright © Wavefront Studio LLC. All rights reserved.',
 }
 

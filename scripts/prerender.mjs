@@ -3,7 +3,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import sharp from 'sharp'
-import { routes, staticPages } from '../src/routes.js'
+import { endedOffers, routes, staticPages } from '../src/routes.js'
 import { contact, siteOrigin } from '../src/data/site.js'
 import { services } from '../src/data/services.js'
 import { posts } from '../src/data/generated/posts.js'
@@ -78,10 +78,13 @@ const sitePolicy = {
     'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com',
     'https://*.g.doubleclick.net', 'https://*.google.com',
     aiTeammate,
+    // The trade show page (/lost-leads/) sends its answers to the studio's app.
+    'https://wavefrontstudiostaff.com',
   ],
   'media-src': ["'self'"],
-  // The pixel posts larger events through a hidden form into an iframe.
-  'frame-src': ["'self'", 'https://www.facebook.com', 'https://www.googletagmanager.com', 'https://td.doubleclick.net'],
+  // The booking calendar is the studio's own app; the pixel posts larger events
+  // through a hidden form into an iframe.
+  'frame-src': ["'self'", 'https://meeting-center.com', 'https://www.facebook.com', 'https://www.googletagmanager.com', 'https://td.doubleclick.net'],
   'worker-src': ["'self'", 'blob:'],
   'object-src': ["'none'"],
   'base-uri': ["'self'"],
@@ -301,7 +304,8 @@ const llms = [
   '',
   '## Free tools and offers',
   '',
-  entry('/lost-lead-calculator/'),
+  entry('/growth-audit/'),
+  entry('/free-website-audit/'),
   entry('/package-builder/'),
   entry('/free-setup/'),
   '',
@@ -314,7 +318,8 @@ const llms = [
   '## Guides',
   '',
   entry('/ai-search-visibility/', 'AI search for local businesses'),
-  entry('/website-design-cost/', 'What a small business website costs in Sarasota'),
+  entry('/website-design-cost/', 'What a small business website costs'),
+  entry('/compare/agency-freelancer-or-website-builder/', 'Agency, freelancer or website builder'),
   '',
   '## Blog',
   '',
@@ -332,25 +337,15 @@ await writeFile(resolve(dist, 'llms.txt'), llms)
 
 await rm(resolve(root, 'dist-ssr'), { recursive: true, force: true })
 
-// The Meta ads landing page is static HTML of its own (public/), with its own
-// font, images and lead destinations, so it gets its own policy.
-const adPolicy = {
-  'default-src': ["'self'"],
-  'script-src': ["'self'", 'https://connect.facebook.net'],
-  'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-  'font-src': ["'self'", 'https://fonts.gstatic.com'],
-  'img-src': ["'self'", 'data:', 'https://cdn.shopify.com', 'https://www.facebook.com'],
-  // The Google Apps Script web app answers from script.googleusercontent.com.
-  'connect-src': ["'self'", ...leadOrigin, 'https://script.google.com', 'https://script.googleusercontent.com', 'https://www.facebook.com', 'https://connect.facebook.net', ...metaGateways],
-  'frame-src': ["'self'", 'https://www.facebook.com'],
-  'object-src': ["'none'"],
-  'base-uri': ["'self'"],
-  'form-action': ["'self'", 'https://www.facebook.com'],
-  'upgrade-insecure-requests': [],
-}
-for (const file of ['free-website-audit/index.html', 'black-friday/index.html']) {
-  const adPage = resolve(dist, file)
-  await writeFile(adPage, withCsp(await readFile(adPage, 'utf8'), adPolicy))
+// Offers that have ended (src/routes.js): the old address becomes a page that
+// forwards at once, kept out of search, so links in old emails still land.
+for (const { path, to } of endedOffers()) {
+  const target = resolve(dist, `.${path}index.html`)
+  await mkdir(dirname(target), { recursive: true })
+  await writeFile(
+    target,
+    `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>This offer has ended | Wavefront Studio</title><meta name="robots" content="noindex, follow" /><link rel="canonical" href="${siteOrigin}${to}" /><meta http-equiv="refresh" content="0; url=${to}" /></head><body><p>This offer has ended. <a href="${to}">Continue to Wavefront Studio</a>.</p></body></html>\n`,
+  )
 }
 
 console.log(`Prerendered ${pages.length} pages + 404 + sitemap.xml, rss.xml, llms.txt`)

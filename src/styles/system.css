@@ -1,0 +1,80 @@
+/* ==========================================================================
+   The band system (December 2026 redesign). DESIGN.md explains the rules.
+   A page is a stack of full-width bands that switch hard between navy and
+   light. Inside a band: one big idea, one real thing to look at, one action.
+   Page files (home.css, audit.css, search.css, blog.css, proof.css) build on
+   these classes and never redefine them.
+   ========================================================================== */
+
+.wf-band { position: relative; padding-block: clamp(80px, 10.5vw, 168px); }
+.wf-band.is-tight { padding-block: clamp(56px, 6.5vw, 96px); }
+.wf-band.is-ink { color: rgba(255, 255, 255, 0.86); background: var(--ink); --focus-ring: var(--white); }
+.wf-band.is-paper { color: var(--text); background: var(--paper); }
+.wf-band.is-white { color: var(--text); background: var(--white); }
+.wf-band.is-mist { color: var(--text); background: var(--mist); }
+.wf-band.is-ink :is(h1, h2, h3, h4, strong) { color: var(--white); }
+.wf-band:is(.is-paper, .is-white, .is-mist) :is(h1, h2, h3, h4) { color: var(--ink); }
+
+/* Three sizes of heading. Display is for one line per page. */
+.wf-display { max-width: none; font-size: clamp(2.7rem, 7.3vw, 6.1rem); font-weight: 600; line-height: 0.97; letter-spacing: -0.035em; }
+.wf-title { max-width: 19ch; font-size: clamp(2.15rem, 5vw, 4.25rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+.wf-title.is-wide { max-width: 26ch; }
+.wf-subtitle { max-width: 26ch; font-size: clamp(1.45rem, 2.4vw, 2.1rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+.wf-lede { max-width: 54ch; font-size: clamp(1.08rem, 1.45vw, 1.3rem); line-height: 1.55; }
+.wf-body { max-width: 62ch; font-size: 1.05rem; line-height: 1.7; }
+.wf-note { max-width: 62ch; font-size: 0.9375rem; line-height: 1.55; color: var(--muted); }
+.wf-band.is-ink .wf-note { color: rgba(255, 255, 255, 0.86); }
+.wf-title + .wf-lede, .wf-display + .wf-lede { margin-top: clamp(20px, 2.4vw, 32px); }
+
+/* A heading on the left, the words that go with it on the right. */
+.wf-split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
+.wf-split.is-top { align-items: start; }
+
+.wf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin-top: clamp(26px, 3vw, 40px); }
+
+/* The main action on any screen: a teal pill with navy words. One per view. */
+.kinetic-button.signal { color: var(--ink); background: var(--cyan); --sweep-fill: var(--white); --sweep-label: var(--ink); }
+.kinetic-button.signal .button-island { color: var(--white); background: var(--ink); }
+.kinetic-button.outline { color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1.5px var(--line-strong); --sweep-label: var(--ink); }
+.kinetic-button.outline .button-island { color: var(--white); background: var(--ink); }
+.is-ink .kinetic-button.outline { color: var(--white); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4); }
+.is-ink .kinetic-button.outline .button-island { color: var(--ink); background: var(--white); }
+.is-ink .kinetic-button.outline:is(:hover, :focus-visible) { color: var(--ink); }
+.kinetic-button.is-large { min-height: 62px; padding: 8px 9px 8px 28px; font-size: 1.08rem; }
+.kinetic-button.is-large .button-island { width: 46px; height: 46px; }
+
+/* The dot: one lead. It is the same teal dot in the 3D story, the audit's
+   progress and the case study, and it is never used as decoration. */
+.wf-dot { display: inline-block; width: 0.72em; height: 0.72em; border-radius: 50%; background: var(--cyan); vertical-align: baseline; }
+
+/* A real screen, shown whole. The frame is a border, never a glow. */
+.wf-shot { margin: 0; }
+.wf-shot img { display: block; width: 100%; height: auto; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--white); }
+.is-ink .wf-shot img { border-color: rgba(255, 255, 255, 0.16); }
+.wf-shot figcaption { margin-top: 12px; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
+.is-ink .wf-shot figcaption { color: rgba(255, 255, 255, 0.86); }
+
+/* Ruled rows: the default way to show a list of things on this site. */
+.wf-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+.wf-rows > li { border-bottom: 1px solid var(--line-strong); }
+.is-ink .wf-rows, .is-ink .wf-rows > li { border-color: rgba(255, 255, 255, 0.24); }
+
+/* Direct answers for people in a hurry, and for search and AI answers. */
+.wf-answer { max-width: 68ch; padding-left: 22px; border-left: 4px solid var(--cyan); color: var(--ink); font-size: clamp(1.08rem, 1.3vw, 1.2rem); line-height: 1.6; }
+
+/* The booking calendar (BookingPanel in components/ui.jsx). */
+.booking-panel { overflow: hidden; border-radius: var(--r-lg); color: var(--text); background: var(--white); }
+.booking-panel iframe { display: block; width: 100%; height: 760px; border: 0; background: var(--white); }
+.booking-wait { display: grid; min-height: 380px; align-content: center; justify-items: start; gap: 18px; padding: clamp(26px, 4vw, 52px); }
+.booking-wait h3 { color: var(--ink); font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
+.booking-foot { padding: 14px 22px 18px; border-top: 1px solid var(--line); font-size: 0.9375rem; }
+.booking-foot a { color: var(--brand-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.booking-panel h3 { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .wf-split { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .booking-panel iframe { height: 820px; }
+}
+@media (max-width: 520px) {
+  .wf-actions > .kinetic-button { width: 100%; }
+}
