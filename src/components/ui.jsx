@@ -17,14 +17,26 @@ export function ActionLink({ href, children, tone = '', large = false, cta, clas
 }
 
 // The studio's own calendar, on the page. It is a separate app, so it loads only
-// after a visitor asks for it: until then this is a heading, a button and a plain
-// link that works with JavaScript off. `place` names the spot in analytics.
+// after a visitor asks for it, or, with autoLoad, once a larger screen scrolls
+// near it. Until then this is a heading, a button and a plain link that works
+// with JavaScript off. `place` names the spot in analytics.
 export function BookingPanel({ place, title = 'Pick a time for a 30 minute call', copy, autoLoad = false }) {
   const [open, setOpen] = useState(false)
   const frame = useRef(null)
   const asked = useRef(false)
+  const panel = useRef(null)
   useEffect(() => {
-    if (autoLoad) setOpen(true)
+    if (!autoLoad || !('IntersectionObserver' in window) || !window.matchMedia('(min-width: 861px)').matches) return undefined
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        near.disconnect()
+        setOpen(true)
+      },
+      { rootMargin: '300px 0px' },
+    )
+    near.observe(panel.current)
+    return () => near.disconnect()
   }, [autoLoad])
   useEffect(() => {
     if (!open) return
@@ -32,7 +44,7 @@ export function BookingPanel({ place, title = 'Pick a time for a 30 minute call'
     if (asked.current) frame.current?.focus()
   }, [open, place])
   return (
-    <div className="booking-panel" data-place={place}>
+    <div className="booking-panel" data-place={place} ref={panel}>
       {open ? (
         <iframe ref={frame} src={contact.booking} title="Wavefront Studio booking calendar" loading="lazy" />
       ) : (

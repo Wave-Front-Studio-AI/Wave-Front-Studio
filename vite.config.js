@@ -1,4 +1,5 @@
-import { existsSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -24,8 +25,31 @@ const demoFolderIndex = {
   },
 }
 
+// Writes the post index and one module per post from posts.js before anything
+// imports them (scripts/split-posts.mjs), and again when posts.js or a draft
+// changes while the dev server runs. A child process, so it reads fresh files.
+const rootDir = fileURLToPath(new URL('.', import.meta.url))
+const runSplit = () => execFileSync(process.execPath, ['scripts/split-posts.mjs'], { cwd: rootDir, stdio: 'inherit' })
+const splitPosts = {
+  name: 'split-posts',
+  config() {
+    runSplit()
+    const drafts = JSON.parse(readFileSync(`${rootDir}src/data/generated/split/drafts.json`, 'utf8'))
+    // The addresses of the drafts a preview build shows; always empty in production.
+    return { define: { __DRAFT_SLUGS__: JSON.stringify(drafts) } }
+  },
+  configureServer(server) {
+    server.watcher.add(`${rootDir}blog-agent`)
+    const again = (file) => {
+      if (!/(data[\\/]generated[\\/]posts\.js|blog-agent[\\/](drafts|queue)[\\/][^_\\/][^\\/]*\.mjs)$/.test(file)) return
+      try { runSplit() } catch (error) { server.config.logger.warn(`split-posts failed: ${error.message}`) }
+    }
+    server.watcher.on('change', again).on('add', again).on('unlink', again)
+  },
+}
+
 export default defineConfig({
-  plugins: [demoFolderIndex, react(), tailwindcss()],
+  plugins: [splitPosts, demoFolderIndex, react(), tailwindcss()],
   // Lets shared components use the conventional "@/..." import path.
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },

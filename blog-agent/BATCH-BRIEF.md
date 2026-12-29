@@ -1,7 +1,9 @@
 # Brief for writing a batch of scheduled posts
 
+> Older brief, kept as a record. New drafts follow `CONTENT-CONTRACT.md`, which wins wherever the two differ.
+
 You are writing blog drafts for wavefrontstudiollc.com (Wavefront Studio, Sarasota FL,
-25 people, serves clients worldwide). Your batch is a list in
+serves clients worldwide). Your batch is a list in
 `blog-agent/CALENDAR-BATCHES.json` (key given in your prompt). Each entry has the
 publish `date`, `slug`, `topic` and an `angle`.
 
@@ -26,7 +28,7 @@ publish `date`, `slug`, `topic` and an `angle`.
 - Put a comment block at the top of each draft listing the sources you fetched, with URL
   and date checked (2026-10-08 or later). This is the audit trail.
 - No prices or price ranges. No guarantees. No "best", "#1". No client quotes.
-- Allowed studio facts only: Wavefront Studio, Sarasota FL, 25 people, worldwide, services
+- Allowed studio facts only: Wavefront Studio, Sarasota FL, worldwide, services
   (web design/development, SEO, AI chatbots, lead capture, social media, branding,
   digital marketing, graphic design, mobile apps, custom calculators), reply "within two
   working days", package-builder timings Launch 1-2 weeks, Grow 3-5, Scale 6-8. Hours Mon-Fri

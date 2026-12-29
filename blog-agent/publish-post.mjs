@@ -10,12 +10,15 @@
 //   src/routes.js                – the slug, so the router and the prerenderer
 //                                  both know the URL exists
 //
+// Merging a draft into drafts/ is the approval. Files in queue/ have not been
+// approved by anybody and are refused.
+//
 // The draft is validated first and refused if it fails. The write is textual so
 // the existing entries keep their formatting and the diff stays readable, and it
 // is idempotent: a slug already present is skipped rather than duplicated.
 
 import { readFile, writeFile, readdir } from 'node:fs/promises'
-import { resolve, basename } from 'node:path'
+import { resolve, basename, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { validate } from './validate-post.mjs'
 import { posts } from '../src/data/generated/posts.js'
@@ -41,6 +44,14 @@ if (all || !list.length) {
 if (!list.length) {
   console.log('Nothing to publish. Put a draft in blog-agent/drafts/ (see _template.mjs).')
   process.exit(0)
+}
+
+const queueDir = resolve(import.meta.dirname, 'queue')
+const unapproved = list.filter((f) => `${resolve(f)}${sep}`.toLowerCase().startsWith(`${queueDir}${sep}`.toLowerCase()))
+if (unapproved.length) {
+  console.log(`Refused: ${unapproved.map((f) => basename(f)).join(', ')} is waiting for approval in blog-agent/queue/.`)
+  console.log('A draft is approved when its pull request is merged, which moves it to drafts/.')
+  process.exit(1)
 }
 
 const drafts = []
@@ -96,7 +107,8 @@ const eolOf = (src) => (src.includes('\r\n') ? '\r\n' : '\n')
 
 // Match the two-space object style already in posts.js.
 const asObjectLiteral = (post, eol) => {
-  const keys = ['slug', 'title', 'date', 'excerpt', 'image', 'content']
+  const keys = ['slug', 'title', 'date', 'updated', 'topic', 'excerpt', 'image', 'sources', 'content']
+    .filter((key) => post[key] !== undefined)
   return [
     '  {',
     ...keys.map((key, i) =>

@@ -52,7 +52,7 @@ function MegaPanel({ item, path }) {
   )
 }
 
-// Resources and Who we are: one card per page, the name above a line about it.
+// Work, Pricing and Learn: one card per page, the name above a line about it.
 function CardPanel({ item, path }) {
   return item.children.map(([label, href, note]) => (
     <a key={href} href={href} className={isActive(href, path) ? 'is-current' : ''}>
@@ -136,7 +136,7 @@ export default function Navigation() {
   }, [menu, open])
 
   return (
-    <header className="site-header" aria-label="Primary">
+    <header className="site-header" aria-label="Primary" data-place="header">
       <div className="page-frame site-nav">
         <a className="brand-lockup" href="/" aria-label="Wavefront Studio home">
           <img src="/wave-logo.webp" alt="Wavefront Studio" width="480" height="150" />
@@ -213,7 +213,7 @@ export default function Navigation() {
           {contact.phone}
         </a>
 
-        <a className="nav-cta group" href={navCta.href}>
+        <a className="nav-cta group" href={navCta.href} data-cta={navCta.label}>
           <span>{navCta.label}</span>
           <span className="button-island">
             <ArrowIcon className="size-4" />
@@ -252,12 +252,12 @@ export default function Navigation() {
       </div>
 
       {/* Phones keep the ways to get in touch, and the menu, at the bottom of the screen. */}
-      <nav className="nav-dock" aria-label="Quick contact">
-        <a href="/contact/">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
-            <path d="M4 5h16v11H9l-5 4Z" />
+      <nav className="nav-dock" aria-label="Quick contact" data-place="phone-bar">
+        <a href="/growth-audit/" data-cta="Run my Growth Audit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 5h16M7 11h10M10 17h4" />
           </svg>
-          Contact
+          Growth Audit
         </a>
         <a href={contact.phoneHref}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">

@@ -1,7 +1,7 @@
 // Draft. Not yet published. Scheduled for 2027-01-06.
 // Sources: none needed. This post is a list of questions to ask and reasoning about the answers.
 // It states no statistic and cites no platform rule. The only studio facts used are the allowed ones:
-// Wavefront Studio is an agency, Sarasota FL, 25 people, replies within two working days,
+// Wavefront Studio is an agency, Sarasota FL, replies within 4 business hours,
 // Launch 1-2 weeks, Grow 3-5, Scale 6-8. Checked 2026-10-08.
 export default {
   slug: 'questions-to-ask-a-web-agency',
@@ -13,7 +13,7 @@ export default {
     '<div class="lf-article">',
     '<p class="lf-standfirst"><strong>A portfolio shows you what an agency has made. These six questions show you what it will be like to work with, and what happens when something goes wrong.</strong></p>',
     '<p>Picture an owner who has narrowed three agencies down to two. Both showed attractive work. Both gave a friendly call. The quotes are in the same region. She has no way to tell them apart, so she picks the one with the nicer website, which tells her about their design and nothing about their conduct.</p>',
-    '<p>We are an agency ourselves: Wavefront Studio, 25 people in Sarasota, working with clients worldwide. We would rather you asked us these questions than skipped them, so we have answered each from our own side where it helps. Judge the answers you get from everyone, us included.</p>',
+    '<p>We are an agency ourselves: Wavefront Studio in Sarasota, working with clients worldwide. We would rather you asked us these questions than skipped them, so we have answered each from our own side where it helps. Judge the answers you get from everyone, us included.</p>',
     '<h2>1. Who owns what when it is finished?</h2>',
     '<p>Ask specifically about the domain, the hosting account, the design files, the content and the analytics accounts. The right answer is that the domain and the analytics are registered in your name, and that you have the login details. If the answer is that the agency holds them &#8220;for convenience&#8221;, ask what happens if you part ways. Our longer piece on <a href="/who-owns-your-website/">who owns your website</a> explains why this matters more than almost anything else on the list.</p>',
     '<h2>2. Who will actually do the work?</h2>',
@@ -28,7 +28,7 @@ export default {
     '<tr><td><strong>Leaving</strong></td><td>A written handover list</td><td>Silence, or a fee you hear about late</td></tr>',
     '</tbody></table></figure>',
     '<h2>4. What happens after launch?</h2>',
-    '<p>Sites need updates, security patches, content changes and the odd thing that breaks. Ask who handles each, how you report a problem and how quickly you will get a reply. Ask what is included and what is charged separately. For our own enquiries, we reply within two working days, and we are available Monday to Friday, 8am to 5pm Eastern. Ask every agency for the same kind of plain commitment, in writing.</p>',
+    '<p>Sites need updates, security patches, content changes and the odd thing that breaks. Ask who handles each, how you report a problem and how quickly you will get a reply. Ask what is included and what is charged separately. For our own enquiries, we reply within 4 business hours, Monday to Friday. We are available Monday to Friday, 8am to 5pm Eastern. Ask every agency for the same kind of plain commitment, in writing.</p>',
     '<h2>5. How will we know it is working?</h2>',
     '<p>A website exists to produce enquiries, bookings or sales. Ask what will be measured, who sets it up and how often you will see it. If the reply is about rankings and traffic and never mentions enquiries, be wary. Our post on <a href="/what-a-monthly-marketing-report-should-show/">what a monthly marketing report should show</a> lists what to look for.</p>',
     '<blockquote class="lf-callout"><p><strong>Be wary of certainty about results</strong></p>',

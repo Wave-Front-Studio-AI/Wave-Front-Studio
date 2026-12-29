@@ -1,7 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowIcon, ChevronIcon } from './Icons.jsx'
-import { contact, googleListingUrl, isHiddenReviewer, offeringGroups, testimonialsHeading } from '../data/site.js'
-import { deliverLead } from '../formSubmission.js'
+import { contact, googleListingUrl, isHiddenReviewer, offeringGroups, promise, testimonialsHeading } from '../data/site.js'
+import { deliverLead, mailtoFallback } from '../formSubmission.js'
+import { track } from '../lib/track.js'
 import { SMS_CONSENT_CURRENT, SMS_MARKETING_CONSENT_CURRENT } from '../data/smsConsent.js'
 import { holidayDealActive } from '../holidayWindow.js'
 import { CONTRACTOR_MOCKUPS } from '../templates/contractorMockups.js'
@@ -124,7 +125,7 @@ export function OfferingList({ items, compact = false }) {
             <p>{start.copy}</p>
           </div>
           <a className="kinetic-button light group" href={start.href}>
-            <span>Get a free site audit</span>
+            <span>Get a free teardown</span>
             <span className="button-island">
               <ArrowIcon className="size-4" />
             </span>
@@ -181,84 +182,59 @@ export function useGoogleReviews() {
   return data
 }
 
-// Google reviews are the section. Until they arrive (and in the prerendered
-// page, or for good if Google cannot be reached) it points to the listing.
+// Google reviews, word for word, with a link to each. No star score and no
+// count: part of the listing was written by the team (hiddenReviewers in
+// data/site.js), so the total would not be a fair number. Until the reviews
+// arrive, or if Google cannot be reached, a short band links to the listing.
 export function Testimonials() {
   const google = useGoogleReviews()
-  const reviews = google?.reviews || []
+  const reviews = (google?.reviews || []).filter((review) => review.text)
   const listing = google?.mapsUrl || googleListingUrl
-  const onGoogle = reviews.length > 0
 
   return (
-    <section className="testimonials chapter" id="testimonials">
+    <section className={`rv wf-band is-mist ${reviews.length ? '' : 'is-tight'}`} id="testimonials" aria-labelledby="rv-title" data-place="reviews">
       <div className="page-frame">
-        <SectionHeading title={testimonialsHeading.title}>
-          {google?.rating ? (
-            <p className="google-rating">
-              <strong>{google.rating.toFixed(1)}</strong>
-              <span>
-                <Stars rating={google.rating} />
-                <span>
-                  on Google{google.count ? `, from ${google.count} review${google.count === 1 ? '' : 's'}` : ''}
-                </span>
-              </span>
-            </p>
-          ) : (
-            <p>{testimonialsHeading.copy}</p>
-          )}
-          <span className="google-links">
+        <div className="rv-head">
+          <h2 className="wf-title" id="rv-title">
+            {testimonialsHeading.title}
+          </h2>
+          <div>
+            <p className="wf-body">{testimonialsHeading.copy}</p>
             <a className="text-link" href={listing} target="_blank" rel="noreferrer noopener">
-              Read all our Google reviews <ArrowIcon />
+              Read them all on Google <ArrowIcon />
             </a>
-            {google?.writeReviewUrl ? (
-              <a className="text-link" href={google.writeReviewUrl} target="_blank" rel="noreferrer noopener">
-                Leave a review <ArrowIcon />
-              </a>
-            ) : null}
-          </span>
-        </SectionHeading>
-
-        {onGoogle ? (
-          <div className="google-reviews">
-            <div className="google-review-grid">
-              {reviews.map((review) => (
-                <figure className="google-review" key={`${review.author}-${review.when}`}>
-                  <figcaption>
-                    {review.photo ? (
-                      <img src={review.photo} alt="" width="40" height="40" loading="lazy" referrerPolicy="no-referrer" />
-                    ) : (
-                      <span className="testimonial-initials" aria-hidden="true">
-                        {initials(review.author)}
-                      </span>
-                    )}
-                    <span>
-                      {review.authorUrl ? (
-                        <a href={review.authorUrl} target="_blank" rel="noreferrer noopener">
-                          {review.author}
-                        </a>
-                      ) : (
-                        <strong>{review.author}</strong>
-                      )}
-                      <span>{review.when}</span>
+          </div>
+        </div>
+        {reviews.length ? (
+          <div className="rv-list">
+            {reviews.map((review) => (
+              <figure key={`${review.author}-${review.when}`}>
+                <blockquote>{review.text}</blockquote>
+                <figcaption>
+                  {review.photo ? (
+                    <img src={review.photo} alt="" width="44" height="44" loading="lazy" referrerPolicy="no-referrer" />
+                  ) : (
+                    <span className="rv-initials" aria-hidden="true">
+                      {initials(review.author)}
                     </span>
-                  </figcaption>
-                  {review.rating ? <Stars rating={review.rating} /> : null}
-                  <blockquote>{review.text}</blockquote>
-                  {review.url ? (
-                    <a className="google-review-link" href={review.url} target="_blank" rel="noreferrer noopener">
-                      Read on Google
-                    </a>
-                  ) : null}
-                </figure>
-              ))}
-            </div>
-            <p className="google-attribution">
-              A selection of reviews from{' '}
-              <a href={listing} target="_blank" rel="noreferrer noopener">
-                Google Maps
-              </a>
-              , shown word for word.
-            </p>
+                  )}
+                  <span>
+                    <strong>{review.author}</strong>
+                    <span>
+                      {review.when}
+                      {review.url || review.authorUrl ? (
+                        <>
+                          {', '}
+                          <a href={review.url || review.authorUrl} target="_blank" rel="noreferrer noopener">
+                            on Google
+                          </a>
+                        </>
+                      ) : null}
+                    </span>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         ) : null}
       </div>
@@ -270,21 +246,29 @@ export function Testimonials() {
 /* CTA band                                                            */
 /* ------------------------------------------------------------------ */
 
-export function CtaBand({ title, copy, label = 'Get a free consultation', href = '/contact/', secondary }) {
+// The dark band that closes a page: one main action, and the teardown beside it
+// for anyone not ready. `secondary={null}` leaves the second one out.
+export function CtaBand({
+  title = 'See which step is losing you work.',
+  copy = 'Seven short questions. You get the answer on the page before we ask who you are.',
+  label = 'Run my Growth Audit',
+  href = '/growth-audit/',
+  secondary = ['Get a free teardown', '/free-website-audit/'],
+}) {
   return (
-    <section className="cta-band">
+    <section className="cta-band" data-place="closing-band">
       <div className="page-frame">
         <h2>{title}</h2>
         {copy ? <p>{copy}</p> : null}
         <div className="cta-band-actions">
-          <a className="kinetic-button light group" href={href}>
+          <a className="kinetic-button signal is-large group" href={href} data-cta={label}>
             <span>{label}</span>
             <span className="button-island">
               <ArrowIcon className="size-4" />
             </span>
           </a>
-          {secondary ? (
-            <a className="text-link on-dark" href={secondary[1]}>
+          {secondary && secondary[1] !== href ? (
+            <a className="text-link on-dark" href={secondary[1]} data-cta={secondary[0]}>
               {secondary[0]} <ArrowIcon />
             </a>
           ) : null}
@@ -434,12 +418,15 @@ export function EnquiryForm({
   phoneOptional = false,
   // Extra [label, value] pairs stored with the enquiry, such as calculator results.
   extraFields = [],
-  submitLabel = 'Send my enquiry',
+  submitLabel = 'Send my message',
 }) {
   const [status, setStatus] = useState('')
   const [phase, setPhase] = useState('idle')
   const [confirmationName, setConfirmationName] = useState('')
   const [plan, setPlan] = useState('')
+  // The answers, written into an email, when the form could not be delivered.
+  const [mailto, setMailto] = useState('')
+  const started = useRef(false)
   const form = useRef(null)
   const thanks = useRef(null)
   // Set by "Send another message", so focus returns to the form it brings back.
@@ -470,12 +457,14 @@ export function EnquiryForm({
   async function submit(event) {
     event.preventDefault()
     if (phase === 'sending') return
-    const submittedName = new FormData(event.currentTarget).get('name')
+    const answers = new FormData(event.currentTarget)
+    const submittedName = answers.get('name')
     setPhase('sending')
+    setMailto('')
     setStatus('Sending your message…')
     try {
       await deliverLead(event.currentTarget, {
-        subject: subject ? `${subject} enquiry` : 'Website enquiry',
+        subject: subject ? `${subject} inquiry` : 'Website inquiry',
         source,
         fields: [
           ['Name', 'name'],
@@ -492,8 +481,15 @@ export function EnquiryForm({
       setStatus('')
       setPhase('submitted')
     } catch {
+      track('form_error', { form: source, reason: 'not delivered' })
       setPhase('idle')
-      setStatus(`We could not send the form. Please email ${contact.email} or call ${contact.phone}.`)
+      setStatus('We could not send the form. Nothing you typed is lost.')
+      setMailto(
+        mailtoFallback({
+          subject: subject ? `${subject} inquiry` : 'Website inquiry',
+          answers: ['name', 'company', 'phone', 'email', 'website', 'message'].map((key) => [key[0].toUpperCase() + key.slice(1), answers.get(key)]),
+        }),
+      )
     }
   }
 
@@ -506,8 +502,8 @@ export function EnquiryForm({
           </svg>
         </span>
         <h3 ref={thanks} tabIndex={-1}>Thank you{confirmationName ? `, ${confirmationName}` : ''}.</h3>
-        <p>Your message reached the studio. We will reply using the details you gave us, usually within 4 business hours.</p>
-        <p>Rather talk it through first? Pick a time that suits you.</p>
+        <p>Your message reached the studio. {promise.reply}</p>
+        <p>Want to skip the back and forth? Pick a time for a call.</p>
         <BookCallButton />
         <button
           className="text-link confirmation-reset"
@@ -525,7 +521,16 @@ export function EnquiryForm({
   }
 
   return (
-    <form ref={form} className={`enquiry-form ${compact ? 'is-compact' : ''}`} onSubmit={submit}>
+    <form
+      ref={form}
+      className={`enquiry-form ${compact ? 'is-compact' : ''}`}
+      onSubmit={submit}
+      onFocus={() => {
+        if (started.current) return
+        started.current = true
+        track('form_start', { form: source })
+      }}
+    >
       <Honeypot />
       {heading ? (
         <div className="enquiry-heading">
@@ -582,9 +587,9 @@ export function EnquiryForm({
           />
         </label>
       ) : null}
-      {/* The page already knows what the enquiry is about, so the subject rides
+      {/* The page already knows what the message is about, so the subject rides
           along hidden rather than being one more box to fill in. */}
-      <input name="subject" type="hidden" key={plan} defaultValue={subject || 'Website enquiry'} />
+      <input name="subject" type="hidden" key={plan} defaultValue={subject || 'Website inquiry'} />
       {essentialOnly ? null : (
         <label className="enquiry-wide">
           <span>
@@ -603,7 +608,14 @@ export function EnquiryForm({
       </button>
       <p className="form-status enquiry-wide" role="status" aria-live="polite">
         {status}
+        {mailto ? (
+          <>
+            {' '}
+            <a href={mailto}>Send it from your own email instead</a>, or call <a href={contact.phoneHref}>{contact.phone}</a>.
+          </>
+        ) : null}
       </p>
+      <p className="form-promise enquiry-wide">{promise.reply}</p>
     </form>
   )
 }

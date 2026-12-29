@@ -43,7 +43,7 @@ function PinIcon() {
 
 export default function SiteFooter() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-place="footer">
       <div className="page-frame footer-directory">
         <div className="footer-intro">
           <a className="footer-brand" href="/" aria-label="Wavefront Studio home">

@@ -40,6 +40,11 @@
       "permanent": false
     },
     {
+      "source": "/1-dollar-website/:template((?!terms).+)/",
+      "destination": "/website-plan/",
+      "permanent": false
+    },
+    {
       "source": "/feed/",
       "destination": "/rss.xml",
       "permanent": true

@@ -1,0 +1,412 @@
+[
+  {
+    "date": "2027-01-11",
+    "slug": "what-a-missed-lead-is-worth",
+    "title": "A missed roofing call has a price, and you can work it out tonight",
+    "topic": "answering-leads",
+    "status": "written",
+    "reader": "Owner of a small roofing or paving company who suspects calls slip",
+    "question": "How much money do I lose from missed calls?",
+    "intent": "Informational, leads to the audit",
+    "phrase": "cost of missed leads",
+    "angle": "The Growth Audit's own sum, taken through to margin, with low and high versions",
+    "outline": [
+      "The sum, with an example",
+      "Count the leads you missed",
+      "Close rate from your estimate book",
+      "A normal job value",
+      "What to fix first",
+      "What not to expect"
+    ],
+    "facts": [
+      "Google Ads call details show missed or received: Google Ads Help 9099302"
+    ],
+    "links": {
+      "service": "/lead-capture/",
+      "page": "/growth-audit/",
+      "posts": [
+        "answer-leads-within-minutes",
+        "what-does-a-lead-actually-cost-you",
+        "missed-call-text-back"
+      ]
+    },
+    "action": "Growth Audit (/growth-audit/)",
+    "avoid": "No industry miss rates or close rates. The example must stay labeled invented."
+  },
+  {
+    "date": "2027-01-13",
+    "slug": "where-website-leads-go-after-send",
+    "title": "After a homeowner presses send, your lead can die in five places",
+    "topic": "answering-leads",
+    "status": "written",
+    "reader": "Contractor whose form has gone quiet",
+    "question": "Why am I not getting my website form submissions?",
+    "intent": "Troubleshooting",
+    "phrase": "website leads not coming through",
+    "angle": "Follows the lead past the form: email authentication, ownership, text registration, follow-up",
+    "outline": [
+      "Five stops",
+      "Send yourself a lead at 9 p.m.",
+      "Test monthly",
+      "What not to expect"
+    ],
+    "facts": [
+      "Google sender guidelines (SPF or DKIM)",
+      "Twilio error 30034 (unregistered 10DLC)"
+    ],
+    "links": {
+      "service": "/lead-capture/",
+      "page": "/growth-audit/",
+      "posts": [
+        "your-contact-form-is-losing-enquiries",
+        "contact-form-fields",
+        "answer-leads-within-minutes"
+      ]
+    },
+    "action": "Growth Audit (/growth-audit/)",
+    "avoid": "Do not say all carriers block all unregistered texts; the source is about Twilio. Do not give legal advice on consent."
+  },
+  {
+    "date": "2027-01-15",
+    "slug": "before-you-pay-for-clicks",
+    "title": "Do not buy clicks until your contractor website passes these five checks",
+    "topic": "websites",
+    "status": "written",
+    "reader": "Roofer about to start Google Ads",
+    "question": "Is my website ready for Google Ads?",
+    "intent": "Commercial research",
+    "phrase": "contractor website for google ads",
+    "angle": "A pass or fail test from the people who build the page and run the ads",
+    "outline": [
+      "Page match",
+      "One-thumb contact",
+      "Load speed",
+      "Proof",
+      "Tracking",
+      "Scorecard"
+    ],
+    "facts": [
+      "Google Ads Help 6167118, 1722022, 2454052, 2472708",
+      "web.dev Web Vitals"
+    ],
+    "links": {
+      "service": "/web-development/",
+      "page": "/home-service-contractor-websites/",
+      "posts": [
+        "google-ads-or-seo",
+        "landing-page-one-goal",
+        "heavy-images-slow-your-site"
+      ]
+    },
+    "action": "Free teardown (/free-website-audit/)",
+    "avoid": "No conversion rate promises. No cost per click figures."
+  },
+  {
+    "date": "2027-01-18",
+    "slug": "florida-contractor-license-number-on-ads",
+    "title": "Florida contractors: put your license number where homeowners and the state expect it",
+    "topic": "websites",
+    "status": "planned",
+    "reader": "Florida roofer or other licensed contractor",
+    "question": "Do I have to put my license number on my website?",
+    "intent": "Compliance question",
+    "phrase": "florida contractor license number advertising",
+    "angle": "Turns a rule into a ten-minute sweep of site, truck, ads and profile",
+    "outline": [
+      "Short answer",
+      "What the statute says counts as advertising",
+      "Where to look on your site",
+      "How a homeowner checks you",
+      "What not to expect"
+    ],
+    "facts": [
+      "Fla. Stat. 489.119 and 489.127 at leg.state.fl.us or flsenate.gov",
+      "DBPR license lookup at myfloridalicense.com",
+      "County registration rules, if a county license applies"
+    ],
+    "links": {
+      "service": "/web-development/",
+      "page": "/home-service-contractor-websites/",
+      "posts": [
+        "about-page-is-not-about-you",
+        "website-maintenance-basics",
+        "year-end-website-checklist"
+      ]
+    },
+    "action": "Free teardown (/free-website-audit/)",
+    "avoid": "Not legal advice. Do not claim which trades or media are covered until the statute is read."
+  },
+  {
+    "date": "2027-01-20",
+    "slug": "business-texts-not-delivering-10dlc",
+    "title": "Your follow-up texts may never arrive. Check the registration first",
+    "topic": "answering-leads",
+    "status": "planned",
+    "reader": "Contractor using a CRM or texting app",
+    "question": "Why are my business texts not being delivered?",
+    "intent": "Troubleshooting",
+    "phrase": "10dlc registration for contractors",
+    "angle": "Plain-English walk through what to ask the software company",
+    "outline": [
+      "How to see delivery status",
+      "What A2P 10DLC is",
+      "What registration asks for",
+      "What your website must say",
+      "What not to expect"
+    ],
+    "facts": [
+      "Twilio A2P 10DLC and error 30034 docs",
+      "The Campaign Registry",
+      "CTIA messaging principles"
+    ],
+    "links": {
+      "service": "/lead-capture/",
+      "page": "/lead-capture/",
+      "posts": [
+        "missed-call-text-back",
+        "answer-leads-within-minutes",
+        "a-spreadsheet-is-a-fine-crm"
+      ]
+    },
+    "action": "Growth Audit (/growth-audit/)",
+    "avoid": "No approval times or fees unless read on the provider page that day. Registration is not consent."
+  },
+  {
+    "date": "2027-01-22",
+    "slug": "local-services-ads-or-search-ads",
+    "title": "Local Services Ads or search ads: what a contractor is actually paying for",
+    "topic": "marketing",
+    "status": "planned",
+    "reader": "Home service owner choosing an ad type",
+    "question": "Are Google Local Services Ads worth it for contractors?",
+    "intent": "Comparison",
+    "phrase": "local services ads vs google ads",
+    "angle": "Judges both by booked jobs and by who answers the phone",
+    "outline": [
+      "How each charges",
+      "What Google checks before you run",
+      "Where your website matters",
+      "Disputing bad leads",
+      "How to judge after a month"
+    ],
+    "facts": [
+      "support.google.com/localservices (charging, screening, lead credits)",
+      "Google Ads Help on search campaigns"
+    ],
+    "links": {
+      "service": "/digital-marketing/",
+      "page": "/home-service-contractor-websites/",
+      "posts": [
+        "google-ads-or-seo",
+        "a-marketing-budget-without-a-percentage",
+        "what-does-a-lead-actually-cost-you"
+      ]
+    },
+    "action": "Growth Audit (/growth-audit/)",
+    "avoid": "No lead prices. Check eligibility by trade and state before naming any."
+  },
+  {
+    "date": "2027-01-25",
+    "slug": "google-business-profile-video-verification",
+    "title": "Stuck on Google video verification? Film what a reviewer needs to see",
+    "topic": "getting-found",
+    "status": "planned",
+    "reader": "New or moved contractor who cannot verify",
+    "question": "How do I pass Google Business Profile video verification?",
+    "intent": "Troubleshooting",
+    "phrase": "google business profile video verification contractor",
+    "angle": "A shot list for a business that works from a truck",
+    "outline": [
+      "What the video is for",
+      "Shot list",
+      "Mistakes that get it refused",
+      "If it fails",
+      "What not to expect"
+    ],
+    "facts": [
+      "support.google.com/business on video verification and guidelines"
+    ],
+    "links": {
+      "service": "/seo-service/",
+      "page": "/seo-service/",
+      "posts": [
+        "service-area-business-profile",
+        "google-business-profile-does-more-than-your-website",
+        "name-address-phone-consistency"
+      ]
+    },
+    "action": "Free teardown (/free-website-audit/)",
+    "avoid": "No approval odds or timelines Google does not state."
+  },
+  {
+    "date": "2027-01-27",
+    "slug": "follow-up-on-quiet-estimates",
+    "title": "The estimates that went quiet are the cheapest leads you have",
+    "topic": "marketing",
+    "status": "planned",
+    "reader": "Owner with a pile of unanswered quotes",
+    "question": "How do I follow up on an estimate without being pushy?",
+    "intent": "How-to",
+    "phrase": "follow up after estimate",
+    "angle": "Three messages written out, plus when to stop",
+    "outline": [
+      "Sort the pile",
+      "Three messages you can send",
+      "Email rules",
+      "Automating without nagging",
+      "What not to expect"
+    ],
+    "facts": [
+      "FTC CAN-SPAM compliance guide",
+      "47 CFR 64.1200 for automated texts"
+    ],
+    "links": {
+      "service": "/lead-capture/",
+      "page": "/growth-audit/",
+      "posts": [
+        "start-an-email-list",
+        "a-spreadsheet-is-a-fine-crm",
+        "why-ai-follow-up-beats-working-harder"
+      ]
+    },
+    "action": "Growth Audit (/growth-audit/)",
+    "avoid": "No recovery percentages. No urgency tricks or invented deadlines."
+  },
+  {
+    "date": "2027-01-29",
+    "slug": "florida-rules-for-texting-leads",
+    "title": "Before you text a Florida homeowner, read the state rule too",
+    "topic": "answering-leads",
+    "status": "planned",
+    "reader": "Florida contractor setting up automated texts",
+    "question": "Can I text a lead in Florida?",
+    "intent": "Compliance question",
+    "phrase": "florida telephone solicitation act texting contractors",
+    "angle": "Separates answering an inquiry from pitching, with form wording to take to a lawyer",
+    "outline": [
+      "Short answer",
+      "Florida section 501.059",
+      "Federal rule alongside it",
+      "What to check on your form",
+      "Stop requests",
+      "What not to expect"
+    ],
+    "facts": [
+      "Fla. Stat. 501.059 at leg.state.fl.us (read the current amendments)",
+      "47 CFR 64.1200 at ecfr.gov",
+      "FCC consumer guidance"
+    ],
+    "links": {
+      "service": "/lead-capture/",
+      "page": "/lead-capture/",
+      "posts": [
+        "missed-call-text-back",
+        "quote-request-questions",
+        "contact-form-fields"
+      ]
+    },
+    "action": "Free teardown (/free-website-audit/)",
+    "avoid": "Not legal advice. Do not draft consent language as if approved. Do not quote hours or penalties from memory."
+  },
+  {
+    "date": "2027-02-01",
+    "slug": "coating-contractor-website-show-the-prep",
+    "title": "A floor coating website should show the grinding, not only the shine",
+    "topic": "websites",
+    "status": "planned",
+    "reader": "Concrete coating or paver sealing contractor",
+    "question": "What should a concrete coating website include?",
+    "intent": "Research before a build",
+    "phrase": "concrete coating contractor website",
+    "angle": "Prep photos and straight answers separate a careful installer from a cheap one",
+    "outline": [
+      "What homeowners fear",
+      "Photograph the prep",
+      "Answer cure time and cracks",
+      "One page per surface",
+      "Ask for the right details"
+    ],
+    "facts": [
+      "Product maker data sheets for cure times (cite the sheet, or tell readers to use their own)"
+    ],
+    "links": {
+      "service": "/web-development/",
+      "page": "/concrete-surfacing-contractor-websites/",
+      "posts": [
+        "one-page-per-service",
+        "profile-photos-that-help",
+        "quote-request-questions"
+      ]
+    },
+    "action": "Free teardown (/free-website-audit/)",
+    "avoid": "No Resin Rock numbers or unapproved project claims. Label related companies if mentioned. No cure times from memory."
+  },
+  {
+    "date": "2027-02-03",
+    "slug": "compare-two-website-quotes",
+    "title": "Two website quotes with different totals are rarely quoting the same job",
+    "topic": "websites",
+    "status": "planned",
+    "reader": "Owner holding two or three quotes",
+    "question": "Why is one website quote double the other?",
+    "intent": "Commercial comparison",
+    "phrase": "compare website design quotes",
+    "angle": "A line-by-line sheet that works on our quote too",
+    "outline": [
+      "Put both in one sheet",
+      "Pages and words",
+      "Who writes and shoots",
+      "Monthly fees and ownership",
+      "Questions to send back"
+    ],
+    "facts": [
+      "Our published prices from src/data/websitePlan.js and generated/packages.js",
+      "ICANN registrant information for domain ownership"
+    ],
+    "links": {
+      "service": "/website-design-cost/",
+      "page": "/compare/agency-freelancer-or-website-builder/",
+      "posts": [
+        "questions-to-ask-a-web-agency",
+        "who-owns-your-website",
+        "wordpress-builder-or-custom"
+      ]
+    },
+    "action": "Free teardown (/free-website-audit/)",
+    "avoid": "No market price averages without a source. Do not repeat the six agency questions."
+  },
+  {
+    "date": "2027-02-05",
+    "slug": "why-you-do-not-show-up-across-town",
+    "title": "You rank near your shop and vanish across the bay. Here is why",
+    "topic": "getting-found",
+    "status": "planned",
+    "reader": "Sarasota or Bradenton area contractor working several towns",
+    "question": "Why does my business not show up on Google Maps in the next town?",
+    "intent": "Informational",
+    "phrase": "google maps ranking distance service area",
+    "angle": "Separates what distance decides from what you can change, using Sarasota to Bradenton",
+    "outline": [
+      "The three things Google names",
+      "How to check from another town",
+      "What you can change",
+      "What not to fake",
+      "What not to expect"
+    ],
+    "facts": [
+      "Google Business Profile Help 7091 (local ranking)",
+      "Guidelines for representing your business"
+    ],
+    "links": {
+      "service": "/seo-service/",
+      "page": "/web-design-sarasota-fl/",
+      "posts": [
+        "how-many-town-pages-is-too-many",
+        "service-area-business-profile",
+        "how-to-ask-for-google-reviews"
+      ]
+    },
+    "action": "Growth Audit (/growth-audit/)",
+    "avoid": "No ranking promises. No fake addresses or keyword-stuffed names, not even as a tip. No office claims for towns without one."
+  }
+]

@@ -1,0 +1,29 @@
+/* The Resin Rock case study's scroll story (components/RoutingStory.jsx): words
+   on white, the map on navy, split down the middle of the screen. */
+.rt { height: calc(var(--stops) * 90vh + 100vh); background: linear-gradient(90deg, var(--white) 40%, var(--ink) 40%); }
+.rt-stage { position: sticky; top: 0; display: grid; grid-template-columns: 40% 60%; height: 100vh; overflow: hidden; }
+.rt-stage canvas { display: block; width: 100%; height: 100%; background: var(--ink); }
+.rt-words { display: grid; grid-template-rows: auto 1fr auto auto; gap: 18px; padding: clamp(28px, 6vh, 64px) clamp(28px, 3.4vw, 64px) clamp(28px, 6vh, 64px) max(22px, calc((100vw - 1240px) / 2)); color: var(--text); background: var(--white); }
+.rt-words h2 { color: var(--muted); font-size: 1.1rem; }
+.rt-stops { display: grid; align-items: center; }
+.rt-stop { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(16px); transition: opacity 220ms ease, transform 280ms var(--ease-out), visibility 0ms 220ms; }
+.rt-stop.is-active { visibility: visible; opacity: 1; transform: none; transition-delay: 0ms; }
+.rt-stop h3 { color: var(--ink); font-size: clamp(2rem, 3.3vw, 3.2rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.03em; }
+.rt-stop p { max-width: 42ch; margin-top: 20px; font-size: 1.12rem; line-height: 1.6; }
+.rt-nav { display: grid; grid-template-columns: repeat(var(--stops), minmax(0, 1fr)); gap: 8px; }
+.rt-nav button { position: relative; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
+.rt-nav button::after { content: ''; position: absolute; inset: 12px 0 auto; height: 4px; border-radius: 2px; background: var(--line-strong); transition: background-color 200ms ease; }
+.rt-nav button.is-done::after { background: var(--ink); }
+
+.rt-map { display: block; width: 100%; height: auto; margin-top: clamp(24px, 4vw, 48px); }
+.rt-land { fill: none; stroke: #3b617e; stroke-width: 0.17; stroke-linecap: round; }
+.rt-pin { fill: #8fa9bd; }
+.rt-pin.is-asked { fill: var(--ink); stroke: var(--white); stroke-width: 0.08; }
+.rt-pin.is-won { fill: var(--cyan); }
+.rt-hop { fill: none; stroke: var(--white); stroke-width: 0.07; stroke-dasharray: 0.02 0.16; stroke-linecap: round; }
+.rt-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(28px, 5vw, 80px); margin: clamp(28px, 4vw, 56px) 0 28px; padding: 0; list-style: none; }
+.rt-list li { padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.3); }
+.rt-list p { max-width: 48ch; margin-top: 12px; font-size: 1.05rem; line-height: 1.6; }
+@media (max-width: 720px) {
+  .rt-list { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}

@@ -15,7 +15,6 @@ const LostLeadAnalysis = lazy(() => import('./pages/LostLeadAnalysis.jsx'))
 const FreeSetup = lazy(() => import('./pages/FreeSetup.jsx'))
 const WebsiteUpgrade = lazy(() => import('./pages/WebsiteUpgrade.jsx'))
 const BuildYourPackage = lazy(() => import('./pages/BuildYourPackage.jsx'))
-const OneDollarTemplate = lazy(() => import('./pages/OneDollarTemplate.jsx'))
 const OneDollarTerms = lazy(() => import('./pages/OneDollarTerms.jsx'))
 const RepReferral = lazy(() => import('./pages/RepReferral.jsx'))
 const NewYear = lazy(() => import('./pages/NewYear.jsx'))
@@ -120,8 +119,6 @@ function renderRoute(route) {
       return <NewYear />
     case 'one-dollar-terms':
       return <OneDollarTerms />
-    case 'one-dollar-template':
-      return <OneDollarTemplate slug={route.slug} />
     case 'locations':
       return <LongformRoute kind={route.kind} />
     case 'platform':

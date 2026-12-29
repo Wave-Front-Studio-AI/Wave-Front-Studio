@@ -1,7 +1,9 @@
 name: Scheduled publish
 
-# Each weekday morning: publish any blog draft in blog-agent/drafts/ whose date
-# has arrived (publish-post.mjs holds the rest), check and build the site, then
+# Each weekday morning: publish any APPROVED blog draft whose date has arrived.
+# Approved means it is in blog-agent/drafts/ on main, which happens when a person
+# merges its pull request (blog-draft-pr.yml). Files in blog-agent/queue/ are not
+# approved and are refused. It takes every draft in drafts/ that is due (publish-post.mjs holds the rest), check and build the site, then
 # commit to main. The push deploys through Vercel. If nothing was due, it
 # triggers a rebuild instead so scheduled pages in src/data/schedule.js go live.
 #

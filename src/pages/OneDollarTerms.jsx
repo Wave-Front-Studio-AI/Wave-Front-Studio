@@ -17,7 +17,7 @@ export default function OneDollarTerms() {
     >
       <section className="page-hero is-tight">
         <div className="page-frame">
-          <Breadcrumbs trail={[['Home', '/'], ['$1 Website', '/1-dollar-website/'], ['Agreement', ONE_DOLLAR_TERMS_PATH]]} />
+          <Breadcrumbs trail={[['Home', '/'], ['$1 Website Agreement', ONE_DOLLAR_TERMS_PATH]]} />
           <h1>$1 Website Agreement</h1>
         </div>
       </section>
@@ -44,7 +44,7 @@ export default function OneDollarTerms() {
                 ) : null}
               </div>
             ))}
-            <p><a href="/1-dollar-website/#start">Back to the $1 Website page</a></p>
+            <p>The offer closed to new customers on December 1, 2026. <a href="/website-plan/">See the monthly website plan</a>.</p>
           </div>
         </div>
       </section>

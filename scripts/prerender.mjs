@@ -6,7 +6,7 @@ import sharp from 'sharp'
 import { endedOffers, routes, staticPages } from '../src/routes.js'
 import { contact, siteOrigin } from '../src/data/site.js'
 import { services } from '../src/data/services.js'
-import { posts } from '../src/data/generated/posts.js'
+import { postIndex as posts } from '../src/data/generated/split/index.js'
 import { blogSeo, postShareImage } from '../src/data/seo.js'
 
 // A post is never live before its date: a future date would show on the page,
@@ -80,6 +80,9 @@ const sitePolicy = {
     aiTeammate,
     // The trade show page (/lost-leads/) sends its answers to the studio's app.
     'https://wavefrontstudiostaff.com',
+    // Teardown requests also go to the studio's Google Sheet (src/formSubmission.js).
+    'https://script.google.com',
+    'https://script.googleusercontent.com',
   ],
   'media-src': ["'self'"],
   // The booking calendar is the studio's own app; the pixel posts larger events

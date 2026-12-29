@@ -10,3 +10,5 @@ server/.env
 .claude/
 .vercel/
 ASSISTANT_AUDIT.md
+src/data/generated/split/
+.blog-pr.md

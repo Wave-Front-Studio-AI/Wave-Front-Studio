@@ -1,6 +1,5 @@
 import { isLive } from './data/schedule.js'
-import { TEMPLATES } from './templates/list.js'
-import { blogTopics } from './data/blogTopics.js'
+import { blogTopics, draftSlugs } from './data/blogTopics.js'
 
 // True for builds made once the New Year offer is over. Only scripts/prerender.mjs
 // (Node) sets BUILD_TIME; in the browser there is no process, so it is false.
@@ -140,7 +139,6 @@ export const routes = [
   // The $1 Website ended on Dec 1, 2026: its page and /15-off/ forward from vercel.json.
   // The terms stay up for the people who signed, and so do the design previews.
   { path: '/1-dollar-website/terms/', kind: 'one-dollar-terms' },
-  ...TEMPLATES.map(({ slug }) => ({ path: `/1-dollar-website/${slug}/`, kind: 'one-dollar-template', slug, noindex: true })),
   // Sent by Resin Rock reps with ?ref=james or ?ref=joe (src/pages/RepReferral.jsx). For people who were sent the link, so out of search and the sitemap.
   { path: '/marketing-help/', kind: 'rep-referral', noindex: true },
   // New Year 20% off, book by Dec 31, 2026. The first build after it ends turns the page into a forward (endedOffers).
@@ -166,6 +164,8 @@ export const routes = [
   ...stateSlugs.filter(isLive).map((slug) => ({ path: `/${slug}/`, kind: 'state', slug })),
   ...legalSlugs.map((slug) => ({ path: `/${slug}/`, kind: 'legal', slug })),
   ...postSlugs.map((slug) => ({ path: `/${slug}/`, kind: 'post', slug })),
+  // Drafts waiting for approval: preview builds only, and never in search.
+  ...draftSlugs.map((slug) => ({ path: `/${slug}/`, kind: 'post', slug, noindex: true, draft: true })),
 ]
 
 export const routeByPath = Object.fromEntries(routes.map((route) => [route.path, route]))

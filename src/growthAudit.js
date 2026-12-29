@@ -1,0 +1,244 @@
+// The Growth Audit's arithmetic and rules. No React and no network in here, so
+// every sum on the result page can be tested (src/growthAudit.test.mjs).
+//
+// Only the visitor's own numbers go in. There are no industry benchmarks and no
+// hidden weights.
+
+export const QUESTION_COUNT = 7
+
+export const TRADES = [
+  'Roofing',
+  'Pavers and hardscaping',
+  'Floor coating',
+  'Concrete',
+  'HVAC',
+  'Plumbing',
+  'Electrical',
+  'Landscaping and lawn care',
+  'Painting',
+  'Pool service',
+  'Cleaning',
+  'Auto repair',
+]
+export const OTHER_TRADE = 'Something else'
+
+export const SPEEDS = [
+  ['hour', 'Within the hour'],
+  ['same_day', 'Same day'],
+  ['next_day', 'Next day'],
+  ['longer', 'Longer than that'],
+  ['depends', 'It depends'],
+]
+export const FOLLOW_UPS = [
+  ['0-1', 'Once or not at all'],
+  ['2-3', 'Two or three times'],
+  ['4+', 'Four times or more'],
+]
+export const SOURCES = [
+  ['word_of_mouth', 'Word of mouth'],
+  ['google', 'Google'],
+  ['ads', 'Ads'],
+  ['social', 'Social media'],
+  ['not_sure', 'Not sure'],
+]
+export const CAPACITY = [
+  ['yes', 'Yes'],
+  ['little', 'A little'],
+  ['no', 'No, we are full'],
+]
+export const STARTS = [
+  ['soon', 'Now to 3 months'],
+  ['later', '3 to 6 months'],
+  ['looking', 'Just looking'],
+]
+// The share of missed leads the visitor thinks they could win back.
+export const SHARES = [
+  ['quarter', 'One in four', 0.25],
+  ['half', 'Half', 0.5],
+  ['most', 'Three in four', 0.75],
+]
+
+export const EMPTY_ANSWERS = Object.freeze({
+  trade: '',
+  tradeOther: '',
+  area: '',
+  outsideUS: false,
+  inquiries: '',
+  customers: '',
+  value: '',
+  missed: '',
+  missedUnknown: false,
+  speed: '',
+  followUps: '',
+  source: '',
+  capacity: '',
+  start: '',
+  spend: '',
+})
+
+const LIMIT = { people: 100000, value: 10000000, spend: 10000000 }
+
+export const labelFor = (options, key) => options.find(([value]) => value === key)?.[1] || ''
+
+// "2,500", "$2,500" and " 40 " all count. Blank is null, anything else NaN.
+export function parseAmount(input) {
+  if (typeof input === 'number') return Number.isFinite(input) ? input : NaN
+  const text = String(input ?? '').replace(/[$,\s]/g, '')
+  if (!text) return null
+  return /^-?(\d+(\.\d*)?|\.\d+)$/.test(text) ? Number(text) : NaN
+}
+
+const problem = (field, message) => ({ field, message })
+const count = (n) => n.toLocaleString('en-US')
+
+// The first thing wrong with one question (0 to 6), or null. The messages ask
+// for a correction instead of letting a silly number through.
+export function validateStep(step, a) {
+  const E = parseAmount(a.inquiries)
+  const C = parseAmount(a.customers)
+
+  if (step === 0) {
+    if (!a.trade) return problem('trade', 'Pick the closest trade, or choose Something else.')
+    if (a.trade === OTHER_TRADE && !a.tradeOther.trim()) return problem('tradeOther', 'Tell us what you do in a few words.')
+  }
+  if (step === 1) {
+    if (E === null || Number.isNaN(E)) return problem('inquiries', 'Type a number. A good guess is fine.')
+    if (E < 0) return problem('inquiries', 'This cannot be below zero.')
+    if (E === 0) return problem('inquiries', 'The sums need at least one. If nobody contacts you yet, skip the audit and ask us for a teardown.')
+    if (E > LIMIT.people) return problem('inquiries', 'That is more than 100,000 a month. Check the number.')
+  }
+  if (step === 2) {
+    if (C === null || Number.isNaN(C)) return problem('customers', 'Type a number. A good guess is fine.')
+    if (C < 0) return problem('customers', 'This cannot be below zero.')
+    if (C === 0) return problem('customers', 'We need at least one to work out your rate. Use a month when somebody did buy.')
+    if (C > E) return problem('customers', `That is more customers than the ${count(E)} who contacted you. Check both numbers.`)
+  }
+  if (step === 3) {
+    const V = parseAmount(a.value)
+    if (V === null || Number.isNaN(V)) return problem('value', 'Type a dollar amount, such as the price of an ordinary job.')
+    if (V <= 0) return problem('value', 'This needs to be more than zero.')
+    if (V > LIMIT.value) return problem('value', 'That is more than $10,000,000 a job. Check the number.')
+  }
+  if (step === 4 && !a.missedUnknown) {
+    const M = parseAmount(a.missed)
+    if (M === null || Number.isNaN(M)) return problem('missed', 'Type a number, or choose “I don’t know”.')
+    if (M < 0) return problem('missed', 'This cannot be below zero.')
+    if (M >= E) return problem('missed', `You won ${count(C)} customers, so fewer than all ${count(E)} can have gone unanswered. Check the number.`)
+  }
+  if (step === 5) {
+    if (!a.speed) return problem('speed', 'Choose how soon someone replies.')
+    if (!a.followUps) return problem('followUps', 'Choose how many times you follow up.')
+  }
+  if (step === 6) {
+    if (!a.source) return problem('source', 'Choose where most customers come from.')
+    if (!a.capacity) return problem('capacity', 'Choose whether you could take on more work.')
+    if (!a.start) return problem('start', 'Choose when you would want to start.')
+    const S = parseAmount(a.spend)
+    if (S !== null && (Number.isNaN(S) || S < 0 || S > LIMIT.spend)) {
+      return problem('spend', 'Type a dollar amount, or leave this empty.')
+    }
+  }
+  return null
+}
+
+// Rounds for people: the bigger the number, the bigger the step.
+export function roundMoney(n) {
+  if (!Number.isFinite(n) || n <= 0) return 0
+  if (n < 50) return Math.round(n)
+  const step = n < 1000 ? 50 : n < 10000 ? 100 : n < 100000 ? 1000 : 5000
+  return Math.round(n / step) * step
+}
+
+export const money = (n) => `$${Math.round(n).toLocaleString('en-US')}`
+export const roughMoney = (n) => money(roundMoney(n))
+
+export function leakBand(ceiling) {
+  if (ceiling === null) return 'unknown'
+  if (ceiling <= 0) return 'none'
+  if (ceiling < 10000) return 'under_10k'
+  return ceiling < 50000 ? '10k_50k' : '50k_plus'
+}
+
+// The first rule that applies. A full schedule outranks them all, and keeps
+// what it found underneath.
+export function bottleneck(a) {
+  const E = parseAmount(a.inquiries)
+  const M = a.missedUnknown ? null : parseAmount(a.missed)
+  let leak = 'website'
+  if (M !== null && E > 0 && M / E >= 0.1) leak = 'unanswered'
+  else if (a.speed === 'next_day' || a.speed === 'longer') leak = 'slow'
+  else if (a.followUps === '0-1') leak = 'follow_up'
+  else if (a.source === 'word_of_mouth' || a.source === 'not_sure') leak = 'hard_to_find'
+  return { key: a.capacity === 'no' ? 'capacity' : leak, leak }
+}
+
+export function routeFor(a) {
+  const ready =
+    !a.outsideUS &&
+    parseAmount(a.inquiries) > 0 &&
+    (a.capacity === 'yes' || a.capacity === 'little') &&
+    a.start === 'soon'
+  return ready ? 'call' : 'teardown'
+}
+
+export function computeAudit(a) {
+  for (let step = 0; step < QUESTION_COUNT; step += 1) {
+    const found = validateStep(step, a)
+    if (found) return { ok: false, step, ...found }
+  }
+  const inquiries = parseAmount(a.inquiries)
+  const customers = parseAmount(a.customers)
+  const value = parseAmount(a.value)
+  const missed = a.missedUnknown ? null : parseAmount(a.missed)
+  const spend = parseAmount(a.spend)
+  // The rate is measured on the people who did get an answer.
+  const answered = inquiries - (missed ?? 0)
+  const closeRate = Math.min(1, customers / answered)
+  // An upper bound: every missed lead closing at the normal rate, for a year.
+  const ceiling = missed === null ? null : missed * closeRate * value * 12
+  return {
+    ok: true,
+    inquiries,
+    customers,
+    value,
+    missed,
+    answered,
+    closeRate,
+    ceiling,
+    extraCustomerYear: value * 12,
+    spend,
+    costPerCustomer: spend !== null && spend > 0 ? spend / customers : null,
+    bottleneck: bottleneck(a),
+    route: routeFor(a),
+    leakBand: leakBand(ceiling),
+  }
+}
+
+export const scenario = (ceiling, share) => ceiling * (SHARES.find(([key]) => key === share)?.[2] ?? 0.25)
+
+// The answers and the result as labelled fields, so the person who reads the
+// lead sees what the visitor saw.
+export function auditFields(a, result, share = 'quarter') {
+  const trade = a.trade === OTHER_TRADE ? a.tradeOther.trim() : a.trade
+  const known = result.missed !== null
+  return [
+    ['Trade', trade],
+    ['City or area', a.area.trim()],
+    ['Country', a.outsideUS ? 'Outside the US' : 'United States'],
+    ['Inquiries a month', String(result.inquiries)],
+    ['Customers a month', String(result.customers)],
+    ['Typical job value', money(result.value)],
+    ['Missed a month', known ? String(result.missed) : 'Does not know'],
+    ['First reply', labelFor(SPEEDS, a.speed)],
+    ['Follow ups', labelFor(FOLLOW_UPS, a.followUps)],
+    ['Most customers come from', labelFor(SOURCES, a.source)],
+    ['Room for more work', labelFor(CAPACITY, a.capacity)],
+    ['Wants to start', labelFor(STARTS, a.start)],
+    ['Marketing spend a month', result.spend === null ? '' : money(result.spend)],
+    ['Close rate', `${Math.round(result.closeRate * 100)}%`],
+    ['Missed leads, yearly ceiling', known ? roughMoney(result.ceiling) : ''],
+    ['Visitor win back choice', known && result.ceiling > 0 ? `${labelFor(SHARES, share)}: ${roughMoney(scenario(result.ceiling, share))}` : ''],
+    ['Likely bottleneck', result.bottleneck.key.replace(/_/g, ' ')],
+    ['Route', result.route],
+  ].filter(([, value]) => value)
+}
