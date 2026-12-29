@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Layout from '../components/Layout.jsx'
+import PageOpen from '../components/PageOpen.jsx'
 import { BookCallButton, CtaBand, FaqAccordion, Honeypot, SmsConsentField, Testimonials, SendAnotherWay } from '../components/shared.jsx'
 import { ActionLink } from '../components/ui.jsx'
 import { contact, promise } from '../data/site.js'
@@ -167,27 +168,24 @@ export default function FreeSetup() {
         canonical: '/free-setup/',
       }}
     >
-      <section className="fs-hero wf-band is-hero is-paper" data-place="hero">
-        <div className="page-frame">
-          <h1 className="wf-display">Five businesses a quarter pay no setup fee</h1>
-          <p className="wf-lede">
-            It covers three services: AI chatbots, websites and SEO. Setup is the part that takes our time, so five is as many as we can do properly.
-          </p>
-          <div className="wf-actions">
-            <ActionLink href="#claim" tone="signal" large cta="Ask for a free setup place">
-              Ask for a place
-            </ActionLink>
-            <a className="text-link" href="#terms">
-              Read the terms
-            </a>
-          </div>
-          {/* No running count of places: nobody updates one, and a number that
-              may be wrong is worse than none. */}
-          <p className="wf-note">
-            This round closes {closes ? `on ${closes}` : 'at the end of the quarter'}, or when the five are taken. Ask us whether one is still open.
-          </p>
+      <PageOpen picture="mark" title="Five businesses a quarter pay no setup fee">
+        <p className="wf-lede">
+          It covers three services: AI chatbots, websites and SEO. Setup is the part that takes our time, so five is as many as we can do properly.
+        </p>
+        <div className="wf-actions">
+          <ActionLink href="#claim" cta="Ask for a free setup place">
+            Ask for a place
+          </ActionLink>
+          <a className="text-link" href="#terms">
+            Read the terms
+          </a>
         </div>
-      </section>
+        {/* No running count of places: nobody updates one, and a number that
+            may be wrong is worse than none. */}
+        <p className="wf-note">
+          This round closes {closes ? `on ${closes}` : 'at the end of the quarter'}, or when the five are taken. Ask us whether one is still open.
+        </p>
+      </PageOpen>
 
       <section className="wf-band is-white" id="covered" aria-labelledby="fs-covered" data-place="covered">
         <div className="page-frame">

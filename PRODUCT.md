@@ -36,7 +36,7 @@ Everything else (calls, package builder, contact form) supports those two.
 
 ## How it should feel
 
-Premium, calm and sure of itself, like a gallery showing its own work. A visitor
+Premium, calm and sure of itself, like a car maker showing one car at a time. A visitor
 should think "they made these" within the first screen.
 
 It should not feel like a template or a page a machine wrote: no rows of icon

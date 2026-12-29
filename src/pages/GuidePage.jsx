@@ -1,5 +1,7 @@
 import Layout from '../components/Layout.jsx'
-import { Breadcrumbs, CtaBand } from '../components/shared.jsx'
+import { pagePictures } from '../data/pagePictures.js'
+import PageOpen from '../components/PageOpen.jsx'
+import { CtaBand } from '../components/shared.jsx'
 import { Prose } from './Longform.jsx'
 import { guides } from '../data/guides.js'
 import { absoluteUrl, breadcrumbs, byOrganization, pageGraph, webPage } from '../data/seo.js'
@@ -34,17 +36,10 @@ export default function GuidePage({ slug }) {
         modified: guide.modified,
       }}
     >
-      <section className="article-hero">
-        <div className="page-frame">
-          <Breadcrumbs trail={trail} />
-          <p className="article-meta">
-            <span>{guide.metaLabel}</span>
-            <span>Wavefront Studio</span>
-          </p>
-          <h1>{guide.title}</h1>
-          <p>{guide.excerpt}</p>
-        </div>
-      </section>
+      <PageOpen {...pagePictures.blog} short trail={trail} title={guide.title}>
+        <p className="wf-lede">{guide.excerpt}</p>
+        <p className="wf-note">{guide.metaLabel}, Wavefront Studio</p>
+      </PageOpen>
 
       <article className="article-body">
         <div className="page-frame">

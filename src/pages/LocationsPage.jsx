@@ -1,4 +1,6 @@
 import Layout from '../components/Layout.jsx'
+import { pagePictures } from '../data/pagePictures.js'
+import PageOpen from '../components/PageOpen.jsx'
 import { CtaBand } from '../components/shared.jsx'
 import { liveLocations, liveStates, placeName, plainText } from './PlacePage.jsx'
 import { Actions } from './ServicePage.jsx'
@@ -106,25 +108,23 @@ export function LocationsPage() {
       className="sp-page locations-page"
       seo={{ title: locationsHubTitle, description: locationsHub.description, canonical: '/locations/', schema }}
     >
-      <section className="wf-band is-tight is-paper sp-hero">
-        <div className="page-frame sp-hero-grid">
-          <div className="sp-hero-copy">
-            <h1 className="sp-h1">Where we work from our Sarasota studio</h1>
-            <p className="wf-answer">{hub.lede[0]}</p>
-            <Actions />
-          </div>
-          <div className="sp-hero-side">
-            {hub.lede[1] ? <p className="wf-body">{hub.lede[1]}</p> : null}
-            <nav aria-labelledby="sp-jump-title">
-              <h2 className="sp-jump-title" id="sp-jump-title">Jump to a state</h2>
-              <ul className="sp-jump">
-                <li><a href="#florida">Florida</a></li>
-                {states.filter((state) => state !== 'Florida').map((state) => (
-                  <li key={state}><a href={`#${anchor(state)}`}>{state}</a></li>
-                ))}
-              </ul>
-            </nav>
-          </div>
+      <PageOpen {...pagePictures.place} title="Where we work from our Sarasota studio">
+        <p className="wf-answer">{hub.lede[0]}</p>
+        <Actions />
+      </PageOpen>
+
+      <section className="wf-band is-tight is-white">
+        <div className="page-frame wf-split is-top">
+          {hub.lede[1] ? <p className="wf-lede">{hub.lede[1]}</p> : null}
+          <nav aria-labelledby="sp-jump-title">
+            <h2 className="wf-subtitle sp-jump-title" id="sp-jump-title">Jump to a state</h2>
+            <ul className="sp-jump">
+              <li><a href="#florida">Florida</a></li>
+              {states.filter((state) => state !== 'Florida').map((state) => (
+                <li key={state}><a href={`#${anchor(state)}`}>{state}</a></li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </section>
 

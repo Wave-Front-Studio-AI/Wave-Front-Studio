@@ -1,4 +1,6 @@
 import Layout from '../components/Layout.jsx'
+import { pagePictures } from '../data/pagePictures.js'
+import PageOpen from '../components/PageOpen.jsx'
 import ConceptHomepages from '../components/ConceptHomepages.jsx'
 import PfShot from '../components/PfShot.jsx'
 import { CtaBand, EnquiryForm, FaqAccordion, Testimonials } from '../components/shared.jsx'
@@ -12,7 +14,7 @@ import { showElevated } from '../lib/pending.js'
 function TwoActions() {
   return (
     <div className="wf-actions">
-      <ActionLink href="/growth-audit/" tone="signal" large cta="Run my Growth Audit">
+      <ActionLink href="/growth-audit/" cta="Run my Growth Audit">
         Run my Growth Audit
       </ActionLink>
       <a className="text-link" href="/free-website-audit/" data-cta="Get a free teardown">
@@ -45,18 +47,13 @@ export function AboutPage() {
         canonical: '/about/',
       }}
     >
-      <section className="wf-band is-paper is-hero pf-hero">
-        <div className="page-frame">
-          <h1 className="wf-display pf-display-small">Built on Independence Court in Sarasota, by the people you talk to</h1>
-          <div className="wf-split pf-hero-split">
-            <p className="wf-lede">
-              Wavefront Studio is a web and marketing studio in Sarasota, Florida. We build websites, marketing and lead follow-up for local service businesses,
-              and we keep looking after them once they are live.
-            </p>
-            <TwoActions />
-          </div>
-        </div>
-      </section>
+      <PageOpen {...pagePictures.about} title="Built on Independence Court in Sarasota, by the people you talk to">
+        <p className="wf-lede">
+          Wavefront Studio is a web and marketing studio in Sarasota, Florida. We build websites, marketing and lead follow-up for local service businesses,
+          and we keep looking after them once they are live.
+        </p>
+        <TwoActions />
+      </PageOpen>
 
       <section className="wf-band is-white" aria-labelledby="pf-job-title">
         <div className="page-frame">
@@ -174,10 +171,15 @@ export function PortfolioPage() {
         canonical: '/portfolio/',
       }}
     >
-      <section className="wf-band is-paper is-hero pf-hero">
+      <PageOpen {...pagePictures.portfolio} title="Work you can open right now">
+        <p className="wf-lede">The client sites on this page are live. Where a client is a company related to ours, we say so.</p>
+        <div className="wf-actions">
+          <ActionLink href="#sites" cta="See the sites">See the sites</ActionLink>
+        </div>
+      </PageOpen>
+
+      <section className="wf-band is-white" id="sites" aria-label="Sites we built">
         <div className="page-frame">
-          <h1 className="wf-display pf-display-small">Work you can open right now</h1>
-          <p className="wf-lede">The client sites on this page are live. Where a client is a company related to ours, we say so.</p>
           <ul className="pf-wall">
             {ourSites.map((site, index) => (
               <li key={site.name}>
@@ -191,8 +193,7 @@ export function PortfolioPage() {
                     height="675"
                     alt={site.alt}
                     decoding="async"
-                    loading={index ? 'lazy' : 'eager'}
-                    fetchPriority={index ? undefined : 'high'}
+                    loading="lazy"
                   />
                   <figcaption>
                     <a href={site.href} data-cta={site.cta || `Open ${site.name}`} rel={site.href.startsWith('http') ? 'noopener' : undefined}>
@@ -288,12 +289,9 @@ export function ContactPage() {
         canonical: '/contact/',
       }}
     >
-      <section className="wf-band is-paper is-hero pf-hero">
-        <div className="page-frame">
-          <h1 className="wf-display pf-display-small">Book a time or send a message</h1>
-          <p className="wf-lede">{promise.reply}</p>
-        </div>
-      </section>
+      <PageOpen {...pagePictures.about} short title="Book a time or send a message">
+        <p className="wf-lede">{promise.reply}</p>
+      </PageOpen>
 
       <section className="wf-band is-tight is-paper">
         <div className="page-frame pf-ways">
@@ -369,14 +367,11 @@ export function FaqsPage() {
         schema,
       }}
     >
-      <section className="wf-band is-paper is-hero pf-hero">
-        <div className="page-frame">
-          <h1 className="wf-display pf-display-small">Questions people ask before we start</h1>
-          <p className="wf-lede">
-            Not here? Call <a href={contact.phoneHref}>{contact.phone}</a> or <a href="/contact/">send a message</a>.
-          </p>
-        </div>
-      </section>
+      <PageOpen {...pagePictures.about} short title="Questions people ask before we start">
+        <p className="wf-lede">
+          Not here? Call <a href={contact.phoneHref}>{contact.phone}</a> or <a href="/contact/">send a message</a>.
+        </p>
+      </PageOpen>
 
       <FaqAccordion items={faqItems} heading={{ title: 'Before a project starts' }} />
 

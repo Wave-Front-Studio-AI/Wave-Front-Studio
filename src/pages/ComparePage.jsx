@@ -1,5 +1,7 @@
 import Layout from '../components/Layout.jsx'
-import { Breadcrumbs, CtaBand } from '../components/shared.jsx'
+import { pagePictures } from '../data/pagePictures.js'
+import PageOpen from '../components/PageOpen.jsx'
+import { CtaBand } from '../components/shared.jsx'
 import { Actions, Links } from './ServicePage.jsx'
 import { comparePage as page } from '../data/comparePage.js'
 import { breadcrumbs, pageGraph, webPage } from '../data/seo.js'
@@ -14,15 +16,11 @@ export default function ComparePage() {
 
   return (
     <Layout className="sp-page compare-page" seo={{ title: page.metaTitle, description: page.metaDescription, canonical: page.path, schema, modified: page.updated }}>
-      <section className="wf-band is-tight is-paper sp-hero">
-        <div className="page-frame">
-          <Breadcrumbs trail={trail} />
-          <h1 className="sp-h1">{page.h1}</h1>
-          <p className="wf-answer">{page.answer}</p>
-          <Actions />
-          <p className="wf-note">Updated {page.updatedLabel}. We are one of the three options below, so check what we say against your own quotes.</p>
-        </div>
-      </section>
+      <PageOpen {...pagePictures.compare} trail={trail} title={page.h1}>
+        <p className="wf-answer">{page.answer}</p>
+        <Actions />
+        <p className="wf-note">Updated {page.updatedLabel}. We are one of the three options below, so check what we say against your own quotes.</p>
+      </PageOpen>
 
       <section className="wf-band is-white">
         <div className="page-frame">

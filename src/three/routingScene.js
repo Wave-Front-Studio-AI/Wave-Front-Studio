@@ -25,10 +25,10 @@ import {
 } from 'three'
 import { home, mapDots, pins } from '../data/usOutline.js'
 
-const INK = '#22303a'
+const INK = '#0c0e10'
 const TEAL = new Color('#2bb3c8')
-const LAND = new Color('#52707f')
-const REST = new Color('#a9bfcc')
+const LAND = new Color('#5b666d')
+const REST = new Color('#b4bfc5')
 const LIT = new Color('#ffffff')
 const STOPS = 4
 

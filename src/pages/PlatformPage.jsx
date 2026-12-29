@@ -1,4 +1,5 @@
 import Layout from '../components/Layout.jsx'
+import PageOpen from '../components/PageOpen.jsx'
 
 // The public home page for the Wavefront Studio platform, referenced from the
 // Google OAuth consent screen. Google's verification reviewers open it logged
@@ -16,11 +17,7 @@ export default function PlatformPage() {
         canonical: '/platform/',
       }}
     >
-      <section className="page-hero is-tight">
-        <div className="page-frame">
-          <h1>The Wavefront Studio Platform</h1>
-        </div>
-      </section>
+      <PageOpen short title="The Wavefront Studio Platform" />
 
       <section className="chapter">
         <div className="page-frame">

@@ -1,6 +1,7 @@
 import Layout from '../components/Layout.jsx'
+import PageOpen from '../components/PageOpen.jsx'
 import PfShot from '../components/PfShot.jsx'
-import { Breadcrumbs, CtaBand } from '../components/shared.jsx'
+import { CtaBand } from '../components/shared.jsx'
 import { elevatedCaseStudy as study } from '../data/elevatedCaseStudy.js'
 import { sizeOf } from '../data/imageSizes.js'
 
@@ -8,16 +9,12 @@ export default function ElevatedCaseStudy() {
   const trail = [['Home', '/'], ['Portfolio', '/portfolio/'], ['Elevated', study.path]]
   return (
     <Layout className="pf-elevated" seo={{ title: study.metaTitle, description: study.metaDescription, canonical: study.path }}>
-      <section className="wf-band is-tight is-paper pf-hero">
-        <div className="page-frame">
-          <Breadcrumbs trail={trail} />
-          <h1 className="wf-display pf-display-small">Two trades, two websites</h1>
-          <p className="wf-lede">
-            One contractor in Menasha, Wisconsin pours landscape curbing and installs resin surfaces. Each trade has its own customers and questions, so we built
-            each one its own site.
-          </p>
-        </div>
-      </section>
+      <PageOpen short trail={trail} title="Two trades, two websites">
+        <p className="wf-lede">
+          One contractor in Menasha, Wisconsin pours landscape curbing and installs resin surfaces. Each trade has its own customers and questions, so we built
+          each one its own site.
+        </p>
+      </PageOpen>
 
       <section className="wf-band is-white">
         <div className="page-frame pf-pair">

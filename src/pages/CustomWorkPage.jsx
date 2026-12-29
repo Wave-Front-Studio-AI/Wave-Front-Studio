@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import Layout from '../components/Layout.jsx'
-import { Breadcrumbs, CtaBand, EnquiryForm, FaqAccordion, SectionHeading, Testimonials } from '../components/shared.jsx'
+import { pagePictures } from '../data/pagePictures.js'
+import PageOpen from '../components/PageOpen.jsx'
+import { CtaBand, EnquiryForm, FaqAccordion, SectionHeading, Testimonials } from '../components/shared.jsx'
 import { Actions, Links, ServicePlans, TierTable, tierPrice, tierValue } from './ServicePage.jsx'
 import { siteOrigin } from '../data/site.js'
 import { breadcrumbs, offersFor, pageGraph, serviceNode, webPage } from '../data/seo.js'
@@ -200,16 +202,13 @@ export default function CustomWorkPage({ work }) {
 
   return (
     <Layout className="sp-page custom-work-page" seo={{ title: work.metaTitle, description: work.metaDescription, canonical, schema }}>
-      <section className="wf-band is-tight is-paper sp-hero">
-        <div className="page-frame sp-hero-grid">
-          <div className="sp-hero-copy">
-            <Breadcrumbs trail={trail} />
-            <h1 className="sp-h1">{work.name}</h1>
-            <p className="wf-answer">{work.intro} {price}</p>
-            <Actions />
-          </div>
-          <div className="sp-hero-side">{entryVisual}</div>
-        </div>
+      <PageOpen {...pagePictures[work.slug]} trail={trail} title={work.name}>
+        <p className="wf-answer">{work.intro} {price}</p>
+        <Actions />
+      </PageOpen>
+
+      <section className="wf-band is-white" id="try" aria-label={work.demo || work.showcase ? 'Try it' : 'Plans'}>
+        <div className="page-frame">{entryVisual}</div>
       </section>
 
       {work.steps ? (

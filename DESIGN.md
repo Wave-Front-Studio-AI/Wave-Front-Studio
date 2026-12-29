@@ -5,125 +5,123 @@ or an AI tool) starts from the same decisions. Values live in `:root` in
 `src/styles.css`. Shared layout classes live in `src/styles/system.css`. What
 the studio sells and to whom is in `PRODUCT.md`.
 
-**There are two looks right now.** On December 29, 2026 the owner turned down the
-grey Gallery look and picked a dark one, close to how a car maker presents one
-car at a time. The home page has it (`<Layout look="film">`, styles in
-`src/styles/film.css`). The other pages are still Gallery and move over once the
-home page is approved. When the last one has moved, delete the Gallery parts of
-this file, `Navigation.jsx` and the `look` switch. The rules under Pictures,
-Proof, Asking, Copy and Checks hold for both looks.
+The owner picked this look on December 29, 2026, after turning down a grey one.
+It is close to how a car maker presents one car at a time. The page layouts are
+in `src/styles.css`, `system.css` and `film.css`.
 
-## The film look
+## The idea
 
-- **One idea per screen.** The page opens on four full-screen films: a promise,
-  the website, the marketing, the follow-up. Each has a name, one line and one
-  white button. Quieter sections come after, white and near-black in turn.
-- **Show marketing at work.** This studio sells marketing, so the subject of a
-  film is a website, a reel or a new request on a screen. Never stone, tools or
-  a job site.
+**One thing at a time, on black.** A page opens on one full-screen picture of the
+studio's own work, with its name in thin capitals, one line and one white button.
+The sections after it are quiet: white, light grey and near-black. If a section
+needs an ornament to look finished, it needs a better picture or fewer words.
+
+- **Show marketing at work.** This studio sells marketing, so the subject is a
+  website, a reel, a tool or a new request on a screen. Never stone, tools or a
+  job site.
 - **What is on a screen is real.** Pages and reels come from sites and accounts
   the studio runs, with a small line in the corner saying whose they are. The
   alert on the phone is a plain email alert, because that is what gets sent. No
   app of ours appears, because we do not sell one.
-- **Type is Jost**, 300 for headings and 400 for text, 500 at most. Names of
-  things are thin wide capitals (0.08em). Third-level headings are sentence case.
-- **Black, white and near-black.** Teal is only in the logo and in the light
-  inside the films. Corners are square. Buttons are pills. Lines are 1px.
-- **The header** is clear over a film and solid once they have gone by: Menu on
-  the left, logo in the middle, one action on the right (Growth Audit, or Call us
-  on a phone). Menu opens every page of the site on one dark screen. There is no
-  bar at the bottom of a phone.
-- **Scrolling** goes one film at a time. Touch screens use scroll snapping, a
-  mouse or keyboard uses `src/lib/settleOnFilms.js`. It never takes over the
-  wheel, and below the films the page scrolls normally.
-- **Films** (`src/components/Films.jsx`) are silent loops of about six seconds in
-  `public/videos/film/`, with a still in `public/images/film/`. The still loads
-  first and stays for anyone who asked for less motion or less data. One Pause
-  button stops all of them; a film that moves for more than five seconds has to
-  have it.
-- **Words over a film** sit on the dark side of the frame, with a shade under
-  them. Measure contrast on real frames, at several moments, before shipping one.
-- **Making a film:** real screens are recorded with a browser, played on a phone
-  or laptop built in Blender, on black leather with one cold light. The scene
-  files live with the studio's work files (`Work/Wavefront/film-source`), not here.
 
-## The Gallery look: the idea
+## The first screen
 
-**A gallery wall.** A cool light grey page, very large plain lettering, and the
-websites the studio built, shown as big as the screen allows. The work is the
-decoration. If a section needs an ornament to look finished, it needs a better
-picture or fewer words.
+- The home page opens on four films (`src/components/Films.jsx`): a promise, the
+  website, the marketing, the follow-up.
+- Every other page opens with `src/components/PageOpen.jsx`: a still, the h1, one
+  line, one button. Never build a hero by hand. `src/data/pagePictures.js` says
+  which picture a page gets and whose screen it shows.
+- `short` is for pages people come to read or use: legal pages, articles, the
+  package builder. `side` puts a form or a video on the first screen, on a page
+  whose whole job is that form.
+- Words sit on the dark side of the picture, on the left, and at the bottom on a
+  phone. The shade under them is part of the component. Measure contrast on the
+  real picture before shipping a new one.
+- **The header** is clear over the opening and black after it: Menu on the left,
+  logo in the middle, one action on the right (Growth Audit, or Call us on a
+  phone). Menu opens every page of the site on one dark screen. There is no bar
+  at the bottom of a phone.
 
 ## Bands
 
-- A page is a stack of full-width bands (`.wf-band`). Every light band is the
-  same grey wall, so sections are told apart by space and by what hangs in them.
-- At most **one** dark band (`.is-ink`, slate) per page before the footer.
-- The page closes on `.cta-band`: teal, wall to wall. Not on the home page,
-  which closes on the calendar.
+- A page is a stack of full-width bands (`.wf-band`): white, light grey
+  (`.is-mist`), near-black (`.is-ink`). Two bands of the same color in a row share
+  their space, so the gap counts once. That rule is at the top of `system.css`.
 - One band holds one idea and at most one main action.
-- Two light bands in a row share their space, so the gap counts once. That rule
-  is at the top of `system.css`. Keep it when adding a new kind of band.
+- The page closes on `.cta-band`: one sentence and one button on dark leather.
+  Not on the home page, which closes on the calendar.
+- **Lines, not boxes.** Lists, steps, prices, questions and tables are told apart
+  by space and a 1px line above each. A filled panel is only for something to fill
+  in or press: a form, a calculator, a quote.
 
 ## Type
 
-- **Host Grotesk** for everything, self-hosted, weight 500 for headings and 600
-  for strong words in text. No second typeface.
-- `.wf-display` once per page, `.wf-title` for a band's heading, `.wf-subtitle`
-  below that. Letter spacing never goes tighter than -0.045em.
-- A headline in the first band fits two lines on a desktop where the words
-  allow it, and it is in view on a phone before any scrolling.
+- **Jost** for everything, self-hosted: 300 for headings and large text, 400 for
+  text, 500 for strong words. No second typeface.
+- An h1 and an h2 are names: thin capitals, spaced 0.08em. An h3 is a sentence in
+  sentence case. `.wf-subtitle` is an h2 that reads as a sentence.
+- Buttons are capitals too, at 0.875rem. Nothing else is: no small label above a
+  heading, no section numbers. Numbers appear only on real steps.
+- Body is 1.125rem; small print never goes under 0.875rem. Lines stay under about
+  70 characters.
 - Headings end without a period unless they are two sentences.
-- Body is at least `1rem`; small print never goes under `0.875rem`. Lines stay
-  under about 70 characters.
-- Sentence case. No all-caps labels, no small label above a heading, no section
-  numbers. Numbers appear only on real steps.
 
 ## Color
 
 | Token | Use it for |
 | --- | --- |
-| `--wall` (also `--paper`) | the page |
-| `--white` | tiles, forms, anything you can press or fill in |
-| `--ink` | words, main buttons, the footer |
-| `--slate` | the one dark band |
-| `--cyan` | the closing band, the chosen option, a tile being hovered |
-| `--cyan-deep` | links inside white panels and ticks |
+| `--ink` | dark bands, words on light, buttons on light |
+| `--paper` | white bands |
+| `--wall` | light grey bands |
+| `--panel`, `--inset` | a form or tool on a band, and a box inside it |
+| `--btn`, `--btn-text`, `--btn-over` | the one button; a dark band turns it white |
 | `--text`, `--muted` | paragraphs, secondary text |
-| `--line-control` | edges of fields and unticked boxes |
+| `--line`, `--line-strong`, `--line-control` | thin lines, edges of fields |
 
-- `--cyan` is a fill with ink on it, never small text on a light page.
+- Black, white and near-black. Teal is only in the logo, in the light inside the
+  pictures and on the one winning pin of the map.
 - Text is at least 4.5:1 on what it sits on, large text and control edges 3:1.
-- No gradients, glows, blurred blobs, patterns or colored shadows.
+- No glows, blurred blobs, patterns or colored shadows. The only gradient is the
+  black shade under words on a picture.
 
 ## Shape
 
-- 10px for pictures and fields, 14px for tiles, pills for buttons. Nothing else.
-- No borders around tiles and no line under every row of a list. Lines belong
-  in tables and form fields.
-- Only things that float over the page (menus, dialogs) get a shadow.
-- Logos never sit in a box or on a chip.
+- Corners are square. Buttons are pills. Lines are 1px.
+- A form field is a line to write on, not a box.
+- Only things that float over the page (dialogs, the chat) get a shadow.
 
-## Pictures
+## Pictures and films
 
-- Real screens first: sites the studio built, shown large, with a caption saying
-  whose they are. Nothing is drawn around them and nothing is laid over them.
+- Real screens first: sites the studio built, with a caption saying whose they
+  are. Nothing is drawn around them and nothing is laid over them.
 - `src/data/ourSites.js` lists the sites. `src/lib/pending.js` has a switch for
   each client who has not said yes to being shown. While it is off, their work
   and its files stay out of the live site and still show in previews.
 - Sample homepages come after real work and always say the business is made up.
 - No stock photos, no AI-made people or places, no drawn screens that pretend to
   be a product.
+- **Making one:** real screens are captured with a browser and played on a phone
+  or laptop built in Blender, on black leather with one cold light. The scene
+  files live with the studio's work files (`Work/Wavefront/film-source`), not
+  here. A still ships in `public/images/film/` as `name-1440`, `name-2560`,
+  `name-m-720` and `name-m-1080`, all webp.
+- **Films** are silent loops of about six seconds in `public/videos/film/`, with a
+  still. The still loads first and stays for anyone who asked for less motion or
+  less data. One Pause button stops all of them; a film that moves for more than
+  five seconds has to have it.
 
 ## Movement
 
-- Smooth and restrained. Pictures glide in and grow slightly as they are
-  scrolled to, and the row of sites can be dragged or stepped through.
+- Smooth and restrained. The films move, screenshots glide in as they are
+  scrolled to, and the row of sites can be dragged or stepped through. Everything
+  else holds still.
+- Scrolling goes one film at a time on the home page. Touch screens use scroll
+  snapping, a mouse or keyboard uses `src/lib/settleOnFilms.js`. It never takes
+  over the wheel, and below the films the page scrolls normally.
 - No 3D on the home page. The one 3D scene is the map on the Resin Rock case
   study. It draws only while the visitor scrolls, loads at 960px and wider, and
   has a still version for phones, reduced motion and browsers without WebGL.
 - Important words are always real HTML and never wait for a script to appear.
-- Nothing moves by itself for more than five seconds.
 - Times are `--fast` 120ms, `--base` 200ms, `--slow` 320ms. Animate `transform`
   and `opacity` only.
 - `prefers-reduced-motion` removes movement and keeps the content.
@@ -184,4 +182,4 @@ This site is the one that carries the LocalBusiness details.
 - `node scripts/site-audit.mjs` after a build: links, titles, em dashes, banned
   phrases, structured data. Run it on a preview build and on a live-style build
   (`VERCEL_ENV=production`), because pending work must be missing from the second.
-- Look at 1440px, 390px and 320px, with the menus and dialogs open.
+- Look at 1440px, 390px and 320px, with the menu and dialogs open.

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
+import PageOpen from '../components/PageOpen.jsx'
 import { contact } from '../data/site.js'
 import { STEPS, callCalculator, readContext, stepError } from '../lostLeadAnalysis.js'
 
@@ -232,21 +233,18 @@ export default function LostLeadAnalysis() {
         canonical: '/lost-leads/',
       }}
     >
-      <section className="page-hero is-tight">
-        <div className="page-frame">
-          <h1>How much revenue is your business losing?</h1>
+      <PageOpen picture="alert" short title="How much revenue is your business losing?">
+        <p className="wf-lede">
+          Answer a few questions about your business. We'll work out what you could be earning each month, what's getting in the
+          way, and what would fix it. It takes about a minute.
+        </p>
+        {ctx.event ? (
           <p>
-            Answer a few questions about your business. We'll work out what you could be earning each month, what's getting in the
-            way, and what would fix it. It takes about a minute.
+            Visiting us at <strong>{ctx.event}</strong>? Finish the analysis and you get a 10% show offer on the services we
+            recommend.
           </p>
-          {ctx.event ? (
-            <p className="lla-show">
-              Visiting us at <strong>{ctx.event}</strong>? Finish the analysis and you get a 10% show offer on the services we
-              recommend.
-            </p>
-          ) : null}
-        </div>
-      </section>
+        ) : null}
+      </PageOpen>
 
       <section className="chapter lla-chapter">
         <div className="page-frame">

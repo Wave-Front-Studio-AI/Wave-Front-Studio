@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { contact, mobileNav, navCta, primaryNav } from '../data/site.js'
 import { useCurrentPath } from '../routeContext.js'
 
-// The header of the film look: Menu, the logo in the middle, one action. It is
-// clear while a film is under it and black once the films have scrolled away.
+// Menu, the logo in the middle, one action. The header is clear while a film or
+// a page's opening picture is under it, and black once that has scrolled away.
 // Menu opens the whole site map full screen, on every size of screen.
 const same = (href, path) => (href?.replace(/\/+$/, '') || '/') === path
 
@@ -29,12 +29,13 @@ export default function StudioHeader() {
   const path = useCurrentPath()
 
   useEffect(() => {
-    const films = document.querySelector('[data-films]')
-    if (!films || !('IntersectionObserver' in window)) return undefined
+    const opening = document.querySelector('[data-films], [data-open]')
+    if (!opening) setSolid(true)
+    if (!opening || !('IntersectionObserver' in window)) return undefined
     const strip = new IntersectionObserver(([entry]) => setSolid(!entry.isIntersecting), { rootMargin: '-140px 0px 0px 0px' })
-    strip.observe(films)
+    strip.observe(opening)
     return () => strip.disconnect()
-  }, [])
+  }, [path])
 
   // While the menu is up, everything it covers is out of reach for keyboards and
   // screen readers. Focus starts on the first link and goes back to Menu.

@@ -167,7 +167,7 @@ export default function TeardownForm({
       <input type="hidden" name="email_marketing_consent_version" value={EMAIL_CONSENT_CURRENT} />
       <SmsConsentField className="td-sms" />
       {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
-      <button className="kinetic-button signal is-large group td-send" type="submit" aria-disabled={phase === 'sending' || undefined}>
+      <button className="kinetic-button group td-send" type="submit" aria-disabled={phase === 'sending' || undefined}>
         <span>{phase === 'sending' ? 'Sending…' : submitLabel}</span>
       </button>
       <p className="td-live" role="status">

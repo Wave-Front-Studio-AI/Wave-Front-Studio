@@ -1,7 +1,9 @@
 import ConceptHomepages from '../components/ConceptHomepages.jsx'
 import { useEffect, useRef } from 'react'
 import Layout from '../components/Layout.jsx'
-import { Breadcrumbs, CtaBand, EnquiryForm, FaqAccordion, Testimonials, choosePlan } from '../components/shared.jsx'
+import { pagePictures } from '../data/pagePictures.js'
+import PageOpen from '../components/PageOpen.jsx'
+import { CtaBand, EnquiryForm, FaqAccordion, Testimonials, choosePlan } from '../components/shared.jsx'
 import { ActionLink } from '../components/ui.jsx'
 import VideoTranscript from '../components/VideoTranscript.jsx'
 import { DETAILS, SERVICES } from '../data/generated/packages.js'
@@ -84,11 +86,11 @@ export function ServicePlans({ plans }) {
 
 export const usd = (n) => `$${n.toLocaleString('en-US')}`
 
-export function Actions({ large = false }) {
+export function Actions() {
   return (
     <div className="wf-actions">
-      <ActionLink href="/growth-audit/" tone="signal" large={large} cta="Run my Growth Audit">Run my Growth Audit</ActionLink>
-      <ActionLink href="/free-website-audit/" tone="outline" large={large} cta="Get a free teardown">Get a free teardown</ActionLink>
+      <ActionLink href="/growth-audit/" cta="Run my Growth Audit">Run my Growth Audit</ActionLink>
+      <a className="text-link" href="/free-website-audit/" data-cta="Get a free teardown">Get a free teardown</a>
     </div>
   )
 }
@@ -404,12 +406,10 @@ export default function ServicePage({ service }) {
   )
 
   const visual = service.visual?.type === 'shot'
-    ? <Shot {...service.visual} eager />
-    : service.visual?.type === 'engine'
-      ? <Engine />
-      : service.visual?.type === 'record'
-        ? <Record />
-        : service.visual?.type === 'video'
+    ? <Shot {...service.visual} />
+    : service.visual?.type === 'record'
+      ? <Record />
+      : service.visual?.type === 'video'
           ? <div><ServiceHeroMedia hero={service.hero} autoPlay={false} /><VideoTranscript video={service.hero.video} /></div>
           : null
 
@@ -426,18 +426,15 @@ export default function ServicePage({ service }) {
 
   return (
     <Layout className={`sp-page sp-service-${service.slug}`} seo={{ title: service.metaTitle, description: service.metaDescription, canonical, schema }}>
-      <section className="wf-band is-tight is-paper sp-hero">
-        <div className={`page-frame sp-hero-grid${visual ? '' : ' is-plain'}`}>
-          <div className="sp-hero-copy">
-            <Breadcrumbs trail={trail} />
-            <h1 className="sp-h1">{service.h1}</h1>
-            <p className="wf-answer">{service.answer}</p>
-            <Actions />
-          </div>
-          <div className="sp-hero-side">
-            {visual}
-            {facts}
-          </div>
+      <PageOpen {...pagePictures[service.slug]} trail={trail} title={service.h1}>
+        <p className="wf-answer">{service.answer}</p>
+        <Actions />
+      </PageOpen>
+
+      <section className="wf-band is-white">
+        <div className={`page-frame ${visual ? 'sp-first' : ''}`}>
+          {facts}
+          {visual}
         </div>
       </section>
 

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
+import PageOpen from '../components/PageOpen.jsx'
 import { BookCallButton, Honeypot, SmsConsentField } from '../components/shared.jsx'
 import { LANDING_PAGE_BUNDLES, OFFER, PAIRS } from '../data/generated/packages.js'
 import { ONE_DOLLAR_TERMS_PATH, ONE_DOLLAR_TERMS_VERSION } from '../data/oneDollarTerms.js'
@@ -619,15 +620,12 @@ export default function BuildYourPackage() {
         canonical: '/package-builder/',
       }}
     >
-      <section className="page-hero">
-        <div className="page-frame">
-          <h1>Build your Wavefront package</h1>
-          <p>
-            Tick the services you want and pick a tier, and your total updates instantly. Tap the ⓘ icon on any service to see exactly what
-            each tier includes. The more you bundle, the more you save.
-          </p>
-        </div>
-      </section>
+      <PageOpen short title="Build your Wavefront package">
+        <p className="wf-lede">
+          Tick the services you want and pick a tier, and your total updates instantly. Tap the ⓘ icon on any service to see exactly what
+          each tier includes. The more you bundle, the more you save.
+        </p>
+      </PageOpen>
 
       {newYearEnded ? null : (
         <section className="package-mini package-newyear" aria-label="New Year offer">

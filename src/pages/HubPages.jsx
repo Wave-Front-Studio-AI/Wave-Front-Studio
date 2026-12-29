@@ -1,4 +1,7 @@
 import Layout from '../components/Layout.jsx'
+import { pagePictures } from '../data/pagePictures.js'
+import PageOpen from '../components/PageOpen.jsx'
+import { ActionLink } from '../components/ui.jsx'
 import { CtaBand } from '../components/shared.jsx'
 import { customWorks } from '../data/customWorks.js'
 import { services } from '../data/services.js'
@@ -42,19 +45,13 @@ function HubPage({ canonical, title, intro, also, items, columns = 2, seoTitle, 
 
   return (
     <Layout className="sp-page hub-page" seo={{ title: seoTitle, description: seoDescription, canonical, schema }}>
-      <section className="wf-band is-hero is-paper">
-        <div className="page-frame wf-split">
-          <h1 className="wf-display">{title}</h1>
-          <div>
-            <p className="wf-lede">{intro}</p>
-            {also ? (
-              <a className="sp-link sp-also" href={also[1]}>
-                {also[0]}
-              </a>
-            ) : null}
-          </div>
+      <PageOpen {...pagePictures[canonical.replaceAll('/', '')]} title={title}>
+        <p className="wf-lede">{intro}</p>
+        <div className="wf-actions">
+          <ActionLink href="/growth-audit/" cta="Run my Growth Audit">Run my Growth Audit</ActionLink>
+          {also ? <a className="text-link" href={also[1]}>{also[0]}</a> : null}
         </div>
-      </section>
+      </PageOpen>
 
       <section className="wf-band is-paper">
         <div className="page-frame">

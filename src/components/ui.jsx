@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { contact, promise } from '../data/site.js'
 import { track } from '../lib/track.js'
 
-// The site's button as a link. tone: 'signal' (the one main action in view),
-// 'light', 'outline', or none for navy. `cta` names it in analytics.
-export function ActionLink({ href, children, tone = '', large = false, cta, className = '', ...rest }) {
+// The site's button as a link. tone: 'light' over a film, 'outline', or none, where
+// the band it sits on picks the color. `cta` names it in analytics.
+export function ActionLink({ href, children, tone = '', cta, className = '', ...rest }) {
   return (
-    <a className={`kinetic-button group ${tone} ${large ? 'is-large' : ''} ${className}`.replace(/\s+/g, ' ').trim()} href={href} data-cta={cta} {...rest}>
+    <a className={`kinetic-button group ${tone} ${className}`.replace(/\s+/g, ' ').trim()} href={href} data-cta={cta} {...rest}>
       <span>{children}</span>
     </a>
   )

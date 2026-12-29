@@ -199,7 +199,7 @@ export default function ChatAgent() {
     if (!open) return undefined
     document.body.classList.add('chat-open')
     const sheet = window.matchMedia('(max-width: 560px), (max-height: 480px) and (max-width: 900px)').matches
-    const behind = sheet ? [...document.querySelectorAll('.skip-link, .site-header, main, .site-footer')] : []
+    const behind = sheet ? [...document.querySelectorAll('.skip-link, .sh, main, .site-footer')] : []
     behind.forEach((node) => node.setAttribute('inert', ''))
     return () => {
       behind.forEach((node) => node.removeAttribute('inert'))

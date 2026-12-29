@@ -400,7 +400,6 @@ export const services = [
       ['Built for', 'Businesses ready to pay for more calls'],
     ],
     hero: {},
-    visual: { type: 'engine' },
     bands: [
       {
         type: 'rows',

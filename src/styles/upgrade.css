@@ -2,24 +2,18 @@
    A few wu- names stay in the page because scripts/verify-website-upgrade.mjs looks
    for them. Their old card styles in styles.css are undone here, under .uw-page. */
 
-/* ---- hero ---- */
-.uw-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'intro video' 'details video'; grid-template-rows: auto 1fr; gap: 0 clamp(32px, 5vw, 88px); align-items: start; }
-.uw-hero-grid > .wu-hero-intro { grid-area: intro; }
-.uw-hero-grid > .wu-hero-details { grid-area: details; }
-.uw-hero-grid > .uw-package { grid-area: video; min-width: 0; align-self: center; }
-.uw-hero h1 { max-width: 18ch; margin-bottom: clamp(18px, 2vw, 28px); font-size: clamp(2.25rem, 4.6vw, 4.75rem); line-height: 0.98; letter-spacing: -0.04em; }
-.uw-offer > * { margin-top: clamp(22px, 2.4vw, 32px); }
+/* ---- first screen ---- */
+.uw-offer > * { margin-top: clamp(20px, 2vw, 28px); }
 .uw-offer > p + p { max-width: 54ch; margin-top: 12px; }
-.uw-page .uw-offer .deal-bar { padding: 16px 20px; border-radius: var(--r-md); color: var(--ink); background: var(--white); font: 500 clamp(1.1rem, 1.5vw, 1.35rem)/1.4 var(--display); text-align: left; }
-.uw-page .uw-offer .deal-bar.is-hot { background: var(--white); box-shadow: inset 0 0 0 3px var(--cyan); }
+.uw-page .uw-offer .deal-bar { padding: 16px 0; border-block: 1px solid var(--line-strong); color: var(--white); background: none; font: 400 clamp(1.1rem, 1.4vw, 1.25rem)/1.4 var(--display); text-align: left; }
+.uw-page .uw-offer .deal-bar.is-hot { background: none; box-shadow: none; }
 .uw-page .uw-offer .deal-bar .deal-clock { font-size: 1.2em; white-space: nowrap; }
-.uw-hosting { max-width: 54ch; margin-top: 20px; font-size: 0.9375rem; line-height: 1.55; }
 .uw-package-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
-.uw-package-head h2 { font-size: 1.35rem; }
-.uw-switch { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--white); }
-.uw-switch button { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 999px; color: var(--ink); background: transparent; font: 500 0.95rem/1.2 var(--display); cursor: pointer; }
-.uw-switch button[aria-pressed='true'] { color: var(--white); background: var(--ink); }
-.uw-related { margin-top: 10px; font-size: 0.875rem; }
+.uw-package-head h2 { letter-spacing: 0.01em; text-transform: none; font-size: 1.375rem; }
+.uw-switch { display: flex; gap: 4px; padding: 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.uw-switch button { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 999px; color: inherit; background: transparent; font: 500 0.95rem/1.2 var(--display); cursor: pointer; }
+.uw-switch button[aria-pressed='true'] { color: var(--btn-text); background: var(--btn); }
+.uw-related { margin-top: 10px; font-size: 0.875rem; color: var(--muted); }
 
 /* Player words on the dark band. */
 .uw-page .is-ink :is(.video-transcript, .video-transcript summary, .service-video-bar figcaption) { color: rgba(255, 255, 255, 0.88); }
@@ -29,10 +23,9 @@
 .uw-page .video-transcript summary { min-height: 32px; }
 
 /* ---- the basic site ---- */
-.uw-page .wu-basic { padding-top: 0; }
 .uw-page .wu-basic-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(32px, 5vw, 88px); align-items: center; padding: 0; border: 0; border-radius: 0; background: none; }
 .uw-shots { position: relative; padding-bottom: 40px; }
-.uw-shots a { display: block; overflow: hidden; border-radius: var(--r-md); background: var(--white); }
+.uw-shots a { display: block; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
 .uw-shots img { display: block; width: 100%; height: auto; }
 .uw-shot-wide { width: 86%; }
 .uw-shots a.uw-shot-phone { position: absolute; right: 0; bottom: 0; width: 23%; border-radius: 18px; box-shadow: var(--shadow-lift); }
@@ -63,22 +56,21 @@
 .uw-page #upgrade-seo .service-video { margin-top: 14px; }
 
 /* ---- price rows ---- */
-.uw-page .uw-rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 32px; align-items: center; padding: var(--tile); border: 0; border-radius: var(--r-lg); background: var(--white); box-shadow: none; }
-.uw-page .uw-rows.wf-rows { gap: 8px; }
-.uw-page .is-ink .uw-rows > li { background: rgba(255, 255, 255, 0.08); }
-.uw-rows h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-family: var(--display); font-size: 1.5rem; font-weight: 500; line-height: 1.2; }
+.uw-page .uw-rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 32px; align-items: center; padding: 26px 0; border: 0; border-top: 1px solid var(--line-strong); }
+.uw-page .uw-rows.wf-rows { gap: 0; }
+.uw-rows h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-family: var(--display); font-size: 1.5rem; font-weight: 300; line-height: 1.2; }
 .uw-page .uw-rows .wu-badge { margin: 0; padding: 0; border-radius: 0; color: var(--brand-deep); background: none; font-size: 1rem; }
 .uw-page .is-ink .uw-rows .wu-badge { color: var(--white); }
 .uw-page .uw-rows .uw-kind { margin: 2px 0 6px; font-size: 0.9375rem; }
 .uw-price { display: grid; justify-items: end; gap: 4px; margin: 0; text-align: right; }
 .uw-now { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 0 8px; }
-.uw-now strong { color: var(--ink); font: 500 clamp(2rem, 3.2vw, 2.9rem)/1.1 var(--display); letter-spacing: -0.02em; }
+.uw-now strong { color: var(--ink); font: 300 clamp(2rem, 3.2vw, 2.9rem)/1.1 var(--display); }
 .is-ink .uw-now strong { color: var(--white); }
 .uw-was { font-size: 0.9375rem; line-height: 1.45; }
 .uw-was > span:last-child { display: block; }
 
 /* ---- more upgrades ---- */
-.uw-more-row { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px clamp(20px, 3vw, 48px); align-items: start; scroll-margin-top: 32px; }
+.uw-more-row { padding-top: 26px; border-top: 1px solid var(--line-strong); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px clamp(20px, 3vw, 48px); align-items: start; scroll-margin-top: calc(var(--header) + 24px); }
 .uw-more-row h3 { font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.2; }
 .uw-more-words p { max-width: 52ch; line-height: 1.6; }
 .uw-more-actions { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 4px; }
@@ -88,13 +80,13 @@
 .uw-more .uw-now strong { font-size: clamp(1.7rem, 2.4vw, 2.2rem); }
 
 /* ---- the related company's app ---- */
-.uw-pro { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 88px); align-items: start; scroll-margin-top: 32px; }
+.uw-pro { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 88px); align-items: start; scroll-margin-top: calc(var(--header) + 24px); }
 .uw-pro > * { min-width: 0; }
 .uw-pro-tag { margin: 16px 0 10px; color: var(--ink); font-weight: 500; }
-.uw-pro-plans li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 6px 20px; align-items: baseline; padding: var(--tile); border-radius: var(--r-lg); background: var(--white); }
-.uw-pro-plans.wf-rows { gap: 8px; }
-.uw-pro-plans strong { color: var(--ink); font: 500 1.4rem/1.2 var(--display); }
-.uw-pro-price { color: var(--ink); font: 500 clamp(1.3rem, 2.2vw, 2rem)/1.2 var(--display); text-align: right; }
+.uw-pro-plans li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 6px 20px; align-items: baseline; padding: 24px 0; border-top: 1px solid var(--line-strong); }
+.uw-pro-plans.wf-rows { gap: 0; }
+.uw-pro-plans strong { color: var(--ink); font: 300 1.4rem/1.2 var(--display); }
+.uw-pro-price { color: var(--ink); font: 300 clamp(1.3rem, 2.2vw, 2rem)/1.2 var(--display); text-align: right; }
 .uw-pro .wf-note { margin-top: 14px; }
 
 /* ---- talk it through ---- */
@@ -103,8 +95,6 @@
 .uw-talk a { min-height: 44px; font-size: 1rem; }
 
 @media (max-width: 960px) {
-  .uw-hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'video' 'details'; grid-template-rows: none; }
-  .uw-hero-grid > .uw-package { margin-top: 32px; }
   .uw-page .wu-basic-card,
   .uw-page .wu-block,
   .uw-page #upgrade-more-pages .wu-block,

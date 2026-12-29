@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
+import PageOpen from '../components/PageOpen.jsx'
 import { BookCallButton, FaqAccordion, Honeypot, SmsConsentField, SendAnotherWay } from '../components/shared.jsx'
 import { NewYearCountdown, useNewYearEnded } from '../components/NewYearDeal.jsx'
 import ServiceVideo from '../components/ServiceVideo.jsx'
@@ -196,10 +197,9 @@ function Prices({ ended }) {
 
 function Ended() {
   return (
-    <div className="ny-ended">
-      <h1>The New Year offer has ended</h1>
-      <p>The 20% off closed at 11:59 PM Eastern on December 31, 2026. You can still get a quote at our regular prices. Build a package or send us a request and we reply within 4 business hours.</p>
-      <div className="ny-actions">
+    <PageOpen title="The New Year offer has ended">
+      <p className="wf-lede">The 20% off closed at 11:59 PM Eastern on December 31, 2026. You can still get a quote at our regular prices. Build a package or send us a request and we reply within 4 business hours.</p>
+      <div className="wf-actions">
         <a className="kinetic-button group" href="/package-builder/">
           <span>Build a package</span>
         </a>
@@ -207,7 +207,7 @@ function Ended() {
           Talk to us
         </a>
       </div>
-    </div>
+    </PageOpen>
   )
 }
 
@@ -219,47 +219,42 @@ export default function NewYear() {
     <Layout className="ny-page" seo={newYearSeo({ ended: Boolean(ended) })}>
       {ended ? (
         <>
-          <section className="offer-hero ny-hero">
-            <div className="page-frame">
-              <Ended />
-            </div>
-          </section>
+          <Ended />
           <Prices ended />
         </>
       ) : (
         <>
-          <section className="offer-hero ny-hero">
-            <div className="page-frame ny-hero-grid">
-              <div className="ny-copy">
-                <h1>Book by December 31 and take {NEW_YEAR_PCT}% off</h1>
-                <p className="ny-lede">
-                  Any Wavefront website or marketing package is {NEW_YEAR_PCT}% off when you book before the year ends. You book in December and we start in January.
-                </p>
-                <div className="ny-actions">
-                  <a
-                    className="kinetic-button group"
-                    href="#start"
-                    onClick={(event) => {
-                      event.preventDefault()
-                      const form = formRef.current
-                      form?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' })
-                      form?.querySelector('input[name="name"]')?.focus({ preventScroll: true })
-                    }}
-                  >
-                    <span>Claim {NEW_YEAR_PCT}% off</span>
-                  </a>
-                  <a className="text-link" href="#prices">
-                    See the prices
-                  </a>
-                </div>
-                <NewYearCountdown />
-              </div>
+          <PageOpen
+            title={`Book by December 31 and take ${NEW_YEAR_PCT}% off`}
+            side={
               <div className="ny-formcard" id="start" ref={formRef}>
                 <h2>Tell us what you want</h2>
                 <Request />
               </div>
+            }
+          >
+            <p className="wf-lede">
+              Any Wavefront website or marketing package is {NEW_YEAR_PCT}% off when you book before the year ends. You book in December and we start in January.
+            </p>
+            <div className="wf-actions">
+              <a
+                className="kinetic-button group"
+                href="#start"
+                onClick={(event) => {
+                  event.preventDefault()
+                  const form = formRef.current
+                  form?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' })
+                  form?.querySelector('input[name="name"]')?.focus({ preventScroll: true })
+                }}
+              >
+                <span>Claim {NEW_YEAR_PCT}% off</span>
+              </a>
+              <a className="text-link" href="#prices">
+                See the prices
+              </a>
             </div>
-          </section>
+            <NewYearCountdown />
+          </PageOpen>
 
           <Prices ended={false} />
 

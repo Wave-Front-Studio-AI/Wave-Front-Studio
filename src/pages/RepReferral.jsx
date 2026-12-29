@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
+import PageOpen from '../components/PageOpen.jsx'
 import { FaqAccordion, Honeypot, SmsConsentField, SendAnotherWay } from '../components/shared.jsx'
 import { REP_CHOICES, REP_FAQ, REP_KEYS, REP_REFERRAL_PATH, REP_SERVICES, REP_STEPS } from '../data/repReferral.js'
 import { deliverLead, mailtoFallback } from '../formSubmission.js'
@@ -136,30 +137,32 @@ export default function RepReferral() {
         canonical: REP_REFERRAL_PATH,
       }}
     >
-      <section className="offer-hero fifteen-off-hero">
-        <div className="page-frame fifteen-off-hero-grid">
-          <div className="fifteen-off-copy">
-            <h1>Marketing help for contractors and small businesses</h1>
-            <p className="fifteen-off-lede">
-              Wavefront Studio runs ads, designs brands, manages social media, builds websites and does SEO. Tell us what you need and a person gets back to you.
-            </p>
-            {rep && !sent ? <p className="fifteen-off-total">{REP_KEYS[rep]} at Resin Rock sent you here.</p> : null}
-          </div>
+      <PageOpen
+        title="Marketing help for contractors and small businesses"
+        side={
           <div className="fifteen-off-formcard" id="start">
             <h2>Tell us what you need</h2>
             <Request rep={rep} onDone={() => setSent(true)} />
           </div>
-          <div className="fifteen-off-how">
-            <h2>How it works</h2>
-            <ol className="fifteen-off-steps">
-              {REP_STEPS.map((text, index) => (
-                <li key={text}>
-                  <span aria-hidden="true">{index + 1}</span>
-                  <p>{text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
+        }
+      >
+        <p className="wf-lede">
+          Wavefront Studio runs ads, designs brands, manages social media, builds websites and does SEO. Tell us what you need and a person gets back to you.
+        </p>
+        {rep && !sent ? <p>{REP_KEYS[rep]} at Resin Rock sent you here.</p> : null}
+      </PageOpen>
+
+      <section className="wf-band is-white">
+        <div className="page-frame wf-split is-top">
+          <h2>How it works</h2>
+          <ol className="fifteen-off-steps">
+            {REP_STEPS.map((text, index) => (
+              <li key={text}>
+                <span aria-hidden="true">{index + 1}</span>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

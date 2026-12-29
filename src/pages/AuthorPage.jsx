@@ -1,12 +1,13 @@
 // The author page. Only facts that can be stood behind go here: no biography,
 // no years, no qualifications.
 import Layout from '../components/Layout.jsx'
-import { Breadcrumbs } from '../components/shared.jsx'
+import { pagePictures } from '../data/pagePictures.js'
+import PageOpen from '../components/PageOpen.jsx'
 import { blogAuthor } from '../data/site.js'
 import { postIndex } from '../data/generated/split/index.js'
 import { breadcrumbs, pageGraph, webPage, withBrand } from '../data/seo.js'
 import { Archive } from './BlogHubs.jsx'
-import { Avatar, ClosingBand, authorPerson } from './Longform.jsx'
+import { ClosingBand, authorPerson } from './Longform.jsx'
 
 export default function AuthorPage() {
   const path = blogAuthor.path
@@ -21,23 +22,14 @@ export default function AuthorPage() {
 
   return (
     <Layout className="bl-page bl-author" seo={{ title, description, canonical: path, schema }}>
-      <header className="wf-band is-hero is-paper bl-head">
-        <div className="page-frame">
-          <Breadcrumbs trail={trail} />
-          <div className="bl-profile">
-            <Avatar large />
-            <div>
-              <h1>{blogAuthor.name}</h1>
-              <p className="wf-lede">
-                Writes the Wavefront Studio blog and works at the studio in Sarasota, Florida, building websites and the lead systems behind them.
-              </p>
-              <p className="wf-body">
-                That work includes the sites and lead system for Resin Rock, our sister company. You can <a href="/portfolio/">see the studio’s work</a> or <a href="/contact/">send a question to the studio</a>.
-              </p>
-            </div>
-          </div>
-        </div>
-      </header>
+      <PageOpen {...pagePictures.blog} trail={trail} title={blogAuthor.name}>
+        <p className="wf-lede">
+          Writes the Wavefront Studio blog and works at the studio in Sarasota, Florida, building websites and the lead systems behind them.
+        </p>
+        <p>
+          That work includes the sites and lead system for Resin Rock, our sister company. You can <a href="/portfolio/">see the studio’s work</a> or <a href="/contact/">send a question to the studio</a>.
+        </p>
+      </PageOpen>
 
       <section className="wf-band is-white is-tight">
         <div className="page-frame">

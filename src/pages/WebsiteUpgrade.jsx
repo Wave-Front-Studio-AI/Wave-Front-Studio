@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
+import PageOpen from '../components/PageOpen.jsx'
 import ServiceVideo from '../components/ServiceVideo.jsx'
 import UpgradePicker from '../components/UpgradePicker.jsx'
 import { DealBar, DealProvider, useDeal } from '../components/DealProvider.jsx'
@@ -174,25 +175,21 @@ function UpgradePage() {
   const close = useCallback(() => setPicker((now) => ({ ...now, open: false })), [])
   return (
     <Layout className="uw-page" seo={upgradeSeo}>
-      <section className="uw-hero wf-band is-hero is-paper">
-        <div className="page-frame uw-hero-grid">
-          <div className="wu-hero-intro">
-            <h1>Your package site has five pages. Add what your business needs next.</h1>
-            <p className="wf-lede">
-              Your package came with a finished website built for your business. Here is what it already has, and what you can add if you
-              want more.
-            </p>
-            <Offer />
-          </div>
-          <PackageVideo onEnded={packageEnded} />
-          <div className="wu-hero-details">
-            <div className="wf-actions">
-              <AskButton onClick={() => ask()}>Ask about an upgrade</AskButton>
-            </div>
-            <p className="uw-hosting">{hostingNote}.</p>
-          </div>
+      <PageOpen
+        className="uw-open"
+        title="Your package site has five pages. Add what your business needs next."
+        side={<PackageVideo onEnded={packageEnded} />}
+      >
+        <p className="wf-lede">
+          Your package came with a finished website built for your business. Here is what it already has, and what you can add if you
+          want more.
+        </p>
+        <Offer />
+        <div className="wf-actions">
+          <AskButton onClick={() => ask()}>Ask about an upgrade</AskButton>
         </div>
-      </section>
+        <p className="wf-note">{hostingNote}.</p>
+      </PageOpen>
 
       <section className="wu-basic wf-band is-white" aria-labelledby="uw-basic">
         <div className="page-frame">
@@ -274,7 +271,7 @@ function UpgradePage() {
             <div className="uw-words">
               <h3 className="wf-title">Monthly SEO</h3>
               <p className="wf-body">Ongoing work to get your site found on Google. Prices are per month.</p>
-              <AskButton className="kinetic-button group signal" onClick={() => ask(['seo'])}>Ask about this</AskButton>
+              <AskButton className="kinetic-button group" onClick={() => ask(['seo'])}>Ask about this</AskButton>
               <ServiceVideo {...upgradeVideos.seo} />
             </div>
             <PlanRows plans={seoPlans} />

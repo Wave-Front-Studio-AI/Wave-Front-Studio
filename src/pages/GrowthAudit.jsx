@@ -430,7 +430,7 @@ function Result({ answers, result, share, setShare, onBack, onRestart }) {
 
   return (
     <div className="ga-report">
-      <section className="wf-band is-hero is-paper ga-verdict">
+      <section data-open className="wf-band is-ink ga-verdict">
         <div className="page-frame">
           <h1 ref={heading} tabIndex={-1}>
             {diagnosis.headline(answers)}
@@ -758,7 +758,7 @@ export default function GrowthAudit() {
         <Result answers={answers} result={result} share={share} setShare={setShare} onBack={() => window.history.back()} onRestart={restart} />
       ) : (
         <>
-          <section className={`wf-band is-paper ga-tool ${step > 0 ? 'is-going' : ''}`} data-place="growth-audit-tool">
+          <section data-open className={`wf-band is-ink ga-tool ${step > 0 ? 'is-going' : ''}`} data-place="growth-audit-tool">
             <div className="page-frame">
               <header className="ga-head">
                 <h1>Seven questions to find where your leads are going</h1>
@@ -785,7 +785,7 @@ export default function GrowthAudit() {
                 </div>
 
                 <div className="ga-actions">
-                  <button type="submit" className="kinetic-button signal is-large group">
+                  <button type="submit" className="kinetic-button group">
                     <span>{step === QUESTION_COUNT - 1 ? 'Show my result' : 'Next'}</span>
                   </button>
                   {step > 0 ? (

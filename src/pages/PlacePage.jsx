@@ -1,6 +1,8 @@
 import Layout from '../components/Layout.jsx'
-import { Breadcrumbs, CtaBand, EnquiryForm, FaqAccordion, Testimonials } from '../components/shared.jsx'
-import { Actions, ServiceHeroMedia, Shot, usd } from './ServicePage.jsx'
+import { pagePictures } from '../data/pagePictures.js'
+import PageOpen from '../components/PageOpen.jsx'
+import { CtaBand, EnquiryForm, FaqAccordion, Testimonials } from '../components/shared.jsx'
+import { Actions, ServiceHeroMedia, usd } from './ServicePage.jsx'
 import VideoTranscript from '../components/VideoTranscript.jsx'
 import { locations } from '../data/generated/locations.js'
 import { services } from '../data/services.js'
@@ -132,25 +134,10 @@ function PlaceLayout({ slug, title, heading, place, reach, description, content,
       className="sp-page place-page"
       seo={{ title: locationSeoTitles[slug] || locationSeoTitle(title), description, canonical, schema, modified }}
     >
-      <section className="wf-band is-tight is-paper sp-hero">
-        <div className="page-frame sp-hero-grid">
-          <div className="sp-hero-copy">
-            <Breadcrumbs trail={trail} />
-            <h1 className="sp-h1">{heading}</h1>
-            <p className="wf-answer">{description}</p>
-            <Actions />
-          </div>
-          <div className="sp-hero-side">
-            <Shot
-              eager
-              image="/images/work/rr-find.webp"
-              crop={664}
-              alt="The installer search page on resinrock.com, with a photo of a finished surface and a request form"
-              caption="Resin Rock is a related company. We built this installer search page for it."
-            />
-          </div>
-        </div>
-      </section>
+      <PageOpen {...pagePictures.place} trail={trail} title={heading}>
+        <p className="wf-answer">{description}</p>
+        <Actions />
+      </PageOpen>
 
       <section className="wf-band is-white">
         <div className="page-frame sp-article">

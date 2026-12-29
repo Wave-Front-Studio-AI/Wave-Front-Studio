@@ -1,5 +1,5 @@
 import Layout from '../components/Layout.jsx'
-import { Breadcrumbs } from '../components/shared.jsx'
+import PageOpen from '../components/PageOpen.jsx'
 import { ONE_DOLLAR_TERMS_PATH, ONE_DOLLAR_TERMS_VERSION, extrasPriceList, termsSections } from '../data/oneDollarTerms.js'
 
 // Stays live after the Black Friday deal ends: anyone who signed up still needs to read what they agreed to.
@@ -15,12 +15,7 @@ export default function OneDollarTerms() {
         canonical: ONE_DOLLAR_TERMS_PATH,
       }}
     >
-      <section className="page-hero is-tight">
-        <div className="page-frame">
-          <Breadcrumbs trail={[['Home', '/'], ['$1 Website Agreement', ONE_DOLLAR_TERMS_PATH]]} />
-          <h1>$1 Website Agreement</h1>
-        </div>
-      </section>
+      <PageOpen short trail={[['Home', '/'], ['$1 Website Agreement', ONE_DOLLAR_TERMS_PATH]]} title="$1 Website Agreement" />
 
       <section className="chapter">
         <div className="page-frame">

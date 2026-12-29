@@ -2,8 +2,9 @@
 // not import the post index: a post page downloads only its own module
 // (BlogRoute.jsx), which already carries its related posts.
 import Layout from '../components/Layout.jsx'
+import { pagePictures } from '../data/pagePictures.js'
+import PageOpen from '../components/PageOpen.jsx'
 import { ActionLink } from '../components/ui.jsx'
-import { Breadcrumbs } from '../components/shared.jsx'
 import { blogAuthor, promise } from '../data/site.js'
 import { blogTopics } from '../data/blogTopics.js'
 import * as seoData from '../data/seo.js'
@@ -67,7 +68,7 @@ export function ClosingBand({ title, copy }) {
         <h2>{title}</h2>
         <p>{copy}</p>
         <div className="cta-band-actions">
-          <ActionLink href="/growth-audit/" tone="signal" large cta="Blog: Growth Audit">Run my Growth Audit</ActionLink>
+          <ActionLink href="/growth-audit/" cta="Blog: Growth Audit">Run my Growth Audit</ActionLink>
           <a className="text-link" href="/free-website-audit/" data-cta="Blog: teardown">Get a free teardown</a>
         </div>
       </div>
@@ -158,29 +159,23 @@ export function BlogPost({ post }) {
         </p>
       ) : null}
 
-      <header className="wf-band is-hero is-paper bl-head">
-        <div className="page-frame">
-          <Breadcrumbs trail={trail} />
-          <h1>{post.title}</h1>
-          <div className="bl-head-text">
-            <p className="wf-lede">{post.excerpt}</p>
-            <div className="bl-byline">
-              <Avatar />
-              <p>
-                <span>
-                  By <a href={blogAuthor.path} rel="author">{blogAuthor.name}</a>
-                </span>
-                <span className="bl-meta">
-                  <time dateTime={post.date}>{formatDate(post.date)}</time>
-                  {post.updated ? <span>Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time></span> : null}
-                  <span>{post.minutes} min read</span>
-                  <a href={topicPath}>{topic.short}</a>
-                </span>
-              </p>
-            </div>
-          </div>
+      <PageOpen {...pagePictures.blog} short trail={trail} title={post.title}>
+        <p className="wf-lede">{post.excerpt}</p>
+        <div className="bl-byline">
+          <Avatar />
+          <p>
+            <span>
+              By <a href={blogAuthor.path} rel="author">{blogAuthor.name}</a>
+            </span>
+            <span className="bl-meta">
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              {post.updated ? <span>Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time></span> : null}
+              <span>{post.minutes} min read</span>
+              <a href={topicPath}>{topic.short}</a>
+            </span>
+          </p>
         </div>
-      </header>
+      </PageOpen>
 
       <div className="wf-band is-white is-tight bl-read">
         <div className="page-frame bl-read-grid">
@@ -207,7 +202,7 @@ export function BlogPost({ post }) {
                 <p className="bl-action-title">{action.title}</p>
                 <p>{action.copy}</p>
               </div>
-              <ActionLink href={action.href} tone="signal" cta={`Post: ${action.label}`}>{action.label}</ActionLink>
+              <ActionLink href={action.href} cta={`Post: ${action.label}`}>{action.label}</ActionLink>
             </div>
             {after ? <Prose html={after} /> : null}
             {post.sources.length ? (

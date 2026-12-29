@@ -145,7 +145,7 @@ export function Testimonials() {
 /* CTA band                                                            */
 /* ------------------------------------------------------------------ */
 
-// The cyan band that closes a page: one main action, and the teardown beside it
+// The dark band that closes a page: one main action, and the teardown beside it
 // for anyone not ready. `secondary={null}` leaves the second one out.
 export function CtaBand({
   title = 'See which step is losing you work',
@@ -160,7 +160,7 @@ export function CtaBand({
         <h2>{title}</h2>
         {copy ? <p>{copy}</p> : null}
         <div className="cta-band-actions">
-          <a className="kinetic-button signal is-large group" href={href} data-cta={label}>
+          <a className="kinetic-button group" href={href} data-cta={label}>
             <span>{label}</span>
           </a>
           {secondary && secondary[1] !== href ? (

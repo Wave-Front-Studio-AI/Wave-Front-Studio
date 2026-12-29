@@ -1,5 +1,6 @@
 import Layout from '../components/Layout.jsx'
-import { Breadcrumbs, CtaBand, EnquiryForm, FaqAccordion, Testimonials } from '../components/shared.jsx'
+import PageOpen from '../components/PageOpen.jsx'
+import { CtaBand, EnquiryForm, FaqAccordion, Testimonials } from '../components/shared.jsx'
 import { Actions, Links } from './ServicePage.jsx'
 import { contact } from '../data/site.js'
 import { breadcrumbs, pageGraph, serviceNode, webPage } from '../data/seo.js'
@@ -26,28 +27,25 @@ export default function TradePage({ page }) {
 
   return (
     <Layout className="sp-page trade-page" seo={{ title: page.metaTitle, description: page.metaDescription, canonical, schema }}>
-      <section className="wf-band is-tight is-paper sp-hero">
-        <div className="page-frame sp-hero-grid">
-          <div className="sp-hero-copy">
-            <Breadcrumbs trail={trail} />
-            <h1 className="sp-h1">{page.h1}</h1>
-            <p className="wf-answer">{page.lede}</p>
-            <Actions />
-            <p className="wf-note">
-              Or <a className="sp-link" href={contact.booking} target="_blank" rel="noreferrer noopener">book a 30 minute call</a>
-            </p>
-          </div>
-          <div className="sp-hero-side">
-            <EnquiryForm
-              heading="Tell us what is happening"
-              copy="A few lines is enough."
-              subjectDefault={`Inquiry from the ${page.short} page`}
-              source={page.slug}
-              essentialOnly
-            />
-          </div>
-        </div>
-      </section>
+      <PageOpen
+        trail={trail}
+        title={page.h1}
+        side={
+          <EnquiryForm
+            heading="Tell us what is happening"
+            copy="A few lines is enough."
+            subjectDefault={`Inquiry from the ${page.short} page`}
+            source={page.slug}
+            essentialOnly
+          />
+        }
+      >
+        <p className="wf-answer">{page.lede}</p>
+        <Actions />
+        <p className="wf-note">
+          Or <a className="sp-link" href={contact.booking} target="_blank" rel="noreferrer noopener">book a 30 minute call</a>
+        </p>
+      </PageOpen>
 
       <section className="wf-band is-white">
         <div className="page-frame">

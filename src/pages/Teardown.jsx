@@ -1,4 +1,5 @@
 import Layout from '../components/Layout.jsx'
+import PageOpen from '../components/PageOpen.jsx'
 import TeardownForm from '../components/TeardownForm.jsx'
 import { ActionLink } from '../components/ui.jsx'
 import { absoluteUrl, pageGraph, webPage } from '../data/seo.js'
@@ -42,28 +43,30 @@ const schema = pageGraph(
 export default function Teardown() {
   return (
     <Layout className="td-page" seo={{ title: TITLE, description: DESCRIPTION, canonical: PATH, schema }}>
-      <section className="wf-band is-hero is-paper td-hero">
-        <div className="page-frame td-hero-grid">
-          <div className="td-hero-words">
-            <h1 className="td-title">See where your website loses the call</h1>
-            <p className="td-line">A free teardown from a person on our team, by email within 48 hours, Monday to Friday.</p>
-          </div>
+      <PageOpen
+        title="See where your website loses the call"
+        side={
           <div className="td-panel" id="teardown-form" data-place="teardown-form">
             <h2 className="td-sr">Request your teardown</h2>
             <TeardownForm />
           </div>
-          <div className="td-after">
-            <h2>What lands in your inbox</h2>
-            <ul className="wf-rows">
-              <li>What a customer on a phone runs into, in plain words.</li>
-              <li>The fixes in order, starting with the one costing you the most.</li>
-              <li>Notes you can hand to whoever looks after your site now. You keep them whether or not you hire us.</li>
-            </ul>
-          </div>
+        }
+      >
+        <p className="wf-lede">A free teardown from a person on our team, by email within 48 hours, Monday to Friday.</p>
+      </PageOpen>
+
+      <section className="wf-band is-white">
+        <div className="page-frame td-after">
+          <h2 className="wf-title">What lands in your inbox</h2>
+          <ul className="wf-rows">
+            <li>What a customer on a phone runs into, in plain words.</li>
+            <li>The fixes in order, starting with the one costing you the most.</li>
+            <li>Notes you can hand to whoever looks after your site now. You keep them whether or not you hire us.</li>
+          </ul>
         </div>
       </section>
 
-      <section className="wf-band is-white">
+      <section className="wf-band is-mist">
         <div className="page-frame">
           <h2 className="wf-title is-wide">Four places a local website drops people</h2>
           <ul className="wf-rows td-checks">
@@ -114,7 +117,7 @@ export default function Teardown() {
           <h2>Want the numbers before the website?</h2>
           <p>The Growth Audit asks seven questions and shows what unanswered leads may cost you in a year. No email needed to see it.</p>
           <div className="cta-band-actions">
-            <ActionLink href="/growth-audit/" tone="signal" large cta="Run my Growth Audit">
+            <ActionLink href="/growth-audit/" cta="Run my Growth Audit">
               Run my Growth Audit
             </ActionLink>
             <a className="text-link" href="#teardown-form">

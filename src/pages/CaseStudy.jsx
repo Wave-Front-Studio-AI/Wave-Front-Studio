@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
+import { pagePictures } from '../data/pagePictures.js'
+import PageOpen from '../components/PageOpen.jsx'
 import PfShot from '../components/PfShot.jsx'
 import RoutingStory from '../components/RoutingStory.jsx'
-import { Breadcrumbs, CtaBand } from '../components/shared.jsx'
+import { CtaBand } from '../components/shared.jsx'
 import { ActionLink } from '../components/ui.jsx'
 import { caseStudy } from '../data/caseStudy.js'
 import { sizeOf } from '../data/imageSizes.js'
@@ -92,36 +94,20 @@ export default function CaseStudy() {
 
   return (
     <Layout className="pf-case" seo={{ title: caseStudy.metaTitle, description: caseStudy.metaDescription, canonical: caseStudy.path }}>
-      <section className="wf-band is-paper is-hero pf-hero">
-        <div className="page-frame">
-          <Breadcrumbs trail={trail} />
-          <h1 className="wf-display">
-            A homeowner asks. An installer nearby hears about it.
-          </h1>
-          <div className="wf-split pf-hero-split">
-            <p className="wf-lede">
-              Resin Rock is our sister company. It makes resin bound surfacing and trains the people who install it. We built its websites and the system that
-              sends each homeowner to an installer near them.
-            </p>
-            <div className="wf-actions">
-              <ActionLink href="/growth-audit/" tone="signal" large cta="Run my Growth Audit">
-                Run my Growth Audit
-              </ActionLink>
-              <a className="text-link" href="/free-website-audit/" data-cta="Get a free teardown">
-                Get a free teardown
-              </a>
-            </div>
-          </div>
-          <PfShot
-            name="rr-find"
-            crop={664}
-            eager
-            className="pf-hero-shot"
-            alt="The find an installer page on resinrock.com, with a driveway photo and the request form"
-            sizes="(max-width: 1700px) 100vw, 1640px"
-          />
+      <PageOpen {...pagePictures['case-study']} trail={trail} title="A homeowner asks. An installer nearby hears about it.">
+        <p className="wf-lede">
+          Resin Rock is our sister company. It makes resin bound surfacing and trains the people who install it. We built its websites and the system that
+          sends each homeowner to an installer near them.
+        </p>
+        <div className="wf-actions">
+          <ActionLink href="/growth-audit/" cta="Run my Growth Audit">
+            Run my Growth Audit
+          </ActionLink>
+          <a className="text-link" href="/free-website-audit/" data-cta="Get a free teardown">
+            Get a free teardown
+          </a>
         </div>
-      </section>
+      </PageOpen>
 
       <RoutingStory />
 

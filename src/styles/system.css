@@ -1,42 +1,40 @@
 /* ==========================================================================
    Bands, type sizes and shared pieces. DESIGN.md explains the rules.
-   Every light band is the same wall, so sections are told apart by space and
-   by what hangs in them. Each page gets at most one dark band before the footer.
-   Page files (home.css, audit.css, search.css, blog.css, proof.css, upgrade.css)
-   build on these classes and never redefine them.
+   A page is a stack of bands: white, light grey (.is-mist) and near-black
+   (.is-ink). Things are told apart by space and by thin lines, not by boxes.
+   Page files (audit.css, search.css, blog.css, proof.css, upgrade.css) build on
+   these classes and never redefine them.
    ========================================================================== */
 
 .wf-band { position: relative; padding-block: var(--band); color: var(--text); background: var(--paper); }
-.wf-band.is-tight { padding-block: clamp(56px, 6vw, 104px); }
-.wf-band.is-hero { padding-block: clamp(30px, 4.4vw, 72px) clamp(56px, 6vw, 104px); }
-/* Two light bands share one wall: the space between them counts once. */
-:is(.wf-band:not(.is-ink), .chapter, .page-hero) + :is(.wf-band:not(.is-ink), .chapter) { padding-top: 0; }
+.wf-band.is-tight { padding-block: clamp(64px, 7vw, 120px); }
+.wf-band.is-mist { --panel: var(--white); --inset: var(--wall); background: var(--wall); }
+/* Two bands of the same color share the space between them. */
+:is(.wf-band:not(.is-ink, .is-mist), .chapter) + :is(.wf-band:not(.is-ink, .is-mist), .chapter), .wf-band.is-mist + .wf-band.is-mist { padding-top: 0; }
 
 /* Dark: the roles swap here, so everything inside follows. */
 .wf-band.is-ink {
-  --text: rgba(255, 255, 255, 0.88); --muted: rgba(255, 255, 255, 0.78);
-  --line: rgba(255, 255, 255, 0.18); --line-strong: rgba(255, 255, 255, 0.3);
-  --brand: var(--white); --brand-deep: var(--white);
-  --btn: var(--white); --btn-text: var(--ink); --focus-ring: var(--white);
+  --text: rgba(255, 255, 255, 0.88); --muted: rgba(255, 255, 255, 0.76);
+  --line: rgba(255, 255, 255, 0.2); --line-strong: rgba(255, 255, 255, 0.36);
+  --brand: var(--white); --brand-deep: var(--white); --panel: var(--white); --inset: var(--wall);
+  --btn: var(--white); --btn-text: var(--ink); --btn-over: #d7dcdf; --focus-ring: var(--white);
+  background: var(--ink);
 }
-.wf-band.is-ink { background: var(--slate); }
 .wf-band :is(h1, h2, h3, h4, strong) { color: var(--ink); }
 .wf-band.is-ink :is(h1, h2, h3, h4, strong) { color: var(--white); }
 
-/* White panels swap them back, wherever they hang. */
-.wf-panel, .booking-panel, .enquiry-form, .claim-form, .audit-form, .sp-record, .sp-scroll, .sp-tier, .sp-plan {
-  --text: #323b43; --muted: #4a545d; --line: rgba(11, 15, 19, 0.14); --line-strong: rgba(11, 15, 19, 0.24);
-  --brand: var(--cyan-deep); --brand-deep: var(--cyan-deep); --btn: var(--ink); --btn-text: var(--white); --focus-ring: var(--ink);
+/* Panels swap them back, wherever they are. */
+.wf-panel, .enquiry-form, .claim-form, .td-panel, .fifteen-off-formcard, .ny-formcard {
+  --text: #3a4046; --muted: #565d64; --line: rgba(12, 14, 16, 0.14); --line-strong: rgba(12, 14, 16, 0.26);
+  --brand: var(--ink); --brand-deep: var(--ink); --btn: var(--ink); --btn-text: var(--white); --btn-over: #33393e; --focus-ring: var(--ink);
 }
-.wf-band :is(.wf-panel, .booking-panel, .enquiry-form, .claim-form, .audit-form, .sp-record, .sp-scroll, .sp-tier, .sp-plan) :is(h1, h2, h3, h4, strong) { color: var(--ink); }
-.wf-panel { padding: var(--tile); border-radius: var(--r-lg); color: var(--text); background: var(--white); }
+.wf-band :is(.wf-panel, .enquiry-form, .claim-form, .td-panel, .fifteen-off-formcard, .ny-formcard) :is(h1, h2, h3, h4, strong) { color: var(--ink); }
+.wf-panel { padding: var(--tile); color: var(--text); background: var(--panel); }
 
-/* Three sizes of heading. Display is for one line per page. */
-.wf-display { max-width: 15em; font-size: clamp(2.625rem, 6.5vw, 6.5rem); line-height: 0.96; letter-spacing: -0.04em; }
-.wf-title { max-width: 15em; font-size: clamp(2.125rem, 4.4vw, 4.5rem); line-height: 1; letter-spacing: -0.035em; }
-.wf-title.is-wide { max-width: 18em; }
-.wf-subtitle { max-width: 22em; font-size: clamp(1.5rem, 2.3vw, 2.25rem); line-height: 1.08; letter-spacing: -0.03em; }
-.wf-lede { max-width: 50ch; font-size: clamp(1.125rem, 1.45vw, 1.375rem); line-height: 1.45; }
+/* Names are thin capitals (the h1 and h2 rule in styles.css). These are the rest. */
+.wf-title.is-wide { max-width: 26em; }
+.wf-subtitle { max-width: 26em; font-size: clamp(1.4375rem, 2.1vw, 2.125rem); letter-spacing: 0.01em; line-height: 1.3; text-transform: none; }
+.wf-lede { max-width: 34em; font-size: clamp(1.1875rem, 1.6vw, 1.5rem); font-weight: 300; line-height: 1.5; }
 .wf-body { max-width: 62ch; font-size: 1.125rem; line-height: 1.55; }
 .wf-note { max-width: 62ch; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
 :is(.wf-title, .wf-display) + :is(.wf-lede, .wf-body) { margin-top: clamp(20px, 2vw, 32px); }
@@ -44,51 +42,113 @@
 /* The words sit under their heading. Only real pairs (.is-top: a heading with a
    list or a picture beside it) take two columns. */
 .wf-split { display: grid; gap: clamp(20px, 2vw, 32px); }
-.wf-split.is-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
+.wf-split.is-top { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
 
-.wf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: clamp(28px, 3vw, 44px); }
+.wf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; margin-top: clamp(30px, 3vw, 44px); }
 
-/* A real screen, shown whole, with nothing drawn around it. */
+/* A real screen, shown whole, with a hairline round it so white pages have an edge. */
 .wf-shot { margin: 0; }
-.wf-shot img { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: var(--white); }
-.wf-shot figcaption { margin-top: 12px; font-size: 1rem; line-height: 1.4; color: var(--muted); }
+.wf-shot img { display: block; width: 100%; height: auto; box-shadow: 0 0 0 1px var(--line); }
+.wf-shot figcaption { margin-top: 14px; font-size: 0.9375rem; line-height: 1.45; color: var(--muted); }
 
-/* Lists of things: large titles and air between them, no lines. */
-.wf-rows { display: grid; gap: clamp(28px, 3vw, 48px); margin: 0; padding: 0; list-style: none; }
+/* Lists of things, ruled with a thin line above each. */
+.wf-rows { display: grid; gap: clamp(26px, 2.6vw, 44px); margin: 0; padding: 0; list-style: none; }
 
 /* Direct answers for people in a hurry, and for search and AI answers. */
-.wf-answer { max-width: 40ch; color: var(--ink); font-size: clamp(1.25rem, 1.75vw, 1.625rem); letter-spacing: -0.015em; line-height: 1.35; }
+.wf-answer { max-width: 36em; color: var(--ink); font-size: clamp(1.1875rem, 1.6vw, 1.5rem); font-weight: 300; line-height: 1.5; }
 .is-ink .wf-answer { color: var(--white); }
 
-/* The booking calendar (BookingPanel in components/ui.jsx). */
-.booking-panel { overflow: hidden; border-radius: var(--r-lg); color: var(--text); background: var(--white); }
-/* The calendar app is dark and has no light setting, so its card goes dark with it. */
-.booking-panel:has(iframe) { --focus-ring: var(--white); background: #131416; }
+/* The first screen of a page (components/PageOpen.jsx) ----------------------- */
+.po { display: grid; overflow: hidden; min-height: 100vh; min-height: 100svh; padding-block: 0; }
+.po.wf-band { background: #000; }
+.po > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+/* Keeps the words readable over whatever is behind them. */
+.po-shade { position: absolute; inset: 0; background: var(--po-top), linear-gradient(0deg, #000d, #000b 70px, #0000 200px), linear-gradient(90deg, #000e, #000c 40%, #0000 68%); --po-top: linear-gradient(#000d, #000b 70px, #0000 210px); }
+/* The header turns black once this much of the page has gone by. */
+.po-top { position: absolute; inset: 0 0 auto; height: 180px; }
+.po-grid { position: relative; display: grid; align-items: center; padding-block: calc(var(--header) + clamp(28px, 4vw, 64px)) clamp(64px, 6vw, 104px); }
+.po-words { max-width: min(43rem, 47vw); min-width: 0; }
+.po .crumbs ol { margin-bottom: clamp(20px, 2vw, 32px); }
+.po h1 { max-width: none; font-size: clamp(1.875rem, 3.5vw, 4rem); letter-spacing: 0.085em; line-height: 1.17; }
+.po h1.is-long { font-size: clamp(1.625rem, 2.6vw, 3rem); }
+.po-words > p { max-width: 33em; margin-top: clamp(20px, 1.8vw, 30px); color: rgba(255, 255, 255, 0.92); font-size: clamp(1.0625rem, 1.3vw, 1.3125rem); font-weight: 300; line-height: 1.5; }
+.po-words > .wf-note { margin-top: 22px; color: rgba(255, 255, 255, 0.8); font-size: 0.9375rem; font-weight: 400; }
+.po-words > p a:not(.kinetic-button) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.po .fm-note { left: auto; right: 104px; max-width: 30em; text-align: right; }
+/* A form or a tool on the first screen: the picture steps back behind it, and
+   the words start level with it. */
+.po.has-side .po-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
+.po.has-side .po-words { max-width: none; padding-top: clamp(0px, 1.6vw, 28px); }
+.po.has-side .po-shade { background: var(--po-top), linear-gradient(90deg, #000d, #000a); }
+.po-side { min-width: 0; }
+/* Pages to read or to use get to the point sooner. */
+.po.is-short { min-height: min(62vh, 620px); min-height: min(62svh, 620px); }
+.po.is-short .po-grid { align-items: end; padding-bottom: clamp(48px, 5vw, 88px); }
+
+@media (max-width: 1200px) {
+  .po-shade { background: var(--po-top), linear-gradient(0deg, #000d, #000b 70px, #0000 200px), linear-gradient(90deg, #000e, #000c 54%, #0000 88%); }
+}
+@media (max-width: 1000px) {
+  .po.has-side .po-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .po > picture > img { object-position: 50% 0; }
+  .po-shade { background: linear-gradient(#000d, #000a 64px, #0000 160px); }
+  .po-grid { align-items: end; padding-bottom: 96px; } /* clear of the chat bubble */
+  .po-words { position: relative; z-index: 0; max-width: none; }
+  /* The dark comes up with the words, however many there are. */
+  .po-words::before { position: absolute; inset: -150px calc(var(--gutter) * -1) -96px; z-index: -1; background: linear-gradient(#0000, #000c 100px, #000 150px); content: ''; }
+  .po-words > p { max-width: 38em; }
+  .po .fm-note { display: none; }
+  .po.has-side { min-height: 0; }
+  .po.has-side .po-shade { background: #000a; }
+  .po.has-side .po-words::before { display: none; }
+}
+/* The words stay beside a form that is taller than the screen. */
+@media (min-width: 1001px) and (min-height: 640px) { .po.has-side { overflow: clip; } .po.has-side .po-words { position: sticky; top: calc(var(--header) + 28px); } }
+@media (max-width: 420px) {
+  .po h1 { letter-spacing: 0.06em; }
+  .po h1, .po h1.is-long { font-size: clamp(1.4375rem, 7.1vw, 1.75rem); }
+}
+
+/* The section after an opening always starts with its full space. */
+.po + :is(section, .chapter) { padding-top: var(--band); }
+
+/* The last word on a page: one sentence, one button, on the dark leather ------- */
+.cta-band { position: relative; display: grid; align-items: center; min-height: min(78vh, 760px); padding-block: var(--band); color: var(--white); background: linear-gradient(#000a, #000a), #000 url('/images/film/leather-1440.webp') 50% 50% / cover; --btn: var(--white); --btn-text: var(--ink); --btn-over: #d7dcdf; --focus-ring: var(--white); }
+.cta-band .page-frame { display: grid; justify-items: center; text-align: center; }
+.cta-band h2 { max-width: 20em; }
+.cta-band p { max-width: 34em; margin-top: clamp(20px, 2vw, 30px); font-size: clamp(1.125rem, 1.4vw, 1.375rem); font-weight: 300; line-height: 1.5; }
+.cta-band-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 34px; margin-top: clamp(32px, 3.4vw, 52px); }
+@media (max-width: 760px) { .cta-band { min-height: 0; background-image: linear-gradient(#000a, #000a), url('/images/film/leather-m-720.webp'); } }
+
+/* The booking calendar (BookingPanel in components/ui.jsx). The calendar app is
+   dark and has no light setting, so its box is dark before it opens too. */
+.booking-panel { --text: rgba(255, 255, 255, 0.88); --btn: var(--white); --btn-text: var(--ink); --btn-over: #d7dcdf; --brand-deep: var(--white); --focus-ring: var(--white); overflow: hidden; color: var(--text); background: #131416; }
 .booking-panel iframe { display: block; width: 100%; height: 760px; border: 0; background: #131416; }
 .booking-wait { display: grid; align-content: start; justify-items: start; gap: 18px; padding: var(--tile); }
-.booking-wait h3 { font-size: clamp(1.75rem, 3vw, 3rem); letter-spacing: -0.03em; line-height: 1.02; }
+.wf-band .booking-panel h3 { color: var(--white); font-size: clamp(1.5rem, 2.2vw, 2.125rem); line-height: 1.25; }
 .booking-wait p { max-width: 48ch; }
 .booking-wait .kinetic-button { margin-top: 8px; }
 .booking-foot { padding: 0 var(--tile) 22px; font-size: 0.9375rem; }
-.booking-foot a { display: inline-block; min-height: 24px; color: var(--brand-deep); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
-.booking-panel iframe + .booking-foot { padding-top: 16px; color: rgba(255, 255, 255, 0.85); }
-.booking-panel iframe + .booking-foot a { color: var(--cyan); }
+.booking-panel iframe + .booking-foot { padding-top: 16px; }
+.booking-foot a { display: inline-block; min-height: 24px; color: var(--white); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 /* Google reviews (Testimonials in components/shared.jsx). One short review is set
-   as large as a heading; the rest are white tiles under it (lib/arrangeReviews.js). */
+   as large as a heading; the rest sit under it in two columns (lib/arrangeReviews.js). */
 .rv-head { display: grid; gap: 14px; justify-items: start; }
-.rv-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--gap); margin-top: clamp(36px, 4vw, 64px); }
-.rv-list figure { display: grid; align-content: space-between; gap: 28px; margin: 0; padding: var(--tile); border-radius: var(--r-lg); background: var(--white); }
+.rv-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: clamp(36px, 4vw, 64px) clamp(28px, 5vw, 96px); margin-top: clamp(40px, 4.6vw, 80px); }
+.rv-list figure { display: grid; align-content: space-between; gap: 28px; margin: 0; padding: 28px 0 0; border-top: 1px solid var(--line-strong); }
 .rv-list blockquote { margin: 0; color: var(--ink); max-width: 38em; font-size: 1.125rem; line-height: 1.55; white-space: pre-line; }
-.rv-list figure.is-lead { grid-column: 1 / -1; padding: 0 0 clamp(28px, 3vw, 48px); background: none; }
-.rv-list figure.is-lead blockquote { max-width: 26em; font-size: clamp(1.625rem, 3.1vw, 3.125rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; }
-/* A last tile with nobody beside it takes the whole row. */
+.rv-list figure.is-lead { grid-column: 1 / -1; padding: 0 0 clamp(8px, 1vw, 16px); border: 0; }
+.rv-list figure.is-lead blockquote { max-width: 30em; font-size: clamp(1.5rem, 2.7vw, 2.75rem); font-weight: 300; line-height: 1.35; }
+/* A last review with nobody beside it takes the whole row. */
 .rv-list .is-lead ~ figure:last-child:nth-child(even), .rv-list figure:first-child:not(.is-lead) ~ figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .rv-list figcaption { display: flex; align-items: center; gap: 14px; font-size: 0.9375rem; line-height: 1.4; }
-.rv-list figcaption strong { display: block; color: var(--ink); font-size: 1rem; font-weight: 500; }
-.rv-list figcaption a { color: var(--brand-deep); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.rv-list figcaption strong { display: block; color: var(--ink); font-size: 1rem; }
+.rv-list figcaption a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .rv-list img, .rv-initials { width: 44px; height: 44px; flex: none; border-radius: 50%; }
-.rv-initials { display: grid; place-items: center; color: var(--white); background: var(--ink); font-weight: 500; }
+.rv-initials { display: grid; place-items: center; color: var(--white); background: var(--ink); }
 
 .form-promise { margin: 0; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
 .form-status a { color: var(--brand-deep); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
@@ -98,8 +158,8 @@
   .booking-panel iframe { height: 1200px; }
 }
 @media (max-width: 520px) {
-  .wf-actions > .kinetic-button { width: 100%; }
+  :is(.wf-actions, .cta-band-actions) > .kinetic-button { width: 100%; }
 }
 
 /* Windows high contrast drops backgrounds, which is all a pill button has. */
-@media (forced-colors: active) { .kinetic-button, .site-header .nav-cta { border: 2px solid ButtonText; } }
+@media (forced-colors: active) { .kinetic-button { border: 2px solid ButtonText; } }

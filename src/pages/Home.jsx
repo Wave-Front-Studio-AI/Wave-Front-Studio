@@ -183,7 +183,7 @@ const schema = pageGraph(webPage({ path: '/', name: homeSeo.title, description: 
 
 export default function Home() {
   return (
-    <Layout className="home-page" look="film" seo={{ ...homeSeo, canonical: '/', schema }}>
+    <Layout className="home-page" seo={{ ...homeSeo, canonical: '/', schema }}>
       <Films items={films} />
       <Prices />
       <Work />

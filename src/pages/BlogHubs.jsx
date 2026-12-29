@@ -1,6 +1,8 @@
 // The blog index and the four topic pages.
 import Layout from '../components/Layout.jsx'
-import { Breadcrumbs } from '../components/shared.jsx'
+import { pagePictures } from '../data/pagePictures.js'
+import PageOpen from '../components/PageOpen.jsx'
+import { ActionLink } from '../components/ui.jsx'
 import { blogTopics } from '../data/blogTopics.js'
 import { postIndex } from '../data/generated/split/index.js'
 import { absoluteUrl, blogSeo, breadcrumbs, byOrganization, pageGraph, webPage, withBrand } from '../data/seo.js'
@@ -78,14 +80,18 @@ export function BlogIndex() {
 
   return (
     <Layout className="bl-page bl-index" seo={{ ...blogSeo, canonical: '/blog/', schema, modified: newest }}>
-      <section className="wf-band is-paper is-tight bl-front">
+      <PageOpen {...pagePictures.blog} title="Fix the leak between a search and a booked job">
+        <p className="wf-lede">
+          Plain advice from our Sarasota studio for roofers, pavers, HVAC shops and other local businesses: what to fix on your website, your Google listing and your follow-up, and in what order.
+        </p>
+        <div className="wf-actions">
+          <ActionLink href={`/${lead.slug}/`} cta="Blog: newest article">Read the newest article</ActionLink>
+          <a className="text-link" href="#every-article">See every article</a>
+        </div>
+      </PageOpen>
+
+      <section className="wf-band is-white is-tight" aria-label="Newest article">
         <div className="page-frame">
-          <div className="wf-split">
-            <h1 className="wf-title">Fix the leak between a search and a booked job</h1>
-            <p className="wf-lede">
-              Plain advice from our Sarasota studio for roofers, pavers, HVAC shops and other local businesses: what to fix on your website, your Google listing and your follow-up, and in what order.
-            </p>
-          </div>
 
           <article className="bl-lead">
             <a href={`/${lead.slug}/`}>
@@ -220,31 +226,23 @@ export function BlogTopic({ slug }) {
 
   return (
     <Layout className="bl-page bl-topic" seo={{ title, description: copy.description, canonical: path, schema }}>
-      <header className="wf-band is-hero is-paper bl-head">
-        <div className="page-frame">
-          <Breadcrumbs trail={trail} />
-          <h1>{topic.name}</h1>
-          <div className="bl-intro">
-            <div>
-              <p className="bl-answer">{copy.answer}</p>
-              <p className="wf-body">{copy.body}</p>
-            </div>
-            <nav aria-labelledby="bl-other-topics">
+      <PageOpen {...pagePictures.blog} trail={trail} title={topic.name}>
+        <p className="wf-answer">{copy.answer}</p>
+      </PageOpen>
+
+      {first ? (
+        <section className="wf-band is-white is-tight">
+          <div className="page-frame">
+            <p className="wf-body bl-topic-body">{copy.body}</p>
+            <nav className="bl-others" aria-labelledby="bl-other-topics">
               <h2 id="bl-other-topics">Other topics</h2>
-              <ul className="wf-rows">
+              <ul>
                 {blogTopics.filter((other) => other.slug !== slug).map((other) => (
                   <li key={other.slug}><a href={`/blog/${other.slug}/`}>{other.name}</a></li>
                 ))}
                 <li><a href="/blog/">All of the blog</a></li>
               </ul>
             </nav>
-          </div>
-        </div>
-      </header>
-
-      {first ? (
-        <section className="wf-band is-white is-tight">
-          <div className="page-frame">
             <h2 className="wf-subtitle">{posts.length} articles, newest first</h2>
             <article className="bl-lead is-second">
               <a href={`/${first.slug}/`}>
