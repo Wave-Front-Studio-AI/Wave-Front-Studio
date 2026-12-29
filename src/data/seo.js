@@ -361,6 +361,8 @@ export const legalDescriptions = {
     'How Wavefront Studio LLC collects, uses, stores and protects the personal information you share through wavefrontstudiollc.com and our services.',
   'cookie-policy':
     'What cookies are, which ones wavefrontstudiollc.com uses and why, and how to opt out or block them, including by Global Privacy Control.',
+  accessibility:
+    'How Wavefront Studio LLC works to make wavefrontstudiollc.com usable for everyone, and who to contact if something gets in your way.',
   'sms-policy':
     'How the Wavefront Studio LLC text messaging program works, what you agree to when you opt in, and how we handle your mobile number.',
 }
