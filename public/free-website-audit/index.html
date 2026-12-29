@@ -555,6 +555,18 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
 (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', FB_PIXEL_ID); fbq('track','PageView');
 }
+/* Google Analytics, the same two tags and the same rule as index.html: an
+   opted-out visitor is still counted, and nothing goes to Google for ads. */
+window.dataLayer=window.dataLayer||[];
+function gtag(){ dataLayer.push(arguments); }
+var ads=optedOut?'denied':'granted';
+gtag('consent','default',{ad_storage:ads,ad_user_data:ads,ad_personalization:ads,analytics_storage:'granted'});
+gtag('js',new Date()); gtag('config','G-1FYC3V0JYT'); gtag('config','G-CXSTQ52QRB');
+(function(){ var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id=G-1FYC3V0JYT'; document.head.appendChild(s); })();
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="mailto:"]');
+  if(a) gtag('event',a.getAttribute('href').indexOf('tel:')===0?'phone_click':'email_click',{place:location.pathname});
+},true);
 function track(ev,d){ if(window.fbq){ try{ fbq('track',ev,d||{}); }catch(e){} } }
 
 /* ---- keep the ad attribution ---- */
@@ -737,6 +749,7 @@ form.addEventListener('submit', function(ev){
       return fail(FAIL_TEXT);
     }
     track('Lead',{content_name:location.pathname, content_category:'v2'});
+    gtag('event','generate_lead',{form:'free-audit'});
     document.getElementById('formPane').style.display='none';
     var d=document.getElementById('donePane'); d.classList.add('on');
     document.getElementById('sticky').classList.remove('show');

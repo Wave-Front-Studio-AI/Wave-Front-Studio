@@ -338,12 +338,13 @@ await rm(resolve(root, 'dist-ssr'), { recursive: true, force: true })
 // font, images and lead destinations, so it gets its own policy.
 const adPolicy = {
   'default-src': ["'self'"],
-  'script-src': ["'self'", 'https://connect.facebook.net'],
+  'script-src': ["'self'", 'https://connect.facebook.net', 'https://www.googletagmanager.com'],
   'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
   'font-src': ["'self'", 'https://fonts.gstatic.com'],
-  'img-src': ["'self'", 'data:', 'https://cdn.shopify.com', 'https://www.facebook.com'],
+  'img-src': ["'self'", 'data:', 'https://cdn.shopify.com', 'https://www.facebook.com', 'https://*.google-analytics.com', 'https://*.googletagmanager.com'],
   // The Google Apps Script web app answers from script.googleusercontent.com.
-  'connect-src': ["'self'", ...leadOrigin, 'https://script.google.com', 'https://script.googleusercontent.com', 'https://www.facebook.com', 'https://connect.facebook.net', ...metaGateways],
+  'connect-src': ["'self'", ...leadOrigin, 'https://script.google.com', 'https://script.googleusercontent.com', 'https://www.facebook.com', 'https://connect.facebook.net', ...metaGateways,
+    'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com', 'https://*.g.doubleclick.net', 'https://*.google.com'],
   'frame-src': ["'self'", 'https://www.facebook.com'],
   'object-src': ["'none'"],
   'base-uri': ["'self'"],

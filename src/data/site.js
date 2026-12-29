@@ -179,13 +179,14 @@ export const testimonialsHeading = {
 }
 
 // Reviewers the studio has chosen not to show (the team's own reviews),
-// matched by first name, on every page. Google's overall rating and review
-// count are shown as Google reports them.
-export const hiddenReviewers = ['Scott', 'Daniel', 'Tony', 'Carla']
+// matched by full name, on every page, so a client who shares a first name
+// still shows. Google's overall rating and review count are shown as Google
+// reports them.
+export const hiddenReviewers = ['Scott Wren', 'Daniel Michaelis', 'Tony Dyke', 'Carla Louise', 'Muhammad Naveed']
 
 export function isHiddenReviewer(name = '') {
-  const first = name.trim().split(/\s+/)[0].toLowerCase()
-  return hiddenReviewers.some((hidden) => hidden.toLowerCase() === first)
+  const full = name.trim().split(/\s+/).join(' ').toLowerCase()
+  return hiddenReviewers.some((hidden) => hidden.toLowerCase() === full)
 }
 
 

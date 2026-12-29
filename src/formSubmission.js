@@ -82,6 +82,8 @@ async function deliverToApi(payload) {
     if (typeof window.fbq === 'function') {
       window.fbq('track', 'Lead', { content_name: window.location.pathname })
     }
+    // The same for Google. Only which form it was: never a name, email or phone.
+    if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form: payload.source })
     return true
   } catch (error) {
     throw error instanceof Error ? error : new Error('The lead API is not available.')
