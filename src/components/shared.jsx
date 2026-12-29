@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ChevronIcon } from './Icons.jsx'
 import { contact, googleListingUrl, isHiddenReviewer, promise, testimonialsHeading } from '../data/site.js'
+import { arrangeReviews } from '../lib/arrangeReviews.js'
 import { deliverLead, mailtoFallback } from '../formSubmission.js'
 import { track } from '../lib/track.js'
 import { SMS_CONSENT_CURRENT, SMS_MARKETING_CONSENT_CURRENT } from '../data/smsConsent.js'
@@ -85,7 +86,8 @@ export function SendAnotherWay({ mailto }) {
 // arrive, or if Google cannot be reached, a short band links to the listing.
 export function Testimonials() {
   const google = useGoogleReviews()
-  const reviews = (google?.reviews || []).filter((review) => review.text)
+  const { lead, rest } = arrangeReviews(google?.reviews)
+  const reviews = lead ? [lead, ...rest] : rest
   const listing = google?.mapsUrl || googleListingUrl
 
   return (
@@ -105,7 +107,7 @@ export function Testimonials() {
         {reviews.length ? (
           <div className="rv-list">
             {reviews.map((review) => (
-              <figure key={`${review.author}-${review.when}`}>
+              <figure className={review === lead ? 'is-lead' : undefined} key={`${review.author}-${review.when}`}>
                 <blockquote>{review.text}</blockquote>
                 <figcaption>
                   {review.photo ? (

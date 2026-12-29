@@ -269,6 +269,11 @@ a[href^='tel:'] { white-space: nowrap; }
   }
   .nav-dock svg { width: 20px; height: 20px; color: var(--white); }
   .nav-dock .menu-bars { height: 20px; align-content: center; color: var(--white); }
+  /* The chat bubble (embed.js in index.html) adds [data-atm] to the page and pins
+     itself to the corner, on top of Menu. Here it gets the last place in the bar
+     instead: a box with a transform is what its fixed parts are measured from. */
+  body:has(> [data-atm]) .nav-dock { padding-right: 84px; }
+  body > [data-atm] { position: fixed; right: 0; bottom: calc(env(safe-area-inset-bottom) - 17px); left: 0; z-index: 46; height: 0; transform: translateZ(0); }
   /* The bar takes the bottom of the screen, so the page and its focus targets
      sit above it. */
   body { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }

@@ -211,13 +211,15 @@ export const testimonialsHeading = {
 }
 
 // Reviewers the studio has chosen not to show (the team's own reviews),
-// matched by first name, on every page. No overall rating or review count is
-// shown anywhere, because it would include them.
-export const hiddenReviewers = ['Scott', 'Daniel', 'Tony', 'Carla']
+// matched by first name, or by full name when one is given, on every page. No
+// overall rating or review count is shown anywhere, because it would include
+// them. Muhammad Naveed shares a name with someone who works on this site: take
+// him off the list once the studio confirms he is a customer.
+export const hiddenReviewers = ['Scott', 'Daniel', 'Tony', 'Carla', 'Muhammad Naveed']
 
 export function isHiddenReviewer(name = '') {
-  const first = name.trim().split(/\s+/)[0].toLowerCase()
-  return hiddenReviewers.some((hidden) => hidden.toLowerCase() === first)
+  const full = name.trim().split(/\s+/).join(' ').toLowerCase()
+  return hiddenReviewers.some((hidden) => [full, full.split(' ')[0]].includes(hidden.toLowerCase()))
 }
 
 // The Google Business Profile (its permanent Maps link). The live rating and

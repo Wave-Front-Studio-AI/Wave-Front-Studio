@@ -62,23 +62,28 @@
 
 /* The booking calendar (BookingPanel in components/ui.jsx). */
 .booking-panel { overflow: hidden; border-radius: var(--r-lg); color: var(--text); background: var(--white); }
-.booking-panel iframe { display: block; width: 100%; height: 760px; border: 0; background: var(--white); }
+/* The calendar app is dark and has no light setting, so its card goes dark with it. */
+.booking-panel:has(iframe) { --focus-ring: var(--white); background: #131416; }
+.booking-panel iframe { display: block; width: 100%; height: 760px; border: 0; background: #131416; }
 .booking-wait { display: grid; align-content: start; justify-items: start; gap: 18px; padding: var(--tile); }
 .booking-wait h3 { font-size: clamp(1.75rem, 3vw, 3rem); letter-spacing: -0.03em; line-height: 1.02; }
 .booking-wait p { max-width: 48ch; }
 .booking-wait .kinetic-button { margin-top: 8px; }
 .booking-foot { padding: 0 var(--tile) 22px; font-size: 0.9375rem; }
 .booking-foot a { display: inline-block; min-height: 24px; color: var(--brand-deep); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
-.booking-panel iframe + .booking-foot { padding-top: 16px; }
+.booking-panel iframe + .booking-foot { padding-top: 16px; color: rgba(255, 255, 255, 0.85); }
+.booking-panel iframe + .booking-foot a { color: var(--cyan); }
 
-/* Google reviews (Testimonials in components/shared.jsx). The first is set as
-   large as a heading; the rest are white tiles under it. */
+/* Google reviews (Testimonials in components/shared.jsx). One short review is set
+   as large as a heading; the rest are white tiles under it (lib/arrangeReviews.js). */
 .rv-head { display: grid; gap: 14px; justify-items: start; }
-.rv-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(36px, 4vw, 64px); }
+.rv-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--gap); margin-top: clamp(36px, 4vw, 64px); }
 .rv-list figure { display: grid; align-content: space-between; gap: 28px; margin: 0; padding: var(--tile); border-radius: var(--r-lg); background: var(--white); }
-.rv-list blockquote { margin: 0; color: var(--ink); font-size: 1.125rem; line-height: 1.55; white-space: pre-line; }
-.rv-list figure:first-child { grid-column: 1 / -1; padding: 0 0 clamp(28px, 3vw, 48px); background: none; }
-.rv-list figure:first-child blockquote { max-width: 26em; font-size: clamp(1.625rem, 3.1vw, 3.125rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; }
+.rv-list blockquote { margin: 0; color: var(--ink); max-width: 38em; font-size: 1.125rem; line-height: 1.55; white-space: pre-line; }
+.rv-list figure.is-lead { grid-column: 1 / -1; padding: 0 0 clamp(28px, 3vw, 48px); background: none; }
+.rv-list figure.is-lead blockquote { max-width: 26em; font-size: clamp(1.625rem, 3.1vw, 3.125rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; }
+/* A last tile with nobody beside it takes the whole row. */
+.rv-list .is-lead ~ figure:last-child:nth-child(even), .rv-list figure:first-child:not(.is-lead) ~ figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .rv-list figcaption { display: flex; align-items: center; gap: 14px; font-size: 0.9375rem; line-height: 1.4; }
 .rv-list figcaption strong { display: block; color: var(--ink); font-size: 1rem; font-weight: 500; }
 .rv-list figcaption a { color: var(--brand-deep); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
