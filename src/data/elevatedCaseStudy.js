@@ -1,5 +1,5 @@
-// Elevated case study. Out of search (routes.js, noindex) until Jason Lone says
-// yes to being named. No results and no quote until he gives them.
+// Elevated case study. The business said yes to being shown on December 29, 2026.
+// No results and no quote until the owner gives them.
 export const elevatedCaseStudy = {
   path: '/elevated-case-study/',
   metaTitle: 'Elevated Curb and Elevated Resin Websites | Wavefront Studio',

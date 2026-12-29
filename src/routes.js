@@ -150,8 +150,7 @@ export const routes = [
   ...tradeSlugs.map((slug) => ({ path: `/${slug}/`, kind: 'trade', slug })),
   // Draft case study. Out of search and unlinked until Tony supplies the facts listed in src/data/caseStudy.js.
   { path: '/resin-rock-case-study/', kind: 'case-study', noindex: true },
-  // Previews only until Jason Lone says yes to being named (src/lib/pending.js).
-  ...(showElevated ? [{ path: '/elevated-case-study/', kind: 'elevated', noindex: true }] : []),
+  ...(showElevated ? [{ path: '/elevated-case-study/', kind: 'elevated' }] : []),
   { path: '/compare/agency-freelancer-or-website-builder/', kind: 'compare' },
   { path: '/locations/', kind: 'locations' },
   { path: '/services/', kind: 'services-hub' },

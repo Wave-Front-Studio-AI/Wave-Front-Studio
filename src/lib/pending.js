@@ -6,16 +6,16 @@
 /* global __LIVE_SITE__ */
 const liveSite = typeof __LIVE_SITE__ === 'boolean' ? __LIVE_SITE__ : globalThis.process?.env?.VERCEL_ENV === 'production'
 
-// Set to true once Jason Lone has said yes to being named.
-const elevatedApproved = false
+// Elevated said yes on December 29, 2026.
+const elevatedApproved = true
 export const showElevated = elevatedApproved || !liveSite
 
-// Set to true once the owner of Resin Bound of Northern Michigan has said yes.
-const michiganApproved = false
+// Resin Bound of Northern Michigan said yes on December 29, 2026.
+const michiganApproved = true
 export const showMichigan = michiganApproved || !liveSite
 
-// Set to true once Troy Smith of Smith Land Management has said yes.
-const smithApproved = false
+// Smith Land Management said yes on December 29, 2026.
+const smithApproved = true
 export const showSmith = smithApproved || !liveSite
 
 // How the pictures of each start, in public/images/work/ and public/images/gallery/.

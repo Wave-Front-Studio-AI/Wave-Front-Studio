@@ -45,8 +45,9 @@ boxes, no invented customers, no countdowns, no vague promises.
 ## What is true, and where it is kept
 
 - Address, phone, hours and the reply promise: `src/data/site.js`.
-- Sites the studio built, and who has said yes to being shown:
-  `src/data/ourSites.js`.
+- Sites the studio built: `src/data/ourSites.js`. Smith Land Management, Resin
+  Bound of Northern Michigan and Elevated said yes to being shown on December
+  29, 2026 (`src/lib/pending.js`).
 - Resin Rock and its sister sites are related companies. Say so every time.
 - Case study numbers stay off the page until a named person approves them.
 
