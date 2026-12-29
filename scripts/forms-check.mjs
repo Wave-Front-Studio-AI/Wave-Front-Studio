@@ -40,6 +40,8 @@ const forms = [
       await page.locator('main button.kinetic-button').first().click()
       await page.locator('.up-cards-solo input[type=checkbox]').check({ force: true })
       await page.locator('.up-step:not([hidden]) .up-foot button', { hasText: 'Next' }).click()
+      // The form puts the cursor in the name box a moment after Next. Typing before that lands in the wrong box.
+      await page.waitForFunction(() => document.activeElement?.name === 'name')
     },
   },
 ]
