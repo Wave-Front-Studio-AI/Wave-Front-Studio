@@ -67,6 +67,7 @@ body.menu-open > [data-atm] { display: none; }
 .fm-words :is(h1, h2) { max-width: none; font-size: clamp(2.0625rem, 4.3vw, 5rem); letter-spacing: 0.09em; line-height: 1.16; }
 .fm-words :is(h1, h2) > span { display: block; }
 .fm-words p { max-width: 21em; margin-top: 20px; font-size: clamp(1.0625rem, 1.3vw, 1.4rem); line-height: 1.45; letter-spacing: 0.015em; text-wrap: balance; }
+.fm-words .fm-price { margin-top: 10px; font-size: 1rem; }
 .fm-words .kinetic-button { margin-top: 34px; }
 .fm-note { position: absolute; bottom: 24px; left: var(--gutter); max-width: calc(100% - 2 * var(--gutter) - 180px); color: rgba(255, 255, 255, 0.84); font-size: 0.875rem; line-height: 1.45; letter-spacing: 0.02em; text-shadow: 0 0 8px #000; }
 
@@ -137,7 +138,7 @@ body.menu-open > [data-atm] { display: none; }
   .fm { align-items: end; }
   .fm :is(img, video) { object-position: 50% 50%; }
   .fm-shade { background: linear-gradient(#0009, #0000 20%, #0000 46%, #000d 78%); }
-  .fm-words { justify-items: center; padding-bottom: 92px; text-align: center; }
+  .fm-words { justify-items: center; padding-bottom: 124px; text-align: center; }
   .fm-words :is(h1, h2) { letter-spacing: 0.07em; }
   .fm-note { right: 76px; bottom: 44px; left: 76px; max-width: none; text-align: center; text-wrap: balance; font-size: 0.875rem; }
   .fm-dots { display: none; }
@@ -155,6 +156,7 @@ body.menu-open > [data-atm] { display: none; }
 @media (max-width: 360px) {
   .fm-words :is(h1, h2) { font-size: 1.75rem; }
   .sh-logo img { height: 32px; }
+  .fm-words { padding-bottom: 142px; }
 }
 /* Short, wide windows: a phone on its side. */
 @media (max-height: 560px) and (min-aspect-ratio: 1/1) {

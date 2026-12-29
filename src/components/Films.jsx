@@ -78,6 +78,7 @@ function Film({ item, first, held, onPlay }) {
           ))}
         </Title>
         <p>{item.copy}</p>
+        {item.price ? <p className="fm-price">{item.price}</p> : null}
         <ActionLink href={item.href} tone="light" cta={item.cta}>
           {item.label}
         </ActionLink>

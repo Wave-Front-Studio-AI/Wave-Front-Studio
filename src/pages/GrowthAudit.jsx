@@ -531,7 +531,7 @@ const FAQS = [
   ['What happens if I ask for help?', `You choose a free written teardown or a 30 minute call. ${promise.reply}`],
 ]
 
-function Explainer() {
+function Explainer({ onStart }) {
   return (
     <>
       <section className="wf-band is-white">
@@ -594,6 +594,11 @@ function Explainer() {
               </li>
             ))}
           </ul>
+          <div className="wf-actions">
+            <button type="button" className="kinetic-button group" onClick={onStart} data-cta="Audit FAQ: start">
+              <span>Run my Growth Audit</span>
+            </button>
+          </div>
           <p className="wf-note ga-faq-foot">
             Want a person instead? Call <a href={contact.phoneHref}>{contact.phone}</a> or <a href="/free-website-audit/">get a free teardown</a>.
           </p>
@@ -663,14 +668,18 @@ export default function GrowthAudit() {
     return () => window.removeEventListener('popstate', onPop)
   }, [])
 
-  // After a move, the cursor goes to the new question's first control.
-  useEffect(() => {
-    if (!moved.current || step === RESULT) return
+  // The cursor goes to the question's first control.
+  const focusQuestion = () => {
     const node = panel.current
     if (!node) return
     const control = node.querySelector('input:checked, input:not([type="checkbox"]):not(:disabled), select, input')
     control?.focus({ preventScroll: true })
     if (node.getBoundingClientRect().top < 0) node.scrollIntoView({ block: 'start' })
+  }
+
+  // After a move, that happens for the new question.
+  useEffect(() => {
+    if (moved.current && step !== RESULT) focusQuestion()
   }, [step])
 
   const result = step === RESULT ? computeAudit(answers) : null
@@ -693,6 +702,12 @@ export default function GrowthAudit() {
     moved.current = true
     setError(null)
     setStep(next)
+  }
+
+  // The button under the questions and answers: back to question 1, answers kept.
+  function start() {
+    if (step === 0) focusQuestion()
+    else go(0)
   }
 
   function set(field, value) {
@@ -765,6 +780,7 @@ export default function GrowthAudit() {
             <div className="page-frame">
               <header className="ga-head">
                 <h1>Seven questions to find where your leads are going</h1>
+                <p>Wavefront Studio’s free seven question audit shows where a local business may be losing leads, using your own numbers.</p>
                 <p>
                   About two minutes. You get the likely weak spot, a yearly dollar estimate from your own numbers and three fixes. No email needed.
                 </p>
@@ -805,7 +821,7 @@ export default function GrowthAudit() {
               </form>
             </div>
           </section>
-          <Explainer />
+          <Explainer onStart={start} />
         </>
       )}
     </Layout>

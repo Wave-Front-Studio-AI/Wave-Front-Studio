@@ -166,7 +166,12 @@ export function CtaBand({
             <span>{label}</span>
           </a>
           {secondary && secondary[1] !== href ? (
-            <a className="text-link" href={secondary[1]} data-cta={secondary[0]}>
+            <a
+              className="text-link"
+              href={secondary[1]}
+              data-cta={secondary[0]}
+              {...(secondary[1].startsWith('http') ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
+            >
               {secondary[0]}
             </a>
           ) : null}
@@ -314,6 +319,8 @@ export function EnquiryForm({
   // Extra [label, value] pairs stored with the enquiry, such as calculator results.
   extraFields = [],
   submitLabel = 'Send my message',
+  // What happens after the reply, on a page whose plan has a set next step.
+  nextStep = '',
 }) {
   const [status, setStatus] = useState('')
   const [phase, setPhase] = useState('idle')
@@ -400,6 +407,7 @@ export function EnquiryForm({
         </span>
         <Thanks ref={thanks} tabIndex={-1}>Thank you{confirmationName ? `, ${confirmationName}` : ''}.</Thanks>
         <p>Your message reached the studio. {promise.reply}</p>
+        {nextStep ? <p>{nextStep}</p> : null}
         <p>Want to skip the back and forth? Pick a time for a call.</p>
         <BookCallButton />
         <button
@@ -472,9 +480,10 @@ export function EnquiryForm({
       </label>
       {websiteField ? (
         <label className={essentialOnly ? undefined : 'enquiry-wide'}>
-          <span>Website URL</span>
+          <span>
+            Website URL <small>optional</small>
+          </span>
           <input
-            required
             name="website"
             type="text"
             inputMode="url"
