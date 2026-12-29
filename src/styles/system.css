@@ -63,7 +63,7 @@
 .wf-answer { max-width: 68ch; padding-left: 22px; border-left: 4px solid var(--cyan); color: var(--ink); font-size: clamp(1.08rem, 1.3vw, 1.2rem); line-height: 1.6; }
 
 /* The booking calendar (BookingPanel in components/ui.jsx). */
-.booking-panel { overflow: hidden; border-radius: var(--r-lg); color: var(--text); background: var(--white); }
+.booking-panel { overflow: hidden; border-radius: var(--r-lg); color: var(--text); background: var(--white); --focus-ring: var(--brand-deep); }
 .booking-panel iframe { display: block; width: 100%; height: 760px; border: 0; background: var(--white); }
 .booking-wait { display: grid; min-height: 420px; align-content: center; justify-items: start; gap: 18px; padding: clamp(26px, 4vw, 52px); }
 .booking-wait h3 { color: var(--ink); font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
@@ -97,3 +97,6 @@
 @media (max-width: 520px) {
   .wf-actions > .kinetic-button { width: 100%; }
 }
+
+/* Windows high contrast drops backgrounds, which is all a pill button has. */
+@media (forced-colors: active) { .kinetic-button, .site-header .nav-cta { border: 2px solid ButtonText; } }

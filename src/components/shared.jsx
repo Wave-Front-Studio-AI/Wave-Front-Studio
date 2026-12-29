@@ -69,6 +69,16 @@ export function useGoogleReviews() {
   return data
 }
 
+// After a form fails: the same answers in the visitor's own email, or a call.
+export function SendAnotherWay({ mailto }) {
+  return (
+    <>
+      {' '}
+      <a href={mailto}>Send it from your own email instead</a>, or call <a href={contact.phoneHref}>{contact.phone}</a>.
+    </>
+  )
+}
+
 // Google reviews, word for word, with a link to each. No star score and no
 // count: part of the listing was written by the team (hiddenReviewers in
 // data/site.js), so the total would not be a fair number. Until the reviews
@@ -88,7 +98,7 @@ export function Testimonials() {
           <div>
             <p className="wf-body">{reviews.length ? testimonialsHeading.copy : testimonialsHeading.copyEmpty}</p>
             <a className="text-link" href={listing} target="_blank" rel="noreferrer noopener">
-              Read them all on Google <ArrowIcon />
+              Read them all on Google <span className="sr-only"> (opens in a new tab)</span> <ArrowIcon />
             </a>
           </div>
         </div>
@@ -113,7 +123,7 @@ export function Testimonials() {
                         <>
                           {', '}
                           <a href={review.url || review.authorUrl} target="_blank" rel="noreferrer noopener">
-                            on Google
+                            on Google<span className="sr-only"> (opens in a new tab)</span>
                           </a>
                         </>
                       ) : null}
@@ -380,6 +390,8 @@ export function EnquiryForm({
     }
   }
 
+  // The confirmation takes the place of the form's own heading, at its level.
+  const Thanks = heading ? 'h2' : 'h3'
   if (phase === 'submitted') {
     return (
       <section className={`enquiry-form form-confirmation ${compact ? 'is-compact' : ''}`} role="status" aria-live="polite">
@@ -388,7 +400,7 @@ export function EnquiryForm({
             <path d="m6.5 12.5 3.4 3.4 7.6-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
-        <h3 ref={thanks} tabIndex={-1}>Thank you{confirmationName ? `, ${confirmationName}` : ''}.</h3>
+        <Thanks ref={thanks} tabIndex={-1}>Thank you{confirmationName ? `, ${confirmationName}` : ''}.</Thanks>
         <p>Your message reached the studio. {promise.reply}</p>
         <p>Want to skip the back and forth? Pick a time for a call.</p>
         <BookCallButton />
@@ -495,12 +507,7 @@ export function EnquiryForm({
       </button>
       <p className="form-status enquiry-wide" role="status" aria-live="polite">
         {status}
-        {mailto ? (
-          <>
-            {' '}
-            <a href={mailto}>Send it from your own email instead</a>, or call <a href={contact.phoneHref}>{contact.phone}</a>.
-          </>
-        ) : null}
+        {mailto ? <SendAnotherWay mailto={mailto} /> : null}
       </p>
       <p className="form-promise enquiry-wide">{promise.reply}</p>
     </form>

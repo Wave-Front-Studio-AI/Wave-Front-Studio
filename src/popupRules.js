@@ -6,6 +6,11 @@
 export const noPopupPaths = new Set([
   '/platform',
   '/data-deletion',
+  '/privacy-policy',
+  '/terms-of-use',
+  '/cookie-policy',
+  '/sms-policy',
+  '/do-not-sell',
   '/contact',
   '/free-website-audit',
   '/growth-audit',

@@ -173,7 +173,7 @@ export const footerNav = {
     ['Agency, Freelancer or Builder?', '/compare/agency-freelancer-or-website-builder/'],
     ['Contact Us', '/contact/'],
     ['FAQs', '/faqs/'],
-    ['Where We Work', '/locations/'],
+    ['Where we work', '/locations/'],
     ['For Concrete and Surfacing Contractors', '/concrete-surfacing-contractor-websites/'],
     ['For Roofing, HVAC and Plumbing', '/home-service-contractor-websites/'],
     ['For Distributors', '/distributor-websites/'],

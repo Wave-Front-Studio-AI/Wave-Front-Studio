@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import Layout from '../components/Layout.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
-import { BookCallButton, CtaBand, FaqAccordion, Honeypot, SmsConsentField, Testimonials } from '../components/shared.jsx'
+import { BookCallButton, CtaBand, FaqAccordion, Honeypot, SmsConsentField, Testimonials, SendAnotherWay } from '../components/shared.jsx'
 import { ActionLink } from '../components/ui.jsx'
 import { contact, promise } from '../data/site.js'
 import { freeSetupFaqs as FAQ, freeSetupTerms as TERMS } from '../data/faqs.js'
-import { deliverLead } from '../formSubmission.js'
+import { deliverLead, mailtoFallback } from '../formSubmission.js'
 
 const COVERED = [
   {
@@ -47,6 +47,7 @@ function useQuarterEnd() {
 function ClaimForm() {
   const [status, setStatus] = useState('')
   const [sending, setSending] = useState(false)
+  const [mailto, setMailto] = useState('')
   const [sent, setSent] = useState(false)
 
   async function submit(event) {
@@ -56,6 +57,8 @@ function ClaimForm() {
     setSending(true)
     setSent(false)
     setStatus('Sending…')
+    setMailto('')
+    const answers = new FormData(event.currentTarget)
     const form = event.currentTarget
     const wanted = [...form.querySelectorAll('input[name="interest"]:checked')].map((input) => input.value).join(', ')
     try {
@@ -74,7 +77,8 @@ function ClaimForm() {
       setStatus(`Thanks. We read every inquiry ourselves. ${promise.reply}`)
       setSent(true)
     } catch {
-      setStatus(`We could not send the form. Please email ${contact.email} or call ${contact.phone}.`)
+      setStatus('We could not send the form. Nothing you typed is lost.')
+      setMailto(mailtoFallback({ subject: 'Free setup place request', answers: [['Name', 'name'], ['Company', 'company'], ['Email', 'email'], ['Phone', 'phone'], ['Website', 'website']].map(([label, name]) => [label, answers.get(name)]) }))
     } finally {
       setSending(false)
     }
@@ -141,6 +145,7 @@ function ClaimForm() {
 
       <p className="form-status" role="status" aria-live="polite">
         {status}
+        {mailto ? <SendAnotherWay mailto={mailto} /> : null}
       </p>
       {sent ? <BookCallButton /> : null}
       <p className="claim-note">

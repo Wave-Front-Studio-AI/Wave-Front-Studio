@@ -50,6 +50,10 @@ const sizes = {
   '/wave-logo.webp': [480, 150],
 }
 
+// The wide screens that also have a 760px copy, for phones.
+const small = ['rr-bound', 'rr-find', 'rr-form', 'rrl-how', 'sa-ar', 'resinrockleads-clean'].map((name) => `/images/work/${name}.webp`)
+export const srcSetOf = (src) => (small.includes(src) ? { srcSet: `${src.replace('.webp', '-760.webp')} 760w, ${src} 1440w`, sizes: '(max-width: 860px) 100vw, 640px' } : {})
+
 export function sizeOf(src) {
   const size = sizes[src]
   return size ? { width: size[0], height: size[1] } : {}

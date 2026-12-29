@@ -156,7 +156,7 @@ export default function CaseStudy() {
               caption={
                 <>
                   <a href="https://resinrock.com/" target="_blank" rel="noreferrer noopener">
-                    resinrock.com
+                    resinrock.com<span className="sr-only"> (opens in a new tab)</span>
                   </a>
                   : the main site, with the product pages, shop and installer request.
                 </>
@@ -169,7 +169,7 @@ export default function CaseStudy() {
               caption={
                 <>
                   <a href="https://resinrocksaudi.com/" target="_blank" rel="noreferrer noopener">
-                    resinrocksaudi.com
+                    resinrocksaudi.com<span className="sr-only"> (opens in a new tab)</span>
                   </a>
                   : for a Resin Rock distributor. Every page has an Arabic version that reads right to left.
                 </>

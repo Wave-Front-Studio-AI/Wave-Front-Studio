@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
-import { FaqAccordion, Honeypot, SmsConsentField } from '../components/shared.jsx'
-import { contact } from '../data/site.js'
+import { FaqAccordion, Honeypot, SmsConsentField, SendAnotherWay } from '../components/shared.jsx'
 import { REP_CHOICES, REP_FAQ, REP_KEYS, REP_REFERRAL_PATH, REP_SERVICES, REP_STEPS } from '../data/repReferral.js'
-import { deliverLead } from '../formSubmission.js'
+import { deliverLead, mailtoFallback } from '../formSubmission.js'
 
 const REF_KEY = 'wfs_rep_ref'
 
@@ -27,6 +26,7 @@ function readRep() {
 function Request({ rep, onDone }) {
   const [status, setStatus] = useState('')
   const [sending, setSending] = useState(false)
+  const [mailto, setMailto] = useState('')
   const [done, setDone] = useState(false)
   const thanks = useRef(null)
 
@@ -39,6 +39,8 @@ function Request({ rep, onDone }) {
     if (sending) return
     setSending(true)
     setStatus('Sending…')
+    setMailto('')
+    const answers = new FormData(event.currentTarget)
     try {
       await deliverLead(event.currentTarget, {
         subject: 'Marketing help request from a Resin Rock rep link',
@@ -56,7 +58,8 @@ function Request({ rep, onDone }) {
       setDone(true)
       onDone?.()
     } catch {
-      setStatus(`We could not send that. Please email ${contact.email}.`)
+      setStatus('We could not send the form. Nothing you typed is lost.')
+      setMailto(mailtoFallback({ subject: 'Marketing help request', answers: [['Need', 'need'], ['Name', 'name'], ['Business', 'company'], ['Email', 'email'], ['Phone', 'phone'], ['What I want help with', 'about']].map(([label, name]) => [label, answers.get(name)]) }))
     } finally {
       setSending(false)
     }
@@ -117,6 +120,7 @@ function Request({ rep, onDone }) {
       </button>
       <p className="form-status" role="status" aria-live="polite">
         {status}
+        {mailto ? <SendAnotherWay mailto={mailto} /> : null}
       </p>
     </form>
   )

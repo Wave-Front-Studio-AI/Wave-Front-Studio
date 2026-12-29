@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowIcon } from './Icons.jsx'
 import { leadStops, leadStory } from '../data/leadStory.js'
-import { canUse3d, pinProgress, scrollToPin } from '../lib/scene.js'
+import { SCENE_FITS, canUse3d, pinProgress, scrollToPin } from '../lib/scene.js'
 import { track } from '../lib/track.js'
 
 function StopCopy({ stop }) {
@@ -33,7 +33,7 @@ export default function LeadStory() {
   const canvas = useRef(null)
 
   useEffect(() => {
-    const wide = window.matchMedia('(min-width: 960px) and (min-height: 560px)')
+    const wide = window.matchMedia(SCENE_FITS)
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
     const choose = () => setMode(canUse3d() ? '3d' : 'list')
     choose()
@@ -142,6 +142,8 @@ export default function LeadStory() {
                     onFocus={() => index !== active && show(index)}
                   >
                     <StopCopy stop={stop} />
+                    {/* What the canvas shows, for people who cannot see it. */}
+                    <p className="sr-only">{stop.alt}</p>
                   </div>
                 ))}
               </div>

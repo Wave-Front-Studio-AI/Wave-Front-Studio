@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import TeardownForm from './TeardownForm.jsx'
 import { useCurrentPath } from '../routeContext.js'
 import { popupSuppressed } from '../popupRules.js'
+import { matchRoute } from '../routes.js'
 import { track } from '../lib/track.js'
 
 // One offer, one time: when a mouse leaves the top of the window on a desktop,
@@ -80,9 +81,14 @@ function Dialog({ onClose, children }) {
   )
 }
 
+// Somebody halfway through a form, or a chat message, is not leaving.
+const typingSomething = () =>
+  [...document.querySelectorAll('textarea, input:not([type]), input:is([type="text"], [type="email"], [type="tel"], [type="url"])')].some((field) => field.value.trim())
+
 export default function SitePopups() {
   const path = useCurrentPath()
-  const suppressed = popupSuppressed(path)
+  // Not on a page that does not exist either: that visitor needs a way back.
+  const suppressed = popupSuppressed(path) || !matchRoute(path)
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -93,6 +99,7 @@ export default function SitePopups() {
       if (event.clientY > 0 || event.relatedTarget || !desktop.matches || alreadyHandled()) return
       // Never on top of the menu or another dialog.
       if (document.body.classList.contains('modal-open') || document.body.classList.contains('menu-open')) return
+      if (typingSomething()) return
       remember('sessionStorage', 'wf-audit')
       setOpen(true)
       track('popup_view', { popup: POPUP })

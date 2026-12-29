@@ -1,6 +1,6 @@
 import Layout from '../components/Layout.jsx'
 import { Breadcrumbs, CtaBand, EnquiryForm, FaqAccordion, Testimonials } from '../components/shared.jsx'
-import { Actions, Links, ServiceHeroMedia, usd } from './ServicePage.jsx'
+import { Actions, ServiceHeroMedia, Shot, usd } from './ServicePage.jsx'
 import VideoTranscript from '../components/VideoTranscript.jsx'
 import { locations } from '../data/generated/locations.js'
 import { services } from '../data/services.js'
@@ -35,7 +35,7 @@ export const placeName = (title) => title.replace(/^Web Design (?:&|and) SEO (?:
 const placeHero = services.find((service) => service.slug === 'web-development').hero
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '—', ndash: '–', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', middot: '·', hellip: '…' }
-const plainText = (html) => html
+export const plainText = (html) => html
   .replace(/<[^>]+>/g, '')
   .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
   .replace(/&([a-z]+);/g, (match, name) => ENTITIES[name] ?? match)
@@ -75,7 +75,11 @@ export function PlaceLinks({ title, copy, items }) {
           <h2 className="wf-subtitle">{title}</h2>
           {copy ? <p className="wf-body">{copy}</p> : null}
         </div>
-        <Links links={items.map((item) => [item.name, `/${item.slug}/`])} />
+        <ul className="sp-cols">
+          {items.map((item) => (
+            <li key={item.slug}><a className="sp-link" href={`/${item.slug}/`}>{item.name}</a></li>
+          ))}
+        </ul>
       </div>
     </section>
   )
@@ -98,7 +102,7 @@ function PlaceLayout({ slug, title, heading, place, reach, description, content,
   const canonical = `/${slug}/`
   const url = absoluteUrl(canonical)
   const { body, faqs } = splitGuide(content)
-  const trail = [['Home', '/'], ['Where We Work', '/locations/'], [heading, canonical]]
+  const trail = [['Home', '/'], ['Where we work', '/locations/'], [heading, canonical]]
   const schema = pageGraph(
     webPage({ path: canonical, name: heading, description }),
     {
@@ -136,19 +140,33 @@ function PlaceLayout({ slug, title, heading, place, reach, description, content,
             <p className="wf-answer">{description}</p>
             <Actions />
           </div>
-          <dl className="sp-facts sp-hero-side">
-            <div><dt>Studio</dt><dd>{contact.address.replace(', United States', '')}</dd></div>
-            <div><dt>How we work with you</dt><dd>{reach}</dd></div>
-            <div><dt>Prices</dt><dd>Websites from {usd(starting('web').s)}. SEO from {usd(starting('seo').m)} a month.</dd></div>
-            <div><dt>Phone</dt><dd><a className="sp-link" href={contact.phoneHref}>{contact.supportPhone}</a></dd></div>
-            <div><dt>Hours</dt><dd>{contact.hours}</dd></div>
-          </dl>
+          <div className="sp-hero-side">
+            <Shot
+              eager
+              image="/images/work/rr-find.webp"
+              crop={664}
+              alt="The installer search page on resinrock.com, with a photo of a finished surface and a request form"
+              caption="Resin Rock is a related company. We built this installer search page for it."
+            />
+          </div>
         </div>
       </section>
 
       <section className="wf-band is-white">
-        <div className="page-frame sp-prose">
-          <Prose html={body} />
+        <div className="page-frame sp-article">
+          <div className="sp-prose"><Prose html={body} /></div>
+          <aside className="sp-side" aria-labelledby="sp-side-title">
+            <h2 id="sp-side-title">Our Sarasota studio</h2>
+            <dl className="sp-facts is-stacked">
+              <div><dt>Address</dt><dd>{contact.address.replace(', United States', '')}</dd></div>
+              <div><dt>Phone</dt><dd><a className="sp-link" href={contact.phoneHref}>{contact.supportPhone}</a></dd></div>
+              <div><dt>Hours</dt><dd>{contact.hours}</dd></div>
+              <div><dt>Reply</dt><dd>Within 4 business hours, Monday to Friday</dd></div>
+              <div><dt>How we work with you</dt><dd>{reach}</dd></div>
+              <div><dt>Prices</dt><dd>Websites from {usd(starting('web').s)}. SEO from {usd(starting('seo').m)} a month.</dd></div>
+            </dl>
+            <a className="sp-link" href="#service-form">Send us a note</a>
+          </aside>
         </div>
       </section>
 
@@ -156,7 +174,7 @@ function PlaceLayout({ slug, title, heading, place, reach, description, content,
 
       <Testimonials />
 
-      <section className="wf-band is-mist" id="service-form">
+      <section className="wf-band is-white" id="service-form">
         <div className="page-frame sp-two">
           <div className="sp-head">
             <h2 className="wf-title">Tell us about your {place} business</h2>
@@ -173,10 +191,17 @@ function PlaceLayout({ slug, title, heading, place, reach, description, content,
       </section>
 
       <section className="wf-band is-paper">
-        <div className="page-frame sp-two">
-          <div className="sp-head">
-            <h2 className="wf-subtitle">How we build a website</h2>
-            <Links links={offerings.map((item) => [item.name, item.href])} />
+        <div className="page-frame sp-build">
+          <div>
+            <div className="sp-head">
+              <h2 className="wf-title">How we build a website</h2>
+              <p className="wf-lede">A short video, and each service with its own page.</p>
+            </div>
+            <ul className="sp-cols is-two">
+              {offerings.map((item) => (
+                <li key={item.href}><a className="sp-link" href={item.href}>{item.name}</a></li>
+              ))}
+            </ul>
           </div>
           <div className="sp-video">
             <div className="service-media">

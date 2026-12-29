@@ -31,7 +31,6 @@
 .sp-steps { margin: 0; padding: 0; list-style: none; counter-reset: sp; border-top: 1px solid var(--line-strong); }
 .sp-steps > li { display: grid; grid-template-columns: 44px minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 6px 24px; padding-block: 24px; border-bottom: 1px solid var(--line-strong); counter-increment: sp; }
 .sp-steps > li::before { content: counter(sp); color: var(--ink); font-size: 1.6rem; font-weight: 600; line-height: 1.1; }
-.sp-steps.has-dots > li::before { content: ""; width: 14px; height: 14px; margin-top: 5px; border-radius: 50%; background: var(--cyan); }
 .sp-steps h3 { font-size: 1.2rem; line-height: 1.3; }
 .sp-steps p { max-width: 62ch; line-height: 1.65; }
 
@@ -45,7 +44,7 @@
 .sp-hero .sp-engine strong { color: var(--ink); }
 
 .sp-record { margin: 0; padding: clamp(20px, 2.6vw, 32px); border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--white); }
-.sp-record-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--ink); font-size: 1.2rem; font-weight: 600; }
+.sp-record-head { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: var(--ink); font-size: 1.2rem; font-weight: 600; }
 .sp-record dl { margin: 0; }
 .sp-record dl > div { display: flex; justify-content: space-between; gap: 16px; padding-block: 11px; border-top: 1px solid var(--line); }
 .sp-record dt { color: var(--muted); }
@@ -90,11 +89,133 @@
 .sp-prices strong { font-size: 1.1rem; }
 .sp-gap { margin-bottom: 18px; }
 
-/* Place pages: the guide is one readable column; the video waits lower down. */
-.sp-prose .longform { max-width: 68ch; }
-.sp-prose .longform > p:first-child { margin-top: 0; }
-.sp-video { max-width: 560px; }
+/* Place pages: the guide on the left, the studio's facts staying beside it.
+   The video waits lower down, at the size of a phone. */
+.sp-article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: clamp(40px, 6vw, 112px); align-items: start; }
+.sp-prose { min-width: 0; }
+.sp-prose .longform { max-width: 72ch; }
+.sp-prose .longform > :first-child { margin-top: 0; }
+.sp-side { display: grid; gap: 16px; justify-items: start; padding-top: 22px; border-top: 4px solid var(--ink); }
+.sp-side h2 { font-size: 1.35rem; }
+.sp-side .sp-facts { width: 100%; }
+.sp-facts.is-stacked > div { grid-template-columns: minmax(0, 1fr); gap: 2px; padding-block: 10px; }
+@media (min-width: 961px) and (min-height: 760px) { .sp-side { position: sticky; top: 104px; } }
+.sp-build { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: clamp(32px, 6vw, 112px); align-items: start; }
+.sp-build > * { min-width: 0; }
+.sp-video { width: 100%; max-width: 300px; }
 .sp-video .service-media { position: relative; }
+.sp-video video { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+
+/* A list of links that uses the width, ruled like every other list. */
+.sp-cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); column-gap: 32px; margin: 0; padding: 0; list-style: none; }
+.sp-cols li { display: flex; border-top: 1px solid var(--line-strong); }
+.sp-cols .sp-link { min-height: 48px; width: 100%; }
+.sp-cols.is-two { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+
+/* Where we work */
+.sp-anchor { scroll-margin-top: 90px; }
+.sp-head > .sp-link { margin-top: 18px; }
+.sp-jump-title { margin-bottom: 10px; font-size: 1.1rem; color: var(--ink); }
+.sp-jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.sp-jump a { display: inline-flex; min-height: 44px; align-items: center; padding-inline: 18px; border: 1.5px solid var(--line-strong); border-radius: 999px; color: var(--ink); background: var(--white); font-weight: 600; }
+.sp-jump a:hover { border-color: var(--brand); }
+.sp-counties { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(24px, 4vw, 64px); align-items: start; }
+.sp-counties h3, .sp-state h3 { padding-bottom: 14px; border-bottom: 4px solid var(--ink); font-size: 1.45rem; line-height: 1.2; }
+.is-ink .sp-counties h3 { border-color: var(--white); }
+.sp-county-note { margin-top: 12px; font-size: 0.9375rem; line-height: 1.6; color: var(--muted); }
+.sp-places { margin: 0; padding: 0; list-style: none; }
+.sp-places li { padding-block: 14px 18px; border-bottom: 1px solid var(--line-strong); }
+.is-ink .sp-places li { border-color: rgba(255, 255, 255, 0.24); }
+.sp-places h4 { font-size: 1.15rem; line-height: 1.3; }
+.sp-places p { margin-top: 2px; font-size: 0.9375rem; line-height: 1.6; }
+.sp-states { columns: 3; column-gap: clamp(24px, 4vw, 64px); }
+.sp-state { break-inside: avoid; margin-bottom: 44px; }
+.sp-state > .sp-link { margin-top: 10px; }
+.sp-rest { display: grid; gap: 16px; max-width: 68ch; line-height: 1.7; }
+.sp-rest a { color: var(--brand-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Services and custom work hubs */
+.sp-also { margin-top: 18px; }
+.sp-hub { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 5vw, 80px); margin: 0; padding: 0; list-style: none; }
+.sp-hub.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 56px); }
+.sp-hub li { display: flex; border-top: 1px solid var(--line-strong); }
+.sp-hub a { display: grid; width: 100%; align-content: start; gap: 10px; padding-block: 28px 34px; }
+.sp-hub h2 { display: flex; align-items: center; gap: 12px; font-size: clamp(1.4rem, 2.3vw, 1.9rem); line-height: 1.2; }
+.sp-hub h2 svg { width: 20px; height: 20px; flex: none; color: var(--brand-deep); transition: transform 200ms var(--ease-out); }
+.sp-hub p { max-width: 58ch; line-height: 1.65; }
+@media (hover: hover) {
+  .sp-hub a:hover h2 { color: var(--brand-deep); }
+  .sp-hub a:hover h2 svg { transform: translate(3px, -3px); }
+}
+@media (prefers-reduced-motion: reduce) { .sp-hub h2 svg { transition: none; } }
+
+/* An upright picture is a phone screen, shaped like the ones on the home page. */
+.wf-shot.sp-upright { width: 100%; max-width: 380px; margin-inline: auto; }
+.wf-shot.sp-upright img { border-radius: 7.1% / 5.33%; }
+
+/* One lead's path: a connected line, across on a wide screen, down on a narrow one. */
+.sp-path { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.sp-path li { position: relative; display: grid; align-content: start; gap: 10px; padding: 34px 24px 0 0; border-top: 2px solid var(--cyan); }
+.sp-path li > .wf-dot { position: absolute; top: -8px; left: 0; width: 14px; height: 14px; }
+.sp-path h3 { font-size: 1.2rem; line-height: 1.3; }
+.sp-path p { line-height: 1.6; }
+
+/* A list about phones beside a real phone screen. */
+.sp-phone { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: clamp(32px, 6vw, 112px); align-items: start; }
+.sp-phone > * { min-width: 0; }
+/* A little is trimmed off the top, so the screen opens on the form's heading. */
+.sp-phone .wf-shot img { aspect-ratio: 780 / 1560; border-radius: 28px; object-fit: cover; object-position: bottom; }
+.sp-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px clamp(24px, 4vw, 56px); margin: 0; padding: 0; list-style: none; }
+.sp-checks li { position: relative; padding-left: 30px; }
+.sp-checks li::before { content: ""; position: absolute; top: 0.3em; left: 4px; width: 7px; height: 13px; border: solid var(--cyan-deep); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.sp-checks h3 { margin-bottom: 6px; font-size: 1.15rem; line-height: 1.3; }
+.sp-checks p { line-height: 1.6; }
+
+/* Points in columns, and questions opened one at a time. */
+.sp-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 3vw, 44px); margin: 0; padding: 0; list-style: none; }
+.sp-points.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sp-points li { display: grid; gap: 8px; align-content: start; padding-top: 16px; border-top: 1px solid var(--line-strong); }
+.is-ink .sp-points li { border-color: rgba(255, 255, 255, 0.24); }
+.sp-points h3 { font-size: 1.15rem; line-height: 1.3; }
+.sp-points p { line-height: 1.6; }
+.sp-disclose { border-top: 1px solid rgba(255, 255, 255, 0.24); }
+.sp-disclose details { border-bottom: 1px solid rgba(255, 255, 255, 0.24); }
+.sp-disclose summary { display: flex; min-height: 64px; align-items: center; justify-content: space-between; gap: 20px; cursor: pointer; list-style: none; }
+.sp-disclose summary::-webkit-details-marker { display: none; }
+.sp-disclose summary::after { content: "+"; color: var(--white); font-size: 1.6rem; font-weight: 400; line-height: 1; }
+.sp-disclose details[open] summary::after { content: "\2212"; }
+.sp-disclose h3 { font-size: 1.2rem; line-height: 1.3; }
+.sp-two .sp-head > .wf-title { font-size: clamp(2rem, 3.6vw, 3.1rem); }
+:where(.sp-page) summary { min-height: 24px; }
+.sp-disclose p { max-width: 62ch; padding-bottom: 22px; line-height: 1.7; }
+
+/* Prices: the table on wide screens, one block per tier on a phone. */
+.sp-tiers { display: none; }
+@media (max-width: 599px) {
+  .sp-scroll.sp-wide { display: none; }
+  .sp-tiers { display: grid; gap: 36px; }
+  .sp-tier h3 { padding-bottom: 12px; border-bottom: 3px solid var(--ink); font-size: 1.5rem; }
+  .sp-tier h3 span { display: block; margin-top: 4px; font-size: 1rem; font-weight: 500; }
+  .sp-tier dl { margin: 0; }
+  .sp-tier dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding-block: 11px; border-bottom: 1px solid var(--line-strong); }
+  .sp-tier dt { color: var(--muted); }
+  .sp-tier dd { margin: 0; color: var(--ink); font-weight: 600; }
+}
+
+@media (max-width: 960px) {
+  .sp-article, .sp-build, .sp-phone { grid-template-columns: minmax(0, 1fr); }
+  .sp-phone .wf-shot { max-width: 320px; }
+  .sp-counties, .sp-hub.cols-3, .sp-points, .sp-points.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sp-states { columns: 2; }
+  .sp-path { grid-template-columns: minmax(0, 1fr); }
+  .sp-path li { padding: 0 0 26px 28px; border-top: 0; border-left: 2px solid var(--cyan); }
+  .sp-path li > .wf-dot { top: 4px; left: -8px; }
+}
+@media (max-width: 700px) {
+  .sp-counties, .sp-hub, .sp-hub.cols-3, .sp-points, .sp-points.cols-4, .sp-checks { grid-template-columns: minmax(0, 1fr); }
+  .sp-states { columns: 1; }
+  .wf-shot.sp-upright { max-width: 300px; }
+}
 
 .sp-bullets { display: grid; gap: 10px; padding-left: 20px; list-style: disc; line-height: 1.6; max-width: 62ch; }
 .compare-page .sp-table { min-width: 640px; }

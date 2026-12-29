@@ -89,6 +89,7 @@ export function parseAmount(input) {
 }
 
 const problem = (field, message) => ({ field, message })
+const WHOLE = 'We count whole people here. Type a whole number.'
 const count = (n) => n.toLocaleString('en-US')
 
 // The first thing wrong with one question (0 to 6), or null. The messages ask
@@ -105,24 +106,27 @@ export function validateStep(step, a) {
     if (E === null || Number.isNaN(E)) return problem('inquiries', 'Type a number. A good guess is fine.')
     if (E < 0) return problem('inquiries', 'This cannot be below zero.')
     if (E === 0) return problem('inquiries', 'The sums need at least one. If nobody contacts you yet, skip the audit and ask us for a teardown.')
+    if (!Number.isInteger(E)) return problem('inquiries', WHOLE)
     if (E > LIMIT.people) return problem('inquiries', 'That is more than 100,000 a month. Check the number.')
   }
   if (step === 2) {
     if (C === null || Number.isNaN(C)) return problem('customers', 'Type a number. A good guess is fine.')
     if (C < 0) return problem('customers', 'This cannot be below zero.')
     if (C === 0) return problem('customers', 'We need at least one to work out your rate. Use a month when somebody did buy.')
+    if (!Number.isInteger(C)) return problem('customers', WHOLE)
     if (C > E) return problem('customers', `That is more customers than the ${count(E)} who contacted you. Check both numbers.`)
   }
   if (step === 3) {
     const V = parseAmount(a.value)
     if (V === null || Number.isNaN(V)) return problem('value', 'Type a dollar amount, such as the price of an ordinary job.')
-    if (V <= 0) return problem('value', 'This needs to be more than zero.')
+    if (V < 1) return problem('value', 'This needs to be at least $1.')
     if (V > LIMIT.value) return problem('value', 'That is more than $10,000,000 a job. Check the number.')
   }
   if (step === 4 && !a.missedUnknown) {
     const M = parseAmount(a.missed)
     if (M === null || Number.isNaN(M)) return problem('missed', 'Type a number, or choose “I don’t know”.')
     if (M < 0) return problem('missed', 'This cannot be below zero.')
+    if (!Number.isInteger(M)) return problem('missed', WHOLE)
     // The people who bought did get an answer, so only the rest can be missed.
     if (M > E - C) {
       return problem('missed', `You won ${count(C)} of those ${count(E)}, so no more than ${count(E - C)} can have gone unanswered. Check the number.`)
@@ -144,12 +148,14 @@ export function validateStep(step, a) {
   return null
 }
 
-// Rounds for people: the bigger the number, the bigger the step.
+// Rounds for people: the bigger the number, the bigger the step. Always down,
+// because the page says "up to" and must never promise more than the sum gives.
+// The tiny addition keeps 29999.9999999 (floating point) from losing a step.
 export function roundMoney(n) {
   if (!Number.isFinite(n) || n <= 0) return 0
-  if (n < 50) return Math.round(n)
+  if (n < 50) return Math.floor(n + 1e-6)
   const step = n < 1000 ? 50 : n < 10000 ? 100 : n < 100000 ? 1000 : 5000
-  return Math.round(n / step) * step
+  return Math.floor(n / step + 1e-6) * step
 }
 
 export const money = (n) => `$${Math.round(n).toLocaleString('en-US')}`
@@ -159,6 +165,15 @@ export const roughMoney = (n) => money(roundMoney(n))
 export function rateWords(rate) {
   if (rate >= 0.95) return 'nearly all'
   return rate >= 0.1 ? `about ${Math.round(rate * 10)} in 10` : `about 1 in ${Math.round(1 / rate).toLocaleString('en-US')}`
+}
+
+// A rate as a percentage that never rounds a real one away to 0% or 100%.
+export function percentWords(rate) {
+  const percent = rate * 100
+  if (percent > 0 && percent < 0.1) return 'under 0.1%'
+  if (percent > 0 && percent < 1) return `${percent.toFixed(1)}%`
+  if (percent < 100 && Math.round(percent) === 100) return 'over 99%'
+  return `${Math.round(percent)}%`
 }
 
 export function leakBand(ceiling) {
@@ -244,7 +259,7 @@ export function auditFields(a, result, share = 'quarter') {
     ['Room for more work', labelFor(CAPACITY, a.capacity)],
     ['Wants to start', labelFor(STARTS, a.start)],
     ['Marketing spend a month', result.spend === null ? '' : money(result.spend)],
-    ['Close rate', `${Math.round(result.closeRate * 100)}%`],
+    ['Close rate', percentWords(result.closeRate)],
     ['Missed leads, yearly ceiling', known ? roughMoney(result.ceiling) : ''],
     ['Visitor win back choice', known && result.ceiling > 0 ? `${labelFor(SHARES, share)}: ${roughMoney(scenario(result.ceiling, share))}` : ''],
     ['Likely bottleneck', result.bottleneck.key.replace(/_/g, ' ')],

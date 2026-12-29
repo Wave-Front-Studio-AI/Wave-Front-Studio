@@ -6,14 +6,18 @@
 .rt-words { display: grid; grid-template-rows: auto 1fr auto auto; gap: 18px; padding: clamp(28px, 6vh, 64px) clamp(28px, 3.4vw, 64px) clamp(28px, 6vh, 64px) max(22px, calc((100vw - 1240px) / 2)); color: var(--text); background: var(--white); }
 .rt-words h2 { color: var(--muted); font-size: 1.1rem; }
 .rt-stops { display: grid; align-items: center; }
-.rt-stop { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(16px); transition: opacity 220ms ease, transform 280ms var(--ease-out), visibility 0ms 220ms; }
-.rt-stop.is-active { visibility: visible; opacity: 1; transform: none; transition-delay: 0ms; }
+.rt-stop { grid-area: 1 / 1; opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity 220ms ease, transform 280ms var(--ease-out); }
+.rt-stop.is-active { opacity: 1; transform: none; pointer-events: auto; }
 .rt-stop h3 { color: var(--ink); font-size: clamp(2rem, 3.3vw, 3.2rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.03em; }
 .rt-stop p { max-width: 42ch; margin-top: 20px; font-size: 1.12rem; line-height: 1.6; }
 .rt-nav { display: grid; grid-template-columns: repeat(var(--stops), minmax(0, 1fr)); gap: 8px; }
 .rt-nav button { position: relative; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
-.rt-nav button::after { content: ''; position: absolute; inset: 12px 0 auto; height: 4px; border-radius: 2px; background: var(--line-strong); transition: background-color 200ms ease; }
+.rt-nav button::after { content: ''; position: absolute; inset: 12px 0 auto; height: 4px; border-radius: 2px; background: rgba(13, 27, 42, 0.5); transition: background-color 200ms ease; }
 .rt-nav button.is-done::after { background: var(--ink); }
+@media (forced-colors: active) {
+  .rt-nav button::after { background: GrayText; }
+  .rt-nav button.is-done::after { background: Highlight; }
+}
 
 .rt-map { display: block; width: 100%; height: auto; margin-top: clamp(24px, 4vw, 48px); }
 .rt-land { fill: none; stroke: #3b617e; stroke-width: 0.17; stroke-linecap: round; }

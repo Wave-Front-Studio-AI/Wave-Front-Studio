@@ -2,41 +2,28 @@ import { useState } from 'react'
 import Layout from '../components/Layout.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
 import { Breadcrumbs, CtaBand, EnquiryForm, FaqAccordion, SectionHeading, Testimonials } from '../components/shared.jsx'
-import { Actions, Links, ServicePlans, TierTable } from './ServicePage.jsx'
+import { Actions, Links, ServicePlans, TierTable, tierPrice, tierValue } from './ServicePage.jsx'
 import { siteOrigin } from '../data/site.js'
 import { breadcrumbs, offersFor, pageGraph, serviceNode, webPage } from '../data/seo.js'
-import { SERVICES } from '../data/generated/packages.js'
+import { DETAILS, SERVICES } from '../data/generated/packages.js'
 import { sizeOf } from '../data/imageSizes.js'
 
-// The AI chatbot page ships no photography, so its entry visual lets a visitor
-// step through the assistant's own capability list instead of a stock image.
-// It changes only when clicked: nothing here is actually running.
-function CapabilityPanel({ items }) {
-  const [active, setActive] = useState(0)
-  const steps = items.slice(0, 4)
-
+// The AI chatbot page ships no photography, so its entry panel lists what the
+// first plan includes, straight from the package data.
+function FirstPlan({ pack, rows }) {
+  const [tier] = pack.tiers
+  const included = rows
+    .map((label) => DETAILS[pack.id].find((entry) => entry[0] === label))
+    .filter((row) => row && row[1] !== '—')
   return (
-    <div className="live-panel">
-      <div className="live-panel-bar">
-        <img src="/wave-logo.webp" alt="Wavefront Studio" {...sizeOf('/wave-logo.webp')} />
-        <span>What the assistant handles</span>
-      </div>
-      <div className="live-panel-body">
-        {steps.map((step, index) => (
-          <button
-            type="button"
-            key={step.title}
-            className={index === active ? 'is-active' : ''}
-            onClick={() => setActive(index)}
-            aria-pressed={index === active}
-          >
-            <strong>{step.title}</strong>
-          </button>
+    <div className="sp-record">
+      <h2 className="sp-record-head">What the {tier.n} plan includes</h2>
+      <dl>
+        {included.map((row) => (
+          <div key={row[0]}><dt>{row[0]}</dt><dd>{tierValue(row[1])}</dd></div>
         ))}
-      </div>
-      <div className="live-panel-result" aria-live="polite">
-        <p>{steps[active].copy}</p>
-      </div>
+        <div><dt>Price</dt><dd>{tierPrice(tier)}</dd></div>
+      </dl>
     </div>
   )
 }
@@ -58,13 +45,36 @@ function ProcessTimeline({ items }) {
 // Titled points separated by rules, not boxed cards with an icon tile each.
 function PointList({ items, columns = 3 }) {
   return (
-    <div className={`point-list cols-${columns}`}>
+    <ul className={`sp-points cols-${columns}`}>
       {items.map((item) => (
-        <div key={item.title}>
+        <li key={item.title}>
           <h3>{item.title}</h3>
           <p>{item.copy}</p>
-        </div>
+        </li>
       ))}
+    </ul>
+  )
+}
+
+// Questions a buyer opens one at a time. The answers are in the page either way.
+function Disclosures({ items }) {
+  return (
+    <div className="sp-disclose">
+      {items.map((item, index) => (
+        <details key={item.title} open={index === 0}>
+          <summary><h3>{item.title}</h3></summary>
+          <p>{item.copy}</p>
+        </details>
+      ))}
+    </div>
+  )
+}
+
+function Head({ title, copy }) {
+  return (
+    <div className="sp-head">
+      <h2 className="wf-title is-wide">{title}</h2>
+      {copy ? <p className="wf-lede">{copy}</p> : null}
     </div>
   )
 }
@@ -282,7 +292,7 @@ export default function CustomWorkPage({ work }) {
         </div>
       )
     }
-    return <CapabilityPanel items={work.features.items} />
+    return <FirstPlan pack={pack} rows={work.priceRows} />
   })()
 
   const [launch] = pack.tiers
@@ -316,18 +326,20 @@ export default function CustomWorkPage({ work }) {
       {work.showcase ? <VisualizerShowcase showcase={work.showcase} /> : null}
       {work.demo ? <CalculatorDemo demo={work.demo} /> : null}
 
-      <section className="wf-band is-mist">
+      {/* A tool with a guide below shows its points on a light band; the
+          chatbot, which has none, switches to navy before the prices. */}
+      <section className={`wf-band ${work.guide ? 'is-mist' : 'is-ink'}`}>
         <div className="page-frame">
-          <SectionHeading title={work.features.title} copy={work.features.copy} />
+          <Head title={work.features.title} copy={work.features.copy} />
           <PointList items={work.features.items} columns={3} />
         </div>
       </section>
 
       {work.guide ? (
-        <section className="wf-band is-white">
-          <div className="page-frame">
-            <SectionHeading title={work.guide.title} copy={work.guide.copy} />
-            <PointList items={work.guide.items} columns={3} />
+        <section className="wf-band is-ink">
+          <div className="page-frame sp-two">
+            <Head title={work.guide.title} copy={work.guide.copy} />
+            <Disclosures items={work.guide.items} />
           </div>
         </section>
       ) : null}
@@ -362,9 +374,9 @@ export default function CustomWorkPage({ work }) {
       ) : null}
 
       {work.audience ? (
-        <section className="audience-chapter chapter">
+        <section className="wf-band is-white">
           <div className="page-frame">
-            <SectionHeading title={work.audience.title} copy={work.audience.copy} />
+            <Head title={work.audience.title} copy={work.audience.copy} />
             <PointList items={work.audience.items} columns={4} />
           </div>
         </section>
@@ -377,7 +389,7 @@ export default function CustomWorkPage({ work }) {
         />
       ) : null}
 
-      <section className="wf-band is-mist" id="service-form">
+      <section className="wf-band is-white" id="service-form">
         <div className="page-frame sp-two">
           <div className="sp-head">
             <h2 className="wf-title">Rather just ask?</h2>

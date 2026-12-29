@@ -3,81 +3,111 @@ import Layout from '../components/Layout.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
 import ServiceVideo from '../components/ServiceVideo.jsx'
 import UpgradePicker from '../components/UpgradePicker.jsx'
-import { DealBar, DealPrice, DealProvider, useDeal } from '../components/DealProvider.jsx'
-import { SectionHeading } from '../components/shared.jsx'
+import { DealBar, DealProvider, useDeal } from '../components/DealProvider.jsx'
 import { contact } from '../data/site.js'
+import { dealAmount } from '../lib/pageDeal.js'
+import { money } from '../packageQuote.js'
 import { customDesign, extraPages, basicDemo, customDesignExample, hostingNote, moreUpgrades, packageVideos, resinRockPro, seoPlans, standardIncludes, upgradeSeo, upgradeVideos } from '../data/websiteUpgrade.js'
 
-// A price that shows the 25% deal (regular price slashed in red, then the deal price) while the deal is live.
 // Hash links other pages and emails use to land on an upgrade.
 const ANCHORS = { '#upgrade-seo': 'seo', '#upgrade-chatbot': 'bot', '#upgrade-more-pages': 'pages' }
 
-function PlanPrice({ plan, per = '' }) {
+// The price on the right of a row. While the 25% deal is live the deal price is the large one and the normal price sits
+// under it, struck through. The server-rendered page only ever has the normal price.
+function Price({ amounts }) {
   const { live } = useDeal()
-  if (live) {
-    return (
-      <p className="wu-price">
-        <DealPrice amounts={plan.amounts} />
-      </p>
-    )
-  }
+  const { s = 0, m = 0, from = false, unit = '' } = amounts
+  const show = (n) => money(live ? dealAmount(n) : n)
   return (
-    <p className="wu-price">
-      <strong>{plan.price}</strong>
-      {per ? <span>{per}</span> : null}
+    <p className="uw-price">
+      <span className="uw-now">
+        {live ? <span className="sr-only">25% price </span> : null}
+        {from ? <span>From </span> : null}
+        {s > 0 ? <strong>{show(s)}</strong> : null}{' '}
+        {s > 0 && m > 0 ? <span>setup + </span> : null}
+        {m > 0 ? <strong>{show(m)}</strong> : null}{' '}
+        {m > 0 ? <span>a month</span> : null}
+        {unit ? <span>{unit}</span> : null}
+      </span>
+      {live ? (
+        <span className="uw-was">
+          <span className="sr-only">Regular price </span>
+          <s>
+            {s > 0 ? money(s) : null}
+            {s > 0 && m > 0 ? ' setup + ' : null}
+            {m > 0 ? `${money(m)} a month` : null}
+          </s>
+          {m > 0 ? <span>Monthly discount lasts 6 months</span> : null}
+        </span>
+      ) : null}
     </p>
   )
 }
 
-function PlanRows({ plans, per = '' }) {
+const sentence = (lines) => `${lines.map((line, i) => (i ? line.charAt(0).toLowerCase() + line.slice(1) : line)).join(', ')}.`
+
+function PlanRows({ plans }) {
   return (
-    <div className="wu-plans">
+    <ul className="wf-rows uw-rows">
       {plans.map((plan) => (
-        <article key={plan.name} className={`wu-plan ${plan.recommended ? 'is-recommended' : ''}`}>
-          <h4>
-            {plan.name}
-            {plan.recommended ? <span className="wu-badge">Recommended</span> : null}
-          </h4>
-          <PlanPrice plan={plan} per={per} />
-          <p className="wu-plan-note">{plan.note}</p>
-          <ul>
-            {plan.lines.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-        </article>
+        <li key={plan.name} className="wu-plan">
+          <div>
+            <h4>
+              {plan.name}
+              {plan.recommended ? <span className="wu-badge">Recommended</span> : null}
+            </h4>
+            <p className="uw-kind">{plan.note}</p>
+            <p>{sentence(plan.lines)}</p>
+          </div>
+          <Price amounts={plan.amounts} />
+        </li>
       ))}
-    </div>
+    </ul>
   )
 }
 
-// One of the upgrades that has no section of its own: a short card. The clip only loads once What's this? is pressed.
-function MoreCard({ item, onAsk }) {
-  const { live } = useDeal()
+// One of the upgrades that has no band of its own: a row. The clip only loads once What's this? is pressed.
+function MoreRow({ item, onAsk }) {
   const [open, setOpen] = useState(false)
-  const card = useRef(null)
-  // Opening a card makes it taller, so bring it into view and the clip can start.
+  const row = useRef(null)
+  const id = `upgrade-${item.id === 'bot' ? 'chatbot' : item.id}`
+  // Opening a row makes it taller, so bring it into view and the clip can start.
   const toggle = () => {
     setOpen((now) => !now)
-    if (!open) requestAnimationFrame(() => card.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }))
+    if (open) return
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    requestAnimationFrame(() => row.current?.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }))
   }
   return (
-    <article ref={card} id={`upgrade-${item.id === 'bot' ? 'chatbot' : item.id}`} className={`wu-more-card ${open ? 'is-open' : ''}`}>
-      <h3>{item.name}</h3>
-      <p>{item.line}</p>
-      <p className="wu-more-price">{live ? <DealPrice amounts={item.amounts} /> : item.price}</p>
-      <div className="wu-more-actions">
-        {item.video ? (
-          <button type="button" className="up-what" aria-expanded={open} onClick={toggle}>
-            {open ? 'Hide the clip' : 'What\u2019s this?'}
+    <li ref={row} id={id} className="uw-more-row">
+      <h3 id={`${id}-name`}>{item.name}</h3>
+      <div className="uw-more-words">
+        <p>{item.line}</p>
+        <div className="uw-more-actions">
+          {item.video ? (
+            <button type="button" className="uw-text-button" aria-expanded={open} aria-describedby={`${id}-name`} onClick={toggle}>
+              {open ? 'Hide the clip' : 'What\u2019s this?'}
+            </button>
+          ) : null}
+          <button type="button" className="uw-text-button" aria-describedby={`${id}-name`} onClick={() => onAsk([item.id])}>
+            Ask about this
           </button>
-        ) : null}
-        <button type="button" className="wu-ask-link" onClick={() => onAsk([item.id])}>
-          Ask about this
-        </button>
+        </div>
       </div>
+      <Price amounts={item.amounts} />
       {open && item.video ? <ServiceVideo {...item.video} /> : null}
-    </article>
+    </li>
+  )
+}
+
+// The offer, said once: the bar with its clock, or the note that it has ended.
+function Offer() {
+  const { live } = useDeal()
+  return (
+    <div className="uw-offer">
+      <DealBar />
+      {live ? <p>Upgrade prices on this page already include it. On monthly prices it covers the first 6 months.</p> : null}
+    </div>
   )
 }
 
@@ -91,20 +121,19 @@ function PackageVideo({ onEnded }) {
   }, [])
   const video = packageVideos[brand]
   return (
-    <div className="wu-package" id="your-package">
-      <div>
-        <div className="wu-package-head">
-          <h2>What your package includes</h2>
-          <div className="wu-switch" role="group" aria-label="Which package">
-            {Object.entries(packageVideos).map(([id, item]) => (
-              <button key={id} type="button" aria-pressed={brand === id} onClick={() => setBrand(id)}>
-                {item.label}
-              </button>
-            ))}
-          </div>
+    <div className="uw-package" id="your-package">
+      <div className="uw-package-head">
+        <h2>What your package includes</h2>
+        <div className="uw-switch" role="group" aria-label="Which package">
+          {Object.entries(packageVideos).map(([id, item]) => (
+            <button key={id} type="button" aria-pressed={brand === id} onClick={() => setBrand(id)}>
+              {item.label}
+            </button>
+          ))}
         </div>
-        <ServiceVideo key={brand} {...video} bakedPoster onEnded={onEnded} />
       </div>
+      <ServiceVideo key={brand} {...video} bakedPoster onEnded={onEnded} />
+      <p className="uw-related">Resin Rock and Resin Rubber are related companies of Wavefront Studio.</p>
     </div>
   )
 }
@@ -145,51 +174,47 @@ function UpgradePage() {
     open()
     window.addEventListener('hashchange', open)
     return () => window.removeEventListener('hashchange', open)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const close = useCallback(() => setPicker((now) => ({ ...now, open: false })), [])
   return (
-    <Layout className="wu-page" seo={upgradeSeo}>
-      <DealBar />
-      <section className="wu-hero">
-        <div className="page-frame wu-hero-grid">
+    <Layout className="uw-page" seo={upgradeSeo}>
+      <section className="uw-hero wf-band is-tight is-ink">
+        <div className="page-frame uw-hero-grid">
           <div className="wu-hero-intro">
-            <h1>Your package website, and what you can add to it</h1>
-            <p className="wu-lead">
+            <h1>Your package site has five pages. Add what your business needs next.</h1>
+            <p className="wf-lede">
               Your package came with a finished website built for your business. Here is what it already has, and what you can add if you
               want more.
             </p>
+            <Offer />
           </div>
           <PackageVideo onEnded={packageEnded} />
           <div className="wu-hero-details">
-            <p className="wu-hosting">{hostingNote}.</p>
-            <div className="hero-actions">
+            <div className="wf-actions">
               <AskButton onClick={() => ask()}>Ask about an upgrade</AskButton>
             </div>
+            <p className="uw-hosting">{hostingNote}.</p>
           </div>
         </div>
       </section>
 
-      <section className="chapter wu-basic">
+      <section className="wu-basic wf-band is-white" aria-labelledby="uw-basic">
         <div className="page-frame">
           <div className="wu-basic-card">
-            <div className="wu-basic-shots">
-              <a className="wu-basic-desktop" href={basicDemo.href} tabIndex={-1} aria-hidden="true">
-                <span className="wu-frame-bar">
-                  <i />
-                  <i />
-                  <i />
-                </span>
+            <div className="uw-shots">
+              <a className="uw-shot-wide" href={basicDemo.href} tabIndex={-1} aria-hidden="true">
                 <img src={basicDemo.desktop} alt="" width="1200" height="750" loading="lazy" />
               </a>
-              <a className="wu-basic-phone" href={basicDemo.href}>
+              <a className="uw-shot-phone" href={basicDemo.href}>
                 <img src={basicDemo.phone} alt={basicDemo.alt} width="780" height="1688" loading="lazy" />
               </a>
             </div>
-            <div className="wu-basic-text">
-              <h2>Your basic site</h2>
-              <p>{basicDemo.caption}</p>
-              <ul className="tick-list">
+            <div>
+              <h2 className="wf-title" id="uw-basic">
+                Your basic site
+              </h2>
+              <p className="wf-body">{basicDemo.caption}</p>
+              <ul className="wf-rows uw-included">
                 {standardIncludes.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
@@ -202,87 +227,112 @@ function UpgradePage() {
         </div>
       </section>
 
-      <section className="chapter wu-adds">
+      <section className="wf-band is-mist" aria-labelledby="uw-adds">
         <div className="page-frame">
-          <SectionHeading title="What an upgrade adds" copy="Pick one, or all of them. Prices are the same as in the package builder." />
+          <div className="uw-head wf-split">
+            <h2 className="wf-title" id="uw-adds">
+              What an upgrade adds
+            </h2>
+            <p className="wf-lede">Pick one, or all of them. The regular prices are the ones in the package builder.</p>
+          </div>
 
           <div className="wu-block">
-            <div>
-              <h3>A custom design</h3>
-              <p>We design your site from scratch around your business instead of starting from the standard layout.</p>
-              <p className="wu-example">
+            <div className="uw-words">
+              <h3 className="wf-subtitle">A custom design</h3>
+              <p className="wf-body">We design your site from scratch around your business instead of starting from the standard layout.</p>
+              <p>
                 <a className="text-link" href={customDesignExample.href} target="_blank" rel="noopener noreferrer">
                   {customDesignExample.text} <ArrowIcon />
                 </a>
               </p>
-              <AskButton className="kinetic-button group wu-ask-this" onClick={() => ask(['web'])}>Ask about this</AskButton>
+              <AskButton onClick={() => ask(['web'])}>Ask about this</AskButton>
             </div>
-            <PlanRows plans={customDesign} />
             <ServiceVideo {...upgradeVideos.design} />
+            <PlanRows plans={customDesign} />
           </div>
+        </div>
+      </section>
 
-          <div className="wu-block" id="upgrade-more-pages">
-            <div>
-              <h3>More pages</h3>
-              <p>Add pages for a service, a place, a project type or anything else you want people to find.</p>
-              <AskButton className="kinetic-button group wu-ask-this" onClick={() => ask(['pages'])}>Ask about this</AskButton>
-            </div>
-            <div className="wu-plans">
-              <article className="wu-plan">
-                <PlanPrice plan={extraPages} per={extraPages.label} />
-              </article>
+      <section className="wf-band is-white" id="upgrade-more-pages">
+        <div className="page-frame">
+          <div className="wu-block">
+            <div className="uw-words">
+              <h3 className="wf-title">More pages</h3>
+              <p className="wf-body">Add pages for a service, a place, a project type or anything else you want people to find.</p>
+              <ul className="wf-rows uw-rows">
+                <li className="wu-plan">
+                  <p>Each page you add to your site.</p>
+                  <Price amounts={extraPages.amounts} />
+                </li>
+              </ul>
+              <AskButton onClick={() => ask(['pages'])}>Ask about this</AskButton>
             </div>
             <ServiceVideo {...upgradeVideos.pages} />
           </div>
+        </div>
+      </section>
 
-          <div className="wu-block" id="upgrade-seo">
-            <div>
-              <h3>Monthly SEO</h3>
-              <p>Ongoing work to get your site found on Google. Prices are per month.</p>
-              <AskButton className="kinetic-button group wu-ask-this" onClick={() => ask(['seo'])}>Ask about this</AskButton>
+      <section className="wf-band is-ink" id="upgrade-seo">
+        <div className="page-frame">
+          <div className="wu-block">
+            <div className="uw-words">
+              <h3 className="wf-title">Monthly SEO</h3>
+              <p className="wf-body">Ongoing work to get your site found on Google. Prices are per month.</p>
+              <AskButton className="kinetic-button group signal" onClick={() => ask(['seo'])}>Ask about this</AskButton>
+              <ServiceVideo {...upgradeVideos.seo} />
             </div>
-            <PlanRows plans={seoPlans} per="a month" />
-            <ServiceVideo {...upgradeVideos.seo} />
+            <PlanRows plans={seoPlans} />
           </div>
         </div>
       </section>
 
-      <section className="chapter wu-more">
+      <section className="wf-band is-white" aria-labelledby="uw-more">
         <div className="page-frame">
-          <SectionHeading title="More upgrades for your site" copy="Pick any of these too. Press What’s this? to watch a short clip." />
-          <div className="wu-more-grid">
-            {moreUpgrades.map((item) => (
-              <MoreCard key={item.id} item={item} onAsk={ask} />
-            ))}
+          <div className="uw-head wf-split">
+            <h2 className="wf-title" id="uw-more">
+              More upgrades for your site
+            </h2>
+            <p className="wf-lede">Pick any of these too. Press What’s this? to watch a short clip.</p>
           </div>
-          <article className="wu-pro" id="resinrock-pro">
-            <div className="wu-pro-intro">
-              <h3>
-                {resinRockPro.name} <span className="wu-badge wu-badge-plain">{resinRockPro.tag}</span>
-              </h3>
-              <p>{resinRockPro.line}</p>
-              <a className="wu-outline-button" href={resinRockPro.link.href} target="_blank" rel="noopener noreferrer">
-                {resinRockPro.link.text} <ArrowIcon />
-              </a>
-            </div>
-            <ul className="wu-pro-plans">
+          <ul className="wf-rows uw-more">
+            {moreUpgrades.map((item) => (
+              <MoreRow key={item.id} item={item} onAsk={ask} />
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="wf-band is-mist">
+        <article className="page-frame uw-pro" id="resinrock-pro">
+          <div>
+            <h2 className="wf-title">{resinRockPro.name}</h2>
+            <p className="uw-pro-tag">{resinRockPro.tag} from Resin Rock, a related company.</p>
+            <p className="wf-body">{resinRockPro.line}</p>
+            <a className="wu-outline-button" href={resinRockPro.link.href} target="_blank" rel="noopener noreferrer">
+              {resinRockPro.link.text} <ArrowIcon />
+            </a>
+          </div>
+          <div>
+            <ul className="wf-rows uw-pro-plans">
               {resinRockPro.plans.map((plan) => (
                 <li key={plan.name}>
                   <strong>{plan.name}</strong>
-                  <span className="wu-pro-price">{plan.price} a month</span>
                   <span>{plan.logins}</span>
+                  <span className="uw-pro-price">{plan.price} a month</span>
                 </li>
               ))}
             </ul>
-            <p className="wu-pro-note">{resinRockPro.note}</p>
-          </article>
-        </div>
+            <p className="wf-note">{resinRockPro.note}</p>
+          </div>
+        </article>
       </section>
 
-      <section className="chapter wu-strip">
-        <div className="page-frame">
-          <p>Would you rather talk it through?</p>
-          <ul className="wu-links">
+      <section className="wf-band is-tight is-white" aria-labelledby="uw-talk">
+        <div className="page-frame uw-talk">
+          <h2 className="wf-subtitle" id="uw-talk">
+            Would you rather talk it through?
+          </h2>
+          <ul>
             <li>
               <a className="text-link" href={contact.phoneHref}>
                 Call {contact.phone} <ArrowIcon />

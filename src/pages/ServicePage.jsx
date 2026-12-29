@@ -8,7 +8,7 @@ import VideoTranscript from '../components/VideoTranscript.jsx'
 import { DETAILS, SERVICES } from '../data/generated/packages.js'
 import { siteOrigin } from '../data/site.js'
 import { breadcrumbs, offersFor, pageGraph, serviceNode, videoObject, webPage } from '../data/seo.js'
-import { sizeOf } from '../data/imageSizes.js'
+import { sizeOf, srcSetOf } from '../data/imageSizes.js'
 
 // The studio's own promo videos. With autoPlay off, only the poster loads until
 // someone presses play, which keeps a page light on a phone.
@@ -94,10 +94,13 @@ export function Actions({ large = false, outlineOnDark = false }) {
   )
 }
 
-export function Shot({ image, alt, caption, eager = false }) {
+// `crop` is how much of a 1440 by 900 screen to show, so it ends at a clean edge.
+export function Shot({ image, alt, caption, eager = false, crop }) {
+  const size = sizeOf(image)
   return (
-    <figure className="wf-shot">
-      <img src={image} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" {...sizeOf(image)} />
+    // An upright picture is a phone screen, so it is held to a phone's width.
+    <figure className={`wf-shot${size.height > size.width ? ' sp-upright' : ''}`}>
+      <img {...srcSetOf(image)} src={image} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" {...size} style={crop ? { aspectRatio: `1440 / ${crop}`, objectFit: 'cover', objectPosition: 'top' } : undefined} />
       {caption ? <figcaption>{caption}</figcaption> : null}
     </figure>
   )
@@ -152,41 +155,59 @@ function Record() {
   )
 }
 
-// A real table of what each tier includes, read from the package data.
+export const tierValue = (value) => (value === '—' ? 'Not included' : value === '✓' ? 'Included' : String(value).replace(/–/g, ' to '))
+export const tierPrice = ({ s, m }) => (s && m ? `${usd(s)} setup, then ${usd(m)} a month` : m ? `${usd(m)} a month` : usd(s))
+
+// What each tier includes, read from the package data. Wide screens get a real
+// table. Under 600px each tier is its own block, so no column is ever cut off.
+// Only one of the two is displayed, so a screen reader hears it once.
 export function TierTable({ id, rows, caption }) {
   const service = SERVICES.find((item) => item.id === id)
-  const clean = (value) => (value === '—' ? 'Not included' : value === '✓' ? 'Included' : String(value).replace(/–/g, ' to '))
-  const price = ({ s, m }) => (s && m ? `${usd(s)} setup, then ${usd(m)} a month` : m ? `${usd(m)} a month` : usd(s))
+  const lines = rows
+    .map((label) => DETAILS[id].find((entry) => entry[0] === label))
+    .filter(Boolean)
+    .map(([label, ...cells]) => [label.replace('/ mo', 'a month').replace('Est. delivery', 'Usual build time'), cells.map(tierValue)])
   return (
-    <div className="sp-scroll" tabIndex={0} role="region" aria-label={caption}>
-      <table className="sp-table">
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr>
-            <th scope="col"><span className="sr-only">What is included</span></th>
-            {service.tiers.map((tier) => (
-              <th scope="col" key={tier.n}>
-                {tier.n}
-                <span>{price(tier)}</span>
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((label) => {
-            const row = DETAILS[id].find((entry) => entry[0] === label)
-            return row ? (
+    <>
+      <div className="sp-scroll sp-wide" tabIndex={0} role="region" aria-label={caption}>
+        <table className="sp-table">
+          <caption className="sr-only">{caption}</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span className="sr-only">What is included</span></th>
+              {service.tiers.map((tier) => (
+                <th scope="col" key={tier.n}>
+                  {tier.n}
+                  <span>{tierPrice(tier)}</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {lines.map(([label, cells]) => (
               <tr key={label}>
-                <th scope="row">{label.replace('/ mo', 'a month').replace('Est. delivery', 'Usual build time')}</th>
-                {row.slice(1).map((cell, index) => (
-                  <td key={index}>{clean(cell)}</td>
+                <th scope="row">{label}</th>
+                {cells.map((cell, index) => (
+                  <td key={index}>{cell}</td>
                 ))}
               </tr>
-            ) : null
-          })}
-        </tbody>
-      </table>
-    </div>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="sp-tiers">
+        {service.tiers.map((tier, index) => (
+          <div className="sp-tier" key={tier.n}>
+            <h3>{tier.n} <span>{tierPrice(tier)}</span></h3>
+            <dl>
+              {lines.map(([label, cells]) => (
+                <div key={label}><dt>{label}</dt><dd>{cells[index]}</dd></div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+    </>
   )
 }
 
@@ -244,6 +265,51 @@ function Band({ band, service, tone }) {
       </section>
     )
   }
+  // The path of one lead, drawn as one connected line with the dot at each stop.
+  if (band.type === 'steps' && band.dots) {
+    return (
+      <section className="wf-band is-ink">
+        <div className="page-frame">
+          <Head band={band} />
+          <ol className="sp-path">
+            {band.items.map(([title, copy]) => (
+              <li key={title}>
+                <span className="wf-dot" aria-hidden="true" />
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+  // A list about phones sits beside a real phone screen.
+  if (band.type === 'rows' && service.slug === 'web-development') {
+    return (
+      <section className={`wf-band ${tone}`}>
+        <div className="page-frame sp-phone">
+          <div>
+            <Head band={band} />
+            <ul className="sp-checks">
+              {band.items.map(([title, copy]) => (
+                <li key={title}>
+                  <h3>{title}</h3>
+                  <p>{copy}</p>
+                </li>
+              ))}
+            </ul>
+            <Links links={band.links} />
+          </div>
+          <Shot
+            image="/images/work/rr-form-m.webp"
+            alt="The installer request form on resinrock.com as it appears on a phone"
+            caption="A phone screen from resinrock.com, which we built for a related company."
+          />
+        </div>
+      </section>
+    )
+  }
   // One plain sentence said large, where a list would only repeat itself.
   if (band.type === 'statement') {
     return (
@@ -262,8 +328,11 @@ function Band({ band, service, tone }) {
     return (
       <section className={`wf-band is-tight ${tone}`}>
         <div className="page-frame wf-split">
-          <Head band={band} />
-          <Links links={[band.link]} />
+          <h2 className="wf-title">{band.title}</h2>
+          <div>
+            <p className="wf-lede">{band.lede}</p>
+            <Links links={[band.link]} />
+          </div>
         </div>
       </section>
     )
@@ -292,7 +361,7 @@ function Band({ band, service, tone }) {
           </>
         ) : null}
         {band.type === 'steps' ? (
-          <ol className={`sp-steps${band.dots ? ' has-dots' : ''}`}>
+          <ol className="sp-steps">
             {band.items.map(([title, copy]) => (
               <li key={title}>
                 <h3>{title}</h3>
@@ -377,7 +446,7 @@ export default function ServicePage({ service }) {
       </section>
 
       {service.bands.map((band) => {
-        const tone = ['limits', 'statement', 'engine'].includes(band.type) ? '' : TONES[lightIndex++ % TONES.length]
+        const tone = ['limits', 'statement', 'engine'].includes(band.type) || band.dots ? '' : TONES[lightIndex++ % TONES.length]
         return <Band key={band.title} band={band} service={service} tone={tone} />
       })}
 

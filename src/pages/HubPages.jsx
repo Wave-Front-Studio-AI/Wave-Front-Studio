@@ -6,46 +6,22 @@ import { services } from '../data/services.js'
 import { siteOrigin } from '../data/site.js'
 import { pageGraph, webPage } from '../data/seo.js'
 
-// Only real media: a frame from the studio's own video, or a screenshot of a
-// tool it built. Anything without one is listed as text.
-const customWorkImages = {
-  'live-visualizer': {
-    src: '/images/After-Visuilize.webp',
-    alt: 'A live visualizer preview showing a resin-bound path laid through a garden',
-  },
-  'custom-calculators': {
-    src: '/images/calc.webp',
-    alt: 'A material calculator we built, showing a price breakdown for a patio project',
-  },
-}
-
-function hubImage(item, kind) {
-  if (kind === 'custom') return customWorkImages[item.slug] || null
-  return item.hero.poster ? { src: item.hero.poster, alt: `Preview of ${item.hero.alt}` } : null
-}
-
-function HubRow({ item, kind }) {
-  const image = hubImage(item, kind)
+// Every row is treated the same: there is no real screenshot for most of these
+// services, so none of them carries a picture.
+function HubRow({ item }) {
   return (
-    <li className={`hub-row ${image ? 'has-media' : ''}`}>
+    <li>
       <a href={item.href || `/${item.slug}/`}>
-        <span className="hub-row-copy">
-          <h2>
-            {item.nav || item.name} <ArrowIcon />
-          </h2>
-          <p>{item.metaDescription}</p>
-        </span>
-        {image ? (
-          <span className="hub-row-media">
-            <img src={image.src} alt={image.alt} width="1280" height="720" loading="lazy" />
-          </span>
-        ) : null}
+        <h2>
+          {item.nav || item.name} <ArrowIcon />
+        </h2>
+        <p>{item.metaDescription}</p>
       </a>
     </li>
   )
 }
 
-function HubPage({ canonical, title, intro, also, items, kind, seoTitle, seoDescription, cta, children }) {
+function HubPage({ canonical, title, intro, also, items, columns = 2, seoTitle, seoDescription, cta, children }) {
   const schema = pageGraph(
     webPage({
       type: 'CollectionPage',
@@ -66,24 +42,26 @@ function HubPage({ canonical, title, intro, also, items, kind, seoTitle, seoDesc
   )
 
   return (
-    <Layout className="hub-page" seo={{ title: seoTitle, description: seoDescription, canonical, schema }}>
-      <section className="hub-hero">
-        <div className="page-frame hub-hero-copy">
-          <h1>{title}</h1>
-          <p>{intro}</p>
-          {also ? (
-            <a className="text-link on-dark hub-also" href={also[1]}>
-              {also[0]} <ArrowIcon />
-            </a>
-          ) : null}
+    <Layout className="sp-page hub-page" seo={{ title: seoTitle, description: seoDescription, canonical, schema }}>
+      <section className="wf-band is-tight is-ink">
+        <div className="page-frame wf-split">
+          <h1 className="sp-h1">{title}</h1>
+          <div>
+            <p className="wf-lede">{intro}</p>
+            {also ? (
+              <a className="sp-link sp-also" href={also[1]}>
+                {also[0]} <ArrowIcon className="size-4" />
+              </a>
+            ) : null}
+          </div>
         </div>
       </section>
 
-      <section className="hub-directory chapter">
+      <section className="wf-band is-tight is-paper">
         <div className="page-frame">
-          <ul className="hub-list">
+          <ul className={`sp-hub cols-${columns}`}>
             {items.map((item) => (
-              <HubRow item={item} kind={kind} key={item.slug} />
+              <HubRow item={item} key={item.slug} />
             ))}
           </ul>
         </div>
@@ -104,7 +82,6 @@ export function ServicesHubPage() {
       intro="Websites and SEO, marketing, design and the systems that answer leads. Start with one and add the others when you need them."
       also={['Looking for a chatbot, visualizer or calculator? See custom work', '/custom-works/']}
       items={services}
-      kind="service"
       seoTitle="Web Design, SEO & Marketing Services | Wavefront Studio"
       seoDescription="Websites, SEO, apps, social media, design, digital marketing and lead capture for local service businesses across the United States."
       cta={{
@@ -122,7 +99,7 @@ export function CustomWorksHubPage() {
       title="Custom tools for the way you sell"
       intro="AI chatbots, live product visualizers and quote calculators, each built around your own products, prices and customer questions."
       items={customWorks}
-      kind="custom"
+      columns={3}
       seoTitle="Chatbots, Visualizers & Quote Calculators | Wavefront Studio"
       seoDescription="AI chatbots, live product visualizers and online quote calculators built around your products, prices and customer questions."
       cta={{
@@ -130,11 +107,13 @@ export function CustomWorksHubPage() {
         copy: 'Show us the part of your sales process that eats the most time and we will tell you how we would build a tool for it.',
       }}
     >
-      <section className="chapter ended-next">
-        <div className="page-frame">
-          <h2>Which tool fits your business?</h2>
-          <p>Start with the question your customers ask most. If they want to know how it will look, a <a href="/live-visualizer/">product visualizer</a> lets them upload a photo of their own space and see your colors and materials on it.</p>
-          <p>If they want to know roughly what it costs, a <a href="/custom-calculators/">quote calculator</a> works from your own prices. If they keep asking the same things after hours, an <a href="/ai-chatbot/">AI chatbot</a> answers from what you tell it about your business.</p>
+      <section className="wf-band is-white">
+        <div className="page-frame sp-two">
+          <h2 className="wf-title">Which tool fits your business?</h2>
+          <div className="sp-rest">
+            <p>Start with the question your customers ask most. If they want to know how it will look, a <a href="/live-visualizer/">product visualizer</a> lets them upload a photo of their own space and see your colors and materials on it.</p>
+            <p>If they want to know roughly what it costs, a <a href="/custom-calculators/">quote calculator</a> works from your own prices. If they keep asking the same things after hours, an <a href="/ai-chatbot/">AI chatbot</a> answers from what you tell it about your business.</p>
+          </div>
         </div>
       </section>
     </HubPage>

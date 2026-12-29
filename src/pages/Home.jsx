@@ -20,7 +20,7 @@ function Hero() {
   return (
     <section className="hm-hero wf-band is-ink" data-place="hero">
       <div className="page-frame">
-        <h1 className="wf-display">
+        <h1 className="wf-display" aria-label="See where your business loses leads. Then fix it.">
           See where your business loses{' '}
           <span className="hm-word">
             leads<span className="hm-stop is-lost" aria-hidden="true" />

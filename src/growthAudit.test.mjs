@@ -7,6 +7,7 @@ import {
   computeAudit,
   leakBand,
   parseAmount,
+  percentWords,
   rateWords,
   roundMoney,
   routeFor,
@@ -34,9 +35,9 @@ test('the worked check: 40 inquiries, 8 customers, $2,500, 12 missed', () => {
   assert.equal(r.ok, true)
   assert.equal((r.closeRate * 100).toFixed(1), '28.6')
   assert.equal(Math.round(r.ceiling), 102857)
-  // Over $100,000 rounds to the nearest 5,000.
-  assert.equal(roundMoney(r.ceiling), 105000)
-  assert.equal(roundMoney(scenario(r.ceiling, 'quarter')), 26000)
+  // Over $100,000 rounds down to a step of 5,000.
+  assert.equal(roundMoney(r.ceiling), 100000)
+  assert.equal(roundMoney(scenario(r.ceiling, 'quarter')), 25000)
   assert.equal(roundMoney(scenario(r.ceiling, 'half')), 51000)
   assert.equal(roundMoney(scenario(r.ceiling, 'most')), 77000)
   assert.equal(r.extraCustomerYear, 30000)
@@ -47,7 +48,8 @@ test('rounding steps', () => {
   assert.equal(roundMoney(0), 0)
   assert.equal(roundMoney(37.4), 37)
   assert.equal(roundMoney(524), 500)
-  assert.equal(roundMoney(526), 550)
+  assert.equal(roundMoney(549), 500)
+  assert.equal(roundMoney(29999.9999999), 29000 + 1000)
   assert.equal(roundMoney(9849), 9800)
   assert.equal(roundMoney(99400), 99000)
   assert.equal(roundMoney(102499), 100000)
@@ -150,8 +152,29 @@ test('lead fields read like the result page', () => {
   const fields = Object.fromEntries(auditFields({ ...base, spend: '1,000' }, run({ spend: '1,000' }), 'half'))
   assert.equal(fields.Trade, 'Roofing')
   assert.equal(fields['Close rate'], '29%')
-  assert.equal(fields['Missed leads, yearly ceiling'], '$105,000')
+  assert.equal(fields['Missed leads, yearly ceiling'], '$100,000')
   assert.equal(fields['Visitor win back choice'], 'Half: $51,000')
   assert.equal(fields['Marketing spend a month'], '$1,000')
   assert.equal(run({ spend: '1,000' }).costPerCustomer, 125)
+})
+
+test('only whole people and at least a dollar', () => {
+  assert.equal(validateStep(1, { ...base, inquiries: '2.5' })?.field, 'inquiries')
+  assert.equal(validateStep(2, { ...base, customers: '0.5' })?.field, 'customers')
+  assert.equal(validateStep(4, { ...base, missed: '0.3' })?.field, 'missed')
+  assert.equal(validateStep(3, { ...base, value: '0.4' })?.field, 'value')
+  assert.equal(validateStep(3, { ...base, value: '1' }), null)
+  assert.equal(validateStep(3, { ...base, value: '149.50' }), null)
+})
+
+test('"up to" never says more than the sum gives', () => {
+  for (const n of [7, 49.6, 333, 999, 4321, 28571.43, 102857, 987654]) assert.ok(roundMoney(n) <= n, String(n))
+})
+
+test('a rate never reads 0% or 100% unless it is', () => {
+  assert.equal(percentWords(1 / 900), '0.1%')
+  assert.equal(percentWords(1 / 99999), 'under 0.1%')
+  assert.equal(percentWords(998 / 1000), 'over 99%')
+  assert.equal(percentWords(1), '100%')
+  assert.equal(percentWords(10 / 28), '36%')
 })

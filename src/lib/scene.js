@@ -2,9 +2,13 @@
 
 // 3D is for larger screens, people who have not asked for less motion, and
 // browsers that can draw it. Everyone else gets the illustrated version.
+// Big enough for a pinned scene with its words beside it, even with the text
+// spaced out.
+export const SCENE_FITS = '(min-width: 960px) and (min-height: 620px)'
+
 export function canUse3d() {
   if (typeof window === 'undefined') return false
-  if (!window.matchMedia('(min-width: 960px) and (min-height: 560px)').matches) return false
+  if (!window.matchMedia(SCENE_FITS).matches) return false
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
   if (navigator.connection?.saveData) return false
   try {

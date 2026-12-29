@@ -5,7 +5,7 @@ import { ArrowIcon } from '../components/Icons.jsx'
 import { BookingPanel } from '../components/ui.jsx'
 import { contact, promise } from '../data/site.js'
 import { absoluteUrl, byOrganization, pageGraph, webPage } from '../data/seo.js'
-import { takeAuditStart } from '../lib/auditStart.js'
+import { clearAuditProgress, loadAuditProgress, saveAuditProgress, takeAuditStart } from '../lib/auditStart.js'
 import { track } from '../lib/track.js'
 import {
   CAPACITY,
@@ -22,6 +22,7 @@ import {
   computeAudit,
   money,
   rateWords,
+  percentWords,
   roughMoney,
   scenario,
   validateStep,
@@ -294,7 +295,7 @@ function Question({ step, answers, set, error, carried }) {
 
 function Money({ result, share, setShare }) {
   const { missed, ceiling, closeRate, value, inquiries, customers, answered, extraCustomerYear, costPerCustomer } = result
-  const percent = `${Math.round(closeRate * 100)}%`
+  const percent = percentWords(closeRate)
   const leak = ceiling > 0
 
   return (
@@ -305,7 +306,7 @@ function Money({ result, share, setShare }) {
             <>
               <h2 className="ga-figure-title">
                 Missed leads could be costing you up to
-                <strong>
+                <strong className={roughMoney(ceiling).length > 11 ? 'is-long' : undefined}>
                   {roughMoney(ceiling)} <span>a year</span>
                 </strong>
               </h2>
@@ -605,6 +606,8 @@ function Explainer() {
 /* The page                                                          */
 /* ---------------------------------------------------------------- */
 
+const resultKey = (r) => `${r.bottleneck.key}|${r.leakBand}|${r.route}`
+
 export default function GrowthAudit() {
   const [answers, setAnswers] = useState(EMPTY_ANSWERS)
   const [step, setStep] = useState(0)
@@ -619,19 +622,31 @@ export default function GrowthAudit() {
   const panel = useRef(null)
   const sent = useRef({ started: false, steps: new Set(), result: '', qualified: false })
 
+  // Each question is a step in the browser's history, so its back button does
+  // what the Back button does. After a reload, or coming back from another page,
+  // the answers and the question are where they were (this browser tab only).
   useEffect(() => {
     const start = takeAuditStart()
-    if (start) {
-      setAnswers((a) => ({ ...a, inquiries: String(start.inquiries) }))
+    const saved = loadAuditProgress(EMPTY_ANSWERS)
+    const was = window.history.state?.ga
+    let target = 0
+    if (start || saved) {
+      const kept = { ...EMPTY_ANSWERS, ...saved?.answers, ...(start ? { inquiries: String(start.inquiries) } : {}) }
+      answersRef.current = kept
+      setAnswers(kept)
+      if (SHARES.some(([key]) => key === saved?.share)) setShare(saved.share)
       // A carried answer that the audit would refuse is asked again.
-      if (!validateStep(1, { ...EMPTY_ANSWERS, inquiries: String(start.inquiries) })) setCarried(1)
+      if (start && !validateStep(1, kept)) setCarried(1)
+      if (was && !start) while (target < was.step && !validateStep(target, kept)) target += 1
     }
-  }, [])
-
-  // Each question is a step in the browser's history, so its back button does
-  // what the Back button does.
-  useEffect(() => {
-    window.history.replaceState({ ...window.history.state, ga: { step: 0, depth: 0 } }, '')
+    if (target > 0) {
+      depth.current = was.depth
+      sent.current.started = true
+      const again = target === RESULT ? computeAudit(answersRef.current) : null
+      if (again?.ok) Object.assign(sent.current, { result: resultKey(again), qualified: true })
+      setStep(target)
+    }
+    window.history.replaceState({ ...window.history.state, ga: { step: target, depth: depth.current } }, '')
     const onPop = (event) => {
       const saved = event.state?.ga
       if (!saved) return
@@ -661,7 +676,7 @@ export default function GrowthAudit() {
 
   useEffect(() => {
     if (!result?.ok) return
-    const seen = `${result.bottleneck.key}|${result.leakBand}|${result.route}`
+    const seen = resultKey(result)
     if (sent.current.result === seen) return
     sent.current.result = seen
     track('audit_complete', { bottleneck: result.bottleneck.key, leak_band: result.leakBand, route: result.route })
@@ -670,6 +685,10 @@ export default function GrowthAudit() {
       track('qualify_lead', { route: result.route })
     }
   }, [result])
+
+  useEffect(() => {
+    if (answers !== EMPTY_ANSWERS) saveAuditProgress({ answers, share })
+  }, [answers, share])
 
   function go(next) {
     depth.current += 1
@@ -724,6 +743,7 @@ export default function GrowthAudit() {
 
   function restart() {
     const back = depth.current
+    clearAuditProgress()
     answersRef.current = EMPTY_ANSWERS
     setAnswers(EMPTY_ANSWERS)
     setCarried(null)

@@ -97,7 +97,7 @@
   // domain. Anything else is kept as typed ("Joe's Roofing"), and so is a link to a social
   // or review profile, so unrelated businesses are never filed under "facebook.com".
   var PROFILE_HOSTS = /(^|\.)(facebook|fb|instagram|linkedin|x|twitter|tiktok|youtube|google|goo|g|yelp|nextdoor|thumbtack|angi|homeadvisor)\.(com|page|gl|co)$/i;
-  var ADDRESS = /^(?:[a-z][a-z0-9+.-]*:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)(?:[\/?#:].*)?$/i;
+  var ADDRESS = /^(?:[a-z][a-z0-9+.-]*:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)(?:[/?#:].*)?$/i;
   function companyFrom(value) {
     var v = value.trim();
     var m = /\s/.test(v) ? null : v.match(ADDRESS);

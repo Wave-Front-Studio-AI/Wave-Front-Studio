@@ -89,6 +89,7 @@
 .ga-money-grid > div:only-child { grid-column: 1 / -1; }
 .ga-figure-title { font-size: clamp(1.25rem, 2vw, 1.7rem); }
 .ga-figure-title strong { display: block; margin-top: 8px; font-size: clamp(3rem, 7.6vw, 6.4rem); font-weight: 600; line-height: 0.98; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.ga-figure-title strong.is-long { font-size: clamp(1.9rem, 3.6vw, 3.1rem); }
 .ga-figure-title strong span { font-size: 0.4em; letter-spacing: -0.02em; white-space: nowrap; }
 .ga-sum { max-width: 40ch; margin: 22px 0 14px; color: var(--ink); font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.45; font-variant-numeric: tabular-nums; }
 .ga-sums { width: 100%; margin-top: clamp(28px, 3.4vw, 44px); border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }

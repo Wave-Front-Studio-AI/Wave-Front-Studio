@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
-import { BookCallButton, FaqAccordion, Honeypot, SmsConsentField } from '../components/shared.jsx'
+import { BookCallButton, FaqAccordion, Honeypot, SmsConsentField, SendAnotherWay } from '../components/shared.jsx'
 import { NewYearCountdown, useNewYearEnded } from '../components/NewYearDeal.jsx'
 import ServiceVideo from '../components/ServiceVideo.jsx'
-import { contact } from '../data/site.js'
 import { NEW_YEAR_COVERS, NEW_YEAR_FAQ, NEW_YEAR_GROUPS, NEW_YEAR_MONTHS, NEW_YEAR_SOURCE, NEW_YEAR_STEPS } from '../data/newYearPage.js'
 import { newYearSeo } from '../data/newYearSeo.js'
 import { EMAIL_CONSENT_CURRENT } from '../data/smsConsent.js'
 import { NEW_YEAR_PCT, NEW_YEAR_WINDOW } from '../newYearWindow.js'
-import { deliverLead } from '../formSubmission.js'
+import { deliverLead, mailtoFallback } from '../formSubmission.js'
 import { money } from '../packageQuote.js'
 
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -17,6 +16,7 @@ const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('
 function Request() {
   const [status, setStatus] = useState('')
   const [sending, setSending] = useState(false)
+  const [mailto, setMailto] = useState('')
   const [done, setDone] = useState(false)
   const thanks = useRef(null)
 
@@ -30,6 +30,8 @@ function Request() {
     if (sending) return
     setSending(true)
     setStatus('Sending…')
+    setMailto('')
+    const answers = new FormData(event.currentTarget)
     try {
       await deliverLead(event.currentTarget, {
         subject: 'New Year 20% off request',
@@ -46,7 +48,8 @@ function Request() {
       })
       setDone(true)
     } catch {
-      setStatus(`We could not send that. Please email ${contact.email}.`)
+      setStatus('We could not send the form. Nothing you typed is lost.')
+      setMailto(mailtoFallback({ subject: 'New Year offer request', answers: [['Name', 'name'], ['Business', 'company'], ['Email', 'email'], ['Phone', 'phone'], ['What I want', 'about']].map(([label, name]) => [label, answers.get(name)]) }))
     } finally {
       setSending(false)
     }
@@ -105,6 +108,7 @@ function Request() {
       </button>
       <p className="form-status" role="status" aria-live="polite">
         {status}
+        {mailto ? <SendAnotherWay mailto={mailto} /> : null}
       </p>
     </form>
   )

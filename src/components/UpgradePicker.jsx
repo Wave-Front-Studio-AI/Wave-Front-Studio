@@ -1,12 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowIcon } from './Icons.jsx'
-import { Honeypot, SmsConsentField } from './shared.jsx'
+import { Honeypot, SendAnotherWay, SmsConsentField } from './shared.jsx'
 import ServiceVideo from './ServiceVideo.jsx'
-import { contact } from '../data/site.js'
 import { DealBar, DealPrice, useDeal } from './DealProvider.jsx'
 import { upgradeGroups, upgradeServices } from '../data/websiteUpgrade.js'
 import { DEAL_LABEL, dealPriceText, savingsText } from '../lib/pageDeal.js'
-import { deliverLead } from '../formSubmission.js'
+import { deliverLead, mailtoFallback } from '../formSubmission.js'
 
 const FOCUSABLE = 'a[href], button, input, select, textarea'
 
@@ -23,7 +22,14 @@ export default function UpgradePicker({ open, initial = [], heading = '', expand
   const [problem, setProblem] = useState('')
   const [status, setStatus] = useState('')
   const [sending, setSending] = useState(false)
+  const [mailto, setMailto] = useState('')
   const [done, setDone] = useState(null)
+  const thanks = useRef(null)
+
+  // The form is gone once the request is in, so focus moves to what replaced it.
+  useEffect(() => {
+    if (done) thanks.current?.focus()
+  }, [done])
 
   // Each opening starts fresh with the services it was opened for.
   useEffect(() => {
@@ -35,6 +41,7 @@ export default function UpgradePicker({ open, initial = [], heading = '', expand
     setShown(expand)
     setProblem('')
     setStatus('')
+    setMailto('')
     setDone(null)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
@@ -131,6 +138,8 @@ export default function UpgradePicker({ open, initial = [], heading = '', expand
     const snapshot = { lockedAt, picks: pickedItems.map((item) => ({ name: item.name, regular: item.price, deal: lockedAt && item.amounts ? dealPriceText(item.amounts) : '' })) }
     setSending(true)
     setStatus('Sending…')
+    setMailto('')
+    const answers = new FormData(form)
     try {
       await deliverLead(form, {
         subject: 'Package website upgrade',
@@ -149,7 +158,8 @@ export default function UpgradePicker({ open, initial = [], heading = '', expand
       setDone(snapshot)
       setStatus('')
     } catch {
-      setStatus(`We could not send the form. Please email ${contact.email} or call ${contact.phone}.`)
+      setStatus('We could not send the form. Nothing you typed is lost.')
+      setMailto(mailtoFallback({ subject: 'Package website upgrade', answers: [...['name', 'company', 'email', 'phone'].map((key) => [key[0].toUpperCase() + key.slice(1), answers.get(key)]), ['I want', names.join(', ')]] }))
     } finally {
       setSending(false)
     }
@@ -206,7 +216,7 @@ export default function UpgradePicker({ open, initial = [], heading = '', expand
 
         {done ? (
           <div className="up-done" role="status">
-            <h2 id={titleId}>Thanks, we have your request</h2>
+            <h2 id={titleId} ref={thanks} tabIndex={-1}>Thanks, we have your request</h2>
             <ul className="up-done-list">
               {done.picks.map((pick) => (
                 <li key={pick.name}>
@@ -215,7 +225,7 @@ export default function UpgradePicker({ open, initial = [], heading = '', expand
                 </li>
               ))}
             </ul>
-            {done.lockedAt ? <p>We&rsquo;ll send your quote at these prices. It holds for 7 days from the quote.</p> : null}
+            {done.lockedAt && done.picks.some((pick) => pick.deal) ? <p>We&rsquo;ll send your quote at these prices. It holds for 7 days from the quote.</p> : null}
             <p>We read every request ourselves and will come back within 4 business hours.</p>
             <button className="kinetic-button group" type="button" onClick={onClose}>
               <span>Close</span>
@@ -301,6 +311,10 @@ export default function UpgradePicker({ open, initial = [], heading = '', expand
               </label>
               <SmsConsentField />
               <div className="up-foot">
+                <p className="form-status" role="status" aria-live="polite">
+                  {status}
+                  {mailto ? <SendAnotherWay mailto={mailto} /> : null}
+                </p>
                 <button className="up-back" type="button" onClick={() => setStep(1)}>
                   Back
                 </button>
@@ -312,9 +326,6 @@ export default function UpgradePicker({ open, initial = [], heading = '', expand
                   </span>
                 </button>
               </div>
-              <p className="form-status" role="status" aria-live="polite">
-                {status}
-              </p>
             </form>
           </>
         )}
