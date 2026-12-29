@@ -222,13 +222,13 @@ export default function Home() {
       <Films items={films} />
       <Prices />
       <Work />
+      <Testimonials />
       <LeadTrip />
       <FirstQuestion />
       <ConceptHomepages
         title="How we would lay out yours"
         copy="Four homepages we drew up for four trades. The businesses are made up, the pages are real, and you can click around in them."
       />
-      <Testimonials />
       <Near />
       <Close />
     </Layout>

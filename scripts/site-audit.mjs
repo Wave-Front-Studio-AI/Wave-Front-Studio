@@ -6,7 +6,7 @@ import { routes, staticPages } from '../src/routes.js'
 import { freeSetupFaqs, siteFaqs } from '../src/data/faqs.js'
 import { siteOrigin } from '../src/data/site.js'
 import { posts } from '../src/data/generated/posts.js'
-import { showElevated, showMichigan, waitingPictures, waitingVideos } from '../src/lib/pending.js'
+import { showElevated, showMichigan, showSmith, waitingPictures, waitingVideos } from '../src/lib/pending.js'
 
 const dist = resolve(import.meta.dirname, '../dist')
 const routePaths = new Set([...routes.map(({ path }) => path), ...staticPages])
@@ -168,6 +168,7 @@ if (waitingPictures.length) {
   const waitingWords = [
     ...(showElevated ? [] : ['elevated-case-study', '(work|gallery)\\/elevated-', 'Jason Lone', 'Elevated (Curb|Resin)']),
     ...(showMichigan ? [] : ['gallery\\/michigan-', 'Resin Bound of Northern Michigan', 'resinboundofnorthernmichigan']),
+    ...(showSmith ? [] : ['gallery\\/smith-', 'smithlandmanagement\\.net']),
   ]
   const waitingText = new RegExp(waitingWords.join('|'), 'i')
   for (const name of await readdir(dist, { recursive: true })) {

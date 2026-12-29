@@ -1,8 +1,8 @@
-import { showElevated, showMichigan } from '../lib/pending.js'
+import { showElevated, showMichigan, showSmith } from '../lib/pending.js'
 
 // Real websites the studio built, for the row on the home page and the portfolio.
-// `tie` says how each company relates to us, every time. The two clients that
-// have not said yes yet are left out of a live build (src/lib/pending.js).
+// `tie` says how each company relates to us, every time. The clients that have
+// not said yes yet are left out of a live build (src/lib/pending.js).
 const picture = (name) => ({
   small: `/images/gallery/${name}-720.webp`,
   image: `/images/gallery/${name}-1080.webp`,
@@ -19,9 +19,14 @@ const michigan = showMichigan
   ? [{ name: 'Resin Bound of Northern Michigan', tie: 'A Resin Rock installer in Michigan', href: 'https://resinboundofnorthernmichigan.com/', alt: 'The Resin Bound of Northern Michigan homepage, with a photo of water running through a piece of resin bound stone', ...picture('michigan') }]
   : []
 
+const smith = showSmith
+  ? [{ name: 'Smith Land Management', tie: 'A Resin Rock installer in Wisconsin', href: 'https://smithlandmanagement.net/', alt: 'The Smith Land Management homepage, with an excavator against a grey sky and buttons to call or ask for a quote', ...picture('smith') }]
+  : []
+
 export const ourSites = [
   { name: 'Resin Rubber', tie: 'Related company', href: 'https://resin-rubber.com/', alt: 'The Resin Rubber homepage, with a photo of a blue rubber basketball court in a garden', ...picture('rubber') },
   { name: 'Glow Surfaces', tie: 'Related company', href: 'https://glowsurfaces.com/', alt: 'The Glow Surfaces homepage, with jars of glowing blue and green stone', ...picture('glow') },
+  ...smith,
   ...michigan,
   { name: 'Resin Rock Saudi Arabia', tie: 'Our sister company’s distributor', href: 'https://resinrocksaudi.com/', alt: 'The Resin Rock Saudi Arabia homepage, with a globe and a button for Arabic', ...picture('saudi') },
   ...elevated,

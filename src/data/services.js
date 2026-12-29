@@ -110,6 +110,7 @@ export const services = [
       ['Do you work with businesses outside Florida?', 'Yes. We are in Sarasota and work by phone and video with clients elsewhere in the United States.'],
       ['We already have a site. Do we need a new one?', 'Not always. Run the Growth Audit or ask for a free teardown, and we will tell you if a few fixes would do.'],
       ['How is it billed?', 'One-time builds are typically billed 50% to start and 50% on delivery. Monthly services have a recommended minimum of three months.'],
+      ['Is the website mine if I leave?', 'Yes. Our hosting stops when you go, so the site is offline until you set it up with a new host. The $1 website has its own terms.'],
     ],
     related: [
       ['Websites for concrete and surfacing contractors', '/concrete-surfacing-contractor-websites/'],

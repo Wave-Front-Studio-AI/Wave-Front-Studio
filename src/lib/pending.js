@@ -14,9 +14,13 @@ export const showElevated = elevatedApproved || !liveSite
 const michiganApproved = false
 export const showMichigan = michiganApproved || !liveSite
 
+// Set to true once Troy Smith of Smith Land Management has said yes.
+const smithApproved = false
+export const showSmith = smithApproved || !liveSite
+
 // How the pictures of each start, in public/images/work/ and public/images/gallery/.
 // Whatever is still waiting comes back out of a live build.
-export const waitingPictures = [...(showElevated ? [] : ['elevated-']), ...(showMichigan ? [] : ['michigan-'])]
+export const waitingPictures = [...(showElevated ? [] : ['elevated-']), ...(showMichigan ? [] : ['michigan-']), ...(showSmith ? [] : ['smith-'])]
 
 // This clip shows the Northern Michigan home page for about five seconds.
 export const waitingVideos = showMichigan ? [] : ['upgrade-custom-design']
