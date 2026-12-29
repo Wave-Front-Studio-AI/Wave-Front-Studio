@@ -4,7 +4,7 @@ import TeardownForm from '../components/TeardownForm.jsx'
 import { ArrowIcon } from '../components/Icons.jsx'
 import { BookingPanel } from '../components/ui.jsx'
 import { contact, promise } from '../data/site.js'
-import { absoluteUrl, breadcrumbs, byOrganization, pageGraph, webPage } from '../data/seo.js'
+import { absoluteUrl, byOrganization, pageGraph, webPage } from '../data/seo.js'
 import { takeAuditStart } from '../lib/auditStart.js'
 import { track } from '../lib/track.js'
 import {
@@ -46,7 +46,6 @@ const schema = pageGraph(
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     provider: byOrganization,
   },
-  breadcrumbs([['Home', '/'], ['Growth Audit', PATH]]),
 )
 
 /* ---------------------------------------------------------------- */

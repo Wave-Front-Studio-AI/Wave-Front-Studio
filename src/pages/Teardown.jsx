@@ -1,7 +1,7 @@
 import Layout from '../components/Layout.jsx'
 import TeardownForm from '../components/TeardownForm.jsx'
 import { ActionLink } from '../components/ui.jsx'
-import { absoluteUrl, breadcrumbs, pageGraph, webPage } from '../data/seo.js'
+import { absoluteUrl, pageGraph, webPage } from '../data/seo.js'
 
 const PATH = '/free-website-audit/'
 const TITLE = 'Free website teardown for local businesses | Wavefront Studio'
@@ -37,7 +37,6 @@ const schema = pageGraph(
     provider: { '@id': absoluteUrl('/#organization') },
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   },
-  breadcrumbs([['Home', '/'], ['Free website teardown', PATH]]),
 )
 
 export default function Teardown() {

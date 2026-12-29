@@ -74,7 +74,6 @@ export function BlogIndex() {
         datePublished: post.date,
       })),
     },
-    breadcrumbs([['Home', '/'], ['Blog', '/blog/']]),
   )
 
   return (

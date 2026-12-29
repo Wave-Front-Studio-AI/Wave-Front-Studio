@@ -90,11 +90,11 @@ export const videoTranscripts = {
     ['On screen', `Find out where you stand: Online Presence Assessment. ${contactCard}`],
   ],
   '/videos/lead-capture-ad-v2.mp4': [
-    ['Presenter', 'The click isn’t the win. The reply is. We capture each enquiry, qualify it, and alert the right person right away. Don’t just get the click. Be ready for what comes next.'],
+    ['Presenter', 'The click isn’t the win. The reply is. We capture each inquiry, qualify it, and alert the right person right away. Don’t just get the click. Be ready for what comes next.'],
     ['On screen', `The closing card: ${endCard}`],
   ],
   '/videos/free-audit-ad-v2.mp4': [
-    ['Presenter', 'Your website may be costing you enquiries. Our free audit checks mobile, speed, search visibility and your enquiry path. Then it lists what to fix first. Free, no obligation.'],
+    ['Presenter', 'Your website may be costing you inquiries. Our free audit checks mobile, speed, search visibility and your inquiry path. Then it lists what to fix first. Free, no obligation.'],
     ['On screen', `The closing card: ${endCard}`],
   ],
   '/videos/mobile-app-ad-v2.mp4': [

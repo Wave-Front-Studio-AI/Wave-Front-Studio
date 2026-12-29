@@ -151,7 +151,7 @@ export function BlogPost({ post }) {
       articleSection: topic.name,
       author: authorPerson,
       publisher: byOrganization,
-      isPartOf: { '@id': `${absoluteUrl('/blog/')}#blog` },
+      isPartOf: { '@id': absoluteUrl('/#website') },
       inLanguage: 'en-US',
       ...(post.image ? { image: absoluteUrl(post.image) } : {}),
     },

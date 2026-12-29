@@ -299,6 +299,10 @@ export const postSeoDescriptions = {
 
 // The headline stays as written; only the search result title is shorter.
 export const postSeoTitles = {
+  'free-keyword-research-for-local-business': 'Free Keyword Research for a Local Business',
+  'why-a-page-is-not-on-google': 'Why Your New Page Is Not on Google: Five Checks',
+  'heavy-images-slow-your-site': 'Your Photos Are Probably Slowing Your Website',
+  'what-a-chatbot-should-never-say': 'Five Things Your Chatbot Should Never Say',
   'three-numbers-in-analytics': 'Three Google Analytics Numbers to Check Every Month',
   'a-spreadsheet-is-a-fine-crm': 'When a Spreadsheet Stops Working as Your CRM',
   'redesign-without-losing-rankings': 'How to Redesign a Website Without Losing Rankings',
