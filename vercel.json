@@ -15,6 +15,11 @@
       "permanent": true
     },
     {
+      "source": "/strategy-call/",
+      "destination": "https://meeting-center.com/book/wavefront-studio",
+      "permanent": false
+    },
+    {
       "source": "/feed/",
       "destination": "/rss.xml",
       "permanent": true
