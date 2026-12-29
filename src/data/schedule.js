@@ -16,6 +16,10 @@ export const ROLLOUT_START = '2026-09-28'
 // no slug in ROLLOUT goes live, whatever its date. Set to false to resume.
 export const ROLLOUT_PAUSED = true
 
+// Released by name while the rest of the rollout stays paused. The owner
+// approved this one exception on Dec 28, 2026: the Florida page, and only it.
+export const RELEASED = ['web-design-florida']
+
 export const ROLLOUT = [
   'web-design-florida',
   'web-design-miami-fl',
@@ -59,4 +63,4 @@ function addWeekdays(iso, count) {
 
 export const publishDates = Object.fromEntries(ROLLOUT.map((slug, index) => [slug, addWeekdays(ROLLOUT_START, index)]))
 
-export const isLive = (slug) => !(slug in publishDates) || (!ROLLOUT_PAUSED && publishDates[slug] <= BUILD_DATE)
+export const isLive = (slug) => RELEASED.includes(slug) || !(slug in publishDates) || (!ROLLOUT_PAUSED && publishDates[slug] <= BUILD_DATE)

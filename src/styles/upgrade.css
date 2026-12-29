@@ -1,0 +1,114 @@
+/* The website upgrade page (pages/WebsiteUpgrade.jsx). Classes start with uw-.
+   A few wu- names stay in the page because scripts/verify-website-upgrade.mjs looks
+   for them. Their old card styles in styles.css are undone here, under .uw-page. */
+
+/* ---- first screen ---- */
+.uw-offer > * { margin-top: clamp(20px, 2vw, 28px); }
+.uw-offer > p + p { max-width: 54ch; margin-top: 12px; }
+.uw-page .uw-offer .deal-bar { padding: 16px 0; border-block: 1px solid var(--line-strong); color: var(--white); background: none; font: 400 clamp(1.1rem, 1.4vw, 1.25rem)/1.4 var(--display); text-align: left; }
+.uw-page .uw-offer .deal-bar.is-hot { background: none; box-shadow: none; }
+.uw-page .uw-offer .deal-bar .deal-clock { font-size: 1.2em; white-space: nowrap; }
+.uw-package-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+.uw-package-head h2 { letter-spacing: 0.01em; text-transform: none; font-size: 1.375rem; }
+.uw-switch { display: flex; gap: 4px; padding: 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.uw-switch button { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 999px; color: inherit; background: transparent; font: 500 0.95rem/1.2 var(--display); cursor: pointer; }
+.uw-switch button[aria-pressed='true'] { color: var(--btn-text); background: var(--btn); }
+.uw-related { margin-top: 10px; font-size: 0.875rem; color: var(--muted); }
+
+/* Player words on the dark band. */
+.uw-page .is-ink :is(.video-transcript, .video-transcript summary, .service-video-bar figcaption) { color: rgba(255, 255, 255, 0.88); }
+.uw-page .is-ink .video-transcript summary { text-decoration: underline; text-underline-offset: 3px; }
+.uw-page .is-ink .service-video-frame { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.24); }
+.uw-page .is-ink .video-sound { color: var(--ink); background: var(--white); }
+.uw-page .video-transcript summary { min-height: 32px; }
+
+/* ---- the basic site ---- */
+.uw-page .wu-basic-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(32px, 5vw, 88px); align-items: center; padding: 0; border: 0; border-radius: 0; background: none; }
+.uw-shots { position: relative; padding-bottom: 40px; }
+.uw-shots a { display: block; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.uw-shots img { display: block; width: 100%; height: auto; }
+.uw-shot-wide { width: 86%; }
+.uw-shots a.uw-shot-phone { position: absolute; right: 0; bottom: 0; width: 23%; border-radius: 18px; box-shadow: var(--shadow-lift); }
+.wu-basic-card .wf-body { margin-top: 18px; }
+.uw-included { margin-top: 26px; }
+.uw-included.wf-rows { gap: 12px; }
+.uw-included li { color: var(--ink); font-weight: 500; line-height: 1.45; }
+.uw-page .wu-outline-button { margin-top: 26px; }
+
+/* ---- the three upgrades with a band each ---- */
+.uw-head { margin-bottom: clamp(36px, 4.5vw, 64px); }
+.uw-head .wf-lede { margin: 0; }
+.uw-page .wu-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px) clamp(32px, 5vw, 88px); align-items: center; padding: 0; border: 0; }
+.uw-page .wu-block > * { min-width: 0; }
+.uw-page .wu-block h3.wf-subtitle { font-size: clamp(1.6rem, 2.6vw, 2.25rem); }
+.uw-page .wu-block h3.wf-title { font-size: clamp(2.15rem, 4.4vw, 3.6rem); }
+.uw-page .wu-block p { margin: 0; color: inherit; }
+.uw-page .wu-block .service-video { grid-column: auto; order: 0; width: 100%; max-width: 760px; margin: 0; }
+.uw-page .wu-block > .uw-rows { grid-column: 1 / -1; }
+.uw-words { display: grid; justify-items: start; gap: 18px; }
+.uw-words > :is(.uw-rows, .service-video) { justify-self: stretch; }
+/* More pages: the clip leads on the left. */
+.uw-page #upgrade-more-pages .wu-block { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+.uw-page #upgrade-more-pages .wu-block > .service-video { order: -1; }
+/* Monthly SEO: words and clip in a side column, plans beside them. */
+.uw-page #upgrade-seo .wu-block { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; }
+.uw-page #upgrade-seo .wu-block > .uw-rows { grid-column: auto; }
+.uw-page #upgrade-seo .service-video { margin-top: 14px; }
+
+/* ---- price rows ---- */
+.uw-page .uw-rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 32px; align-items: center; padding: 26px 0; border: 0; border-top: 1px solid var(--line-strong); }
+.uw-page .uw-rows.wf-rows { gap: 0; }
+.uw-rows h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-family: var(--display); font-size: 1.5rem; font-weight: 300; line-height: 1.2; }
+.uw-page .uw-rows .wu-badge { margin: 0; padding: 0; border-radius: 0; color: var(--brand-deep); background: none; font-size: 1rem; }
+.uw-page .is-ink .uw-rows .wu-badge { color: var(--white); }
+.uw-page .uw-rows .uw-kind { margin: 2px 0 6px; font-size: 0.9375rem; }
+.uw-price { display: grid; justify-items: end; gap: 4px; margin: 0; text-align: right; }
+.uw-now { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 0 8px; }
+.uw-now strong { color: var(--ink); font: 300 clamp(2rem, 3.2vw, 2.9rem)/1.1 var(--display); }
+.is-ink .uw-now strong { color: var(--white); }
+.uw-was { font-size: 0.9375rem; line-height: 1.45; }
+.uw-was > span:last-child { display: block; }
+
+/* ---- more upgrades ---- */
+.uw-more-row { padding-top: 26px; border-top: 1px solid var(--line-strong); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px clamp(20px, 3vw, 48px); align-items: start; scroll-margin-top: calc(var(--header) + 24px); }
+.uw-more-row h3 { font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.2; }
+.uw-more-words p { max-width: 52ch; line-height: 1.6; }
+.uw-more-actions { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 4px; }
+.uw-text-button { min-height: 44px; padding: 4px 0; border: 0; background: none; color: var(--brand-deep); font: 500 1rem/1.3 var(--display); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.uw-text-button:hover { color: var(--ink); }
+.uw-more-row > .service-video { grid-column: 2 / -1; width: 100%; max-width: 680px; margin-top: 14px; }
+.uw-more .uw-now strong { font-size: clamp(1.7rem, 2.4vw, 2.2rem); }
+
+/* ---- the related company's app ---- */
+.uw-pro { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 88px); align-items: start; scroll-margin-top: calc(var(--header) + 24px); }
+.uw-pro > * { min-width: 0; }
+.uw-pro-tag { margin: 16px 0 10px; color: var(--ink); font-weight: 500; }
+.uw-pro-plans li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 6px 20px; align-items: baseline; padding: 24px 0; border-top: 1px solid var(--line-strong); }
+.uw-pro-plans.wf-rows { gap: 0; }
+.uw-pro-plans strong { color: var(--ink); font: 300 1.4rem/1.2 var(--display); }
+.uw-pro-price { color: var(--ink); font: 300 clamp(1.3rem, 2.2vw, 2rem)/1.2 var(--display); text-align: right; }
+.uw-pro .wf-note { margin-top: 14px; }
+
+/* ---- talk it through ---- */
+.uw-talk { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px; }
+.uw-talk ul { display: flex; flex-wrap: wrap; gap: 6px 36px; margin: 0; padding: 0; list-style: none; }
+.uw-talk a { min-height: 44px; font-size: 1rem; }
+
+@media (max-width: 960px) {
+  .uw-page .wu-basic-card,
+  .uw-page .wu-block,
+  .uw-page #upgrade-more-pages .wu-block,
+  .uw-page #upgrade-seo .wu-block,
+  .uw-pro { grid-template-columns: minmax(0, 1fr); }
+  .uw-page #upgrade-more-pages .wu-block > .service-video { order: 0; }
+  .uw-more-row { grid-template-columns: minmax(0, 1fr); }
+  .uw-more-row > .service-video { grid-column: auto; }
+  .uw-more-row .uw-price, .uw-more-row .uw-now { justify-content: flex-start; justify-items: start; text-align: left; }
+}
+@media (max-width: 620px) {
+  .uw-page .uw-rows > li { grid-template-columns: minmax(0, 1fr); }
+  .uw-rows .uw-price, .uw-rows .uw-now { justify-content: flex-start; justify-items: start; text-align: left; }
+  .uw-pro-plans li { grid-template-columns: minmax(0, 1fr) auto; }
+  .uw-pro-plans li > :nth-child(2) { grid-row: 2; }
+  .uw-pro-price { grid-column: 2; grid-row: 1; }
+}

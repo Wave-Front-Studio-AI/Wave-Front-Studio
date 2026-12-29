@@ -1,17 +1,17 @@
 import { isLive } from './data/schedule.js'
-import { TEMPLATES } from './templates/list.js'
+import { blogTopics, draftSlugs } from './data/blogTopics.js'
+import { showElevated } from './lib/pending.js'
 
-// True for builds made from 2027-01-01 05:00Z (the $1 Website and 15% off pages). Only scripts/prerender.mjs
+// True for builds made once the New Year offer is over. Only scripts/prerender.mjs
 // (Node) sets BUILD_TIME; in the browser there is no process, so it is false.
-const blackFridayRetired = () => {
+const newYearEnded = () => {
   const built = globalThis.process?.env?.BUILD_TIME
   return Boolean(built) && Date.parse(built) >= Date.parse('2027-01-01T05:00:00Z')
 }
 
-const newYearRetired = () => {
-  const built = globalThis.process?.env?.BUILD_TIME
-  return Boolean(built) && Date.parse(built) >= Date.parse('2027-02-01T05:00:00Z')
-}
+// Offers that end on a date rather than on a merge: after it, the build writes a
+// forwarding page at the old address instead of the offer (scripts/prerender.mjs).
+export const endedOffers = () => (newYearEnded() ? [{ path: '/new-year/', to: '/growth-audit/' }] : [])
 
 // Route metadata stays deliberately lightweight. Page content is loaded only by
 // the matching route family, so the home page does not download every location
@@ -109,9 +109,9 @@ const postSlugs = [
 
 // One list of every URL the site answers on. The router and the prerenderer
 // both read it, so a new page can never exist in one and not the other.
-// Pages served as plain HTML from public/ rather than rendered by the app. They
-// are real URLs: internal links may point at them, and they are in the sitemap.
-export const staticPages = ['/free-website-audit/', '/black-friday/']
+// Pages served as plain HTML from public/ rather than rendered by the app. None
+// since the teardown page joined the app; site-audit.mjs still reads the list.
+export const staticPages = []
 
 export const routes = [
   { path: '/', kind: 'home' },
@@ -124,31 +124,34 @@ export const routes = [
   { path: '/contact/', kind: 'contact' },
   { path: '/faqs/', kind: 'faqs' },
   { path: '/blog/', kind: 'blog' },
-  { path: '/lost-lead-calculator/', kind: 'calculator' },
+  ...blogTopics.map(({ slug }) => ({ path: `/blog/${slug}/`, kind: 'blog-topic', slug })),
+  { path: '/about/daniel-michaelis/', kind: 'author' },
+  // The Growth Audit: seven questions, a result, then the calendar or the teardown.
+  { path: '/growth-audit/', kind: 'growth-audit' },
+  // The free teardown. The ads point here, so the address never changes.
+  { path: '/free-website-audit/', kind: 'teardown' },
   // The trade show QR codes' page (the app's Lost Lead Analysis). Out of search
-  // and the sitemap: /lost-lead-calculator/ is the page for that.
+  // and the sitemap: /growth-audit/ is the page for that.
   { path: '/lost-leads/', kind: 'lost-leads', noindex: true },
   { path: '/free-setup/', kind: 'free-setup' },
   { path: '/package-builder/', kind: 'packages' },
   // For people who bought a package website. Linked from their emails, so it stays out of search and the sitemap.
   { path: '/website-upgrade/', kind: 'website-upgrade', noindex: true },
-  // The $1 Website: the 15 designs and an intake form, then one preview page for each design.
-  // From 2027-01-01 05:00Z (builds only) the ended offer page leaves search.
-  { path: '/1-dollar-website/', kind: 'one-dollar', ...(blackFridayRetired() ? { noindex: true } : {}) },
+  // The $1 Website ended on Dec 1, 2026: its page and /15-off/ forward from vercel.json.
+  // The terms stay up for the people who signed, and so do the design previews.
   { path: '/1-dollar-website/terms/', kind: 'one-dollar-terms' },
-  ...TEMPLATES.map(({ slug }) => ({ path: `/1-dollar-website/${slug}/`, kind: 'one-dollar-template', slug, noindex: true })),
-  // 15% off paid ads and brand design: same Black Friday window and same retirement date as the $1 page.
-  { path: '/15-off/', kind: 'fifteen-off', ...(blackFridayRetired() ? { noindex: true } : {}) },
   // Sent by Resin Rock reps with ?ref=james or ?ref=joe (src/pages/RepReferral.jsx). For people who were sent the link, so out of search and the sitemap.
   { path: '/marketing-help/', kind: 'rep-referral', noindex: true },
-  // New Year 20% off, book by Dec 31, 2026. Indexable while it runs; from 2027-02-01 05:00Z (builds only) the ended page leaves search.
-  { path: '/new-year/', kind: 'new-year', ...(newYearRetired() ? { noindex: true } : {}) },
+  // New Year 20% off, book by Dec 31, 2026. The first build after it ends turns the page into a forward (endedOffers).
+  ...(newYearEnded() ? [] : [{ path: '/new-year/', kind: 'new-year' }]),
   // The $199 a month website. Indexed from Dec 22, 2026 (Danny). The list of what it includes is still marked as proposed in src/data/websitePlan.js.
   { path: '/website-plan/', kind: 'website-plan' },
   // Landing pages for one kind of business each (src/data/tradePages.js).
   ...tradeSlugs.map((slug) => ({ path: `/${slug}/`, kind: 'trade', slug })),
   // Draft case study. Out of search and unlinked until Tony supplies the facts listed in src/data/caseStudy.js.
   { path: '/resin-rock-case-study/', kind: 'case-study', noindex: true },
+  ...(showElevated ? [{ path: '/elevated-case-study/', kind: 'elevated' }] : []),
+  { path: '/compare/agency-freelancer-or-website-builder/', kind: 'compare' },
   { path: '/locations/', kind: 'locations' },
   { path: '/services/', kind: 'services-hub' },
   { path: '/platform/', kind: 'platform' },
@@ -161,6 +164,8 @@ export const routes = [
   ...stateSlugs.filter(isLive).map((slug) => ({ path: `/${slug}/`, kind: 'state', slug })),
   ...legalSlugs.map((slug) => ({ path: `/${slug}/`, kind: 'legal', slug })),
   ...postSlugs.map((slug) => ({ path: `/${slug}/`, kind: 'post', slug })),
+  // Drafts waiting for approval: preview builds only, and never in search.
+  ...draftSlugs.map((slug) => ({ path: `/${slug}/`, kind: 'post', slug, noindex: true, draft: true })),
 ]
 
 export const routeByPath = Object.fromEntries(routes.map((route) => [route.path, route]))

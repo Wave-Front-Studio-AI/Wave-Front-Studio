@@ -1,0 +1,36 @@
+name: Checks
+
+# Every pull request: the tests, a live-style build, the page checks, and every
+# form filled in and sent in a real browser (nothing leaves the runner).
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERCEL_ENV: production
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npx eslint .
+      - run: npm test
+      - run: npm run build
+      - run: node scripts/site-audit.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: npm run forms:test

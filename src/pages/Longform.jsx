@@ -1,21 +1,27 @@
+// The blog's post page and the pieces the other blog pages share. This file must
+// not import the post index: a post page downloads only its own module
+// (BlogRoute.jsx), which already carries its related posts.
 import Layout from '../components/Layout.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
-import { Breadcrumbs, CtaBand, SectionHeading } from '../components/shared.jsx'
-import { posts } from '../data/generated/posts.js'
-import { blogAuthor } from '../data/site.js'
-import {
-  absoluteUrl,
-  blogSeo,
-  breadcrumbs,
-  byOrganization,
-  pageGraph,
-  postSeoDescriptions,
-  postSeoTitles,
-  postShareImage,
-  withBrand,
-} from '../data/seo.js'
+import { pagePictures } from '../data/pagePictures.js'
+import PageOpen from '../components/PageOpen.jsx'
+import { ActionLink } from '../components/ui.jsx'
+import { blogAuthor, promise } from '../data/site.js'
+import { blogTopics } from '../data/blogTopics.js'
+import * as seoData from '../data/seo.js'
 
-const formatDate = (iso) =>
+const { absoluteUrl, breadcrumbs, byOrganization, pageGraph, postShareImage } = seoData
+
+export const authorPerson = seoData.authorPerson ?? {
+  '@type': 'Person',
+  '@id': `${absoluteUrl(blogAuthor.path)}#person`,
+  name: blogAuthor.name,
+  url: absoluteUrl(blogAuthor.path),
+  worksFor: byOrganization,
+}
+
+export const topicBySlug = Object.fromEntries(blogTopics.map((topic) => [topic.slug, topic]))
+
+export const formatDate = (iso) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })
 
 // The article body arrives as pre-cleaned HTML from the content pipeline, so it
@@ -24,92 +30,93 @@ export function Prose({ html }) {
   return <div className="longform" dangerouslySetInnerHTML={{ __html: html }} />
 }
 
-/* ------------------------------------------------------------------ */
-/* Blog                                                                */
-/* ------------------------------------------------------------------ */
-
-export function BlogIndex() {
-  const newest = posts.reduce((latest, post) => (post.date > latest ? post.date : latest), '')
-  const schema = pageGraph(
-    {
-      '@type': 'Blog',
-      '@id': `${absoluteUrl('/blog/')}#blog`,
-      url: absoluteUrl('/blog/'),
-      name: 'Wavefront Studio Blog',
-      description: blogSeo.description,
-      publisher: byOrganization,
-      inLanguage: 'en-US',
-      blogPost: posts.map((post) => ({
-        '@type': 'BlogPosting',
-        headline: post.title,
-        url: absoluteUrl(`/${post.slug}/`),
-        datePublished: post.date,
-      })),
-    },
-  )
-
+export function Avatar({ large = false }) {
+  const size = large ? 168 : 44
+  const className = `bl-avatar${large ? ' is-large' : ''}`
+  if (blogAuthor.photo) return <img className={className} src={blogAuthor.photo} alt="" width={size} height={size} />
   return (
-    <Layout
-      className="blog-index"
-      seo={{ ...blogSeo, canonical: '/blog/', schema, modified: newest }}
-    >
-      <section className="page-hero">
-        <div className="page-frame">
-          <h1>Blog</h1>
-        </div>
-      </section>
-
-      <section className="chapter">
-        <div className="page-frame">
-          <div className="post-list">
-            {posts.map((post, index) => (
-              <article key={post.slug} className="post-row">
-                <a href={`/${post.slug}/`}>
-                  {post.image ? (
-                    <img
-                      className="post-row-image"
-                      src={post.image}
-                      alt={`Cover graphic for ${post.title}`}
-                      width="1200"
-                      height="630"
-                      loading={index < 2 ? 'eager' : 'lazy'}
-                      decoding="async"
-                    />
-                  ) : null}
-                  <div className="post-row-body">
-                    <time dateTime={post.date}>{formatDate(post.date)}</time>
-                    <h2>{post.title}</h2>
-                    <p>{post.excerpt}</p>
-                    <span className="text-link">
-                      Read the article <ArrowIcon />
-                    </span>
-                  </div>
-                </a>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <CtaBand
-        title="Rather talk than read?"
-        copy="Tell us what is slowing your business down and we will tell you what we would fix first."
-        label="Contact Us"
-      />
-    </Layout>
+    <span className={className} aria-hidden="true">
+      {blogAuthor.name.split(' ').map((word) => word[0]).join('')}
+    </span>
   )
 }
 
+// A list of posts, told apart by their titles: the blog shows words, never drawn covers.
+export function PostRows({ items, level: Heading = 'h3', excerpts = true, className = '' }) {
+  return (
+    <ul className={`wf-rows bl-rows ${className}`.trim()}>
+      {items.map((post) => (
+        <li key={post.slug}>
+          <a href={`/${post.slug}/`}>
+            <Heading>{post.title}</Heading>
+            {excerpts ? <span className="bl-row-excerpt">{post.excerpt}</span> : null}
+            <span className="bl-meta">
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              <span>{post.minutes} min read</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function ClosingBand({ title, copy }) {
+  return (
+    <section className="cta-band">
+      <div className="page-frame">
+        <h2>{title}</h2>
+        <p>{copy}</p>
+        <div className="cta-band-actions">
+          <ActionLink href="/growth-audit/" cta="Blog: Growth Audit">Run my Growth Audit</ActionLink>
+          <a className="text-link" href="/free-website-audit/" data-cta="Blog: teardown">Get a free teardown</a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* One post                                                            */
+/* ------------------------------------------------------------------ */
+
+const ACTIONS = {
+  audit: {
+    title: 'See what a missed lead may be costing you',
+    copy: 'The Growth Audit asks seven questions and shows an estimate built only from your own numbers, with the sums written out.',
+    href: '/growth-audit/',
+    label: 'Run my Growth Audit',
+  },
+  teardown: {
+    title: 'Ask us to go through your own website',
+    copy: `We send you what to fix first. ${promise.teardown}`,
+    href: '/free-website-audit/',
+    label: 'Get a free teardown',
+  },
+}
+
+const actionFor = (topic) => (topic === 'marketing' || topic === 'answering-leads' ? ACTIONS.audit : ACTIONS.teardown)
+
+// Cuts the body in two at the first section heading past one third of the way,
+// so the action sits between sections and never inside one.
+export function splitBody(html) {
+  const open = '<div class="lf-article">'
+  if (!html.startsWith(open)) return [html, '']
+  const inner = html.slice(open.length, -'</div>'.length)
+  const stop = inner.search(/<div class="lf-cta"|<aside class="lf-related"/)
+  const headings = [...inner.matchAll(/<h2[ >]/g)].map((match) => match.index).filter((at) => at > 0 && (stop < 0 || at < stop))
+  const at = headings.find((index) => index >= inner.length / 3) ?? headings.at(-1)
+  if (!at) return [html, '']
+  return [`${open}${inner.slice(0, at)}</div>`, `${open}${inner.slice(at)}</div>`]
+}
+
 export function BlogPost({ post }) {
-  // The next three in the list, wrapping round, so every post is linked from three others.
-  const at = posts.findIndex((item) => item.slug === post.slug)
-  const others = [1, 2, 3]
-    .map((step) => posts[(at + step) % posts.length])
-    .filter((item) => item.slug !== post.slug)
+  const topic = topicBySlug[post.topic]
   const canonical = `/${post.slug}/`
   const url = absoluteUrl(canonical)
   const modified = post.updated || post.date
-  const trail = [['Home', '/'], ['Blog', '/blog/'], [post.title, canonical]]
+  const topicPath = `/blog/${topic.slug}/`
+  const trail = [['Home', '/'], ['Blog', '/blog/'], [topic.short, topicPath], [post.title, canonical]]
   const schema = pageGraph(
     {
       '@type': 'BlogPosting',
@@ -120,86 +127,109 @@ export function BlogPost({ post }) {
       dateModified: modified,
       url,
       mainEntityOfPage: url,
-      author: { '@type': 'Person', name: blogAuthor.name, worksFor: byOrganization },
+      articleSection: topic.name,
+      author: authorPerson,
       publisher: byOrganization,
-      isPartOf: { '@id': `${absoluteUrl('/blog/')}#blog` },
+      isPartOf: { '@id': absoluteUrl('/#website') },
       inLanguage: 'en-US',
       ...(post.image ? { image: absoluteUrl(post.image) } : {}),
     },
     breadcrumbs(trail),
   )
+  const [before, after] = splitBody(post.content)
+  const action = actionFor(post.topic)
 
   return (
     <Layout
-      className="blog-post"
+      className="bl-page bl-post"
       seo={{
-        title: postSeoTitles[post.slug] ? withBrand(postSeoTitles[post.slug]) : withBrand(post.title),
-        description: postSeoDescriptions[post.slug] || post.excerpt,
+        title: post.seoTitle,
+        description: post.seoDescription,
         canonical,
         schema,
         ogType: 'article',
         published: post.date,
         modified,
-        image: postShareImage(post),
+        image: post.draft ? null : postShareImage(post),
       }}
     >
-      <section className="article-hero">
-        <div className="page-frame">
-          <Breadcrumbs trail={trail} />
-          <p className="article-meta">
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
+      {post.draft ? (
+        <p className="bl-draft">
+          <strong>Draft waiting for approval.</strong> Only preview copies of the site show this page. It is not published and search engines are told to skip it.
+        </p>
+      ) : null}
+
+      <PageOpen {...pagePictures.article} short trail={trail} title={post.title}>
+        <p className="wf-lede">{post.excerpt}</p>
+        <div className="bl-byline">
+          <Avatar />
+          <p>
             <span>
-              By {blogAuthor.name}, {blogAuthor.role}
+              By <a href={blogAuthor.path} rel="author">{blogAuthor.name}</a>
+            </span>
+            <span className="bl-meta">
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              {post.updated ? <span>Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time></span> : null}
+              <span>{post.minutes} min read</span>
+              <a href={topicPath}>{topic.short}</a>
             </span>
           </p>
-          <h1>{post.title}</h1>
-          <p>{post.excerpt}</p>
-          {post.image ? (
-            // Below the title rather than behind it: the cards vary in contrast,
-            // and text over them would be a legibility gamble on every post.
-            <img
-              className="article-banner"
-              src={post.image}
-              alt={`Cover graphic for ${post.title}`}
-              width="1200"
-              height="630"
-              loading="eager"
-              decoding="async"
-            />
-          ) : null}
         </div>
-      </section>
+      </PageOpen>
 
-      <article className="article-body">
-        <div className="page-frame">
-          <Prose html={post.content} />
-        </div>
-      </article>
+      <div className="wf-band is-white is-tight bl-read">
+        <div className="page-frame bl-read-grid">
+          <aside className="bl-rail" aria-label="About this article">
+            {post.toc.length ? (
+              <nav aria-labelledby="bl-contents">
+                <h2 id="bl-contents">In this article</h2>
+                <ul>
+                  {post.toc.map(([id, text]) => (
+                    <li key={id}><a href={`#${id}`}>{text}</a></li>
+                  ))}
+                </ul>
+              </nav>
+            ) : null}
+            <p>
+              Filed under <a href={topicPath}>{topic.name}</a>
+            </p>
+          </aside>
 
-      {others.length ? (
-        <section className="chapter related-chapter">
-          <div className="page-frame">
-            <SectionHeading title="More from the blog." />
-            <div className="post-cards">
-              {others.map((item) => (
-                <a key={item.slug} href={`/${item.slug}/`}>
-                  <time dateTime={item.date}>{formatDate(item.date)}</time>
-                  <strong>{item.title}</strong>
-                  <span className="text-link">
-                    Read <ArrowIcon />
-                  </span>
-                </a>
-              ))}
+          <article className="bl-article">
+            <Prose html={before} />
+            <div className="bl-action">
+              <div>
+                <p className="bl-action-title">{action.title}</p>
+                <p>{action.copy}</p>
+              </div>
+              <ActionLink href={action.href} cta={`Post: ${action.label}`}>{action.label}</ActionLink>
             </div>
+            {after ? <Prose html={after} /> : null}
+            {post.sources.length ? (
+              <section className="bl-sources" aria-labelledby="bl-sources">
+                <h2 id="bl-sources">Sources</h2>
+                <ul>
+                  {post.sources.map((source) => (
+                    <li key={source.url}><a href={source.url}>{source.title}</a></li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+          </article>
+        </div>
+      </div>
+
+      {post.related.length ? (
+        <section className="wf-band is-mist is-tight bl-related">
+          <div className="page-frame">
+            <div className="bl-band-head">
+              <h2 className="wf-subtitle">Read next</h2>
+              <a href={topicPath}>All articles on {topic.short.toLowerCase()}</a>
+            </div>
+            <PostRows items={post.related} />
           </div>
         </section>
       ) : null}
-
-      <CtaBand
-        title="Want this done for your business?"
-        copy="Tell us your goals, and we’ll handle the rest."
-        label="Start Your Project"
-      />
     </Layout>
   )
 }

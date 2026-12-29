@@ -1,13 +1,15 @@
 import Layout from '../components/Layout.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
-import { Breadcrumbs, CtaBand, EnquiryForm, FaqAccordion, OfferingList, SectionHeading, Testimonials } from '../components/shared.jsx'
-import { ServiceHeroMedia } from './ServicePage.jsx'
+import { pagePictures } from '../data/pagePictures.js'
+import PageOpen from '../components/PageOpen.jsx'
+import { CtaBand, EnquiryForm, FaqAccordion, Testimonials } from '../components/shared.jsx'
+import { Actions, ServiceHeroMedia, usd } from './ServicePage.jsx'
 import VideoTranscript from '../components/VideoTranscript.jsx'
 import { locations } from '../data/generated/locations.js'
 import { services } from '../data/services.js'
 import { statePages } from '../data/states.js'
 import { isLive, publishDates } from '../data/schedule.js'
-import { offerings } from '../data/site.js'
+import { contact, offerings, promise } from '../data/site.js'
+import { SERVICES } from '../data/generated/packages.js'
 import {
   LOCAL_PLACES,
   absoluteUrl,
@@ -35,7 +37,7 @@ export const placeName = (title) => title.replace(/^Web Design (?:&|and) SEO (?:
 const placeHero = services.find((service) => service.slug === 'web-development').hero
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '—', ndash: '–', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', middot: '·', hellip: '…' }
-const plainText = (html) => html
+export const plainText = (html) => html
   .replace(/<[^>]+>/g, '')
   .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
   .replace(/&([a-z]+);/g, (match, name) => ENTITIES[name] ?? match)
@@ -46,14 +48,12 @@ const plainText = (html) => html
 // question list and contact details. The service-page layout supplies those,
 // so they are lifted out here: the opening paragraph becomes the hero line and
 // the questions become the FAQ section. The guide's own "What we build"
-// section stays, since it says how the services fit that market, but it is
-// renamed so it does not repeat the services grid's heading.
-function splitGuide(html, place) {
+// section stays, since it says how the services fit that market.
+function splitGuide(html) {
   let body = html
     .replace(/^\s*<p>[\s\S]*?<\/p>/, '')
     .replace(/<div class="lf-cta">[\s\S]*?<\/div><\/div><\/div>/g, '')
     .replace(/<h2>Talk to us<\/h2>[\s\S]*$/, '')
-    .replace('<h2>What we build</h2>', `<h2>How it applies in ${place}</h2>`)
   const block = body.match(/<h2>Common questions<\/h2>([\s\S]*?)(?=<h2|$)/)
   const faqs = block
     ? [...block[1].matchAll(/<p><strong>([\s\S]*?)<\/strong>\s*([\s\S]*?)<\/p>/g)].map(([, question, answer]) => [plainText(question), plainText(answer)])
@@ -71,37 +71,23 @@ function Prose({ html }) {
 export function PlaceLinks({ title, copy, items }) {
   if (!items.length) return null
   return (
-    <section className="chapter related-chapter">
+    <section className="wf-band is-tight is-white">
       <div className="page-frame">
-        <SectionHeading title={title} copy={copy} />
-        <div className="related-links">
-          {items.map((item) => (
-            <a key={item.slug} href={`/${item.slug}/`}>
-              {item.name}
-              <ArrowIcon />
-            </a>
-          ))}
+        <div className="sp-head">
+          <h2 className="wf-subtitle">{title}</h2>
+          {copy ? <p className="wf-body">{copy}</p> : null}
         </div>
+        <ul className="sp-cols">
+          {items.map((item) => (
+            <li key={item.slug}><a className="sp-link" href={`/${item.slug}/`}>{item.name}</a></li>
+          ))}
+        </ul>
       </div>
     </section>
   )
 }
 
-// Every service and custom tool, so a place page sells the whole studio and
-// not only websites.
-function OfferingGrid({ place }) {
-  return (
-    <section className="offerings-chapter chapter" id="what-we-build">
-      <div className="page-frame">
-        <SectionHeading
-          title={`What we build for ${place} businesses`}
-          copy="A website is one piece of it. Pick what your business needs now and add the rest when you are ready."
-        />
-        <OfferingList items={offerings} compact />
-      </div>
-    </section>
-  )
-}
+const starting = (id) => SERVICES.find((item) => item.id === id).tiers[0]
 
 const offerCatalog = {
   '@type': 'OfferCatalog',
@@ -112,19 +98,20 @@ const offerCatalog = {
   })),
 }
 
-// The service-page layout, filled from a place guide.
-function PlaceLayout({ slug, title, heading, mediaTag, place, description, content, areaServed, children }) {
+// The place layout: headline and actions first, then the guide itself, with the
+// form, video and links after the main content.
+function PlaceLayout({ slug, title, heading, place, reach, description, content, areaServed, modified, children }) {
   const canonical = `/${slug}/`
   const url = absoluteUrl(canonical)
-  const { body, faqs } = splitGuide(content, place)
-  const trail = [['Home', '/'], ['Where We Work', '/locations/'], [heading, canonical]]
+  const { body, faqs } = splitGuide(content)
+  const trail = [['Home', '/'], ['Where we work', '/locations/'], [heading, canonical]]
   const schema = pageGraph(
     webPage({ path: canonical, name: heading, description }),
     {
       '@type': 'Service',
       '@id': `${url}#service`,
       name: heading,
-      serviceType: 'Web design, SEO, digital marketing and AI tools',
+      serviceType: 'Web design, SEO and marketing',
       description,
       url,
       provider: byOrganization,
@@ -144,74 +131,82 @@ function PlaceLayout({ slug, title, heading, mediaTag, place, description, conte
 
   return (
     <Layout
-      className="service-page place-page"
-      seo={{ title: locationSeoTitles[slug] || locationSeoTitle(title), description, canonical, schema, modified: publishDates[slug] }}
+      className="sp-page place-page"
+      seo={{ title: locationSeoTitles[slug] || locationSeoTitle(title), description, canonical, schema, modified }}
     >
-      <section className="service-entry chapter">
-        <div className="page-frame service-entry-grid">
-          <div className="service-entry-intro">
-            <div className="service-video">
-              <div className="service-media">
-                <ServiceHeroMedia hero={placeHero} />
-                <span className="service-media-tag">{mediaTag}</span>
-              </div>
-              <VideoTranscript video={placeHero.video} />
-            </div>
-            <div>
-              <Breadcrumbs trail={trail} />
-              <h1>{heading}</h1>
-              <p className="service-subhead">{description}</p>
-              <div className="hero-actions">
-                <a className="kinetic-button group" href="#service-form">
-                  <span>Get a free consultation</span>
-                  <span className="button-island">
-                    <ArrowIcon className="size-4" />
-                  </span>
-                </a>
-                <a className="text-link" href="#what-we-build">
-                  See what we build <ArrowIcon />
-                </a>
-              </div>
-            </div>
-          </div>
-          <div id="service-form">
-            <EnquiryForm
-              heading={`Tell us about your ${place} business`}
-              copy="Tell us what you're trying to do and we'll tell you honestly what we'd fix first."
-              subjectDefault={`${place} project`}
-              source={slug}
-            />
-          </div>
+      <PageOpen {...pagePictures.place} trail={trail} title={heading}>
+        <p className="wf-answer">{description}</p>
+        <Actions form="service-form" />
+      </PageOpen>
+
+      <section className="wf-band is-white">
+        <div className="page-frame sp-article">
+          <div className="sp-prose"><Prose html={body} /></div>
+          <aside className="sp-side" aria-labelledby="sp-side-title">
+            <h2 id="sp-side-title">Our Sarasota studio</h2>
+            <dl className="sp-facts is-stacked">
+              <div><dt>Address</dt><dd>{contact.address.replace(', United States', '')}</dd></div>
+              <div><dt>Phone</dt><dd><a className="sp-link" href={contact.phoneHref}>{contact.supportPhone}</a></dd></div>
+              <div><dt>Hours</dt><dd>{contact.hours}</dd></div>
+              <div><dt>Reply</dt><dd>Within 4 business hours, Monday to Friday</dd></div>
+              <div><dt>How we work with you</dt><dd>{reach}</dd></div>
+              <div><dt>Prices</dt><dd>Websites from {usd(starting('web').s)}. SEO from {usd(starting('seo').m)} a month.</dd></div>
+            </dl>
+            <a className="sp-link" href="#service-form">Send us a note</a>
+          </aside>
         </div>
       </section>
 
-      <OfferingGrid place={place} />
-
-      <section className="chapter">
-        <div className="page-frame">
-          <Prose html={body} />
-        </div>
-      </section>
-
-      {faqs.length ? (
-        <FaqAccordion
-          items={faqs}
-          heading={{
-            title: `Questions from ${place} businesses`,
-            copy: 'The things worth settling before you get in touch.',
-          }}
-        />
-      ) : null}
+      {faqs.length ? <FaqAccordion items={faqs} heading={{ title: `Questions from ${place} businesses` }} /> : null}
 
       <Testimonials />
+
+      <section className="wf-band is-white" id="service-form">
+        <div className="page-frame sp-two">
+          <div className="sp-head">
+            <h2 className="wf-title">Tell us about your {place} business</h2>
+            <p className="wf-lede">{promise.reply}</p>
+          </div>
+          <EnquiryForm
+            heading="What do you want to fix?"
+            copy="A few lines is enough."
+            subjectDefault={`${place} project`}
+            source={slug}
+            websiteField
+          />
+        </div>
+      </section>
+
+      <section className="wf-band is-paper">
+        <div className="page-frame sp-build">
+          <div>
+            <div className="sp-head">
+              <h2 className="wf-title">How we build a website</h2>
+              <p className="wf-lede">A short video, and each service with its own page.</p>
+            </div>
+            <ul className="sp-cols is-two">
+              {offerings.map((item) => (
+                <li key={item.href}><a className="sp-link" href={item.href}>{item.name}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div className="sp-video">
+            <div className="service-media">
+              <ServiceHeroMedia hero={placeHero} autoPlay={false} />
+            </div>
+            <VideoTranscript video={placeHero.video} />
+          </div>
+        </div>
+      </section>
 
       {children}
 
       <CtaBand
-        title="Want a second opinion on your current site?"
-        copy="We'll audit it for free and tell you what's holding it back, even if the answer is that you don't need a rebuild."
-        label="Get a free audit"
-        href="/free-website-audit/"
+        title="Find where your inquiries are going"
+        copy="Seven questions, answered with your own numbers. You see the result before we ask for a name."
+        label="Run my Growth Audit"
+        href="/growth-audit/"
+        secondary={['Get a free teardown', '/free-website-audit/']}
       />
     </Layout>
   )
@@ -242,7 +237,8 @@ export function LocationPage({ location }) {
       slug={location.slug}
       title={location.title}
       heading={locationHeadlines[location.slug] || placeHeadline(location.title)}
-      mediaTag={local ? 'Within our driving range' : `Serving ${place} remotely`}
+      reach={local ? 'In person at our studio, or by phone, email and video' : 'Remotely, by phone, email and video. We have no office there.'}
+      modified={['web-design-sarasota-fl', 'web-design-lakewood-ranch-fl', 'web-design-bradenton-fl', 'web-design-venice-fl'].includes(location.slug) ? '2026-12-29' : publishDates[location.slug]}
       place={place}
       description={locationDescriptions[location.slug] || location.description}
       content={location.content}
@@ -254,7 +250,7 @@ export function LocationPage({ location }) {
       }))}
     >
       <PlaceLinks
-        title="Everywhere else we work."
+        title="Other places we work"
         items={[...others, { slug: 'locations', name: 'See every location' }]}
       />
     </PlaceLayout>
@@ -271,18 +267,19 @@ export function StatePage({ page }) {
       slug={page.slug}
       title={page.title}
       heading={placeHeadline(page.title)}
-      mediaTag={home ? 'Florida is home' : `Serving ${page.state} remotely`}
+      reach={home ? 'In person near Sarasota, or by phone, email and video' : 'Remotely, by phone, email and video. We have no office there.'}
+      modified={home ? '2026-12-29' : publishDates[page.slug]}
       place={page.state}
       description={page.description}
       content={page.content}
       areaServed={{ '@type': 'State', name: page.state }}
     >
       <PlaceLinks
-        title="City guides in this state."
+        title="City guides in this state"
         items={cities.map((item) => ({ slug: item.slug, name: placeName(item.title) }))}
       />
       <PlaceLinks
-        title="More state guides."
+        title="More state guides"
         items={otherStates.map((item) => ({ slug: item.slug, name: item.state }))}
       />
     </PlaceLayout>

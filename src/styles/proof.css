@@ -1,0 +1,110 @@
+/* proof.css: case studies, portfolio, about, contact and free setup. See DESIGN.md.
+   Everything here is prefixed so it cannot reach another page. */
+
+/* ---- shared pieces ---- */
+.pf-head { display: grid; gap: clamp(16px, 1.8vw, 28px); margin-bottom: clamp(36px, 4vw, 64px); }
+.pf-more { margin-top: 24px; }
+.wf-band .pf-head .wf-title + .wf-body, .wf-band .pf-head > .wf-body { max-width: 52ch; margin: 0; }
+.wf-band .wf-subtitle + .wf-body { margin-top: 16px; }
+.wf-band :is(.wf-body, .wf-lede) a:not(.kinetic-button) { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.pf-phone-only { display: none; }
+
+/* ---- case study: one inquiry, step by step ---- */
+.pf-journey.is-ready { display: grid; grid-template-columns: minmax(220px, 340px) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); align-items: start; }
+.pf-tabs { display: grid; position: sticky; top: calc(var(--header) + 28px); gap: 2px; }
+.pf-tabs button { display: flex; align-items: baseline; gap: 16px; min-height: 52px; padding: 6px 0; border: 0; background: transparent; color: #6a7278; font-size: clamp(1.375rem, 2.2vw, 2.125rem); font-weight: 300; line-height: 1.2; text-align: left; cursor: pointer; transition: color var(--base) ease; }
+.pf-tabs button > span { flex: none; min-width: 0.9em; font-size: 1rem; }
+.pf-tabs button:is(:hover, [aria-selected='true']) { color: var(--ink); }
+.pf-panel { display: grid; gap: clamp(24px, 3vw, 44px); }
+.pf-panel + .pf-panel:not([hidden]) { margin-top: 72px; }
+.is-ready .pf-panel + .pf-panel { margin-top: 0; }
+.pf-panel[hidden] { display: none; }
+.pf-panel-text { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 16px clamp(28px, 3vw, 56px); align-content: start; }
+.pf-panel-text > .wf-subtitle { grid-column: 1 / -1; max-width: none; }
+.wf-band .pf-panel-text > .wf-subtitle + .wf-body { margin: 0; }
+.pf-facts.wf-rows { gap: 10px; }
+.pf-facts li { color: var(--ink); font-weight: 500; line-height: 1.4; }
+.is-ready .pf-panel:not([hidden]) { animation: pf-in var(--base) var(--ease-out); }
+@keyframes pf-in { from { opacity: 0; } }
+
+.pf-sites { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); align-items: start; }
+.pf-sites a { display: inline-block; min-height: 24px; color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.pf-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+.pf-figures > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.pf-figures dd { margin: 0; }
+.pf-figures dd:not(.wf-note) { color: var(--ink); font-size: clamp(2.75rem, 6vw, 6rem); font-weight: 300; line-height: 1.2; }
+
+/* ---- elevated ---- */
+.pf-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 88px) var(--gap); align-items: start; }
+.pf-pair article { display: grid; justify-items: start; gap: 16px; }
+.pf-pair .wf-rows { gap: 10px; width: 100%; }
+.pf-pair .wf-rows li { max-width: 52ch; line-height: 1.5; }
+.pf-pair .wf-subtitle { margin-top: 12px; }
+.pf-trade { margin: -8px 0 0; color: var(--muted); }
+.pf-devices { position: relative; width: 100%; padding-bottom: 56px; }
+.pf-devices .wf-shot img { aspect-ratio: 2 / 1; object-fit: cover; object-position: top; }
+.pf-device-phone { position: absolute; right: 16px; bottom: 0; width: 24%; height: auto; border-radius: 18px; box-shadow: var(--shadow-lift); }
+.pf-details { display: grid; gap: clamp(56px, 7vw, 120px); margin-top: clamp(36px, 4vw, 64px); }
+.pf-details > .wf-split { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); align-items: end; }
+
+/* ---- portfolio: the real sites, as large as they fit ---- */
+.pf-wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(36px, 4vw, 64px) var(--gap); margin: 0; padding: 0; list-style: none; }
+.pf-wall > li { grid-column: span 6; }
+.pf-wall > li:is(:first-child, :last-child:nth-child(even)) { grid-column: 1 / -1; }
+.pf-wall figure { margin: 0; }
+.pf-wall img { display: block; width: 100%; height: auto; background: var(--mist); box-shadow: 0 0 0 1px var(--line); }
+.pf-wall figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding-top: 12px; line-height: 1.4; }
+.pf-wall figcaption a { color: var(--ink); font-weight: 400; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; transition: text-decoration-color var(--base) ease; }
+.pf-wall a:hover { text-decoration-color: currentColor; }
+.pf-wall figcaption span { color: var(--muted); }
+.pf-feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 96px); align-items: end; }
+.pf-feature .kinetic-button { margin-top: 32px; }
+.pf-portfolio .wf-split .text-link { margin-top: 18px; min-height: 44px; }
+
+/* ---- about ---- */
+.pf-job > li { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px clamp(28px, 4vw, 72px); padding-top: 26px; border-top: 1px solid var(--line-strong); }
+.pf-job p { max-width: 40ch; margin: 0; font-size: 1.125rem; line-height: 1.5; }
+.pf-job p > span { display: block; color: var(--muted); font-size: 1rem; }
+.pf-facts-list.wf-rows { gap: 18px; }
+.pf-facts-list > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 1.125rem; }
+.pf-facts-list dt { color: var(--muted); }
+@media (max-width: 480px) { .pf-facts-list > div { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; font-size: 1.0625rem; } }
+@media (max-width: 359px) { .pf-facts-list > div { grid-template-columns: 1fr; gap: 2px; } }
+.pf-facts-list dd { margin: 0; color: var(--ink); font-weight: 400; overflow-wrap: anywhere; }
+.pf-facts-list a { display: inline-block; min-height: 24px; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 4px; }
+.pf-facts-list a:hover { text-decoration-color: currentColor; }
+.pf-links.wf-rows { gap: 0; }
+.pf-links a { display: flex; align-items: center; min-height: 76px; padding: 16px 0; border-top: 1px solid var(--line-strong); color: var(--ink); font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.3; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 6px; transition: text-decoration-color var(--base) ease; }
+.pf-links a:hover { text-decoration-color: currentColor; }
+
+/* ---- contact ---- */
+.pf-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+.pf-ways .pf-facts-list { margin-top: 40px; }
+
+@media (max-width: 1100px) {
+  .pf-panel-text { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .pf-pair, .pf-feature, .pf-ways, .pf-sites, .pf-job > li, .pf-journey.is-ready, .pf-details > .wf-split { grid-template-columns: minmax(0, 1fr); }
+  .pf-wall > li { grid-column: 1 / -1; }
+  .pf-tabs { position: static; }
+  .pf-wide-only { display: none; }
+  .pf-phone-only { display: block; }
+  .pf-phone-only img { width: min(100%, 360px); border-radius: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .is-ready .pf-panel:not([hidden]) { animation: none; } }
+
+/* ---- free setup: 24px target ---- */
+
+/* Free setup offer (pages/FreeSetup.jsx). */
+.fs-covered { margin: clamp(36px, 4vw, 64px) 0 clamp(48px, 5vw, 80px); }
+.fs-covered > li { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px clamp(28px, 4vw, 72px); font-size: 1.125rem; line-height: 1.55; padding-top: 26px; border-top: 1px solid var(--line-strong); }
+.fs-covered .text-link { margin-top: 12px; }
+.fs-covered strong { font-weight: 500; }
+.claim-layout .wf-body { margin-top: 20px; }
+.claim-layout .wf-body a { color: var(--brand-deep); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.fs-terms.wf-rows { gap: 16px; }
+.fs-terms > li { max-width: 62ch; padding-top: 16px; border-top: 1px solid var(--line); font-size: 1.0625rem; line-height: 1.55; }
+@media (max-width: 860px) {
+  .fs-covered > li { grid-template-columns: minmax(0, 1fr); }
+}

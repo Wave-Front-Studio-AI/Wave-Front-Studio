@@ -4,17 +4,24 @@ What a post on this site has to be. Every threshold here was measured across the
 posts already published, not chosen in the abstract — so a post that satisfies
 this contract looks like the rest of the blog rather than like a guess at it.
 
-`validate-post.mjs` enforces the mechanical half. The judgement half is below it
-and is yours.
+These rules apply to every new draft (anything in `queue/`, or dated January 11,
+2027 or later) and, for voice and claims, to every page on the site. Older posts
+keep the rules they were written under.
+
+`validate-post.mjs` and `anti-ai-check.mjs` enforce the mechanical half. The
+judgment half is below it and is yours.
 
 ## Where a post lives
 
 | | |
 |---|---|
-| Source of record | `blog-agent/drafts/<name>.mjs`, exporting a post object |
+| Waiting for approval | `blog-agent/queue/<date>-<slug>.mjs` |
+| Approved (by merging its pull request) | `blog-agent/drafts/<date>-<slug>.mjs` |
 | Published into | `src/data/generated/posts.js` (prepended) |
 | Route registered in | `src/routes.js` (`postSlugs`) |
 | URL | `/<slug>/` — **site root, not `/blog/`**. `/blog/` is only the index |
+| Topic pages | `/blog/<topic>/`; a post's topic is its `topic` field or `src/data/blogPostTopics.js` |
+| Author | Daniel Michaelis, `/about/daniel-michaelis/` |
 | Rendered by | `src/pages/Longform.jsx`, `BlogPost` |
 
 `publish-post.mjs` does both writes. Do not hand-edit `posts.js`: it is easy to
@@ -23,7 +30,9 @@ break the array and the publisher is idempotent, so re-running it is safe.
 ## Shape
 
 ```
-{ slug, title, date, excerpt, content }
+{ slug, title, date, excerpt, image, content,
+  topic,     // websites | getting-found | answering-leads | marketing
+  sources }  // [{ title, url }], required for any outside fact
 ```
 
 - **slug** — lowercase kebab. Becomes the URL. Never reuse or change one after
@@ -50,7 +59,7 @@ Measured across every published post, these are not negotiable:
 | `<blockquote class="lf-callout">` | one | observed in all of them |
 | `<div class="lf-cta">` | exactly one, near the end | the in-article offer |
 | `<aside class="lf-related">` | exactly one, last, **exactly three links** | every published post has three |
-| Word count | 900–1,060 | observed 919–1,024 |
+| Word count | 900–1,400 | room to answer the question properly |
 
 Optional, used in roughly half the posts: `<ul class="lf-stats">` (three
 figures), `<figure><table>` (one comparison table), `<blockquote class="lf-quote">`.
@@ -89,32 +98,39 @@ do not carry that habit across.
 
 ## Voice
 
-Read three published posts before writing. The register is consistent:
+- **American spelling.** "optimize", "color", "inquiry". The build converts the
+  older British posts; new drafts are refused if they use British spelling.
+- **Second person, plain words, short paragraphs.** The reader owns a local
+  service business: a roofer, a paver, an HVAC or floor coating company.
+- **Open on a moment or a direct answer, not a definition.**
+- **Concrete over abstract.** Name the thing: the 6MB header photo, the form
+  nobody tested, the review from two years ago.
+- **Admit the limits.** Every post says what not to expect.
+- **"Growth engine"** is allowed as the name of the full package, and every time
+  it leads, say what is in it: a website, marketing, and a system that answers
+  leads.
+- **The swap test.** If a competitor could paste the sentence onto their site
+  unchanged, rewrite it.
+- **No em dashes, and no hyphen or en dash used as a dash.**
+- **Never:** "it's not X, it's Y", "whether you're X or Y", padded lists of three,
+  "seamless", "cutting-edge", "unlock", "elevate", "world-class", "transform",
+  "game-changer", "in today's landscape", "supercharge", "take your business to
+  the next level".
+- **Headings say what the section claims.** "Conclusion" and "Why it matters"
+  are refused.
 
-- **Open on a moment, not a definition.** "There is a moment most business owners
-  have on a Tuesday afternoon." Never "In today's digital landscape."
-- **Second person, present tense, short paragraphs.** Two or three sentences.
-- **Concrete over abstract.** Name the thing: the 6MB header image, the chat
-  widget nobody removed, the review that stopped two years ago.
-- **Admit the limits.** Every post has a "what not to expect" section, and it is
-  the most credible part. Real timelines. What the service will not fix.
-- **British spelling.** "optimise", "behavioural", "prioritise". The site uses it
-  throughout, including the service page titled "Search Engine Optimisation".
-- **No hype and no guarantees.** No "revolutionary", no "#1", no promised
-  results. The validator warns on promise-shaped wording.
-- **No em dashes.** Use a full stop, comma, colon or parentheses instead. The
-  validator fails a post that has one, and warns on "not just", "whether
-  you're", "seamless", "unlock" and similar tells. `DESIGN.md` at the repo root
-  has the full list, and it applies to every page on the site.
-
-Close on a specific first action the reader can take alone, without buying
-anything — the private-window search, the phone speed test. The offer comes
-after, in the CTA block, not woven through the argument.
+Close on a first action the reader can take alone. The offer comes after, in the
+CTA block.
 
 ## Claims
 
+- **Sources are required for any outside fact**: a number, a platform rule, a
+  law, anything "Google says". List each in `sources` with a title and an https
+  link, after opening it. The post page prints them.
 - **No unsourced statistics.** If a number is in the post you must be able to
-  name where it came from. The validator flags every percentage for confirmation.
+  name where it came from. The validator flags a percentage or "N in M" figure
+  with no source link beside it (worked examples that say so are skipped), and a
+  quoted line attributed to a client. Those notes go into the pull request.
   Prefer verifiable, checkable facts over impressive ones: Google's own published
   Core Web Vitals thresholds beat a vendor blog's conversion-lift claim.
 - **Verify against the primary source, not the summary.** Several vendor posts
@@ -125,32 +141,27 @@ after, in the CTA block, not woven through the argument.
   the studio has no other testimonials. The validator refuses any `lf-quote`
   attributed to a person. A quote attributed to Wavefront Studio itself is a
   pull quote and needs no source.
-- **No invented proof.** No client counts, revenue figures, awards, team size, or
-  case studies beyond what the site already publishes.
+- **No invented proof.** No client counts, revenue figures, awards or case
+  studies beyond what the site already publishes. **No team size anywhere.**
+- **No promised rankings, leads or revenue.** Prices only as the site publishes
+  them. One reply promise, from `promise` in `src/data/site.js`.
+- Related companies (Resin Rock, Resin Rubber, Glow Surfaces, Resin Rock Leads,
+  Epitrite) are always labeled as related.
 
 ## Links
 
 - Every internal link must resolve to a real route in `src/routes.js` (or one
   of its `staticPages`). The validator checks this.
-- The CTA points at the service page the post earns — `/free-website-audit/`,
-  `/seo-service/`, `/web-development/`, `/lead-capture/` and so on.
-- The standing offer wording is "waiving setup fees for five businesses this
-  quarter on AI chatbots, web development and SEO", linking `/free-setup/`.
-  If that offer changes on the site, it changes here too.
+- The `lf-cta` block links `/growth-audit/` ("Run my Growth Audit", for leads and
+  marketing) or `/free-website-audit/` ("Get a free teardown", for websites and
+  getting found). The old setup-fee offer is not used in new posts.
 - Phone links must use a number published in `src/data/site.js`.
 
-## Before publishing
+## Before it goes in the queue
 
 ```bash
-node blog-agent/validate-post.mjs blog-agent/drafts/my-post.mjs
-node blog-agent/publish-post.mjs  blog-agent/drafts/my-post.mjs
-npm run check
-npm run build
+npm run blog:check blog-agent/queue/<date>-<slug>.mjs
 ```
 
-Then open the page and look at it — at desktop width and at 390px. Check the
-standfirst, any table, the CTA links, and the three related links. The build
-prints the prerendered page count; it should have gone up by one per post.
-
-Publishing is a repository change. Deploying is separate and is a decision for
-the site owner.
+Then read it aloud once. Approval, card drawing and publishing are described in
+`README.md`. Nothing publishes without a person merging its pull request.

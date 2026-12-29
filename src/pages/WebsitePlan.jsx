@@ -1,4 +1,5 @@
 import Layout from '../components/Layout.jsx'
+import PageOpen from '../components/PageOpen.jsx'
 import { EnquiryForm, FaqAccordion } from '../components/shared.jsx'
 import { useNewYearEnded } from '../components/NewYearDeal.jsx'
 import { contact } from '../data/site.js'
@@ -27,55 +28,12 @@ export default function WebsitePlan() {
         canonical: WEBSITE_PLAN_PATH,
       }}
     >
-      <section className="offer-hero ny-hero">
-        <div className="page-frame ny-hero-grid">
-          <div className="ny-copy">
-            <h1>A website for your business, {money(monthly)} a month.</h1>
-            <p className="ny-lede">We build it, host it and keep it up to date. You pay monthly, not thousands of dollars up front.</p>
-
-            <dl className="plan-price">
-              <div>
-                <dt>Monthly</dt>
-                <dd>{money(monthly)}</dd>
-              </div>
-              <div>
-                <dt>Setup</dt>
-                <dd>
-                  {freeSetup ? (
-                    <>
-                      <span className="deal-was">
-                        <span className="sr-only">Regular price </span>
-                        {money(setup)}
-                      </span>{' '}
-                      Free
-                      <small>when you sign up by {FREE_SETUP_ENDS}, 2026</small>
-                    </>
-                  ) : (
-                    money(setup)
-                  )}
-                </dd>
-              </div>
-              <div>
-                <dt>Minimum</dt>
-                <dd>
-                  {minMonths} months
-                  <small>{money(firstYearTotal(freeSetup))} in total for the first year</small>
-                </dd>
-              </div>
-            </dl>
-
-            <p className="plan-book">
-              Rather talk first?{' '}
-              <a href={contact.booking} target="_blank" rel="noreferrer noopener">
-                Book a 30 minute call
-              </a>
-              .
-            </p>
-          </div>
-
+      <PageOpen
+        title={`A website for your business, ${money(monthly)} a month`}
+        side={
           <EnquiryForm
             heading={freeSetup ? 'Claim your free setup' : 'Get started'}
-            copy="Nothing to pay now. We reply within 4 business hours."
+            copy="Nothing to pay now."
             subjectDefault={`${money(monthly)} a month website`}
             source="website-plan"
             submitLabel={freeSetup ? 'Claim my free setup' : 'Get started'}
@@ -85,8 +43,49 @@ export default function WebsitePlan() {
               ['Setup shown', freeSetup ? `Free (sign up by ${FREE_SETUP_ENDS}, 2026)` : money(setup)],
             ]}
           />
-        </div>
-      </section>
+        }
+      >
+        <p className="wf-lede">We build it, host it and keep it up to date. You pay monthly, not thousands of dollars up front.</p>
+
+        <dl className="plan-price">
+          <div>
+            <dt>Monthly</dt>
+            <dd>{money(monthly)}</dd>
+          </div>
+          <div>
+            <dt>Setup</dt>
+            <dd>
+              {freeSetup ? (
+                <>
+                  <span className="deal-was">
+                    <span className="sr-only">Regular price </span>
+                    {money(setup)}
+                  </span>{' '}
+                  Free
+                  <small>when you sign up by {FREE_SETUP_ENDS}, 2026</small>
+                </>
+              ) : (
+                money(setup)
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt>Minimum</dt>
+            <dd>
+              {minMonths} months
+              <small>{money(firstYearTotal(freeSetup))} in total for the first year</small>
+            </dd>
+          </div>
+        </dl>
+
+        <p className="plan-book">
+          Rather talk first?{' '}
+          <a href={contact.booking} target="_blank" rel="noreferrer noopener">
+            Book a 30 minute call
+          </a>
+          .
+        </p>
+      </PageOpen>
 
       <section className="ny-how chapter">
         <div className="page-frame">

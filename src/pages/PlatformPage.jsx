@@ -1,4 +1,5 @@
 import Layout from '../components/Layout.jsx'
+import PageOpen from '../components/PageOpen.jsx'
 
 // The public home page for the Wavefront Studio platform, referenced from the
 // Google OAuth consent screen. Google's verification reviewers open it logged
@@ -16,11 +17,7 @@ export default function PlatformPage() {
         canonical: '/platform/',
       }}
     >
-      <section className="page-hero is-tight">
-        <div className="page-frame">
-          <h1>The Wavefront Studio Platform</h1>
-        </div>
-      </section>
+      <PageOpen short title="The Wavefront Studio Platform" />
 
       <section className="chapter">
         <div className="page-frame">
@@ -46,7 +43,7 @@ export default function PlatformPage() {
 
             <h3>Capture and route leads</h3>
             <p>
-              Enquiries from every website a client operates arrive in one pipeline rather than scattered across inboxes.
+              Inquiries from every website a client operates arrive in one pipeline rather than scattered across inboxes.
               Each one is assigned automatically, by territory, availability or workload, so it reaches the right person
               without a manager triaging it. For clients running multi-site operations, this is the difference between a
               same-hour response and a next-day one.
@@ -72,7 +69,7 @@ export default function PlatformPage() {
 
             <h3>Report on what’s working</h3>
             <p>
-              Advertising spend, enquiry volume and pipeline conversion are reported together, so the cost of acquiring a
+              Advertising spend, inquiry volume and pipeline conversion are reported together, so the cost of acquiring a
               customer is visible rather than estimated.
             </p>
 
@@ -86,7 +83,7 @@ export default function PlatformPage() {
                 campaigns, publishing and reporting across every account we run.
               </li>
               <li>
-                <strong>Resin Rock Pro</strong> is built for ResinRock Industries. It captures enquiries across their
+                <strong>Resin Rock Pro</strong> is built for ResinRock Industries. It captures inquiries across their
                 network of websites and assigns each one to the nearest available installer, with quoting and job tracking
                 built in.
               </li>
@@ -96,7 +93,7 @@ export default function PlatformPage() {
 
             <p>
               The platform works with tools you already use. Connecting an account is always your choice, always
-              reversible, and always authorised on that provider’s own consent screen. We never see or store your
+              reversible, and always authorized on that provider’s own consent screen. We never see or store your
               password for a connected service.
             </p>
 

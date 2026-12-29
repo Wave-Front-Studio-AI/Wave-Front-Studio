@@ -4,8 +4,8 @@
 // can never describe a service, page, price, or article that Wavefront Studio
 // does not publish on this site.
 
-import { clientSites } from './data/clientSites.js'
-import { clientLogos, contact, customWorkLinks, demoSites, googleListingUrl, projects, serviceLinks } from './data/site.js'
+import { contact, customWorkLinks, googleListingUrl, projects, serviceLinks } from './data/site.js'
+import { ourSites } from './data/ourSites.js'
 import { services } from './data/services.js'
 import { customWorks } from './data/customWorks.js'
 import { locations as allLocations, locationsHub } from './data/generated/locations.js'
@@ -101,18 +101,18 @@ const companyEntries = [
   {
     id: 'company-overview', title: 'What Wavefront Studio does', url: '/', kind: 'company',
     keywords: ['wavefront', 'agency', 'overview', 'what do you do', 'what do you build', 'company', 'services', 'digital agency', 'full service'],
-    body: 'Wavefront Studio is a 25-person web, SEO and AI studio in Sarasota, Florida. We build websites, local SEO, AI chatbots and quote calculators for businesses that need their site to bring in enquiries. The published services are ' + serviceNames + '. The custom works are ' + customWorkNames + '.',
-    plain: 'Wavefront Studio is a 25-person studio in Sarasota, Florida. We build websites, mobile apps and custom web tools, run SEO, digital marketing and social media, design brands, and build AI chatbots, live visualizers and custom calculators.',
+    body: 'Wavefront Studio is a web, SEO and marketing studio in Sarasota, Florida, working with local service businesses across the United States. We build the website, the marketing and the system that answers leads. The published services are ' + serviceNames + '. The custom works are ' + customWorkNames + '.',
+    plain: 'Wavefront Studio is a studio in Sarasota, Florida. We build websites, mobile apps and custom web tools, run SEO, digital marketing and social media, design brands, and build AI chatbots, live visualizers and custom calculators.',
   },
   {
     id: 'company-about', title: 'About Wavefront Studio', url: '/about/', kind: 'company',
     keywords: ['about', 'who are you', 'story', 'team', 'experience', 'years', 'sarasota', 'resinrock', 'agency'],
-    body: 'Wavefront Studio is 25 people working from 4363 Independence Ct in Sarasota, Florida. For ResinRock, a resin-bound surfacing company in the same group as Wavefront, we built more than 12 connected websites, the material calculators on them, and the system that sends each enquiry to the nearest available installer. We also took their main site onto the first page of Google for its core industry searches. The person you talk to is one of the people doing the work, and we look after sites once they are live.',
+    body: 'Wavefront Studio works from 4363 Independence Ct in Sarasota, Florida. For ResinRock, a resin-bound surfacing company in the same group as Wavefront, we built more than 12 connected websites, the material calculators on them, and the system that sends each inquiry to the nearest available installer. The person you talk to is one of the people doing the work, and we look after sites once they are live.',
   },
   {
     id: 'company-why', title: 'Why businesses choose Wavefront', url: '/', kind: 'company',
     keywords: ['why you', 'why choose', 'trust', 'different', 'better', 'support', 'expertise'],
-    body: 'Design, development, SEO and AI tools come from the same 25 people, so nothing gets lost between agencies. We build the tools that turn visits into enquiries, like AI chatbots, live visualisers, quote calculators and lead routing. After launch we stay on for updates, fixes and SEO, and you can call the studio directly.',
+    body: 'Design, development, SEO and AI tools come from one studio, so nothing gets lost between agencies. We build the tools that turn visits into inquiries, like AI chatbots, live visualizers, quote calculators and lead routing. After launch we stay on for updates, fixes and SEO, and you can call the studio directly.',
   },
   {
     id: 'company-process', title: 'How working with us works', url: '/', kind: 'company',
@@ -122,7 +122,7 @@ const companyEntries = [
   {
     id: 'company-portfolio', title: 'Our work and portfolio', url: '/portfolio/', kind: 'company',
     keywords: ['portfolio', 'work', 'examples', 'case study', 'case studies', 'projects', 'proof', 'results', 'clients', 'resinrock'],
-    body: `Client projects are live at their own addresses. Client websites we built: ${clientSites.map((site) => `${site.name} (${site.tie}, ${site.href})`).join('; ')}. We have also built demo sites, which are concepts and not clients' live sites (their forms send nothing): ${demoSites.map((demo) => `${demo.business} (${demo.kind.toLowerCase()})`).join('; ')}. Published client projects: ${projects.map((project) => `${project.title} (${project.client})`).join('; ')}. Clients also include ${clientLogos.map((logo) => logo.alt.replace(/ company logo$/, '')).join(', ')}.`,
+    body: `Live work: ${projects.map((project) => `${project.title} (${project.client})`).join('; ')}. Websites we built: ${ourSites.map((site) => `${site.name} (${site.tie})`).join('; ')}. The portfolio also has four concept homepages for trades. We designed those ourselves, and the businesses in them are made up.`,
   },
   {
     id: 'company-testimonials', title: 'What clients say', url: '/', kind: 'company',
@@ -141,13 +141,13 @@ const companyEntries = [
   },
   {
     id: 'company-blog', title: 'The Wavefront blog', url: '/blog/', kind: 'company',
-    keywords: ['blog', 'articles', 'insights', 'guides', 'reading', 'posts'],
+    keywords: ['blog', 'articles', 'read your articles', 'where can i read', 'insights', 'guides', 'reading', 'posts'],
     body: `Practical writing on websites, SEO, marketing and automation for businesses that want the work to pay for itself. Published articles: ${posts.map((post) => post.title).join('; ')}.`,
   },
   {
     id: 'company-locations', title: locationsHub?.title || 'Where we work', url: '/locations/', kind: 'company',
     keywords: ['locations', 'areas', 'where do you work', 'coverage', 'near me', 'local', 'florida', 'city', 'cities', 'remote', 'outside the us'],
-    body: `${locationsHub?.description || ''} Pages are published for ${locations.length} areas: ${locations.map((location) => location.title.replace(/^Web Design & SEO (?:in|for|on) /, '')).join('; ')}. We are based in Sarasota, Florida. We work in person across Sarasota, Manatee and Tampa Bay, and remotely with clients anywhere else.`.trim(),
+    body: `${locationsHub?.description || ''} Pages are published for ${locations.length} areas: ${locations.map((location) => location.title.replace(/^Web Design & SEO (?:in|for|on) /, '')).join('; ')}. We are based in Sarasota, Florida. We work in person across Sarasota, Manatee and Tampa Bay, and by phone, email and video with businesses elsewhere in the United States.`.trim(),
   },
   {
     id: 'company-free-setup', title: 'Free setup this quarter', url: '/free-setup/', kind: 'company',
@@ -156,10 +156,10 @@ const companyEntries = [
     linkLabel: 'See the free setup offer',
   },
   {
-    id: 'company-lost-lead-calculator', title: 'Lost Lead Calculator', url: '/lost-lead-calculator/', kind: 'company',
-    keywords: ['lost lead calculator', 'free tool', 'missed calls', 'slow replies', 'follow up', 'leaking revenue', 'how much am i losing', 'lost leads'],
-    body: 'A free 60-second tool. Missed calls. Slow replies. Enquiries nobody followed up. Put your own numbers in and see what it adds up to over twelve months.',
-    linkLabel: 'Open the Lost Lead Calculator',
+    id: 'company-growth-audit', title: 'Growth Audit', url: '/growth-audit/', kind: 'company',
+    keywords: ['growth audit', 'lost lead calculator', 'free tool', 'missed calls', 'slow replies', 'follow up', 'leaking revenue', 'how much am i losing', 'lost leads', 'where am i losing leads'],
+    body: 'A free tool. Answer a few questions about your calls, replies and follow-up and see where your business is losing inquiries and what to fix first.',
+    linkLabel: 'Run my Growth Audit',
   },
   {
     id: 'company-build-your-package', title: 'Build Your Package', url: '/package-builder/', kind: 'company',
@@ -191,7 +191,7 @@ const hubEntries = [
 // The words a visitor uses for a service, keyed to the page that answers them.
 const SERVICE_ALIASES = {
   'web-development': 'website web design build a website new website redesign rebuild wordpress shopify woocommerce ecommerce online store landing page cms responsive multi-site',
-  'seo-service': 'seo search engine optimisation optimization google ranking rankings first page keywords backlinks local seo google business profile organic traffic found on google ai answers chatgpt perplexity ai search schema crawler',
+  'seo-service': 'seo search engine optimisation optimization google rank higher on google ranking rankings first page keywords backlinks local seo google business profile organic traffic found on google ai answers chatgpt perplexity ai search schema crawler',
   'mobile-app-development': 'app apps mobile app ios android iphone application mvp startup app build',
   'social-media-strategy': 'social media instagram facebook linkedin tiktok posts content calendar followers engagement community management',
   'graphic-design': 'graphic design logo branding brand identity visual identity print flyers social graphics packaging creative',
@@ -201,20 +201,22 @@ const SERVICE_ALIASES = {
 }
 
 const CUSTOM_WORK_ALIASES = {
-  'ai-chatbot': 'chatbot ai bot live chat unified inbox automation crm pipeline review automation whatsapp sms answers questions 24/7 book appointments qualify leads',
+  'ai-chatbot': 'chatbot ai bot ai marketing system live chat unified inbox automation crm pipeline review automation whatsapp sms answers questions 24/7 book appointments qualify leads',
   'live-visualizer': 'visualizer visualiser preview see it before they buy upload photo room colour color material flooring paint samples',
   'custom-calculators': 'calculator calculators quoting instant quote estimate pricing tool material estimator ordering system pdf quote',
 }
 
+// Every visible string in a service's answer, facts and bands; links and type
+// names are left out.
+function wordsIn(value, key) {
+  if (typeof value === 'string') return key === 'type' || /^(\/|#|https?:)/.test(value) ? [] : [value]
+  if (Array.isArray(value)) return value.flatMap((item) => wordsIn(item))
+  if (value && typeof value === 'object') return Object.entries(value).flatMap(([name, item]) => wordsIn(item, name))
+  return []
+}
+
 function serviceBody(service) {
-  const parts = [
-    service.subhead,
-    ...(service.approach?.paragraphs ?? []),
-    `What is included: ${(service.features ?? []).join('; ')}.`,
-    ...(service.deliver?.paragraphs ?? []),
-    ...(service.extra?.paragraphs ?? []),
-  ]
-  return parts.filter(Boolean).join(' ')
+  return [service.subhead, service.answer, ...wordsIn(service.facts), ...wordsIn(service.bands)].filter(Boolean).join(' ')
 }
 
 const serviceEntries = services.map((service) => makeEntry({
@@ -224,7 +226,7 @@ const serviceEntries = services.map((service) => makeEntry({
   kind: 'service',
   keywords: [service.name, service.nav, service.subhead, SERVICE_ALIASES[service.slug] ?? ''],
   body: serviceBody(service),
-  plain: `${service.subhead}. ${service.approach?.paragraphs?.[0] ?? service.metaDescription}`,
+  plain: `${service.subhead}. ${service.answer ?? service.metaDescription}`,
   linkLabel: `See ${service.nav}`,
 }))
 
@@ -707,7 +709,7 @@ const INTENTS = [
       || /\b(about (you|yourselves|wavefront)|tell me about (you|wavefront))\b/i.test(text)
       || /^(who are you|about)\??$/i.test(text.trim()),
     reply: () => ({
-      text: 'Wavefront Studio LLC is a 25-person web, SEO and AI studio in Sarasota, Florida. Our work includes more than 12 connected websites for our sister company, a surfacing manufacturer, the system that routes their enquiries to the nearest installer, and getting their main site onto the first page of Google.',
+      text: 'Wavefront Studio LLC is a web, SEO and marketing studio in Sarasota, Florida. Our work includes more than 12 connected websites for our sister company, a surfacing manufacturer and the system that routes their inquiries to the nearest installer.',
       links: [
         { label: 'About Wavefront Studio', href: '/about/' },
         { label: 'Our work and portfolio', href: '/portfolio/' },
@@ -735,7 +737,7 @@ const INTENTS = [
       || /\b(do|will) you (work|serve|cover|operate)\b/i.test(text)
       || /\bwhere are you (based|located)\b/i.test(text),
     reply: () => ({
-      text: `We are based in Sarasota, Florida. We work in person across Sarasota, Manatee and Tampa Bay, and remotely with clients anywhere else. There are also ${locations.length} area pages covering the markets we know best. Tell me your city and I will find the page if there is one.`,
+      text: `We are based in Sarasota, Florida. We work in person across Sarasota, Manatee and Tampa Bay, and by phone, email and video elsewhere in the United States. There are also ${locations.length} area pages covering the markets we know best. Tell me your city and I will find the page if there is one.`,
       links: [{ label: 'Where we work', href: '/locations/' }],
       chips: ['Sarasota', 'Tampa', 'Talk to a person'],
     }),
@@ -759,10 +761,11 @@ const INTENTS = [
     test: (text) => /\b(get|getting|how do i|how can i)\s+started\b/i.test(text)
       || /\b(first step|consultation|free consultation|book a call|next step)\b/i.test(text),
     reply: () => ({
-      text: `${getStartedAnswer} If you would rather start with something concrete, the free website audit costs nothing.`,
+      text: `${getStartedAnswer} If you would rather start with something concrete, the free Growth Audit shows where you are losing inquiries, and the free teardown is a written look at your website.`,
       links: [
         { label: 'Contact page', href: '/contact/' },
-        { label: 'Free website audit', href: '/free-website-audit/' },
+        { label: 'Run my Growth Audit', href: '/growth-audit/' },
+        { label: 'Get a free teardown', href: '/free-website-audit/' },
       ],
       chips: ['How much does it cost?', 'How long does it take?', 'Talk to a person'],
     }),

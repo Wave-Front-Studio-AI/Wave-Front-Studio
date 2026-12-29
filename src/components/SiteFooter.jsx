@@ -43,7 +43,7 @@ function PinIcon() {
 
 export default function SiteFooter() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-place="footer">
       <div className="page-frame footer-directory">
         <div className="footer-intro">
           <a className="footer-brand" href="/" aria-label="Wavefront Studio home">
@@ -54,13 +54,13 @@ export default function SiteFooter() {
             <a href={contact.phoneHref} aria-label={`Call ${contact.phone}`}>
               <PhoneIcon />
             </a>
-            <a href={contact.instagram} target="_blank" rel="noreferrer noopener" aria-label="Wavefront Studio on Instagram">
+            <a href={contact.instagram} target="_blank" rel="noreferrer noopener" aria-label="Wavefront Studio on Instagram, opens in a new tab">
               <InstagramIcon />
             </a>
             <a href={contact.emailHref} aria-label={`Email ${contact.email}`}>
               <MailIcon />
             </a>
-            <a href={contact.maps} target="_blank" rel="noreferrer noopener" aria-label="Wavefront Studio on Google Maps">
+            <a href={contact.maps} target="_blank" rel="noreferrer noopener" aria-label="Wavefront Studio on Google Maps, opens in a new tab">
               <PinIcon />
             </a>
           </div>

@@ -1,7 +1,10 @@
 name: Scheduled publish
 
-# Each weekday morning: publish any blog draft in blog-agent/drafts/ whose date
-# has arrived (publish-post.mjs holds the rest), check and build the site, then
+# Each weekday morning: publish any APPROVED blog draft whose date has arrived.
+# Approved means it is in blog-agent/drafts/ on main, which happens when a person
+# merges its pull request (blog-draft-pr.yml). A file pushed there any other way is
+# held (blog-agent/approval.mjs). Files in blog-agent/queue/ are not
+# approved and are refused. It takes every draft in drafts/ that is due (publish-post.mjs holds the rest), check and build the site, then
 # commit to main. The push deploys through Vercel. If nothing was due, it
 # triggers a rebuild instead so scheduled pages in src/data/schedule.js go live.
 #
@@ -17,24 +20,28 @@ on:
 
 permissions:
   contents: write
+  pull-requests: read
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: main
+          fetch-depth: 0 # approval.mjs reads which commit last touched a draft
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           cache: npm
 
       - name: Publish drafts that are due
         id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          node blog-agent/publish-post.mjs --all
+          node blog-agent/publish-post.mjs --all --merged-only
           if git diff --quiet; then
             echo "published=false" >> "$GITHUB_OUTPUT"
           else

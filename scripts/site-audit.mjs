@@ -1,11 +1,12 @@
 import { existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { routes, staticPages } from '../src/routes.js'
 import { freeSetupFaqs, siteFaqs } from '../src/data/faqs.js'
 import { siteOrigin } from '../src/data/site.js'
 import { posts } from '../src/data/generated/posts.js'
+import { showElevated, showMichigan, showSmith, waitingPictures, waitingVideos } from '../src/lib/pending.js'
 
 const dist = resolve(import.meta.dirname, '../dist')
 const routePaths = new Set([...routes.map(({ path }) => path), ...staticPages])
@@ -39,7 +40,7 @@ function checkCsp(path, html) {
     if (!policy.includes(hash)) failures.push(`${path}: an inline script is not in the CSP`)
   }
 }
-for (const file of ['404.html', 'free-website-audit/index.html', 'black-friday/index.html']) checkCsp(`/${file}`, await readFile(resolve(dist, file), 'utf8'))
+checkCsp('/404.html', await readFile(resolve(dist, '404.html'), 'utf8'))
 
 for (const route of routes) {
   const file = route.path === '/' ? resolve(dist, 'index.html') : resolve(dist, `.${route.path}index.html`)
@@ -158,6 +159,25 @@ if (/https?:\/\/wavefrontstudiollc\.com/.test(llms)) failures.push('llms.txt: li
 for (const { path, kind } of routes) {
   if (['service', 'custom-work', 'location', 'state', 'post', 'guide'].includes(kind) && !llms.includes(`(${siteOrigin}${path})`)) {
     failures.push(`llms.txt: missing ${path}`)
+  }
+}
+
+// Work waiting for a yes must leave no trace in a live build. To check one:
+//   VERCEL_ENV=production npm run build && VERCEL_ENV=production node scripts/site-audit.mjs
+if (waitingPictures.length) {
+  const waitingWords = [
+    ...(showElevated ? [] : ['elevated-case-study', '(work|gallery)\\/elevated-', 'Jason Lone', 'Elevated (Curb|Resin)']),
+    ...(showMichigan ? [] : ['gallery\\/michigan-', 'Resin Bound of Northern Michigan', 'resinboundofnorthernmichigan']),
+    ...(showSmith ? [] : ['gallery\\/smith-', 'smithlandmanagement\\.net']),
+  ]
+  const waitingText = new RegExp(waitingWords.join('|'), 'i')
+  for (const name of await readdir(dist, { recursive: true })) {
+    if (/^demos[\\/]/.test(name)) continue
+    if (/images[\\/](work|gallery)[\\/]/.test(name) && waitingPictures.some((start) => name.split(/[\\/]/).pop().startsWith(start))) failures.push(`${name}: picture of work that is not approved yet`)
+    if (/^videos[\\/]/.test(name) && waitingVideos.some((start) => name.split(/[\\/]/).pop().startsWith(start))) failures.push(`${name}: video of work that is not approved yet`)
+    if (!/\.(html|js|json|xml|txt|css)$/.test(name)) continue
+    const text = await readFile(resolve(dist, name), 'utf8')
+    if (waitingText.test(text)) failures.push(`${name}: mentions work that is not approved yet`)
   }
 }
 

@@ -1,84 +1,73 @@
 import Layout from '../components/Layout.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
-import { Breadcrumbs, CtaBand, EnquiryForm, FaqAccordion, SectionHeading } from '../components/shared.jsx'
-import { contact, siteOrigin } from '../data/site.js'
-import { breadcrumbs, pageGraph } from '../data/seo.js'
+import PageOpen from '../components/PageOpen.jsx'
+import { CtaBand, EnquiryForm, FaqAccordion, Testimonials } from '../components/shared.jsx'
+import { Actions, Links } from './ServicePage.jsx'
+import { contact } from '../data/site.js'
+import { breadcrumbs, pageGraph, serviceNode, webPage } from '../data/seo.js'
 import { tradePages } from '../data/tradePages.js'
 
-// A landing page for one kind of business (src/data/tradePages.js). The layout is the
-// same on all three: the problem and the form first, then the leaks, what we build with
-// the prices from the package builder, a worked example, and questions.
+// A landing page for one kind of business (src/data/tradePages.js): the problem
+// and the two actions first, then the leaks, what we build with prices from the
+// package builder, a worked example, and questions.
 export default function TradePage({ page }) {
   const canonical = `/${page.slug}/`
-  const trail = [['Home', '/'], ['Our Services', '/services/'], [page.short.charAt(0).toUpperCase() + page.short.slice(1), canonical]]
+  const name = page.short.charAt(0).toUpperCase() + page.short.slice(1)
+  const trail = [['Home', '/'], ['Services', '/services/'], [name, canonical]]
   const others = tradePages.filter((item) => item.slug !== page.slug)
 
   const schema = pageGraph(
-    {
-      '@type': 'WebPage',
-      '@id': `${siteOrigin}${canonical}#webpage`,
-      url: `${siteOrigin}${canonical}`,
-      name: page.metaTitle,
-      description: page.metaDescription,
-    },
+    webPage({ path: canonical, name: page.metaTitle, description: page.metaDescription }),
+    serviceNode({ path: canonical, name: `Websites and marketing for ${page.short}`, description: page.metaDescription }),
     breadcrumbs(trail),
     {
       '@type': 'FAQPage',
-      '@id': `${siteOrigin}${canonical}#faq`,
-      url: `${siteOrigin}${canonical}`,
-      mainEntity: page.faqs.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
+      mainEntity: page.faqs.map(([question, text]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text } })),
     },
   )
 
   return (
-    <Layout className="trade-page" seo={{ title: page.metaTitle, description: page.metaDescription, canonical, schema }}>
-      <section className="offer-hero ny-hero">
-        <div className="page-frame ny-hero-grid">
-          <div className="ny-copy">
-            <Breadcrumbs trail={trail} />
-            <h1>{page.h1}</h1>
-            <p className="ny-lede">{page.lede}</p>
-            <p className="trade-actions">
-              <a className="kinetic-button group" href="/free-website-audit/">
-                <span>Get the free website audit</span>
-                <span className="button-island">
-                  <ArrowIcon className="size-4" />
-                </span>
-              </a>
-              <a className="text-link" href={contact.booking} target="_blank" rel="noreferrer noopener">
-                Or book a 20 minute call
-              </a>
-            </p>
-          </div>
-
+    <Layout className="sp-page trade-page" seo={{ title: page.metaTitle, description: page.metaDescription, canonical, schema }}>
+      <PageOpen
+        trail={trail}
+        title={page.h1}
+        side={
           <EnquiryForm
             heading="Tell us what is happening"
-            copy="A few lines is enough. We reply within 4 business hours."
-            subjectDefault={`Enquiry from the ${page.short} page`}
+            copy="A few lines is enough."
+            subjectDefault={`Inquiry from the ${page.short} page`}
             source={page.slug}
             essentialOnly
           />
-        </div>
-      </section>
+        }
+      >
+        <p className="wf-answer">{page.lede}</p>
+        <Actions />
+        <p className="wf-note">
+          Or <a className="sp-link" href={contact.booking} target="_blank" rel="noreferrer noopener">book a 30 minute call</a>
+        </p>
+      </PageOpen>
 
-      <section className="chapter">
+      <section className="wf-band is-white">
         <div className="page-frame">
-          <SectionHeading title={page.leaksHeading} />
-          <div className="point-list cols-3">
+          <div className="sp-head"><h2 className="wf-title is-wide">{page.leaksHeading}</h2></div>
+          <ul className="wf-rows sp-rows">
             {page.leaks.map(([title, body]) => (
-              <div key={title}>
+              <li key={title}>
                 <h3>{title}</h3>
                 <p>{body}</p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section className="chapter">
+      <section className="wf-band is-ink">
         <div className="page-frame">
-          <SectionHeading title={page.buildsHeading} copy="Prices are the same ones in our package builder, so you can check them yourself." />
-          <ul className="trade-builds">
+          <div className="sp-head">
+            <h2 className="wf-title is-wide">{page.buildsHeading}</h2>
+            <p className="wf-lede">Prices are the ones in our package builder, so you can check them yourself.</p>
+          </div>
+          <ul className="wf-rows sp-prices">
             {page.builds.map((item) => (
               <li key={item.name}>
                 <div>
@@ -89,46 +78,39 @@ export default function TradePage({ page }) {
               </li>
             ))}
           </ul>
-          <p className="trade-note">
-            <a className="text-link" href="/package-builder/">
-              Build your own package and see the total <ArrowIcon />
-            </a>
-          </p>
+          <Links links={[['Build a package and see the total', '/package-builder/']]} />
         </div>
       </section>
 
-      <section className="chapter">
-        <div className="page-frame service-single">
+      <section className="wf-band is-mist">
+        <div className="page-frame sp-two">
+          <h2 className="wf-title">{page.payback.title}</h2>
           <div>
-            <h2>{page.payback.title}</h2>
             {page.payback.body.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph} className="wf-body sp-gap">{paragraph}</p>
             ))}
+            <Links links={page.links} />
           </div>
         </div>
       </section>
 
-      <FaqAccordion items={page.faqs} heading={{ title: 'Questions we get asked' }} />
+      <FaqAccordion items={page.faqs} heading={{ title: `Questions from ${page.short}` }} />
 
-      <section className="chapter">
-        <div className="page-frame">
-          <SectionHeading title="Other businesses we build for" />
-          <div className="related-links">
-            {others.map((item) => (
-              <a href={`/${item.slug}/`} key={item.slug}>
-                {item.short.charAt(0).toUpperCase() + item.short.slice(1)}
-                <ArrowIcon />
-              </a>
-            ))}
-          </div>
+      <Testimonials />
+
+      <section className="wf-band is-tight is-white">
+        <div className="page-frame sp-two">
+          <h2 className="wf-subtitle">We also build for</h2>
+          <Links links={[...others.map((item) => [item.short.charAt(0).toUpperCase() + item.short.slice(1), `/${item.slug}/`]), ['Web design in Sarasota', '/web-design-sarasota-fl/'], ['What a website costs', '/website-design-cost/']]} />
         </div>
       </section>
 
       <CtaBand
-        title="Start with the free website audit"
-        copy="We look at your site on a phone, your Google profile and your contact form, and tell you what is leaking. You keep the audit whether or not you hire us."
-        label="Get the free audit"
-        href="/free-website-audit/"
+        title="Find where your inquiries are going"
+        copy="Run the Growth Audit between jobs. It takes about two minutes and works on a phone."
+        label="Run my Growth Audit"
+        href="/growth-audit/"
+        secondary={['Get a free teardown', '/free-website-audit/']}
       />
     </Layout>
   )

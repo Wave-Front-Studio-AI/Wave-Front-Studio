@@ -1,181 +1,24 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { ArrowIcon, ChevronIcon } from './Icons.jsx'
-import { clientSites } from '../data/clientSites.js'
-import { contact, googleListingUrl, isHiddenReviewer, offeringGroups, testimonialsHeading } from '../data/site.js'
-import { deliverLead } from '../formSubmission.js'
+import { ChevronIcon } from './Icons.jsx'
+import { contact, googleListingUrl, isHiddenReviewer, promise, testimonialsHeading } from '../data/site.js'
+import { arrangeReviews } from '../lib/arrangeReviews.js'
+import { deliverLead, mailtoFallback } from '../formSubmission.js'
+import { track } from '../lib/track.js'
 import { SMS_CONSENT_CURRENT, SMS_MARKETING_CONSENT_CURRENT } from '../data/smsConsent.js'
-import { holidayDealActive } from '../holidayWindow.js'
-import { CONTRACTOR_MOCKUPS } from '../templates/contractorMockups.js'
-
-/* ------------------------------------------------------------------ */
-/* Template showcase                                                   */
-/* ------------------------------------------------------------------ */
-
-// The free homepage mock-ups we built for contractors (src/templates/contractorMockups.js),
-// each a finished one page site. While the Black Friday sale runs the section sells the
-// $1 Website. After Dec 1 it shows them as our work and points to the contact page. The
-// prerendered page is the sale version, and the browser switches it after the deadline.
-const SHOWCASE = CONTRACTOR_MOCKUPS
-
-export function TemplateShowcase({ title = 'Homepages we have built for contractors', className = '', animate = false }) {
-  const enter = animate ? { 'data-enter': 'up' } : {}
-  const [dealOn, setDealOn] = useState(true)
-  useEffect(() => setDealOn(holidayDealActive()), [])
-  const heading = dealOn ? title : 'Homepages we have built for contractors'
-  const button = dealOn ? ['Build a website quote', '/1-dollar-website/#designs'] : ['Start a project', '/contact/']
-  return (
-    <section className={`demo-sites chapter ${className}`} id="templates">
-      <div className="page-frame">
-        <div className="home-center-head" {...enter}>
-          <h2>{heading}</h2>
-          <p>
-            {dealOn
-              ? 'Each one is a sample homepage we built for a contractor. Want one like it? Build a website quote in the package builder.'
-              : 'Finished homepages we built for contractors, from floor coatings to roofing to landscaping.'}
-          </p>
-        </div>
-        <ul className="demo-grid">
-          {SHOWCASE.map((template) => (
-            <li key={template.slug} {...enter}>
-              <a className="demo-card" href={`/demos/contractors/${template.slug}/`}>
-                <img src={`/images/contractors/${template.slug}.webp`} alt={`Homepage mock-up for ${template.name}`} width="1200" height="900" loading="lazy" decoding="async" />
-                <span className="demo-card-body">
-                  <span className="demo-kind">Contractor mock-up</span>
-                  <strong>{template.name}</strong>
-                  <span className="demo-what">{template.what}</span>
-                  <span className="text-link">
-                    See the homepage <ArrowIcon />
-                  </span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="template-showcase-more" {...enter}>
-          <a className="kinetic-button group" href={button[1]}>
-            <span>{button[0]}</span>
-            <span className="button-island">
-              <ArrowIcon className="size-4" />
-            </span>
-          </a>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/* Client websites                                                     */
-/* ------------------------------------------------------------------ */
-
-// Real sites we built for clients, each linking to the live address.
-export function ClientSites({ className = '', animate = false }) {
-  const enter = animate ? { 'data-enter': 'up' } : {}
-  return (
-    <section className={`demo-sites chapter ${className}`} id="client-sites">
-      <div className="page-frame">
-        <div className="home-center-head" {...enter}>
-          <h2>Client websites you can open today</h2>
-          <p>We built all four. Three belong to installers of Resin Rock, our sister company.</p>
-        </div>
-        <ul className="demo-grid is-pairs">
-          {clientSites.map((site) => (
-            <li key={site.name} {...enter}>
-              <a className="demo-card" href={site.href} target="_blank" rel="noreferrer noopener">
-                <img
-                  src={site.image}
-                  srcSet={`${site.small} 720w, ${site.image} 1080w`}
-                  sizes="(max-width: 620px) calc(100vw - 36px), (max-width: 1280px) 47vw, 600px"
-                  alt={site.alt}
-                  width="1080"
-                  height="675"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="demo-card-body">
-                  <span className="demo-kind">{site.tie}</span>
-                  <strong>{site.name}</strong>
-                  <span className="demo-what">{site.what}</span>
-                  <span className="text-link">
-                    Visit the site <ArrowIcon />
-                  </span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
 
 /* ------------------------------------------------------------------ */
 /* Headings                                                            */
 /* ------------------------------------------------------------------ */
 
-export function SectionHeading({ title, copy, as: Heading = 'h2', dark = false, align = 'split', children }) {
+export function SectionHeading({ title, copy, as: Heading = 'h2', align = 'split', children }) {
   return (
-    <div className={`section-head ${dark ? 'is-dark' : ''} is-${align}`}>
+    <div className={`section-head is-${align}`}>
       <Heading>{title}</Heading>
       {copy || children ? (
         <div className="section-head-aside">
           {copy ? <p>{copy}</p> : null}
           {children}
         </div>
-      ) : null}
-    </div>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/* Services index                                                      */
-/* ------------------------------------------------------------------ */
-
-// Services grouped by the job they do for the customer, with the free audit
-// set apart as the starting point. Each service row is a whole-row link.
-// `compact` lists the services by name only. The city pages use it: the
-// one-line descriptions are the same on every page, and each service has its
-// own page that says it better, so the city page stays about the city.
-export function OfferingList({ items, compact = false }) {
-  const start = items.find((item) => item.group === 'start')
-  return (
-    <div className={`offering-groups ${compact ? 'is-compact' : ''}`}>
-      {offeringGroups.map((group) => {
-        const members = items.filter((item) => item.group === group.id)
-        if (!members.length) return null
-        return (
-          <section className="offering-group" key={group.id} aria-labelledby={`offering-${group.id}`}>
-            <header>
-              <h3 id={`offering-${group.id}`}>{group.title}</h3>
-              <p>{group.copy}</p>
-            </header>
-            <ul>
-              {members.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href}>
-                    <strong>{item.name}</strong>
-                    {compact ? null : <span>{item.copy}</span>}
-                    <ArrowIcon />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )
-      })}
-      {start ? (
-        <aside className="offering-start">
-          <div>
-            <h3>Not sure where to start?</h3>
-            <p>{start.copy}</p>
-          </div>
-          <a className="kinetic-button light group" href={start.href}>
-            <span>Get a free site audit</span>
-            <span className="button-island">
-              <ArrowIcon className="size-4" />
-            </span>
-          </a>
-        </aside>
       ) : null}
     </div>
   )
@@ -202,8 +45,7 @@ export function Stars({ rating }) {
 }
 
 // The live Google rating and reviews from /api/reviews/. Fetched in the
-// browser only, once per page however many components ask; until it answers,
-// or if it cannot, the sections still link to the Google listing.
+// browser only, once per page however many components ask.
 let reviewsRequest = null
 function loadGoogleReviews() {
   reviewsRequest ||= fetch('/api/reviews/', { headers: { accept: 'application/json' } })
@@ -213,12 +55,13 @@ function loadGoogleReviews() {
   return reviewsRequest
 }
 
+// undefined while it loads, null when Google cannot be reached.
 export function useGoogleReviews() {
-  const [data, setData] = useState(null)
+  const [data, setData] = useState(undefined)
   useEffect(() => {
     let cancelled = false
     loadGoogleReviews().then((json) => {
-      if (!cancelled && json) setData(json)
+      if (!cancelled) setData(json)
     })
     return () => {
       cancelled = true
@@ -227,84 +70,72 @@ export function useGoogleReviews() {
   return data
 }
 
-// Google reviews are the section. Until they arrive (and in the prerendered
-// page, or for good if Google cannot be reached) it points to the listing.
+// After a form fails: the same answers in the visitor's own email, or a call.
+export function SendAnotherWay({ mailto }) {
+  return (
+    <>
+      {' '}
+      <a href={mailto}>Send it from your own email instead</a>, or call <a href={contact.phoneHref}>{contact.phone}</a>.
+    </>
+  )
+}
+
+// Google reviews, word for word, with a link to each. No star score and no
+// count: part of the listing was written by the team (hiddenReviewers in
+// data/site.js), so the total would not be a fair number. Until the reviews
+// arrive a short band links to the listing. If none come, the band goes: a
+// heading about reviews with no review under it looks broken.
 export function Testimonials() {
   const google = useGoogleReviews()
-  const reviews = google?.reviews || []
+  const { lead, rest } = arrangeReviews(google?.reviews)
+  const reviews = lead ? [lead, ...rest] : rest
   const listing = google?.mapsUrl || googleListingUrl
-  const onGoogle = reviews.length > 0
+  if (google !== undefined && !reviews.length) return null
 
   return (
-    <section className="testimonials chapter" id="testimonials">
+    <section className={`rv wf-band is-mist ${reviews.length ? '' : 'is-tight'}`} id="testimonials" aria-labelledby="rv-title" data-place="reviews">
       <div className="page-frame">
-        <SectionHeading title={testimonialsHeading.title}>
-          {google?.rating ? (
-            <p className="google-rating">
-              <strong>{google.rating.toFixed(1)}</strong>
-              <span>
-                <Stars rating={google.rating} />
-                <span>
-                  on Google{google.count ? `, from ${google.count} review${google.count === 1 ? '' : 's'}` : ''}
-                </span>
-              </span>
-            </p>
-          ) : (
-            <p>{testimonialsHeading.copy}</p>
-          )}
-          <span className="google-links">
+        <div className="rv-head">
+          <h2 className="wf-title" id="rv-title">
+            {testimonialsHeading.title}
+          </h2>
+          <div>
+            <p className="wf-body">{reviews.length ? testimonialsHeading.copy : testimonialsHeading.copyEmpty}</p>
             <a className="text-link" href={listing} target="_blank" rel="noreferrer noopener">
-              Read all our Google reviews <ArrowIcon />
+              Read them all on Google <span className="sr-only"> (opens in a new tab)</span>
             </a>
-            {google?.writeReviewUrl ? (
-              <a className="text-link" href={google.writeReviewUrl} target="_blank" rel="noreferrer noopener">
-                Leave a review <ArrowIcon />
-              </a>
-            ) : null}
-          </span>
-        </SectionHeading>
-
-        {onGoogle ? (
-          <div className="google-reviews">
-            <div className="google-review-grid">
-              {reviews.map((review) => (
-                <figure className="google-review" key={`${review.author}-${review.when}`}>
-                  <figcaption>
-                    {review.photo ? (
-                      <img src={review.photo} alt="" width="40" height="40" loading="lazy" referrerPolicy="no-referrer" />
-                    ) : (
-                      <span className="testimonial-initials" aria-hidden="true">
-                        {initials(review.author)}
-                      </span>
-                    )}
-                    <span>
-                      {review.authorUrl ? (
-                        <a href={review.authorUrl} target="_blank" rel="noreferrer noopener">
-                          {review.author}
-                        </a>
-                      ) : (
-                        <strong>{review.author}</strong>
-                      )}
-                      <span>{review.when}</span>
+          </div>
+        </div>
+        {reviews.length ? (
+          <div className="rv-list">
+            {reviews.map((review) => (
+              <figure className={review === lead ? 'is-lead' : undefined} key={`${review.author}-${review.when}`}>
+                <blockquote>{review.text}</blockquote>
+                <figcaption>
+                  {review.photo ? (
+                    <img src={review.photo} alt="" width="44" height="44" loading="lazy" referrerPolicy="no-referrer" />
+                  ) : (
+                    <span className="rv-initials" aria-hidden="true">
+                      {initials(review.author)}
                     </span>
-                  </figcaption>
-                  {review.rating ? <Stars rating={review.rating} /> : null}
-                  <blockquote>{review.text}</blockquote>
-                  {review.url ? (
-                    <a className="google-review-link" href={review.url} target="_blank" rel="noreferrer noopener">
-                      Read on Google
-                    </a>
-                  ) : null}
-                </figure>
-              ))}
-            </div>
-            <p className="google-attribution">
-              A selection of reviews from{' '}
-              <a href={listing} target="_blank" rel="noreferrer noopener">
-                Google Maps
-              </a>
-              , shown word for word.
-            </p>
+                  )}
+                  <span>
+                    <strong>{review.author}</strong>
+                    <span>
+                      {review.when}
+                      {review.url || review.authorUrl ? (
+                        <>
+                          {', '}
+                          <a href={review.url || review.authorUrl} target="_blank" rel="noreferrer noopener">
+                            on Google<span className="sr-only"> (opens in a new tab)</span>
+                          </a>
+                        </>
+                      ) : null}
+                    </span>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         ) : null}
       </div>
@@ -316,22 +147,27 @@ export function Testimonials() {
 /* CTA band                                                            */
 /* ------------------------------------------------------------------ */
 
-export function CtaBand({ title, copy, label = 'Get a free consultation', href = '/contact/', secondary }) {
+// The dark band that closes a page: one main action, and the teardown beside it
+// for anyone not ready. `secondary={null}` leaves the second one out.
+export function CtaBand({
+  title = 'See which step is losing you work',
+  copy = 'Seven short questions. You get the answer on the page before we ask who you are.',
+  label = 'Run my Growth Audit',
+  href = '/growth-audit/',
+  secondary = ['Get a free teardown', '/free-website-audit/'],
+}) {
   return (
-    <section className="cta-band">
+    <section className="cta-band" data-place="closing-band">
       <div className="page-frame">
         <h2>{title}</h2>
         {copy ? <p>{copy}</p> : null}
         <div className="cta-band-actions">
-          <a className="kinetic-button light group" href={href}>
+          <a className="kinetic-button group" href={href} data-cta={label}>
             <span>{label}</span>
-            <span className="button-island">
-              <ArrowIcon className="size-4" />
-            </span>
           </a>
-          {secondary ? (
-            <a className="text-link on-dark" href={secondary[1]}>
-              {secondary[0]} <ArrowIcon />
+          {secondary && secondary[1] !== href ? (
+            <a className="text-link" href={secondary[1]} data-cta={secondary[0]}>
+              {secondary[0]}
             </a>
           ) : null}
         </div>
@@ -391,9 +227,6 @@ export function BookCallButton({ label = 'Book a 30 minute call' }) {
   return (
     <a className="kinetic-button group" href={contact.booking} target="_blank" rel="noreferrer noopener">
       <span>{label}</span>
-      <span className="button-island">
-        <ArrowIcon className="size-4" />
-      </span>
     </a>
   )
 }
@@ -480,12 +313,15 @@ export function EnquiryForm({
   phoneOptional = false,
   // Extra [label, value] pairs stored with the enquiry, such as calculator results.
   extraFields = [],
-  submitLabel = 'Send my enquiry',
+  submitLabel = 'Send my message',
 }) {
   const [status, setStatus] = useState('')
   const [phase, setPhase] = useState('idle')
   const [confirmationName, setConfirmationName] = useState('')
   const [plan, setPlan] = useState('')
+  // The answers, written into an email, when the form could not be delivered.
+  const [mailto, setMailto] = useState('')
+  const started = useRef(false)
   const form = useRef(null)
   const thanks = useRef(null)
   // Set by "Send another message", so focus returns to the form it brings back.
@@ -516,12 +352,14 @@ export function EnquiryForm({
   async function submit(event) {
     event.preventDefault()
     if (phase === 'sending') return
-    const submittedName = new FormData(event.currentTarget).get('name')
+    const answers = new FormData(event.currentTarget)
+    const submittedName = answers.get('name')
     setPhase('sending')
+    setMailto('')
     setStatus('Sending your message…')
     try {
       await deliverLead(event.currentTarget, {
-        subject: subject ? `${subject} enquiry` : 'Website enquiry',
+        subject: subject ? `${subject} inquiry` : 'Website inquiry',
         source,
         fields: [
           ['Name', 'name'],
@@ -538,11 +376,20 @@ export function EnquiryForm({
       setStatus('')
       setPhase('submitted')
     } catch {
+      track('form_error', { form: source, reason: 'not delivered' })
       setPhase('idle')
-      setStatus(`We could not send the form. Please email ${contact.email} or call ${contact.phone}.`)
+      setStatus('We could not send the form. Nothing you typed is lost.')
+      setMailto(
+        mailtoFallback({
+          subject: subject ? `${subject} inquiry` : 'Website inquiry',
+          answers: ['name', 'company', 'phone', 'email', 'website', 'message'].map((key) => [key[0].toUpperCase() + key.slice(1), answers.get(key)]),
+        }),
+      )
     }
   }
 
+  // The confirmation takes the place of the form's own heading, at its level.
+  const Thanks = heading ? 'h2' : 'h3'
   if (phase === 'submitted') {
     return (
       <section className={`enquiry-form form-confirmation ${compact ? 'is-compact' : ''}`} role="status" aria-live="polite">
@@ -551,9 +398,9 @@ export function EnquiryForm({
             <path d="m6.5 12.5 3.4 3.4 7.6-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
-        <h3 ref={thanks} tabIndex={-1}>Thank you{confirmationName ? `, ${confirmationName}` : ''}.</h3>
-        <p>Your message reached the studio. We will reply using the details you gave us, usually within 4 business hours.</p>
-        <p>Rather talk it through first? Pick a time that suits you.</p>
+        <Thanks ref={thanks} tabIndex={-1}>Thank you{confirmationName ? `, ${confirmationName}` : ''}.</Thanks>
+        <p>Your message reached the studio. {promise.reply}</p>
+        <p>Want to skip the back and forth? Pick a time for a call.</p>
         <BookCallButton />
         <button
           className="text-link confirmation-reset"
@@ -564,14 +411,23 @@ export function EnquiryForm({
             setConfirmationName('')
           }}
         >
-          Send another message <ArrowIcon />
+          Send another message
         </button>
       </section>
     )
   }
 
   return (
-    <form ref={form} className={`enquiry-form ${compact ? 'is-compact' : ''}`} onSubmit={submit}>
+    <form
+      ref={form}
+      className={`enquiry-form ${compact ? 'is-compact' : ''}`}
+      onSubmit={submit}
+      onFocus={() => {
+        if (started.current) return
+        started.current = true
+        track('form_start', { form: source })
+      }}
+    >
       <Honeypot />
       {heading ? (
         <div className="enquiry-heading">
@@ -609,12 +465,13 @@ export function EnquiryForm({
           placeholder="(941) 555-0123"
         />
       </label>
-      <label>
+      {/* The last of an odd number of boxes takes the whole row. */}
+      <label className={essentialOnly && !websiteField ? 'enquiry-wide' : undefined}>
         <span>Email</span>
         <input required name="email" type="email" autoComplete="email" placeholder="you@company.com" />
       </label>
       {websiteField ? (
-        <label>
+        <label className={essentialOnly ? undefined : 'enquiry-wide'}>
           <span>Website URL</span>
           <input
             required
@@ -628,9 +485,9 @@ export function EnquiryForm({
           />
         </label>
       ) : null}
-      {/* The page already knows what the enquiry is about, so the subject rides
+      {/* The page already knows what the message is about, so the subject rides
           along hidden rather than being one more box to fill in. */}
-      <input name="subject" type="hidden" key={plan} defaultValue={subject || 'Website enquiry'} />
+      <input name="subject" type="hidden" key={plan} defaultValue={subject || 'Website inquiry'} />
       {essentialOnly ? null : (
         <label className="enquiry-wide">
           <span>
@@ -643,13 +500,12 @@ export function EnquiryForm({
       {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
       <button className="kinetic-button group enquiry-wide" type="submit" aria-disabled={phase === 'sending' || undefined}>
         <span>{phase === 'sending' ? 'Sending…' : submitLabel}</span>
-        <span className="button-island">
-          <ArrowIcon className="size-4" />
-        </span>
       </button>
       <p className="form-status enquiry-wide" role="status" aria-live="polite">
         {status}
+        {mailto ? <SendAnotherWay mailto={mailto} /> : null}
       </p>
+      <p className="form-promise enquiry-wide">{promise.reply}</p>
     </form>
   )
 }

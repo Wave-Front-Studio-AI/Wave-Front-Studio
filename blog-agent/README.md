@@ -1,93 +1,98 @@
-# blog-agent
+# The blog
 
-Tooling for writing and publishing posts on this site. Two small Node scripts and
-a contract; no dependencies beyond what the site already has.
+Nothing new goes on the blog unless a person has read it and approved it.
 
-This exists because posts live as inline HTML inside `src/data/generated/posts.js`
-and their routes live in `src/routes.js`. Adding one by hand means editing two
-files consistently and remembering a set of house conventions that were previously
-written down nowhere. That is the part this automates.
+## Where a post is
 
-## Writing a post
-
-```bash
-cp blog-agent/drafts/_template.mjs blog-agent/drafts/2026-w38-my-topic.mjs
-# write it, then:
-node blog-agent/validate-post.mjs blog-agent/drafts/2026-w38-my-topic.mjs
-```
-
-Read `CONTENT-CONTRACT.md` first. It has the voice, the required structure, and
-the thresholds — all measured from the posts already published, so a passing
-draft looks like the rest of the blog.
-
-## Publishing
-
-```bash
-node blog-agent/publish-post.mjs blog-agent/drafts/2026-w38-my-topic.mjs
-npm run check
-npm run build
-```
-
-The publisher validates first and refuses to write if anything fails. It changes
-exactly two files — `src/data/generated/posts.js` and `src/routes.js` — and is
-idempotent, so a slug already published is skipped rather than duplicated. Add
-`--dry-run` to see what it would do.
-
-Posts are prepended, because `BlogIndex` renders the array in order with no sort,
-so newest belongs first.
-
-## Admin panel
-
-```bash
-npm run blog:admin
-```
-
-Prints a link to open in your browser. It runs on this computer only. From there:
-pick a post, publish it into the site files (or tick "publish early" for a
-scheduled one), check and build, commit, then push, which deploys. Each start makes
-a new random token, so the link stops working when you stop the server.
-
-## Checking what is already live
-
-```bash
-node blog-agent/validate-post.mjs --live
-```
-
-Runs the same rules against the published posts. Useful after changing a rule:
-if the contract no longer describes the blog, one of the two is wrong. It
-currently passes on all of them, with two warnings on
-`let-them-see-it-before-they-buy-it`, which carries two percentages that predate
-this tooling and have no source recorded.
-
-## Files
-
-| File | What it is |
+| Folder or file | What it means |
 |---|---|
-| `CONTENT-CONTRACT.md` | The house rules and the evidence behind each threshold |
-| `validate-post.mjs` | Gate a draft; also audits published posts with `--live` |
-| `publish-post.mjs` | Write a validated draft into the site |
-| `drafts/_template.mjs` | Annotated starting point |
-| `drafts/*.mjs` | Source of record for published posts |
+| `blog-agent/calendar/` | Ideas with dates. Not written yet. |
+| `blog-agent/queue/` | Written, waiting for approval. Never published from here. |
+| `blog-agent/drafts/` | Approved. Publishes by itself on its date. |
+| `src/data/generated/posts.js` | Already live. Nobody edits this by hand. |
 
-Files beginning with `_` are ignored by both scripts.
+The six posts that were already in `drafts/` before this change keep their dates
+and publish through January 8, 2027. After that, only approved posts go out: the
+daily job holds any other file in `drafts/` that did not arrive through a merged
+pull request, and says so with a warning on its run in the **Actions** tab.
 
-## Errors and warnings
+A post that goes out later than its date (a late merge, a missed run) is dated
+the day it goes live.
 
-Errors block. They are the things a script can be certain about: a slug that
-collides, a word count outside the house range, an internal link that resolves to
-nothing, an invented client quote, unbalanced HTML.
+## Your routine: Monday, Wednesday and Friday, from January 11, 2027
 
-Warnings never block. They mark what a script cannot judge: a percentage that
-needs a source, vague attribution like "studies show", promise-shaped wording, a
-missing callout. Read them; most of the time they are pointing at something real.
+At 12:30 UTC (7:30am Eastern in winter) GitHub takes the oldest draft in the
+queue, checks it and opens a **draft pull request**. A pull request is a
+proposed change that waits for your yes.
 
-## Not covered here
+1. Open the repository on github.com and click **Pull requests**.
+2. Open the one whose name starts with **Blog:**.
+3. Wait for Vercel to leave a comment with a preview link. Open it and add the
+   post's address to the end (the checklist in the pull request tells you what).
+4. Read the post on your phone. Open every link under **Sources**.
+5. To approve: tick off **What the checks want you to confirm**, press **Ready
+   for review**, then **Merge pull request**, then **Confirm**. It publishes on
+   its date, or the next weekday morning if that date has passed.
+6. To reject: press **Close pull request**. To stop it coming back, also delete
+   its file from `blog-agent/queue/`.
 
-This publishes into the repository. It does not deploy, and it does not decide
-what to write about. Topic selection, research, and fact-checking are upstream of
-it — the contract's Claims section sets the standard those have to meet.
+Only one blog pull request is open at a time. If you leave one waiting, the next
+one waits too, and each skipped run shows a warning in the **Actions** tab with
+how long it has been open. The pull request says when the queue will run out. If
+it does, GitHub opens an issue called "Blog queue is empty".
 
-The AI Site (`AIWebsite.git`) has a separate, much heavier blog agent with its own
-research protocol, markdown pipeline, and image requirements. The two blogs are
-not interchangeable: different length, different byline, different structure, no
-images here. Do not copy a post from one to the other.
+## One setting to switch on once
+
+On github.com open the repository, then **Settings**, **Actions**, **General**.
+Under **Workflow permissions** tick **Allow GitHub Actions to create and approve
+pull requests** and press **Save**. Without it the checks run but no pull request
+appears.
+
+## Writing the next batch
+
+Open Claude in this repository and paste:
+
+> Read blog-agent/CONTENT-CONTRACT.md and blog-agent/calendar/. Write drafts for
+> the next six calendar entries that have no file yet, one file each in
+> blog-agent/queue/, named with the date and slug. Use the format of the files
+> already in queue/. Open every source before you cite it, and invent no numbers,
+> clients or results. Run `npm run blog:check` on each file until it passes, then
+> show me the titles. Do not publish anything.
+
+When the calendar itself runs out, ask Claude to add the next month to
+`blog-agent/calendar/` first.
+
+## Useful commands
+
+```bash
+npm run blog:next                                  # what is next, what is missing
+npm run blog:check blog-agent/queue/<file>.mjs     # check one draft
+node blog-agent/draft-pr.mjs --dry-run             # rehearse the routine, changes nothing
+```
+
+To read every unpublished draft on your own computer:
+
+```bash
+# Windows PowerShell
+$env:SHOW_DRAFTS='1'; npm run dev
+```
+
+Preview links on Vercel show drafts too, with a yellow "Draft waiting for
+approval" banner. The live site never includes them.
+
+## What the checks do
+
+- `validate-post.mjs`: the shape, length, links, spelling and sources rules in
+  `CONTENT-CONTRACT.md`. An "error" blocks the post. A "review" line is for you.
+- `anti-ai-check.mjs`: phrases and sentence shapes that read as machine-written.
+- Then the site's own code check and a full build.
+
+No check can tell whether a fact is true. That is what your read is for.
+
+## Other tools
+
+- `draft-pr.mjs` opens the pull request. `publish-post.mjs` puts an approved
+  post into the site and refuses anything in `queue/`. Running it yourself, or
+  through the admin panel, counts as your own approval.
+- `npm run blog:admin` opens a local panel for publishing an approved draft early.
+- `node blog-agent/validate-post.mjs --live` rechecks the published posts.

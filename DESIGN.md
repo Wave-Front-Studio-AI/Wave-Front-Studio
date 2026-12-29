@@ -1,173 +1,191 @@
 # Design rules
 
-How this site looks and reads, written down so every change (by a person or an
-AI tool) starts from the same decisions instead of drifting back to template
-defaults. The values live in `:root` in `src/styles.css`; this file says how
-to use them and what not to add.
+How this site looks, moves and reads, written down so every change (by a person
+or an AI tool) starts from the same decisions. Values live in `:root` in
+`src/styles.css`. Shared layout classes live in `src/styles/system.css`. What
+the studio sells and to whom is in `PRODUCT.md`.
 
-The rules came out of a September 2026 pass that removed the usual "AI slop"
-tells: purple-blue glows, grid-line backgrounds, stock photos of smiling teams,
-counters that spin up to invented numbers, a small caps label above every
-heading, and copy full of dashes and "not just X, it's Y".
+The owner picked this look on December 29, 2026, after turning down a grey one.
+It is close to how a car maker presents one car at a time. The page layouts are
+in `src/styles.css`, `system.css` and `film.css`.
+
+## The idea
+
+**One thing at a time, on black.** A page opens on one full-screen picture of the
+studio's own work, with its name in thin capitals, one line and one white button.
+The sections after it are quiet: white, light grey and near-black. If a section
+needs an ornament to look finished, it needs a better picture or fewer words.
+
+- **Show marketing at work.** This studio sells marketing, so the subject is a
+  website, a reel, a tool or a new request on a screen. Never stone, tools or a
+  job site.
+- **What is on a screen is real.** Pages and reels come from sites and accounts
+  the studio runs, with a small line in the corner saying whose they are. The
+  alert on the phone is a plain email alert, because that is what gets sent. No
+  app of ours appears, because we do not sell one.
+
+## The first screen
+
+- The home page opens on four films (`src/components/Films.jsx`): a promise, the
+  website, the marketing, the follow-up.
+- Every other page opens with `src/components/PageOpen.jsx`: a still, the h1, one
+  line, one button. Never build a hero by hand. `src/data/pagePictures.js` says
+  which picture a page gets and whose screen it shows.
+- `short` is for pages people come to read or use: legal pages, articles, the
+  package builder. `side` puts a form or a video on the first screen, on a page
+  whose whole job is that form.
+- Words sit on the dark side of the picture, on the left, and at the bottom on a
+  phone. The shade under them is part of the component. Measure contrast on the
+  real picture before shipping a new one.
+- **The header** is clear over the opening and black after it: Menu on the left,
+  logo in the middle. On the right a computer shows the phone number and Growth
+  Audit, and a phone shows Call us. Menu opens the site's main pages on one dark
+  screen. There is no bar at the bottom of a phone.
+
+## Bands
+
+- A page is a stack of full-width bands (`.wf-band`): white, light grey
+  (`.is-mist`), near-black (`.is-ink`). Two bands of the same color in a row share
+  their space, so the gap counts once. That rule is at the top of `system.css`.
+- One band holds one idea and at most one main action.
+- The page closes on `.cta-band`: one sentence and one button on dark leather.
+  Not on the home page, which closes on the calendar.
+- **Lines, not boxes.** Lists, steps, prices, questions and tables are told apart
+  by space and a 1px line above each. A filled panel is only for something to fill
+  in or press: a form, a calculator, a quote.
 
 ## Type
 
-- **Headings:** Outfit, weight 600, letter-spacing `-0.02em`. It is also the
-  font in the quote PDFs, so it stays.
-- **Body and UI:** IBM Plex Sans, self-hosted from `public/fonts/`. Not Inter,
-  not Geist, not a system stack.
-- Body text is at least `1rem`. Small print never goes below `0.8125rem`.
-- Headings are sentence case: "What we build", not "What We Build". Page and
-  product names keep their capitals.
-- No uppercase, letter-spaced labels. If a label is needed, it is sentence
-  case, `0.875rem`, weight 600, `--muted`.
-- No small label above a heading that repeats or pre-announces it. The heading
-  does that job on its own.
+- **Jost** for everything, self-hosted: 300 for headings and large text, 400 for
+  text, 500 for strong words. No second typeface.
+- An h1 and an h2 are names: thin capitals, spaced 0.08em. An h3 is a sentence in
+  sentence case. `.wf-subtitle` is an h2 that reads as a sentence. An h1 over 44
+  characters gets `.is-long`: smaller, and closer together on a phone.
+- Buttons are capitals too, at 0.875rem. Nothing else is: no small label above a
+  heading, no section numbers. Numbers appear only on real steps.
+- Body is 1.125rem; small print never goes under 0.875rem. Lines stay under about
+  70 characters.
+- Headings end without a period unless they are two sentences.
 
-## Colour
+## Color
 
 | Token | Use it for |
 | --- | --- |
-| `--ink` | text, dark sections, primary buttons |
-| `--text` | paragraphs |
-| `--muted` | secondary text and labels (passes AA on paper) |
-| `--brand-deep` | links and small blue text on white |
-| `--brand` | sky blue `#3578c1`: hover borders, bars, focus rings, and the header button's hover fill with white text (4.56:1, AA) |
-| `--cyan` | the accent, logo teal `#2bb3c8`: fills (button sweep, ticks, flags) with ink text on top; never text on white, and never text, lines or icons on navy or photos (see Teal on navy) |
-| `--cyan-deep` | teal text and ticks on white |
-| `--paper`, `--white`, `--mist` | surfaces |
+| `--ink` | dark bands, words on light, buttons on light |
+| `--paper` | white bands |
+| `--wall` | light grey bands |
+| `--panel`, `--inset` | a form or tool on a band, and a box inside it |
+| `--btn`, `--btn-text`, `--btn-over` | the one button; a dark band turns it white |
+| `--text`, `--muted` | paragraphs, secondary text |
+| `--line`, `--line-strong`, `--line-control` | thin lines, edges of fields |
 
-- No gradients on surfaces, text, buttons or progress bars. Dark sections are
-  flat `--ink`.
-- No glows: no coloured `box-shadow`, no `text-shadow`, no radial halos behind
-  content, no cursor spotlights.
-- No decorative background patterns (grid lines, dot fields, orbit rings).
+- Black, white and near-black. Teal is only in the logo, in the light inside the
+  pictures and on the one winning pin of the map.
+- Text is at least 4.5:1 on what it sits on, large text and control edges 3:1.
+- No glows, blurred blobs, patterns or colored shadows. The only gradient is the
+  black shade under words on a picture.
 
-- **Teal on navy:** the accent teal (`--cyan`) is never used for text, lines or icons on navy or on photos. It passes contrast there, but it reads dim. Dark sections use white, and the teal appears as a fill with navy on it (ticks on white cards, button hover sweeps, the funnel).
-- **Text on dark backgrounds:** at least 85% white and at least 14px, footer and menu small print included. The one exception is the 72% "not included" lines in a dark plan card.
+## Shape
 
-## Shape and depth
+- Corners are square. Buttons are pills. Lines are 1px.
+- A form field is a line to write on, not a box.
+- Only things that float over the page (dialogs, the chat) get a shadow.
 
-- Radius scale: `--r-sm` 8px (inputs, chips), `--r-md` 12px (cards, media),
-  `--r-lg` 16px (forms, big panels). Buttons are pills. Nothing else.
-- Cards on the page get a 1px border and no shadow. Shadows (`--shadow-lift`)
-  are only for things that float: dropdowns, dialogs, the chat assistant.
-- No `backdrop-filter`.
-- Don't nest cards inside cards.
+## Pictures and films
 
-## Layout
+- Real screens first: sites the studio built, with a caption saying whose they
+  are. Nothing is drawn around them and nothing is laid over them.
+- `src/data/ourSites.js` lists the sites. `src/lib/pending.js` has a switch for
+  each client who has not said yes to being shown. While it is off, their work
+  and its files stay out of the live site and still show in previews.
+- The note under an opening picture says whose screen it is, on phones too. A
+  made-up screen says so (`a sample chat`).
+- Sample homepages come after real work and always say the business is made up.
+- No stock photos, no AI-made people or places, no drawn screens that pretend to
+  be a product.
+- **Making one:** real screens are captured with a browser and played on a phone
+  or laptop built in Blender, on black leather with one cold light. The scene
+  files live with the studio's work files (`Work/Wavefront/film-source`), not
+  here. A still ships in `public/images/film/` as `name-1440`, `name-2560`,
+  `name-m-720` and `name-m-1080`, all webp.
+- **Films** are silent loops of about six seconds in `public/videos/film/`, with a
+  still. The still loads first and stays for anyone who asked for less motion or
+  less data. One Pause button stops all of them; a film that moves for more than
+  five seconds has to have it.
 
-- Not every list is a grid of identical cards. Services are an index of rows
-  (`.offering-list`), features are a ruled checklist (`.tick-list.is-columns`),
-  points are ruled columns (`.point-list`). Reach for a card only when the
-  thing is clickable or genuinely separate.
-- Numbers only on real sequences (`.process-timeline`). No "01 / 02 / 03" on
-  things that aren't steps.
-- No stat banners, counters or skill bars. A figure appears only with a named
-  source on the same page (the Lost Lead Calculator is the model).
-- Line length for reading copy stays around 64 to 72 characters.
+## Movement
 
-## Imagery
+- Smooth and restrained. The films move, screenshots glide in as they are
+  scrolled to, and the row of sites can be dragged or stepped through. Everything
+  else holds still.
+- Scrolling goes one film at a time on the home page. Touch screens use scroll
+  snapping, a mouse or keyboard uses `src/lib/settleOnFilms.js`. It never takes
+  over the wheel, and below the films the page scrolls normally.
+- No 3D on the home page. The one 3D scene is the map on the Resin Rock case
+  study. It draws only while the visitor scrolls, loads at 960px and wider, and
+  has a still version for phones, reduced motion and browsers without WebGL.
+- Important words are always real HTML and never wait for a script to appear.
+- Times are `--fast` 120ms, `--base` 200ms, `--slow` 320ms. Animate `transform`
+  and `opacity` only.
+- `prefers-reduced-motion` removes movement and keeps the content.
 
-- Real work only: screenshots of client sites and tools the studio built
-  (`public/images/work/`), frames from the studio's own videos, the calculator
-  and visualiser demos.
-- No stock photos of people. No AI-generated scenes. If a section has no real
-  image, it runs as text (`.service-single`) rather than borrowing one.
-- A testimonial photo must be the actual person. Otherwise show initials.
-- Screenshots show at their own proportions with a caption saying whose they
-  are. Don't crop a UI so hard it stops looking real.
+## Proof
 
-## Motion
+- A figure appears only when a named person has approved it for publishing, and
+  its source and dates sit next to it.
+- Related companies (Resin Rock, Resin Rubber, Glow Surfaces, Resin Rock Leads,
+  Epitrite) are always labeled as related, and distributors as distributors.
+- Google reviews are shown word for word with a link. No star score and no
+  review count, because some reviews on the listing come from the team.
+- A quote is the person's own words, sent by them. Until then the space stays
+  out of the page.
+- No team size, years in business, awards or client counts.
+- Estimates from the Growth Audit use only the visitor's numbers, show the sums,
+  and are called estimates.
 
-- Motion answers an action or marks an arrival: button press
-  (`scale(0.97)`), the button's diagonal sweep, dropdowns, the FAQ opening,
-  the mobile menu, hover states on things that are links.
-- Allowed, and already built: one short entrance for the first screen on page
-  load; whole sections rising in once as they scroll into view
-  (`useSectionReveal` in `Layout.jsx`, never card by card); the process steps'
-  rules drawing across in order; linked cards lifting 3px with the screenshot
-  easing forward 2%; client logos going from grey to colour on hover.
-- Not allowed: per-card staggered fade-ups, auto-rotating panels, marquees,
-  number tickers, cursor spotlights, anything that loops forever.
-- Custom easing from `:root` (`--ease-out`, `--ease-drawer`). Keep UI
-  transitions under 300ms. Respect `prefers-reduced-motion`.
+## Asking
 
-## Navigation
-
-The header takes its layout from realtimemarketing.com and its menus from the studio's sister site, wavefrontstudio.ai (October 2026).
-
-- **Layout:**
-  - A white bar with the logo and four navy items (Services, Resources, Who we are, Contact); the package builder is the first card under Resources. The items turn `--brand-deep` on hover.
-  - A plain navy "Speak to the studio" pill with white text. On hover it fades to sky blue (`--brand`) and the text stays white. It has no diagonal sweep and no circling light.
-  - The bar scrolls away with the page; it is not sticky.
-  - Below 1100px the items move into the menu.
-  - Below 760px the header is just the logo, and a Contact / Call us / Menu bar stays fixed to the bottom of the screen on every page.
-- **Menus:**
-  - Services opens a wide white panel: the core services with a line each, the custom work, and an ink panel through to the full list.
-  - Resources and Who we are open as three cards each.
-  - The phone and tablet menu is one flat list in large type.
-- **Data:** `primaryNav`, `mobileNav` and `navCta` in `src/data/site.js`.
-- **Uppercase labels:** the small uppercase labels inside the dropdown panels match the sister site. They are the one place uppercase labels are allowed.
-
-## Home page
-
-In October 2026 the studio chose a louder home page, modelled on the layout
-and motion of realtimemarketing.com. It is the one page allowed to break some
-of the rules above, and only in these ways:
-
-- An uppercase display line in the hero, inside the single H1, followed by
-  the sentence-case keyword line.
-- Counters, but only for figures with a named source next to them (12+
-  sites for one client, page five to page one, 25 people). The server
-  renders the final number.
-- Blocks sliding in from their side (`data-enter` in `Home.jsx`), a light
-  circling the main buttons (`.button-shine`), one pulse on the process
-  button, a play ring on the video, and the routing diagram's looping dots
-  (paused while off screen).
-- Stock photography (October 2026, at the studio's request): a full-width
-  hero photo under a flat ink overlay, a photo behind each service tile, and
-  one in the closing banner.
-  - The tile photos are shown in greyscale with navy multiplied over them, so
-    the white text on them always reads.
-  - The accent teal stays off the photos (tiles, video).
-  - All are from Unsplash under the Unsplash License, with IDs recorded in
-    `Home.jsx`.
-  - They are never presented as client work or as the studio's own team, and
-    they are not used on other pages.
-- A 3D funnel (`FunnelStory.jsx` and `src/three/funnelScene.js`), modelled on the granule pour at resin-rubber.com.
-  - **Behaviour:** on desktop the section pins for four scroll steps. Scrolling drives a camera move, one shot per step: high and wide, swung round and lower, a low side angle, then down by the spout. The funnel itself never turns.
-  - **Bills:** cartoon dollar bills, deliberately unlike real currency, flutter in at the top, fall through every tier and settle in a pile under the spout. None leave the funnel.
-  - **Highlight:** the tier for the current step turns solid, glows, gets a thicker rim and grows slightly. The others fade to pale outlines.
-  - **Numbers:** the drop-out shares are illustrative, so the page never shows numbers for them.
-  - **Loading:** three.js loads only when the section is near the screen, and frames run only while it is visible.
-  - **Fallback:** phones, reduced motion and browsers without WebGL get the flat drawing and the four steps as a list, which is also what the prerendered page contains.
-- A review slider moved only by the visitor.
-- The page names clients only in the client websites block, and only ones who
-  said yes (`src/data/clientSites.js`). Show several, so it doesn't read as an
-  advert for one business. Google reviews are shown as written.
-
-Everything else still applies: no invented numbers, no
-gradients or glows on surfaces, and every effect stops under
-`prefers-reduced-motion`. Nothing on the first screen is hidden while it waits
-for JavaScript. Don't copy these effects to other pages without a new decision.
+- Two actions, everywhere: **Run my Growth Audit** (main) and **Get a free
+  teardown** (second). A page can lead with booking a call when the visitor has
+  already done the audit. On a page with its own form, the second is **Get a
+  quote** and goes to that form.
+- A price sits next to what that plan includes. When a feature belongs to a
+  dearer plan, name the plan.
+- One reply promise, from `promise` in `src/data/site.js`: a reply within 4
+  business hours, a teardown within 48 hours, Monday to Friday. Say it once per
+  form, under the button.
+- Calls are 30 minutes, everywhere.
+- No timed pop-ups. Offers live on their own pages and never on the home page.
+- Ask for contact details after giving something useful, never before.
+- In a form, the last of an odd number of boxes takes the whole row.
 
 ## Copy
 
-The full rules are in `blog-agent/CONTENT-CONTRACT.md` and apply to every
-page, not only the blog. The short version:
+The full rules are in `blog-agent/CONTENT-CONTRACT.md` and cover every page.
 
-- British spelling. Plain, specific, second person.
-- No em dashes, and no spaced hyphens or en dashes used as dashes. Use a full
-  stop, comma, colon or parentheses.
-- None of: "not just X, it's Y", "whether you're X or Y", rule-of-three
-  padding, "seamless", "cutting-edge", "unlock", "elevate", "growth engine",
-  "world-class", "transform".
-- No invented proof: no client counts, years, percentages, awards or team size
-  beyond "25 people in Sarasota". Client quotes are word for word.
+- American spelling. Plain words, second person, specific.
+- "Growth engine" is the name of the full package. Every time it leads a page,
+  say what is in it: a website, marketing, and a system that answers leads.
+- The swap test: if a competitor could paste the sentence onto their site
+  unchanged, rewrite it with something only we would say.
+- No em dashes, and no hyphens or en dashes used as dashes.
+- None of: "it's not X, it's Y", "whether you're X or Y", padded lists of three,
+  "seamless", "cutting-edge", "unlock", "elevate", "world-class", "transform",
+  "game-changer", "in today's landscape", "supercharge", "take your business to
+  the next level".
+- No promised rankings, leads or revenue.
+
+## Two websites
+
+This site sells the whole package and goes after searches about websites and
+SEO, in Florida and across the US. wavefrontstudio.ai goes deep on AI. Pages
+here about AI say what it does for a local business and link there for the rest.
+This site is the one that carries the LocalBusiness details.
 
 ## Checks
 
-- `npm run blog:audit` fails a post with an em dash and flags the phrases above.
-- `node scripts/site-audit.mjs` (after `npm run build`) reports em dashes in the
-  visible copy of every page.
+- `npm run build`, `npm run check`, `npm test`.
+- `node scripts/site-audit.mjs` after a build: links, titles, em dashes, banned
+  phrases, structured data. Run it on a preview build and on a live-style build
+  (`VERCEL_ENV=production`), because pending work must be missing from the second.
+- Look at 1440px, 390px and 320px, with the menu and dialogs open.

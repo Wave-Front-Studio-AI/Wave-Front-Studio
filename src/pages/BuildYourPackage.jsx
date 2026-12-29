@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
+import PageOpen from '../components/PageOpen.jsx'
 import { BookCallButton, Honeypot, SmsConsentField } from '../components/shared.jsx'
 import { LANDING_PAGE_BUNDLES, OFFER, PAIRS } from '../data/generated/packages.js'
 import { ONE_DOLLAR_TERMS_PATH, ONE_DOLLAR_TERMS_VERSION } from '../data/oneDollarTerms.js'
@@ -325,6 +325,21 @@ function CustomItemModal({ item, onSave, onClose }) {
   )
 }
 
+// A visitor can type any price for a custom item, so their PDF says whose price it is.
+const suggested = (row) => (row.customId ? { ...row, description: ['Price suggested by the customer.', row.description].filter(Boolean).join(' ') } : row)
+
+const KEPT_QUOTE = 'wf-package-quote'
+function keptQuote() {
+  try {
+    const saved = JSON.parse(window.sessionStorage.getItem(KEPT_QUOTE) || 'null')
+    // A service can leave the price list between two visits.
+    const known = Object.entries(saved ?? {}).filter(([id, value]) => (id === 'customItems' ? Array.isArray(value) : serviceById[id] && value))
+    return known.length ? Object.fromEntries(known) : null
+  } catch {
+    return null
+  }
+}
+
 export default function BuildYourPackage() {
   const newYearEnded = useNewYearEnded()
   // state[id] = { tiers: [], pagesByTier: { [tierIndex]: pages }, qtyByTier: { [tierIndex]: qty }, notes: { [tierIndex]: text },
@@ -378,7 +393,7 @@ export default function BuildYourPackage() {
     setPdfStatus('loading')
     try {
       const { renderQuotePdf } = await import('../quotePdf.js')
-      const { blob, filename } = await renderQuotePdf({ ...quote, clientName: staff ? clientName.trim() : '', notes: quoteNotes.trim() })
+      const { blob, filename } = await renderQuotePdf({ ...quote, rows: staff ? quote.rows : quote.rows.map(suggested), clientName: staff ? clientName.trim() : '', notes: quoteNotes.trim() })
       const file = { url: URL.createObjectURL(blob), filename }
       const link = Object.assign(document.createElement('a'), { href: file.url, download: filename, rel: 'noopener' })
       document.body.append(link)
@@ -398,9 +413,27 @@ export default function BuildYourPackage() {
     return () => window.clearTimeout(timer)
   }, [toast])
 
+  // The picks stay in this browser tab, so a refresh or Back does not lose a quote.
+  const kept = useRef(false)
+  useEffect(() => {
+    if (kept.current) {
+      try {
+        window.sessionStorage.setItem(KEPT_QUOTE, JSON.stringify(state))
+      } catch {
+        /* storage blocked: the quote just lasts as long as the page */
+      }
+    }
+    kept.current = true
+  }, [state])
+
   // Read after hydration, so the prerendered HTML and the first render in the browser match.
   useEffect(() => {
     setStaff(isStaffUrl())
+    const before = keptQuote()
+    if (before) {
+      customIdRef.current = Math.max(0, ...(before.customItems ?? []).map((item) => Number(String(item.id).replace('custom-', '')) || 0))
+      setState((current) => ({ ...before, ...current }))
+    }
     // A link such as /package-builder/?add=web,lead starts the quote with those services
     // already ticked. The deals popup uses it. Unknown names are ignored.
     const params = new URLSearchParams(window.location.search)
@@ -553,7 +586,7 @@ export default function BuildYourPackage() {
 
   // The quote as plain text: the message the form sends, and the body of the email link.
   function quoteText() {
-    const lines = quote.rows.map((row) => `${row.sub ? '  + ' : ''}${row.label} — ${row.amount}${row.description ? `\n${row.description}` : ''}`)
+    const lines = (staff ? quote.rows : quote.rows.map(suggested)).map((row) => `${row.sub ? '  + ' : ''}${row.label} — ${row.amount}${row.description ? `\n${row.description}` : ''}`)
     let text = `${staff && clientName.trim() ? `Prepared for: ${clientName.trim()}\n\n` : ''}${lines.join('\n')}\n\n---\n${pendingPages ? 'Fixed one-time fees' : 'One-time total'}: ${money(quote.oneAfter)}`
     if (quote.pct > 0) text += ` (after ${quote.pct}% bundle discount, saving ${money(quote.bundleAmount)})`
     for (const deal of quote.deals ?? []) text += deal.kind === 'off' ? `\n${deal.label}: -${money(deal.amount)}` : `\n${deal.label}: ${money(deal.amount)} saved`
@@ -620,15 +653,12 @@ export default function BuildYourPackage() {
         canonical: '/package-builder/',
       }}
     >
-      <section className="page-hero">
-        <div className="page-frame">
-          <h1>Build your Wavefront package</h1>
-          <p>
-            Tick the services you want and pick a tier, and your total updates instantly. Tap the ⓘ icon on any service to see exactly what
-            each tier includes. The more you bundle, the more you save.
-          </p>
-        </div>
-      </section>
+      <PageOpen short title="Build your Wavefront package">
+        <p className="wf-lede">
+          Tick the services you want and pick a tier, and your total updates instantly. Tap the ⓘ icon on any service to see exactly what
+          each tier includes. The more you bundle, the more you save.
+        </p>
+      </PageOpen>
 
       {newYearEnded ? null : (
         <section className="package-mini package-newyear" aria-label="New Year offer">
@@ -636,7 +666,7 @@ export default function BuildYourPackage() {
             <span>
               <b>{NEW_YEAR_PCT}% off if you book by {NEW_YEAR_WINDOW.endsShort}.</b> Totals below show regular prices. We take the {NEW_YEAR_PCT}% off when we write your quote, on setup and one-time prices and on monthly fees for your first 3 months.
             </span>
-            <a href="/new-year/?utm_source=site&utm_medium=builder&utm_campaign=newyear2026">See the offer</a>
+            <a href="/new-year/">See the offer</a>
           </div>
         </section>
       )}
@@ -944,7 +974,7 @@ export default function BuildYourPackage() {
               </label>
             ) : null}
             {!hasItems ? (
-              <p className="package-empty">No services selected yet. Pick some on the left, or add a custom quote.</p>
+              <p className="package-empty">No services selected yet. Tick one to start, or add a custom quote.</p>
             ) : (
               <>
                 <div className="package-lines">
@@ -1020,11 +1050,9 @@ export default function BuildYourPackage() {
               aria-describedby={quote.errors?.length ? 'custom-quote-errors' : pdfStatus === 'error' ? 'quote-pdf-error' : undefined}
             >
               <span>{pdfStatus === 'loading' ? 'Preparing PDF...' : 'Download PDF'}</span>
-              <span className="button-island">
-                <svg className="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <svg className="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M10 3v9m-4-4 4 4 4-4M4 13v4h12v-4" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-              </span>
             </button>
             {pdfFile ? (
               <p className="package-pdf-fallback">
@@ -1047,9 +1075,6 @@ export default function BuildYourPackage() {
               aria-describedby={quote.errors?.length ? 'custom-quote-errors' : undefined}
             >
               <span>Send this quote to the studio</span>
-              <span className="button-island">
-                <ArrowIcon className="size-4" />
-              </span>
             </button>
 
             {/* Sends the quote through the same lead pipeline as the site's other forms, so it reaches the CRM
@@ -1075,7 +1100,7 @@ export default function BuildYourPackage() {
                       setSentName('')
                     }}
                   >
-                    Send another quote <ArrowIcon />
+                    Send another quote
                   </button>
                 </div>
               ) : (
@@ -1115,9 +1140,6 @@ export default function BuildYourPackage() {
                   {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
                   <button className="kinetic-button group" type="submit" aria-disabled={sendPhase === 'sending' || undefined}>
                     <span>{sendPhase === 'sending' ? 'Sending…' : 'Send my quote'}</span>
-                    <span className="button-island">
-                      <ArrowIcon className="size-4" />
-                    </span>
                   </button>
                   <p className="form-status" role="status" aria-live="polite">
                     {sendStatus}
@@ -1131,11 +1153,9 @@ export default function BuildYourPackage() {
 
             <button ref={customButtonRef} className="kinetic-button light group package-custom-button" type="button" onClick={() => setCustomEditor({ id: null })} aria-haspopup="dialog">
               <span>Custom quote</span>
-              <span className="button-island">
-                <svg className="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <svg className="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
                 </svg>
-              </span>
             </button>
 
             <p className="package-note">
@@ -1189,7 +1209,7 @@ export default function BuildYourPackage() {
                     setToast(`${suggestion.name} added`)
                   }}
                 >
-                  Add it &amp; save <ArrowIcon />
+                  Add it &amp; save
                 </button>
               </div>
             ) : null}

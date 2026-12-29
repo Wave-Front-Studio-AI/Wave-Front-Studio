@@ -125,7 +125,7 @@ ${button('Claim my $1 website', L('/1-dollar-website/#designs', 'hero'))}`, { pa
 <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
 ${step(1, 'Pick a template', 'Click through all five pages of any design before you choose.')}
 ${step(2, 'Send your details before December 1', 'Business name, services, hours, photos and logo, in one short form. That locks in the $1 setup.')}
-${step(3, 'We build it', 'You get a link to look it over. We reply within two working days.')}
+${step(3, 'We build it', 'You get a link to look it over. We reply within 4 business hours, Monday to Friday.')}
 ${step(4, 'Go live', 'When it looks right, we publish it. Hosting starts that day at $99 a month.')}
 </table>`, { pad: '0 40px 10px', bg: C.mist }),
     spacer(30),
@@ -189,7 +189,7 @@ ${button('Build my quote', L('/package-builder/', 'hero'))}`, { pad: '8px 40px 0
     row(dealCards(L), { pad: '0 40px' }),
     row(`${p('Deals stack with our bundle discount (2 services 5%, 3 services 10%, 5 services 15%), and the total never goes above 25%.', { size: 13, color: C.muted, top: 6 })}
 ${p(`Want us to look at your current site first? The <a href="${esc(L('/free-website-audit/', 'audit'))}" style="color:${C.brand};font-weight:700">website audit is free</a>.`, { top: 10 })}
-${p('We reply within two working days.')}
+${p('We reply within 4 business hours, Monday to Friday.')}
 ${signoff}`, { pad: '0 40px' }),
   ].join('\n')
   const pre = 'Four deals for local businesses, through December 1.'
@@ -227,7 +227,7 @@ ${p('If you only want the numbers, build a quote and download the PDF. You can d
 ${button('Build my quote', L('/package-builder/', 'hero'))}`, { pad: '8px 40px 0' }),
     spacer(28),
     row(dealCards(L), { pad: '0 40px' }),
-    row(`${p('A question about what fits your business? Reply to this email and we will answer within two working days.', { top: 8 })}
+    row(`${p('A question about what fits your business? Reply to this email and we will answer within 4 business hours, Monday to Friday.', { top: 8 })}
 ${signoff}`, { pad: '0 40px' }),
   ].join('\n')
   const pre = 'Ends Tuesday, December 1 at 11:59pm Eastern.'
@@ -241,7 +241,7 @@ function bf4() {
     row(`${p(greeting, { top: 12 })}
 <h1 class="h1" style="margin:0 0 14px;font-family:${FONT};font-size:30px;line-height:1.15;color:${C.ink};font-weight:800">Still want that quote?</h1>
 ${p('The Black Friday deals ended last night. You looked at the quote builder, so I wanted to check in.')}
-${p('Your quote is quick to rebuild, and we can still talk through what makes sense now and what can wait. Reply with what you are thinking about and we will answer within two working days.', { bottom: 22 })}
+${p('Your quote is quick to rebuild, and we can still talk through what makes sense now and what can wait. Reply with what you are thinking about and we will answer within 4 business hours, Monday to Friday.', { bottom: 22 })}
 ${button('Build a quote', L('/package-builder/', 'hero'))}
 ${signoff}`, { pad: '8px 40px 0' }),
   ].join('\n')

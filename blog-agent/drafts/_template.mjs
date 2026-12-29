@@ -1,10 +1,10 @@
-// Copy this file, rename it, and write the post. Files starting with "_" are
-// ignored by the validator and the publisher.
+// Copy this file into blog-agent/queue/, rename it, and write the post. It is
+// published only after a person merges its pull request. Files starting with "_"
+// are ignored by the validator and the publisher.
 //
-//   node blog-agent/validate-post.mjs blog-agent/drafts/my-post.mjs
-//   node blog-agent/publish-post.mjs  blog-agent/drafts/my-post.mjs
+//   node blog-agent/validate-post.mjs blog-agent/queue/my-post.mjs
 //
-// Read CONTENT-CONTRACT.md first. The short version: 900-1060 words, no <h1>,
+// Read CONTENT-CONTRACT.md first. The short version: 900-1400 words, no <h1>,
 // one lf-standfirst, one lf-callout, one lf-cta, one lf-related with exactly
 // three links, and no statistic you cannot point at a source for.
 
@@ -16,7 +16,13 @@ export default {
   title: 'A Statement Your Reader Would Argue With',
 
   // YYYY-MM-DD.
-  date: '2026-01-01',
+  date: '2027-01-01',
+
+  // websites | getting-found | answering-leads | marketing
+  topic: 'websites',
+
+  // Required for any outside fact: { title, url } with an https url.
+  sources: [],
 
   // 110-170 characters. Shown on /blog/, in the page hero, and as the meta
   // description, so it has to read as a sentence rather than a summary.
@@ -71,8 +77,7 @@ export default {
     '<div class="lf-cta"><h2>An offer that follows from the article</h2>',
     '<p>One or two sentences.</p>',
     '<p><a href="/free-website-audit/">The main action</a> &#8212; what it involves.</p>',
-    '<p>We&#8217;re currently waiving setup fees for five businesses this quarter on AI chatbots, web development and SEO. ',
-    '<a href="/free-setup/">See what&#8217;s included</a>, or call <a href="tel:+19414152595">+1 (941) 415-2595</a>.</p></div>',
+    '<p>Or call <a href="tel:+19414152595">+1 (941) 415-2595</a>.</p></div>',
 
     // Required: exactly three links to other published posts.
     '<aside class="lf-related"><h2>Related reading</h2><ul>',

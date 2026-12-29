@@ -1,4 +1,5 @@
 import Layout from '../components/Layout.jsx'
+import PageOpen from '../components/PageOpen.jsx'
 import { contact } from '../data/site.js'
 
 // The Data Deletion Instructions URL for the Meta app dashboard, and the
@@ -19,11 +20,7 @@ export default function DataDeletion() {
         canonical: '/data-deletion/',
       }}
     >
-      <section className="page-hero is-tight">
-        <div className="page-frame">
-          <h1>Delete your data</h1>
-        </div>
-      </section>
+      <PageOpen short title="Delete your data" />
 
       <section className="chapter">
         <div className="page-frame">

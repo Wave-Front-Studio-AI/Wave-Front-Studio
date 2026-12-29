@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
+import PageOpen from '../components/PageOpen.jsx'
 import { contact } from '../data/site.js'
 import { STEPS, callCalculator, readContext, sendToStudio, stepError, studioLead } from '../lostLeadAnalysis.js'
 
@@ -133,9 +133,6 @@ function Results({ result, email, headingRef }) {
       <div className="lla-actions">
         <a className="kinetic-button group" href="/contact/">
           <span>Book a free growth call</span>
-          <span className="button-island">
-            <ArrowIcon className="size-4" />
-          </span>
         </a>
         <a className="text-link" href={contact.phoneHref}>
           Or call {contact.phone}
@@ -243,21 +240,18 @@ export default function LostLeadAnalysis() {
         canonical: '/lost-leads/',
       }}
     >
-      <section className="page-hero is-tight">
-        <div className="page-frame">
-          <h1>How much revenue is your business losing?</h1>
+      <PageOpen picture="alert" short title="How much revenue is your business losing?">
+        <p className="wf-lede">
+          Answer a few questions about your business. We'll work out what you could be earning each month, what's getting in the
+          way, and what would fix it. It takes about a minute.
+        </p>
+        {ctx.event ? (
           <p>
-            Answer a few questions about your business. We'll work out what you could be earning each month, what's getting in the
-            way, and what would fix it. It takes about a minute.
+            Visiting us at <strong>{ctx.event}</strong>? Finish the analysis and you get a 10% show offer on the services we
+            recommend.
           </p>
-          {ctx.event ? (
-            <p className="lla-show">
-              Visiting us at <strong>{ctx.event}</strong>? Finish the analysis and you get a 10% show offer on the services we
-              recommend.
-            </p>
-          ) : null}
-        </div>
-      </section>
+        ) : null}
+      </PageOpen>
 
       <section className="chapter lla-chapter">
         <div className="page-frame">
@@ -325,9 +319,6 @@ export default function LostLeadAnalysis() {
                   {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
                   <button className="kinetic-button group" type="submit" aria-disabled={sending || undefined}>
                     <span>{last ? 'See my results' : 'Continue'}</span>
-                    <span className="button-island">
-                      <ArrowIcon className="size-4" />
-                    </span>
                   </button>
                 </div>
               </form>

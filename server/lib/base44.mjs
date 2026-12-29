@@ -70,7 +70,8 @@ const entityUrl = (config, entity = config.base44Entity) => `${config.base44ApiU
 // every call here shares.
 async function base44Request(url, { method = 'GET', body } = {}, config, fetchImpl) {
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), config.base44TimeoutMs)
+  const left = config.base44Until ? Math.max(1, config.base44Until - Date.now()) : Infinity
+  const timer = setTimeout(() => controller.abort(), Math.min(config.base44TimeoutMs, left))
   let response
   try {
     response = await fetchImpl(url, {
@@ -211,7 +212,10 @@ export async function mergeIntoLead(existing, lead, config, fetchImpl = fetch) {
   // switched back on from a web form, since anyone can type a number into one;
   // it gets a note instead. "No" in the consent field itself is only the CRM's
   // default for someone who never ticked the box, so it is not read as a STOP.
+  // Permission belongs to a number, so it only counts when the number they typed
+  // is the one on this record.
   const refused = []
+  const otherNumber = []
   for (const [flag, keys, label] of [
     ['smsMarketingConsent', ['smsMarketingConsent', 'smsMarketingConsentAt', 'smsMarketingConsentUrl', 'smsMarketingConsentText'], 'marketing texts'],
     ['smsConsent', ['smsConsent', 'smsConsentAt', 'smsConsentUrl', 'smsConsentText'], 'texts about their enquiry'],
@@ -219,6 +223,10 @@ export async function mergeIntoLead(existing, lead, config, fetchImpl = fetch) {
     if (lead[flag] !== true) continue
     if (existing[DO_NOT_CONTACT] === true) {
       refused.push(label)
+      continue
+    }
+    if (!samePhone(existing[map.phone], lead.phone)) {
+      otherNumber.push(label)
       continue
     }
     for (const key of keys) {
@@ -230,11 +238,14 @@ export async function mergeIntoLead(existing, lead, config, fetchImpl = fetch) {
   const unverified = []
   if (lead.email && String(existing[map.email] ?? '').trim().toLowerCase() !== lead.email.toLowerCase()) unverified.push(`Email given: ${lead.email}`)
   if (lead.phone && String(existing[map.phone] ?? '').trim() !== lead.phone) unverified.push(`Phone given: ${lead.phone}`)
-  if (lead.notes || unverified.length || refused.length) {
+  if (lead.notes || unverified.length || refused.length || otherNumber.length) {
     const stamp = new Date().toISOString().slice(0, 10)
     const check = unverified.length ? `\nNew contact details, not added to the record (check they are this person's before using): ${unverified.join('; ')}` : ''
     const stop = refused.length ? `\n${optOutNote(refused)}` : ''
-    update[map.notes] = [existing[map.notes], `Repeat enquiry (${stamp}):\n${lead.notes || ''}${check}${stop}`].filter(Boolean).join('\n\n')
+    const other = otherNumber.length
+      ? `\nTicked the box for ${otherNumber.join(' and ')}, but ${lead.phone ? 'the number they typed is not the one on this record' : 'typed no phone number'}. No permission to text was recorded. Ask before texting.`
+      : ''
+    update[map.notes] = [existing[map.notes], `Repeat enquiry (${stamp}):\n${lead.notes || ''}${check}${stop}${other}`].filter(Boolean).join('\n\n')
   }
   return base44Request(`${entityUrl(config)}/${existing.id}`, { method: 'PUT', body: update }, config, fetchImpl)
 }
@@ -304,10 +315,12 @@ export async function withholdOptedOutConsent(lead, config, fetchImpl = fetch) {
 export async function saveLead(lead, config, fetchImpl = fetch) {
   if (!config.base44AppId || !config.base44Key) throw new Base44Error('Base44 is not configured.', 503)
 
-  lead = await withholdOptedOutConsent(lead, config, fetchImpl)
+  // The visitor is waiting, so the checks share one short time limit.
+  const checks = { ...config, base44Until: Date.now() + (config.base44ChecksMs ?? 6_000) }
+  lead = await withholdOptedOutConsent(lead, checks, fetchImpl)
   let existing = null
   try {
-    existing = await findRecentLead(lead, config, fetchImpl)
+    existing = await findRecentLead(lead, checks, fetchImpl)
   } catch (error) {
     console.error(JSON.stringify({ at: new Date().toISOString(), event: 'base44_duplicate_check_failed', message: error.message }))
   }

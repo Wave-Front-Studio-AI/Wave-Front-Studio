@@ -1,0 +1,46 @@
+name: Blog draft for approval
+
+# Monday, Wednesday and Friday: takes the next draft in blog-agent/queue/, runs
+# every check, and opens a DRAFT pull request for a person to read and merge.
+# Merging is the approval. Nothing is pushed to main from here.
+#
+# Starts January 11, 2027. Needs "Allow GitHub Actions to create and approve
+# pull requests" ticked in Settings > Actions > General.
+
+on:
+  schedule:
+    - cron: '30 12 * * 1,3,5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: blog-draft-pr
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Open a draft pull request for the next queued post
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node blog-agent/draft-pr.mjs

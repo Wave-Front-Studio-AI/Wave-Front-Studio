@@ -1,43 +1,31 @@
 import { useState } from 'react'
 import Layout from '../components/Layout.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
-import { Breadcrumbs, CtaBand, EnquiryForm, FaqAccordion, SectionHeading } from '../components/shared.jsx'
-import { ServicePlans } from './ServicePage.jsx'
-import { services } from '../data/services.js'
-import { customWorks } from '../data/customWorks.js'
+import { pagePictures } from '../data/pagePictures.js'
+import PageOpen from '../components/PageOpen.jsx'
+import { CtaBand, EnquiryForm, FaqAccordion, SectionHeading, Testimonials } from '../components/shared.jsx'
+import { Actions, Links, ServicePlans, TierTable, tierPrice, tierValue } from './ServicePage.jsx'
 import { siteOrigin } from '../data/site.js'
-import { breadcrumbs, byOrganization, pageGraph } from '../data/seo.js'
+import { breadcrumbs, offersFor, pageGraph, serviceNode, webPage } from '../data/seo.js'
+import { DETAILS, SERVICES } from '../data/generated/packages.js'
 import { sizeOf } from '../data/imageSizes.js'
+import SampleCalculator from '../components/SampleCalculator.jsx'
 
-// The AI chatbot page ships no photography, so its entry visual lets a visitor
-// step through the assistant's own capability list instead of a stock image.
-// It changes only when clicked: nothing here is actually running.
-function CapabilityPanel({ items }) {
-  const [active, setActive] = useState(0)
-  const steps = items.slice(0, 4)
-
+// The AI chatbot page ships no photography, so its entry panel lists what the
+// first plan includes, straight from the package data.
+function FirstPlan({ pack, rows }) {
+  const [tier] = pack.tiers
+  const included = rows
+    .map((label) => DETAILS[pack.id].find((entry) => entry[0] === label))
+    .filter((row) => row && row[1] !== '—')
   return (
-    <div className="live-panel">
-      <div className="live-panel-bar">
-        <img src="/wave-logo.webp" alt="Wavefront Studio" {...sizeOf('/wave-logo.webp')} />
-        <span>What the assistant handles</span>
-      </div>
-      <div className="live-panel-body">
-        {steps.map((step, index) => (
-          <button
-            type="button"
-            key={step.title}
-            className={index === active ? 'is-active' : ''}
-            onClick={() => setActive(index)}
-            aria-pressed={index === active}
-          >
-            <strong>{step.title}</strong>
-          </button>
+    <div className="sp-record">
+      <h2 className="sp-record-head">What the {tier.n} plan includes</h2>
+      <dl>
+        {included.map((row) => (
+          <div key={row[0]}><dt>{row[0]}</dt><dd>{tierValue(row[1])}</dd></div>
         ))}
-      </div>
-      <div className="live-panel-result" aria-live="polite">
-        <p>{steps[active].copy}</p>
-      </div>
+        <div><dt>Price</dt><dd>{tierPrice(tier)}</dd></div>
+      </dl>
     </div>
   )
 }
@@ -59,13 +47,36 @@ function ProcessTimeline({ items }) {
 // Titled points separated by rules, not boxed cards with an icon tile each.
 function PointList({ items, columns = 3 }) {
   return (
-    <div className={`point-list cols-${columns}`}>
+    <ul className={`sp-points cols-${columns}`}>
       {items.map((item) => (
-        <div key={item.title}>
+        <li key={item.title}>
           <h3>{item.title}</h3>
           <p>{item.copy}</p>
-        </div>
+        </li>
       ))}
+    </ul>
+  )
+}
+
+// Questions a buyer opens one at a time. The answers are in the page either way.
+function Disclosures({ items }) {
+  return (
+    <div className="sp-disclose">
+      {items.map((item, index) => (
+        <details key={item.title} open={index === 0}>
+          <summary><h3>{item.title}</h3></summary>
+          <p>{item.copy}</p>
+        </details>
+      ))}
+    </div>
+  )
+}
+
+function Head({ title, copy }) {
+  return (
+    <div className="sp-head">
+      <h2 className="wf-title is-wide">{title}</h2>
+      {copy ? <p className="wf-lede">{copy}</p> : null}
     </div>
   )
 }
@@ -126,137 +137,32 @@ function ComparisonTable({ comparison }) {
   )
 }
 
-function VisualizerShowcase({ showcase }) {
-  const [revealed, setRevealed] = useState(60)
-
+// The customer's photo with the product laid over it. The whole picture is the
+// slider: drag it, or use the arrow keys.
+function CompareSlider({ showcase }) {
+  const [revealed, setRevealed] = useState(55)
+  const { before, after } = showcase
   return (
-    <section className="showcase-chapter chapter">
-      <div className="page-frame">
-        <SectionHeading title={showcase.title} copy={showcase.copy} dark />
-        <div className="compare-stage">
-          <figure>
-            <img className="compare-base" src={showcase.before.image} alt={showcase.before.caption} loading="lazy" {...sizeOf(showcase.before.image)} />
-            <span className="compare-overlay" style={{ '--reveal': `${revealed}%` }}>
-              <img src={showcase.after.image} alt={showcase.after.caption} loading="lazy" {...sizeOf(showcase.after.image)} />
-            </span>
-            <span className="compare-divider" style={{ left: `${revealed}%` }} aria-hidden="true" />
-            <span className="compare-tag is-before">{showcase.before.tag}</span>
-            <span className="compare-tag is-after">{showcase.after.tag}</span>
-          </figure>
-          <label className="compare-control">
-            <span className="sr-only">Reveal the product preview</span>
-            <input
-              type="range"
-              min="0"
-              max="100"
-              value={revealed}
-              onChange={(event) => setRevealed(Number(event.target.value))}
-              aria-label="Reveal the product preview"
-            />
-          </label>
-          <div className="compare-captions">
-            <span>
-              <strong>{showcase.before.label}</strong>
-              {showcase.before.caption}
-            </span>
-            <span>
-              <strong>{showcase.after.label}</strong>
-              {showcase.after.caption}
-            </span>
-          </div>
-        </div>
+    <figure className="compare" style={{ '--reveal': `${revealed}%` }}>
+      <div className="compare-stage">
+        <img src={before.image} alt={before.caption} loading="eager" {...sizeOf(before.image)} />
+        <img className="compare-after" src={after.image} alt={after.caption} loading="eager" fetchPriority="high" {...sizeOf(after.image)} />
+        <span className="compare-divider" aria-hidden="true" />
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value={revealed}
+          onChange={(event) => setRevealed(Number(event.target.value))}
+          aria-label="Show more or less of the product on the photo"
+        />
       </div>
-    </section>
-  )
-}
-
-function CalculatorDemo({ demo }) {
-  return (
-    <section className="showcase-chapter chapter">
-      <div className="page-frame">
-        <SectionHeading title={demo.title} copy={demo.copy} dark />
-        <div className="calc-demo">
-          <div className="calc-demo-panel">
-            <header>
-              <h3>{demo.panelTitle}</h3>
-              <p>{demo.panelCopy}</p>
-            </header>
-            <div className="calc-fields">
-              {demo.inputs.map((field) => (
-                <div key={field.label}>
-                  <span>{field.label}</span>
-                  <b>{field.value}</b>
-                </div>
-              ))}
-            </div>
-            <div className="calc-chips">
-              <span className="calc-chips-label">Depth</span>
-              <div>
-                {demo.depths.map((depth) => (
-                  <span key={depth} className={depth === demo.depthSelected ? 'is-on' : ''}>
-                    {depth}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="calc-chips">
-              <span className="calc-chips-label">Wastage</span>
-              <div>
-                {demo.wastages.map((item) => (
-                  <span key={item} className={item === demo.wastageSelected ? 'is-on' : ''}>
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <span className="calc-action">{demo.calcLabel}</span>
-          </div>
-
-          <div className="calc-demo-result">
-            <h3>{demo.breakdownTitle}</h3>
-            <dl>
-              {demo.lines.map(([label, value]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="calc-total">
-              <span>{demo.totalLabel}</span>
-              <strong>{demo.total}</strong>
-            </div>
-            <div className="calc-actions">
-              {demo.actions.map((action) => (
-                <span key={action}>{action}</span>
-              ))}
-            </div>
-            <span className="calc-cart">
-              {demo.cartLabel} <ArrowIcon />
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function RelatedWork({ current }) {
-  const siblings = [...customWorks, ...services].filter((item) => item.slug !== current)
-  return (
-    <section className="related-chapter chapter">
-      <div className="page-frame">
-        <SectionHeading title="Other things we build" />
-        <div className="related-links">
-          {siblings.map((item) => (
-            <a href={item.href || `/${item.slug}/`} key={item.slug}>
-              {item.nav || item.name}
-              <ArrowIcon />
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
+      <figcaption>
+        <span><strong>{after.label}</strong> on the left</span>
+        <span><strong>{before.label}</strong> on the right</span>
+      </figcaption>
+      <p className="wf-note">{showcase.copy}</p>
+    </figure>
   )
 }
 
@@ -266,17 +172,10 @@ export default function CustomWorkPage({ work }) {
   // Named by what the service is (work.nav), not the page headline, which is a
   // slogan such as "Let Your Customers See It Before They Buy It".
   const trail = [['Home', '/'], ['Custom Works', '/custom-works/'], [work.nav, canonical]]
+  const pack = SERVICES.find((item) => item.id === work.packageId)
   const schema = pageGraph(
-    {
-      '@type': 'Service',
-      '@id': `${url}#service`,
-      name: work.nav,
-      serviceType: work.nav,
-      description: work.metaDescription,
-      url,
-      areaServed: 'Worldwide',
-      provider: byOrganization,
-    },
+    webPage({ path: canonical, name: work.name, description: work.metaDescription }),
+    serviceNode({ path: canonical, name: work.nav, description: work.metaDescription, offers: offersFor(pack.tiers) }),
     breadcrumbs(trail),
     work.faqs
       ? {
@@ -292,62 +191,28 @@ export default function CustomWorkPage({ work }) {
       : null,
   )
 
-  const entryVisual = (() => {
-    if (work.showcase) {
-      return (
-        <div className="service-media is-frame">
-          <img src={work.showcase.after.image} alt={work.showcase.after.caption} loading="eager" fetchPriority="high" {...sizeOf(work.showcase.after.image)} />
-          <span className="service-media-tag">{work.showcase.after.tag}</span>
-        </div>
-      )
-    }
-    if (work.demo) {
-      return (
-        <div className="service-media is-frame">
-          <img src={work.demo.image} alt={work.demo.panelTitle} loading="eager" fetchPriority="high" {...sizeOf(work.demo.image)} />
-          <span className="service-media-tag">{work.demo.panelTitle}</span>
-        </div>
-      )
-    }
-    return <CapabilityPanel items={work.features.items} />
-  })()
+  let entryVisual = <FirstPlan pack={pack} rows={work.priceRows} />
+  if (work.showcase) entryVisual = <CompareSlider showcase={work.showcase} />
+  if (work.demo) entryVisual = <SampleCalculator {...work.demo} />
+
+  const [launch] = pack.tiers
+  const price = launch.s && launch.m
+    ? `A first version starts at $${launch.s.toLocaleString('en-US')} setup, then $${launch.m} a month.`
+    : `A first version starts at $${launch.s.toLocaleString('en-US')}.`
 
   return (
-    <Layout className="service-page custom-work-page" seo={{ title: work.metaTitle, description: work.metaDescription, canonical, schema }}>
-      <section className="service-entry chapter">
-        <div className="page-frame service-entry-grid">
-          <div className="service-entry-intro">
-            {entryVisual}
-            <div>
-              <Breadcrumbs trail={trail} />
-              <h1>{work.name}</h1>
-              <p className="service-subhead">{work.intro}</p>
-              <div className="hero-actions">
-                <a className="kinetic-button group" href="#service-form">
-                  <span>{work.primaryCta}</span>
-                  <span className="button-island">
-                    <ArrowIcon className="size-4" />
-                  </span>
-                </a>
-                <a className="text-link" href="/portfolio/">
-                  See our work <ArrowIcon />
-                </a>
-              </div>
-            </div>
-          </div>
-          <div id="service-form">
-            <EnquiryForm
-              heading="Tell us what you need"
-              copy="A few lines about the business and the problem is enough. We reply within 4 business hours."
-              subjectDefault={work.nav}
-              source={work.slug}
-            />
-          </div>
-        </div>
+    <Layout className="sp-page custom-work-page" seo={{ title: work.metaTitle, description: work.metaDescription, canonical, schema }}>
+      <PageOpen {...pagePictures[work.slug]} trail={trail} title={work.name}>
+        <p className="wf-answer">{work.intro} {price}</p>
+        <Actions form="service-form" />
+      </PageOpen>
+
+      <section className="wf-band is-white" id="try" aria-label={work.demo || work.showcase ? 'Try it' : 'Plans'}>
+        <div className="page-frame">{entryVisual}</div>
       </section>
 
       {work.steps ? (
-        <section className="process-chapter chapter">
+        <section className="wf-band is-white">
           <div className="page-frame">
             <SectionHeading title={work.steps.title} copy={work.steps.copy} />
             <ProcessTimeline items={work.steps.items} />
@@ -355,48 +220,56 @@ export default function CustomWorkPage({ work }) {
         </section>
       ) : null}
 
-      {work.showcase ? <VisualizerShowcase showcase={work.showcase} /> : null}
-      {work.demo ? <CalculatorDemo demo={work.demo} /> : null}
-
-      <section className="service-capabilities chapter">
+      {/* One dark band a page: the guide where there is one, else this. */}
+      <section className={`wf-band ${work.guide ? 'is-mist' : 'is-ink'}`}>
         <div className="page-frame">
-          <SectionHeading title={work.features.title} copy={work.features.copy} />
+          <Head title={work.features.title} copy={work.features.copy} />
           <PointList items={work.features.items} columns={3} />
         </div>
       </section>
 
       {work.guide ? (
-        <section className="service-capabilities chapter">
-          <div className="page-frame">
-            <SectionHeading title={work.guide.title} copy={work.guide.copy} />
-            <PointList items={work.guide.items} columns={3} />
+        <section className="wf-band is-ink">
+          <div className="page-frame sp-two">
+            <Head title={work.guide.title} copy={work.guide.copy} />
+            <Disclosures items={work.guide.items} />
           </div>
         </section>
       ) : null}
 
+      <section className="wf-band is-paper">
+        <div className="page-frame">
+          <div className="sp-head">
+            <h2 className="wf-title is-wide">What it costs</h2>
+            <p className="wf-lede">From our package builder. Your written quote confirms the scope before you commit.</p>
+          </div>
+          <TierTable id={work.packageId} rows={work.priceRows} caption={`${work.nav} prices`} />
+          <Links links={work.related} />
+        </div>
+      </section>
       {work.plans ? <ServicePlans plans={work.plans} /> : null}
       {work.comparison ? <ComparisonTable comparison={work.comparison} /> : null}
 
       {work.integrations ? (
-        <section className="integrations-chapter chapter">
+        <section className="wf-band is-paper">
           <div className="page-frame">
-            <SectionHeading title={work.integrations.title} copy={work.integrations.copy} dark />
-            <div className="integration-row">
+            <Head title={work.integrations.title} copy={work.integrations.copy} />
+            <ul className="wf-rows sp-rows">
               {work.integrations.items.map((item) => (
-                <div key={item.title}>
+                <li key={item.title}>
                   <h3>{item.title}</h3>
                   <p>{item.copy}</p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
       ) : null}
 
       {work.audience ? (
-        <section className="audience-chapter chapter">
+        <section className="wf-band is-white">
           <div className="page-frame">
-            <SectionHeading title={work.audience.title} copy={work.audience.copy} />
+            <Head title={work.audience.title} copy={work.audience.copy} />
             <PointList items={work.audience.items} columns={4} />
           </div>
         </section>
@@ -405,18 +278,28 @@ export default function CustomWorkPage({ work }) {
       {work.faqs ? (
         <FaqAccordion
           items={work.faqs}
-          heading={{ title: `Questions about ${work.nav.toLowerCase()}`, copy: 'Worth settling before you decide what to do next.' }}
+          heading={{ title: `Questions about ${work.faqAbout}`, copy: 'Worth settling before you decide what to do next.' }}
         />
       ) : null}
 
-      <RelatedWork current={work.slug} />
+      <section className="wf-band is-white" id="service-form">
+        <div className="page-frame sp-two">
+          <div className="sp-head">
+            <h2 className="wf-title">Rather just ask?</h2>
+            <p className="wf-lede">A few lines about your business and the problem is enough.</p>
+          </div>
+          <EnquiryForm
+            heading="Tell us what you need"
+            subjectDefault={work.nav}
+            source={work.slug}
+            websiteField
+          />
+        </div>
+      </section>
 
-      <CtaBand
-        title={work.cta.title}
-        copy={work.cta.copy}
-        label="Contact us"
-        secondary={['See our work', '/portfolio/']}
-      />
+      <Testimonials />
+
+      <CtaBand title={work.cta.title} copy={work.cta.copy} label="Run my Growth Audit" href="/growth-audit/" secondary={['Get a free teardown', '/free-website-audit/']} />
     </Layout>
   )
 }

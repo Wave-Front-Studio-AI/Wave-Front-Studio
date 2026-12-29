@@ -64,7 +64,7 @@ check('services are tick boxes (any number), with Not sure yet', /type="checkbox
 check('each service has What\u2019s this? with its clip, one at a time', /What’s this\?/.test(picker) && /shown === item\.id \? <ServiceVideo/.test(picker) && upgradeServices.filter((x) => x.video).length === 10)
 check('at least one service is required', /Tick at least one/.test(picker) && (picker.match(/!picked\.length/g) ?? []).length >= 2)
 check('all chosen services go in the request', /name="wants"/.test(picker) && /name="message"/.test(picker) && /\['Wants', 'wants'\]/.test(picker))
-check('success only after deliverLead resolves', /await deliverLead[\s\S]*setDone\(snapshot\)/.test(picker) && /catch \{\s*setStatus\(`We could not send/.test(picker))
+check('success only after deliverLead resolves', /await deliverLead[\s\S]*setDone\(snapshot\)/.test(picker) && /catch \{\s*setStatus\('We could not send/.test(picker))
 // What the lead service stores: every chosen service reaches the CRM notes.
 const { normalizeLead } = await import('../server/lib/normalizeLead.mjs')
 const everyPick = upgradeServices.filter((x) => x.id !== 'unsure')
@@ -141,9 +141,9 @@ check('after zero it is over', startDeal({ now: t0 + 900000, deadline: fresh.dea
 check('a browser with the ended flag (for example from the email link) sees normal prices', startDeal({ now: t0, over: true }).state === 'over')
 check('provider stores the deadline, ends on pagehide and unmount, and survives blocked storage', /DEAL_KEYS\.deadline/.test(provider) && /'pagehide'/.test(provider) && /try \{[\s\S]*localStorage[\s\S]*catch/.test(provider) && /DEAL_KEYS\.over, '1'/.test(provider))
 check('server-rendered page has no deal: normal prices, no slash, no timer', !html.includes('deal-was') && !html.includes('deal-bar') && !html.includes('25% off'))
-check('red slash is a thick diagonal line, 3px on cards and 5px on the big prices', /\.deal-was::after[^}]*border-top: 3px solid #d32f2f[^}]*rotate\(-12deg\)/.test(styles) && /\.wu-price \.deal-was::after \{ border-top-width: 5px/.test(styles))
-check('25% price is the hero: larger than the old price, dark ink, with a 25% OFF tag and the 6 month line on its own', /\.deal-now \{[^}]*color: #0d1b2a[^}]*font-size: 1\.5rem/.test(styles) && /deal-pill/.test(provider) && /25% OFF/.test(provider) && /deal-sub/.test(provider))
-check('timer turns red in the last 2 minutes, no flashing', /is-hot/.test(provider) && /\.deal-bar\.is-hot \{ background: #b42318/.test(styles) && !/animation|transition/.test(styles.slice(styles.indexOf('/* 25% page deal'), styles.indexOf('/* End-of-page strip'))))
+check('regular price is a plain struck-out figure, no red anywhere in the deal', /\.deal-was \{[^}]*text-decoration: line-through/.test(styles) && !/deal-was::after|deal-pill|#d32f2f|#c62828/.test(styles))
+check('25% price is the hero: larger than the old price, dark ink, with the 6 month line on its own', /\.deal-now \{[^}]*color: var\(--ink\)[^}]*font-size: 1\.5rem/.test(styles) && /\.deal-was \{[^}]*font-size: 1rem/.test(styles) && !/deal-pill/.test(provider) && /deal-sub/.test(provider))
+check('timer gets a thin frame in the last 2 minutes, no flashing', /is-hot/.test(provider) && /\.deal-bar\.is-hot \{ box-shadow: inset 0 0 0 1px/.test(styles) && !/animation|transition/.test(styles.slice(styles.indexOf('/* 25% page deal'), styles.indexOf('/* End-of-page strip'))))
 check('bar copy and ended note', provider.includes('25% off if you upgrade in this visit. Ends in') && provider.includes('or when you leave this page.') && provider.includes('The 25% deal has ended. Prices are back to normal.'))
 check('leave note: desktop only, once, no browser dialog', provider.includes('Your 25% ends when you leave this page.') && /hover: hover/.test(provider) && /noteShown/.test(provider) && !/beforeunload/.test(provider))
 check('deal bar on the page top and in the picker', /<DealBar \/>/.test(page) && (picker.match(/<DealBar compact \/>/g) ?? []).length === 2 && /savingsText/.test(picker))
@@ -155,7 +155,7 @@ const lockedLead = normalizeLead(lockedBody)
 check('a live-deal request shows the lock, the label and each pick\u2019s regular and 25% price in the lead notes', lockedLead.notes.split('\n')[0].startsWith('25% PAGE DEAL LOCKED at') && lockedLead.notes.includes(DEAL_LABEL) && lockedLead.notes.includes(lockedAt) && dealPicks.every((x) => lockedLead.notes.includes(`regular ${x.price}`) && lockedLead.notes.includes(dealPriceText(x.amounts))))
 const plainLead = normalizeLead({ ...lockedBody, message: `Package website upgrade: ${dealPicks.map((x) => x.name).join(', ')}`, labelled: { Wants: lockedBody.labelled.Wants } })
 check('a request after expiry carries no deal fields', !/PAGE DEAL|25%|Deal/.test(plainLead.notes))
-check('thank-you says the quote holds 7 days only with the deal', picker.includes('It holds for 7 days from the quote.') && /done\.lockedAt \?/.test(picker))
+check('thank-you says the quote holds 7 days only with the deal', picker.includes('It holds for 7 days from the quote.') && /done\.lockedAt && done\.picks\.some/.test(picker))
 
 
 // The basic package site as Daniel described it, and the custom design shown as its end result.
@@ -177,7 +177,7 @@ const packageFacts = {
 }
 const sectionStart = html.indexOf('id="your-package"')
 const heroEnd = html.indexOf('wu-basic')
-check('package video is in the hero (right column, under the hero text on phones), id your-package kept, above the upgrades', sectionStart > 0 && sectionStart < heroEnd && heroEnd < html.indexOf('What an upgrade adds') && html.includes('What your package includes') && html.indexOf('wu-hero-intro') < sectionStart && sectionStart < html.indexOf('wu-hero-details'))
+check('package video is in the opening (beside the text, under it on phones), id your-package kept, above the upgrades', sectionStart > 0 && sectionStart < heroEnd && heroEnd < html.indexOf('What an upgrade adds') && html.includes('What your package includes') && html.indexOf('<h1') > 0 && html.indexOf('<h1') < sectionStart)
 check('basic site phone demo moved to its own compact block below the hero, with the caption and See the demo link', html.indexOf('Your basic site') > heroEnd - 40 && html.indexOf(basicDemo.phone) > sectionStart && html.includes('A demo of the basic package site. Yours has your own logo, photos, words and towns.') && html.includes('See the demo'))
 check('package switch and ?brand= param (Rock by default)', /aria-pressed/.test(html) && /get\('brand'\)/.test(page) && /useState\('resin_rock'\)/.test(page) && html.includes('Resin Rock') && html.includes('Resin Rubber'))
 for (const [brand, v] of Object.entries(packageVideos)) {

@@ -299,13 +299,14 @@ for (const file of await readdir(draftsDir)) {
 const everyPost = [...posts, ...drafts.filter((d) => !posts.some((p) => p.slug === d.slug))]
 
 for (const post of everyPost) {
-  const motif = MOTIFS[post.slug]
-  if (!motif) { missing.push(post.slug); continue }
-
   const out = resolve(outDir, `${post.slug}.webp`)
-  if (!force) {
+  const motif = MOTIFS[post.slug]
+  // Some newer posts use a hand-made card and have no motif: a card that is
+  // already there is always enough, and --force leaves those alone.
+  if (!force || !motif) {
     try { await access(out); skipped += 1; continue } catch { /* not there yet */ }
   }
+  if (!motif) { missing.push(post.slug); continue }
 
   await sharp(card(motif()))
     .webp({ quality: 90, effort: 6 })

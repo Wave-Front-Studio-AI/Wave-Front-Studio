@@ -8,9 +8,8 @@ import { resolve } from 'node:path'
 import { SERVICES } from '../src/data/generated/packages.js'
 import { videoTranscripts } from '../src/data/videoTranscripts.js'
 import { NEW_YEAR_CLIPS, NEW_YEAR_GROUPS, NEW_YEAR_MONTHS, NEW_YEAR_COVERS, NEW_YEAR_SOURCE, NEW_YEAR_FAQ, dealPrice } from '../src/data/newYearPage.js'
-import { HOLIDAY_WINDOW, holidayDealActive } from '../src/holidayWindow.js'
-import { NEW_YEAR_WINDOW, NEW_YEAR_PCT, newYearActive, newYearMsLeft, newYearPopupActive } from '../src/newYearWindow.js'
-import { noPopupPaths, noPopupPrefixes, popupSuppressed } from '../src/popupRules.js'
+import { NEW_YEAR_WINDOW, NEW_YEAR_PCT, newYearActive, newYearMsLeft } from '../src/newYearWindow.js'
+import { popupSuppressed } from '../src/popupRules.js'
 import { money } from '../src/packageQuote.js'
 import { siteOrigin } from '../src/data/site.js'
 
@@ -71,20 +70,14 @@ const hook = await read('src/components/NewYearDeal.jsx')
 check('ended state is decided by the browser clock', hook.includes('setEnded(!newYearActive())') && hook.includes('setInterval(check, 1000)'))
 check('page renders an ended state with no countdown', /ended \?[\s\S]*<Ended \/>[\s\S]*:[\s\S]*<NewYearCountdown \/>/.test(page))
 
-// Pop-up and banner.
+// No timed pop-ups anywhere (decided December 2026): the only one left offers the
+// free teardown when a mouse leaves the top of the window, and never on a page
+// that already has a form or an offer of its own.
 const popup = await read('src/components/SitePopups.jsx')
-check('pop-up uses the New Year window and links to /new-year/', popup.includes('newYearPopupActive') && popup.includes('/new-year/?'))
-check('Black Friday pop-up and banner are still there until their deadline', /Last day/.test(popup) && popup.includes('holidayDealActive()') && popup.includes('wf-bf'))
-check('New Year pop-up starts the second Black Friday ends', Date.parse(NEW_YEAR_WINDOW.popupStart) === Date.parse(HOLIDAY_WINDOW.endExclusive) && Date.parse(HOLIDAY_WINDOW.endExclusive) === Date.parse('2026-12-02T00:00:00-05:00'))
-check('at 2026-12-01 23:59:59 ET only Black Friday shows', holidayDealActive('2026-12-01T23:59:59-05:00') && !newYearPopupActive('2026-12-01T23:59:59-05:00'))
-check('at 2026-12-02 00:00:00 ET only the New Year pop-up shows', !holidayDealActive('2026-12-02T00:00:00-05:00') && newYearPopupActive('2026-12-02T00:00:00-05:00'))
-check('the page is live before the pop-up starts', newYearActive('2026-12-01T12:00:00-05:00') && !newYearPopupActive('2026-12-01T12:00:00-05:00'))
-check('pop-up decides by the browser clock', popup.includes('newYearPopupActive()') && popup.includes('setInterval(check'))
-for (const path of ['/contact', '/free-website-audit', '/package-builder', '/website-upgrade', '/platform', '/data-deletion', '/free-setup', '/new-year']) {
-  check(`pop-up is suppressed on ${path}/`, popupSuppressed(path) && noPopupPaths.has(path))
+check('no offer pop-up is left on the site', !/newYear|holidayDeal|wf-bf/i.test(popup) && !/set(Timeout|Interval)\(/.test(popup))
+for (const path of ['/contact', '/free-website-audit', '/growth-audit', '/package-builder', '/website-upgrade', '/platform', '/data-deletion', '/free-setup', '/new-year', '/1-dollar-website/terms']) {
+  check(`the teardown offer stays off ${path}/`, popupSuppressed(path))
 }
-check('pop-up is suppressed under /1-dollar-website/', noPopupPrefixes.includes('/1-dollar-website') && popupSuppressed('/1-dollar-website/modern-roofing'))
-check('pop-up is allowed on the home page and a service page', !popupSuppressed('/') && !popupSuppressed('/web-development'))
 
 // Package builder note.
 const builder = await read('src/pages/BuildYourPackage.jsx')

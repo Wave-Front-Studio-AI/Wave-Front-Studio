@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0d1b2a" />
+    <meta name="theme-color" content="#0c0e10" />
     <meta name="facebook-domain-verification" content="q1iatc84jzoe6zx69zw23wqawxdxh9" />
     <title>Full-Service Digital Agency in Sarasota, FL | Wavefront Studio</title>
     <meta name="description" content="Sarasota digital agency building websites, SEO, AI chatbots and custom quote tools for businesses that want their site to bring in work. Free audit available." />
@@ -13,26 +13,16 @@
     <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <link rel="alternate" type="application/rss+xml" title="Wavefront Studio Blog" href="/rss.xml" />
-    <!-- Both fonts are needed for the first paint, so they start downloading
-         now, and their @font-face rules are inline instead of a separate request. -->
-    <link rel="preload" href="/fonts/outfit-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/ibm-plex-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- The one font is needed for the first paint, so it starts downloading now,
+         and its @font-face rule is inline instead of a separate request. -->
+    <link rel="preload" href="/fonts/jost-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       @font-face {
-        font-family: 'IBM Plex Sans';
+        font-family: 'Jost';
         font-style: normal;
-        font-weight: 100 700;
+        font-weight: 300 500;
         font-display: swap;
-        src: url('/fonts/ibm-plex-sans-latin-variable.woff2') format('woff2');
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-      }
-
-      @font-face {
-        font-family: 'Outfit';
-        font-style: normal;
-        font-weight: 400 800;
-        font-display: swap;
-        src: url('/fonts/outfit-latin-variable.woff2') format('woff2');
+        src: url('/fonts/jost-latin-variable.woff2') format('woff2');
         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
     </style>
@@ -181,10 +171,11 @@
       // Contact on a click of any phone or email link, anywhere on the site.
       document.addEventListener('click', function (e) {
         var link = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
-        if (!link) return;
-        var phone = link.getAttribute('href').indexOf('tel:') === 0;
-        gtag('event', phone ? 'phone_click' : 'email_click', { place: location.pathname });
-        if (typeof window.fbq === 'function') window.fbq('track', 'Contact', { content_name: phone ? 'Phone' : 'Email' });
+        if (!link || typeof window.fbq !== 'function') return;
+
+        window.fbq('track', 'Contact', {
+          content_name: link.getAttribute('href').indexOf('tel:') === 0 ? 'Phone' : 'Email'
+        });
       }, true);
     </script>
   </head>
@@ -195,6 +186,6 @@
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
     <!-- AI Teammate chat bubble (the Wavefront Studio AI Teammate app) -->
-    <script src="https://wavefront-studio-ai-teammate-3f599094.base44.app/embed.js?v=2" data-position="right" data-color="#0d1b2a" data-label="Chat with Wavefront" async></script>
+    <script src="https://wavefront-studio-ai-teammate-3f599094.base44.app/embed.js?v=2" data-position="right" data-color="#0b0f13" data-label="Chat with Wavefront" async></script>
   </body>
 </html>

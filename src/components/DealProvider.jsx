@@ -159,10 +159,9 @@ const Now = ({ n }) => (
   </strong>
 )
 
-// The prices while the deal is live: the regular price with a thick red slash, the 25% price large beside it, and a small
-// 25% OFF tag. Monthly parts say exactly what the deal is on their own smaller line: 25% off each month for the first
+// The prices while the deal is live: the 25% price large, the regular price struck out beside it. The bar with the clock
+// says what the deal is, so no price repeats it. Monthly parts say exactly what the deal is on their own smaller line: 25% off each month for the first
 // 6 months, then the normal price.
-const Pill = () => <span className="deal-pill">25% OFF</span>
 
 export function DealPrice({ amounts }) {
   const { s = 0, m = 0, from = false, unit = '' } = amounts
@@ -179,7 +178,6 @@ export function DealPrice({ amounts }) {
           <Was n={m} />
           <Now n={m} />
           <span className="deal-unit">a month</span>
-          <Pill />
         </span>
         <span className="deal-sub">Monthly part {tail}</span>
       </span>
@@ -193,7 +191,6 @@ export function DealPrice({ amounts }) {
           <Was n={m} />
           <Now n={m} />
           <span className="deal-unit">a month</span>
-          <Pill />
         </span>
         <span className="deal-sub">{tail.replace(/^for/, 'For')}</span>
       </span>
@@ -206,7 +203,6 @@ export function DealPrice({ amounts }) {
         <Was n={s} />
         <Now n={s} />
         {unit ? <span className="deal-unit">{unit}</span> : null}
-        <Pill />
       </span>
     </span>
   )

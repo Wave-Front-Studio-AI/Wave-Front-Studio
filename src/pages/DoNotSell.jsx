@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Layout from '../components/Layout.jsx'
+import PageOpen from '../components/PageOpen.jsx'
 
 // The CPRA opt-out mechanism, linked from the footer of every page.
 //
@@ -45,11 +46,7 @@ export default function DoNotSell() {
         canonical: '/do-not-sell/',
       }}
     >
-      <section className="page-hero is-tight">
-        <div className="page-frame">
-          <h1>Do Not Sell or Share My Personal Information</h1>
-        </div>
-      </section>
+      <PageOpen short title="Do Not Sell or Share My Personal Information" />
 
       <section className="chapter">
         <div className="page-frame">

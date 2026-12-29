@@ -1,12 +1,13 @@
 import { createHash } from 'node:crypto'
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import sharp from 'sharp'
-import { routes, staticPages } from '../src/routes.js'
+import { endedOffers, routes, staticPages } from '../src/routes.js'
 import { contact, siteOrigin } from '../src/data/site.js'
+import { waitingPictures, waitingVideos } from '../src/lib/pending.js'
 import { services } from '../src/data/services.js'
-import { posts } from '../src/data/generated/posts.js'
+import { postIndex as posts } from '../src/data/generated/split/index.js'
 import { blogSeo, postShareImage } from '../src/data/seo.js'
 
 // A post is never live before its date: a future date would show on the page,
@@ -80,10 +81,14 @@ const sitePolicy = {
     aiTeammate,
     // The trade show page (/lost-leads/) sends its answers to the studio's app.
     'https://wavefrontstudiostaff.com',
+    // Teardown requests also go to the studio's Google Sheet (src/formSubmission.js).
+    'https://script.google.com',
+    'https://script.googleusercontent.com',
   ],
   'media-src': ["'self'"],
-  // The pixel posts larger events through a hidden form into an iframe.
-  'frame-src': ["'self'", 'https://www.facebook.com', 'https://www.googletagmanager.com', 'https://td.doubleclick.net'],
+  // The booking calendar is the studio's own app; the pixel posts larger events
+  // through a hidden form into an iframe.
+  'frame-src': ["'self'", 'https://meeting-center.com', 'https://www.facebook.com', 'https://www.googletagmanager.com', 'https://td.doubleclick.net'],
   'worker-src': ["'self'", 'blob:'],
   'object-src': ["'none'"],
   'base-uri': ["'self'"],
@@ -91,7 +96,9 @@ const sitePolicy = {
   'upgrade-insecure-requests': [],
 }
 
-const template = withCsp(await readFile(resolve(dist, 'index.html'), 'utf8'), sitePolicy)
+// Browsers read \r\n as \n before they hash an inline script, so a build made on
+// Windows has to do the same or every script is refused.
+const template = withCsp((await readFile(resolve(dist, 'index.html'), 'utf8')).replace(/\r\n/g, '\n'), sitePolicy)
 
 const escape = (value) =>
   String(value ?? '').replace(/[&<>'"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[ch])
@@ -210,12 +217,9 @@ await writeFile(
 // lastmod only where the date is real. Stamping every URL with the build date
 // teaches Google to ignore the field, so pages without a known date leave it out.
 // Pages that carry a promo video also list it, so Google can match the video to
-// the page (the home page shows the web development ad).
+// the page.
 const xml = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-const videoEntries = new Map([
-  ...services.filter((service) => service.hero.video).map((service) => [`/${service.slug}/`, service.hero]),
-  ['/', services.find((service) => service.slug === 'web-development').hero],
-])
+const videoEntries = new Map(services.filter((service) => service.hero.video).map((service) => [`/${service.slug}/`, service.hero]))
 const videoTag = (path) => {
   const hero = videoEntries.get(path) || pages.find((page) => page.path === path)?.sitemapVideo
   if (!hero) return ''
@@ -303,7 +307,8 @@ const llms = [
   '',
   '## Free tools and offers',
   '',
-  entry('/lost-lead-calculator/'),
+  entry('/growth-audit/'),
+  entry('/free-website-audit/'),
   entry('/package-builder/'),
   entry('/free-setup/'),
   '',
@@ -316,7 +321,8 @@ const llms = [
   '## Guides',
   '',
   entry('/ai-search-visibility/', 'AI search for local businesses'),
-  entry('/website-design-cost/', 'What a small business website costs in Sarasota'),
+  entry('/website-design-cost/', 'What a small business website costs'),
+  entry('/compare/agency-freelancer-or-website-builder/', 'Agency, freelancer or website builder'),
   '',
   '## Blog',
   '',
@@ -334,26 +340,26 @@ await writeFile(resolve(dist, 'llms.txt'), llms)
 
 await rm(resolve(root, 'dist-ssr'), { recursive: true, force: true })
 
-// The Meta ads landing page is static HTML of its own (public/), with its own
-// font, images and lead destinations, so it gets its own policy.
-const adPolicy = {
-  'default-src': ["'self'"],
-  'script-src': ["'self'", 'https://connect.facebook.net', 'https://www.googletagmanager.com'],
-  'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-  'font-src': ["'self'", 'https://fonts.gstatic.com'],
-  'img-src': ["'self'", 'data:', 'https://cdn.shopify.com', 'https://www.facebook.com', 'https://*.google-analytics.com', 'https://*.googletagmanager.com'],
-  // The Google Apps Script web app answers from script.googleusercontent.com.
-  'connect-src': ["'self'", ...leadOrigin, 'https://script.google.com', 'https://script.googleusercontent.com', 'https://www.facebook.com', 'https://connect.facebook.net', ...metaGateways,
-    'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com', 'https://*.g.doubleclick.net', 'https://*.google.com'],
-  'frame-src': ["'self'", 'https://www.facebook.com'],
-  'object-src': ["'none'"],
-  'base-uri': ["'self'"],
-  'form-action': ["'self'", 'https://www.facebook.com'],
-  'upgrade-insecure-requests': [],
+// Vite copies everything in public/. Pictures of work still waiting for a yes
+// come back out of a live build (src/lib/pending.js).
+for (const folder of waitingPictures.length ? ['images/work', 'images/gallery'] : []) {
+  const waiting = (await readdir(resolve(dist, folder))).filter((name) => waitingPictures.some((start) => name.startsWith(start)))
+  await Promise.all(waiting.map((name) => rm(resolve(dist, folder, name))))
 }
-for (const file of ['free-website-audit/index.html', 'black-friday/index.html']) {
-  const adPage = resolve(dist, file)
-  await writeFile(adPage, withCsp(await readFile(adPage, 'utf8'), adPolicy))
+
+for (const name of waitingVideos.length ? await readdir(resolve(dist, 'videos')) : []) {
+  if (waitingVideos.some((start) => name.startsWith(start))) await rm(resolve(dist, 'videos', name))
+}
+
+// Offers that have ended (src/routes.js): the old address becomes a page that
+// forwards at once, kept out of search, so links in old emails still land.
+for (const { path, to } of endedOffers()) {
+  const target = resolve(dist, `.${path}index.html`)
+  await mkdir(dirname(target), { recursive: true })
+  await writeFile(
+    target,
+    `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>This offer has ended | Wavefront Studio</title><meta name="robots" content="noindex, follow" /><link rel="canonical" href="${siteOrigin}${to}" /><meta http-equiv="refresh" content="0; url=${to}" /></head><body><p>This offer has ended. <a href="${to}">Continue to Wavefront Studio</a>.</p></body></html>\n`,
+  )
 }
 
 console.log(`Prerendered ${pages.length} pages + 404 + sitemap.xml, rss.xml, llms.txt`)

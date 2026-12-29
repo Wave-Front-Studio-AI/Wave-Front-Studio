@@ -1,4 +1,5 @@
 import Layout from '../components/Layout.jsx'
+import PageOpen from '../components/PageOpen.jsx'
 import { legalDescriptions } from '../data/seo.js'
 
 // Pre-cleaned HTML from the content pipeline, styled by the .longform rules.
@@ -20,11 +21,7 @@ export function LegalPage({ page }) {
         canonical: `/${page.slug}/`,
       }}
     >
-      <section className="page-hero is-tight">
-        <div className="page-frame">
-          <h1>{page.title}</h1>
-        </div>
-      </section>
+      <PageOpen short title={page.title} />
 
       <section className="chapter">
         <div className="page-frame">

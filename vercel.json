@@ -15,6 +15,41 @@
       "permanent": true
     },
     {
+      "source": "/strategy-call/",
+      "destination": "https://meeting-center.com/book/wavefront-studio",
+      "permanent": false
+    },
+    {
+      "source": "/lost-lead-calculator/",
+      "destination": "/growth-audit/",
+      "permanent": true
+    },
+    {
+      "source": "/black-friday/",
+      "destination": "/package-builder/",
+      "permanent": false
+    },
+    {
+      "source": "/15-off/",
+      "destination": "/package-builder/",
+      "permanent": false
+    },
+    {
+      "source": "/1-dollar-website/",
+      "destination": "/website-plan/",
+      "permanent": false
+    },
+    {
+      "source": "/1-dollar-website/:template(atlas|linen|volt|meadow|grid|harbor|ember|frame|heritage|pop|slate|bloom|pulse|horizon|nordic)/",
+      "destination": "/demos/templates/:template/",
+      "permanent": false
+    },
+    {
+      "source": "/1-dollar-website/:template((?!terms).+)/",
+      "destination": "/website-plan/",
+      "permanent": false
+    },
+    {
       "source": "/feed/",
       "destination": "/rss.xml",
       "permanent": true
@@ -80,7 +115,12 @@
     },
     {
       "source": "/(wave-logo|wave-logo-white|favicon)\\.webp",
-      "headers": [{"key":"Cache-Control","value":"public, max-age=604800, stale-while-revalidate=86400"}]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
     },
     {
       "source": "/(favicon\\.ico|favicon-48x48\\.png|favicon-96x96\\.png|favicon-192x192\\.png|apple-touch-icon\\.png)",

@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import Layout from '../components/Layout.jsx'
-import { ArrowIcon } from '../components/Icons.jsx'
-import { FaqAccordion, Honeypot, SmsConsentField } from '../components/shared.jsx'
-import { contact } from '../data/site.js'
+import PageOpen from '../components/PageOpen.jsx'
+import { FaqAccordion, Honeypot, SmsConsentField, SendAnotherWay } from '../components/shared.jsx'
 import { REP_CHOICES, REP_FAQ, REP_KEYS, REP_REFERRAL_PATH, REP_SERVICES, REP_STEPS } from '../data/repReferral.js'
-import { deliverLead } from '../formSubmission.js'
+import { deliverLead, mailtoFallback } from '../formSubmission.js'
 
 const REF_KEY = 'wfs_rep_ref'
 
@@ -27,6 +26,7 @@ function readRep() {
 function Request({ rep, onDone }) {
   const [status, setStatus] = useState('')
   const [sending, setSending] = useState(false)
+  const [mailto, setMailto] = useState('')
   const [done, setDone] = useState(false)
   const thanks = useRef(null)
 
@@ -39,6 +39,8 @@ function Request({ rep, onDone }) {
     if (sending) return
     setSending(true)
     setStatus('Sending…')
+    setMailto('')
+    const answers = new FormData(event.currentTarget)
     try {
       await deliverLead(event.currentTarget, {
         subject: 'Marketing help request from a Resin Rock rep link',
@@ -56,7 +58,8 @@ function Request({ rep, onDone }) {
       setDone(true)
       onDone?.()
     } catch {
-      setStatus(`We could not send that. Please email ${contact.email}.`)
+      setStatus('We could not send the form. Nothing you typed is lost.')
+      setMailto(mailtoFallback({ subject: 'Marketing help request', answers: [['Need', 'need'], ['Name', 'name'], ['Business', 'company'], ['Email', 'email'], ['Phone', 'phone'], ['What I want help with', 'about']].map(([label, name]) => [label, answers.get(name)]) }))
     } finally {
       setSending(false)
     }
@@ -111,12 +114,10 @@ function Request({ rep, onDone }) {
       {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
       <button className="kinetic-button group" type="submit" aria-disabled={sending || undefined}>
         <span>{sending ? 'Sending…' : 'Send my request'}</span>
-        <span className="button-island">
-          <ArrowIcon className="size-4" />
-        </span>
       </button>
       <p className="form-status" role="status" aria-live="polite">
         {status}
+        {mailto ? <SendAnotherWay mailto={mailto} /> : null}
       </p>
     </form>
   )
@@ -136,30 +137,32 @@ export default function RepReferral() {
         canonical: REP_REFERRAL_PATH,
       }}
     >
-      <section className="offer-hero fifteen-off-hero">
-        <div className="page-frame fifteen-off-hero-grid">
-          <div className="fifteen-off-copy">
-            <h1>Marketing help for contractors and small businesses.</h1>
-            <p className="fifteen-off-lede">
-              Wavefront Studio runs ads, designs brands, manages social media, builds websites and does SEO. Tell us what you need and a person gets back to you.
-            </p>
-            {rep && !sent ? <p className="fifteen-off-total">{REP_KEYS[rep]} at Resin Rock sent you here.</p> : null}
-          </div>
+      <PageOpen
+        title="Marketing help for contractors and small businesses"
+        side={
           <div className="fifteen-off-formcard" id="start">
             <h2>Tell us what you need</h2>
             <Request rep={rep} onDone={() => setSent(true)} />
           </div>
-          <div className="fifteen-off-how">
-            <h2>How it works</h2>
-            <ol className="fifteen-off-steps">
-              {REP_STEPS.map((text, index) => (
-                <li key={text}>
-                  <span aria-hidden="true">{index + 1}</span>
-                  <p>{text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
+        }
+      >
+        <p className="wf-lede">
+          Wavefront Studio runs ads, designs brands, manages social media, builds websites and does SEO. Tell us what you need and a person gets back to you.
+        </p>
+        {rep && !sent ? <p>{REP_KEYS[rep]} at Resin Rock, our sister company, sent you here.</p> : null}
+      </PageOpen>
+
+      <section className="wf-band is-white">
+        <div className="page-frame wf-split is-top">
+          <h2>How it works</h2>
+          <ol className="fifteen-off-steps">
+            {REP_STEPS.map((text, index) => (
+              <li key={text}>
+                <span aria-hidden="true">{index + 1}</span>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

@@ -1,0 +1,201 @@
+/* search.css: service, custom work, place, trade and comparison pages. See DESIGN.md.
+   Everything here is prefixed sp- so it cannot reach another page. */
+
+/* Under the first screen: the facts on the left, the real thing, larger, on the right. */
+.wf-band.sp-next { display: none; }
+@media (max-width: 720px) { .wf-band.sp-next { display: block; padding: 0 0 64px; } .is-ink + .wf-band.sp-next { padding-top: 56px; } }
+.sp-first { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(40px, 5vw, 96px); align-items: start; }
+.sp-first > * { min-width: 0; }
+.sp-first video, .sp-two video { display: block; width: 100%; height: auto; }
+.sp-first .sp-facts { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+
+.sp-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 20px clamp(20px, 2.4vw, 36px); margin: 0; }
+.sp-facts > div { padding-top: 22px; border-top: 1px solid var(--line-strong); }
+.sp-facts dt { color: var(--muted); font-size: 1rem; }
+.sp-facts dd { margin: 4px 0 0; color: var(--ink); font-size: clamp(1.25rem, 1.6vw, 1.5rem); font-weight: 300; line-height: 1.35; }
+
+.sp-head { margin-bottom: clamp(32px, 3.6vw, 60px); }
+.sp-two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 96px); align-items: start; }
+.sp-two > * { min-width: 0; }
+.sp-two .sp-head { margin-bottom: 0; }
+
+/* A large title with its words beside it, and air instead of lines. */
+.sp-rows > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 10px clamp(28px, 5vw, 96px); padding-top: 26px; border-top: 1px solid var(--line-strong); }
+.sp-two .sp-rows > li, .sp-rows.is-stacked > li { grid-template-columns: minmax(0, 1fr); }
+.sp-rows h3 { max-width: 18em; }
+.sp-rows p { max-width: 58ch; font-size: 1.125rem; line-height: 1.55; }
+.sp-rows .sp-link { margin-top: 10px; }
+
+.sp-links { display: flex; flex-wrap: wrap; gap: 10px clamp(24px, 2.6vw, 44px); margin: clamp(32px, 3.4vw, 52px) 0 0; padding: 0; list-style: none; }
+.sp-links .sp-link { min-height: 32px; }
+.sp-link { display: inline-flex; min-height: 32px; align-items: center; color: var(--brand-deep); font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); transition: text-decoration-color var(--base) ease; }
+.sp-link:hover { text-decoration-color: currentColor; }
+
+.sp-two > .sp-links { margin-top: 0; }
+
+.sp-steps { display: grid; gap: clamp(28px, 3vw, 48px); margin: 0; padding: 0; list-style: none; counter-reset: sp; }
+.sp-steps > li { display: grid; grid-template-columns: clamp(32px, 4vw, 64px) minmax(0, 5fr) minmax(0, 7fr); gap: 8px clamp(16px, 2vw, 32px); counter-increment: sp; padding-top: 26px; border-top: 1px solid var(--line-strong); }
+.sp-steps > li::before { content: counter(sp); color: var(--muted); font-size: 1rem; line-height: 2.2; }
+.sp-steps h3 { max-width: 18em; }
+.sp-steps p { max-width: 58ch; font-size: 1.125rem; line-height: 1.55; }
+
+/* The three parts of the engine. */
+.sp-engine { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.sp-engine li { display: grid; align-content: start; gap: 12px; padding-top: 26px; border-top: 1px solid var(--line-strong); color: var(--text); }
+.sp-engine strong, .wf-band .sp-engine strong { font-size: clamp(1.375rem, 1.9vw, 1.875rem); font-weight: 300; line-height: 1.3; }
+
+.sp-record { margin: 0; padding: var(--tile); color: var(--text); background: var(--panel); }
+.sp-record-head { margin: 0 0 24px; color: var(--ink); font-size: clamp(1.5rem, 2.2vw, 2.125rem); font-weight: 300; line-height: 1.3; }
+.sp-record dl { display: grid; gap: 14px; margin: 0; }
+.sp-record dl > div { display: grid; grid-template-columns: minmax(90px, 0.4fr) minmax(0, 1fr); gap: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 1.125rem; }
+.sp-record dt { color: var(--muted); }
+.sp-record dd { margin: 0; color: var(--ink); font-weight: 400; }
+.sp-record figcaption { margin-top: 28px; color: var(--muted); font-size: 0.9375rem; }
+
+/* Tables keep their thin lines: that is what they are for. */
+.sp-scroll { position: relative; overflow-x: auto; color: var(--text); background: none; }
+.sp-table { width: 100%; min-width: 620px; border-collapse: collapse; color: var(--text); text-align: left; }
+.sp-table :is(th, td) { padding: 18px clamp(16px, 1.8vw, 28px); border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+.sp-table :is(th, td):first-child { padding-left: 0; }
+.sp-table thead th { padding-top: 0; color: var(--ink); font-size: clamp(1.375rem, 2vw, 1.875rem); font-weight: 300; line-height: 1.2; vertical-align: bottom; }
+.sp-table thead th span:not(.sr-only) { display: block; margin-top: 6px; color: var(--muted); font-size: 1.0625rem; font-weight: 400; line-height: 1.35; }
+.sp-table tbody th { width: 28%; color: var(--ink); font-weight: 400; }
+.sp-table tbody tr:last-child :is(th, td) { border-bottom: 1px solid var(--line-strong); }
+.sp-swipe { margin-top: 10px; }
+@media (min-width: 700px) { .sp-swipe { display: none; } }
+
+.sp-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: clamp(40px, 4vw, 64px) clamp(28px, 4vw, 72px); margin-top: clamp(32px, 3.6vw, 60px); }
+.sp-plan { display: flex; flex-direction: column; color: var(--text); padding-top: 26px; border-top: 1px solid var(--line-strong); }
+.sp-plan-note { display: block; margin-top: 6px; color: var(--muted); font-size: 1rem; }
+.sp-plan p { margin-block: 14px; line-height: 1.5; }
+.sp-plan ul { margin: 0 0 24px; padding-left: 1.1em; list-style: disc; line-height: 1.55; }
+.sp-plan li.is-no { color: var(--muted); }
+.sp-plan .sp-link { margin-top: auto; }
+
+/* Trade pages: what we build, with the price large. */
+.sp-prices > li { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 10px clamp(28px, 5vw, 96px); align-items: start; padding-top: 26px; border-top: 1px solid var(--line-strong); }
+.sp-prices p { max-width: 54ch; margin-top: 10px; font-size: 1.125rem; line-height: 1.5; }
+.sp-prices strong { font-size: clamp(1.25rem, 1.8vw, 1.625rem); font-weight: 300; line-height: 1.2; }
+.sp-gap { margin-bottom: 18px; }
+
+/* Place pages: the guide, with the studio's facts staying beside it. */
+.sp-article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: clamp(40px, 6vw, 120px); align-items: start; }
+.sp-prose { min-width: 0; }
+.sp-prose .longform { max-width: 68ch; margin-inline: 0; }
+.sp-prose .longform > :first-child { margin-top: 0; }
+.sp-side { display: grid; gap: 18px; justify-items: start; padding: var(--tile); background: var(--panel); }
+.sp-side h2 { font-size: clamp(1.375rem, 1.8vw, 1.75rem); }
+.sp-side .sp-facts { grid-template-columns: minmax(0, 1fr); gap: 16px; width: 100%; }
+.sp-side .sp-facts > div { padding: 0; border: 0; }
+.sp-side .sp-facts dd { font-size: 1.125rem; font-weight: 400; }
+@media (min-width: 961px) and (min-height: 760px) { .sp-side { position: sticky; top: calc(var(--header) + 24px); } }
+.sp-build { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: clamp(32px, 6vw, 120px); align-items: start; }
+.sp-build > * { min-width: 0; }
+.sp-video { width: 100%; max-width: 340px; }
+.sp-video .service-media { position: relative; }
+.sp-video video { display: block; width: 100%; height: auto; }
+
+/* A list of links that uses the width. */
+.sp-cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 4px 32px; margin: 0; padding: 0; list-style: none; }
+.sp-cols li { display: flex; }
+.sp-cols .sp-link { min-height: 40px; color: var(--ink); }
+.sp-cols.is-two { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+
+/* Where we work */
+.sp-anchor { scroll-margin-top: var(--header); }
+.sp-head > .sp-link { margin-top: 18px; }
+.sp-jump-title { margin-bottom: 14px; font-size: 1rem; }
+.sp-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sp-jump a { display: inline-flex; min-height: 44px; align-items: center; padding-inline: 20px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-control); transition: box-shadow var(--base) ease; }
+.sp-jump a:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.sp-counties { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(48px, 5vw, 80px) clamp(28px, 4vw, 72px); align-items: start; }
+.sp-county-note { margin-top: 14px; line-height: 1.5; color: var(--muted); }
+.sp-places { display: grid; gap: 18px; margin: 24px 0 0; padding: 0; list-style: none; }
+.sp-places h4 { font-size: 1.1875rem; line-height: 1.3; }
+.sp-places h4 .sp-link { color: inherit; }
+.sp-places p { margin-top: 2px; line-height: 1.5; }
+.sp-states { columns: 3; column-gap: clamp(28px, 4vw, 72px); }
+.sp-state { break-inside: avoid; margin-bottom: 64px; }
+.sp-state > .sp-link { margin-top: 10px; }
+.sp-rest { display: grid; gap: 16px; max-width: 62ch; font-size: 1.125rem; line-height: 1.55; }
+.sp-rest a { color: var(--brand-deep); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Services and custom work: an index in thin capitals, a line above each. */
+.sp-hub { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 5vw, 88px) clamp(28px, 5vw, 96px); margin: 0; padding: 0; list-style: none; }
+.sp-hub.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(28px, 4vw, 72px); }
+.sp-hub a { display: grid; align-content: start; gap: 16px; height: 100%; padding-top: 28px; border-top: 1px solid var(--line-strong); transition: border-color var(--base) ease; }
+.sp-hub h2 { font-size: clamp(1.5rem, 2.4vw, 2.5rem); }
+.sp-hub.cols-3 h2 { font-size: clamp(1.375rem, 1.9vw, 2rem); }
+.sp-hub p { max-width: 48ch; font-size: 1.125rem; line-height: 1.5; }
+@media (hover: hover) { .sp-hub a:hover { border-color: var(--ink); } }
+
+/* An upright picture is a phone screen. */
+.wf-shot.sp-upright { width: 100%; max-width: 400px; }
+.wf-shot.sp-upright img { border-radius: 28px; }
+
+/* One lead's path, a stop per column. */
+.sp-path { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px clamp(20px, 2.4vw, 40px); margin: 0; padding: 0; list-style: none; }
+.sp-path li { display: grid; align-content: start; gap: 12px; padding-top: 26px; border-top: 1px solid var(--line-strong); }
+.sp-path p { line-height: 1.5; }
+
+/* A list about phones beside a real phone screen. */
+.sp-phone { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: clamp(32px, 6vw, 120px); align-items: start; }
+.sp-phone > * { min-width: 0; }
+/* The screen opens on the form's heading and is trimmed at the bottom. */
+.sp-phone .wf-shot img { aspect-ratio: 780 / 1600; border-radius: 28px; object-fit: cover; object-position: top; }
+.sp-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 3.4vw, 56px) clamp(28px, 4vw, 72px); margin: 0; padding: 0; list-style: none; }
+.sp-checks li { padding-top: 26px; border-top: 1px solid var(--line-strong); }
+.sp-checks h3 { margin-bottom: 10px; font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.3; }
+.sp-checks p { font-size: 1.0625rem; line-height: 1.55; }
+
+/* Points in columns, and questions opened one at a time. */
+.sp-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 4vw, 64px) clamp(28px, 4vw, 72px); margin: 0; padding: 0; list-style: none; }
+.sp-points.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 48px); }
+.sp-points li { display: grid; gap: 12px; align-content: start; padding-top: 26px; border-top: 1px solid var(--line-strong); }
+.sp-points p { line-height: 1.55; }
+.sp-disclose { display: grid; border-bottom: 1px solid var(--line-strong); }
+.sp-disclose details { border-top: 1px solid var(--line-strong); }
+.sp-disclose summary { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; cursor: pointer; list-style: none; }
+.sp-disclose summary::-webkit-details-marker { display: none; }
+.sp-disclose summary::after { content: "+"; font-size: 1.6rem; font-weight: 300; line-height: 1; }
+.sp-disclose details[open] summary::after { content: "\2212"; }
+.sp-disclose h3 { font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.25; font-weight: 400; }
+.sp-disclose p { max-width: 62ch; padding: 0 44px 30px 0; line-height: 1.6; font-size: 1.125rem; }
+:where(.sp-page) summary { min-height: 24px; }
+
+.sp-bullets { display: grid; gap: 12px; max-width: 58ch; margin: 0; padding-left: 20px; list-style: disc; font-size: 1.125rem; line-height: 1.5; }
+.sp-two .wf-subtitle { margin-bottom: 18px; }
+.sp-two .wf-subtitle:only-child { margin-bottom: 0; }
+.compare-page .sp-table { min-width: 640px; }
+/* Screen-reader text inside a scrolling table must not widen the page. */
+.sp-page .comparison-scroll { position: relative; }
+
+/* Prices: the table on wide screens, one block per tier on a phone. */
+.sp-tiers { display: none; }
+
+@media (max-width: 960px) {
+  .sp-first, .sp-article, .sp-build, .sp-phone { grid-template-columns: minmax(0, 1fr); }
+      .sp-phone .wf-shot { max-width: 340px; }
+  .sp-counties, .sp-points, .sp-points.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sp-states { columns: 2; }
+  .sp-path { grid-template-columns: minmax(0, 1fr); }
+  .sp-two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+    .sp-counties, .sp-hub, .sp-hub.cols-3, .sp-points, .sp-points.cols-4, .sp-checks, .sp-engine, .sp-rows > li, .sp-prices > li { grid-template-columns: minmax(0, 1fr); }
+    .sp-steps > li { grid-template-columns: 28px minmax(0, 1fr); }
+  .sp-steps > li > p { grid-column: 2; }
+  .sp-states { columns: 1; }
+  .wf-shot.sp-upright { max-width: 320px; }
+}
+@media (max-width: 599px) {
+  .sp-scroll.sp-wide { display: none; }
+  .sp-tiers { display: grid; gap: 28px; }
+  .sp-tier { padding: 26px 0 8px; border-top: 1px solid var(--line-strong); color: var(--text); }
+  .sp-tier h3 { margin-bottom: 18px; font-size: 1.625rem; }
+  .sp-tier h3 span { display: block; margin-top: 6px; font-size: 1.0625rem; line-height: 1.35; }
+  .sp-tier dl { margin: 0; }
+  .sp-tier dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding-block: 11px; border-top: 1px solid var(--line); }
+  .sp-tier dt { color: var(--muted); }
+  .sp-tier dd { margin: 0; color: var(--ink); font-weight: 400; }
+}

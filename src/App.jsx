@@ -3,26 +3,28 @@ import { Analytics } from '@vercel/analytics/react'
 import Home from './pages/Home.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { matchRoute } from './routes.js'
+import { showElevated } from './lib/pending.js'
 import { RouteContext } from './routeContext.js'
 
 const AboutPage = lazy(() => import('./pages/CompanyPages.jsx').then((module) => ({ default: module.AboutPage })))
 const ContactPage = lazy(() => import('./pages/CompanyPages.jsx').then((module) => ({ default: module.ContactPage })))
 const FaqsPage = lazy(() => import('./pages/CompanyPages.jsx').then((module) => ({ default: module.FaqsPage })))
 const PortfolioPage = lazy(() => import('./pages/CompanyPages.jsx').then((module) => ({ default: module.PortfolioPage })))
-const LostLeadCalculator = lazy(() => import('./pages/LostLeadCalculator.jsx'))
+const GrowthAudit = lazy(() => import('./pages/GrowthAudit.jsx'))
+const Teardown = lazy(() => import('./pages/Teardown.jsx'))
 const LostLeadAnalysis = lazy(() => import('./pages/LostLeadAnalysis.jsx'))
 const FreeSetup = lazy(() => import('./pages/FreeSetup.jsx'))
 const WebsiteUpgrade = lazy(() => import('./pages/WebsiteUpgrade.jsx'))
 const BuildYourPackage = lazy(() => import('./pages/BuildYourPackage.jsx'))
-const OneDollarWebsite = lazy(() => import('./pages/OneDollarWebsite.jsx'))
-const OneDollarTemplate = lazy(() => import('./pages/OneDollarTemplate.jsx'))
 const OneDollarTerms = lazy(() => import('./pages/OneDollarTerms.jsx'))
-const FifteenOff = lazy(() => import('./pages/FifteenOff.jsx'))
 const RepReferral = lazy(() => import('./pages/RepReferral.jsx'))
 const NewYear = lazy(() => import('./pages/NewYear.jsx'))
 const WebsitePlan = lazy(() => import('./pages/WebsitePlan.jsx'))
 const TradeRoute = lazy(() => import('./pages/TradeRoute.jsx'))
 const CaseStudy = lazy(() => import('./pages/CaseStudy.jsx'))
+// Null on the live site until it is approved, so its code is not built there either.
+const ElevatedCaseStudy = showElevated ? lazy(() => import('./pages/ElevatedCaseStudy.jsx')) : null
+const ComparePage = lazy(() => import('./pages/ComparePage.jsx'))
 const ServicesHubPage = lazy(() => import('./pages/HubPages.jsx').then((module) => ({ default: module.ServicesHubPage })))
 const CustomWorksHubPage = lazy(() => import('./pages/HubPages.jsx').then((module) => ({ default: module.CustomWorksHubPage })))
 const ServiceRoute = lazy(() => import('./pages/ServiceRoute.jsx'))
@@ -88,8 +90,17 @@ function renderRoute(route) {
       return <FaqsPage />
     case 'blog':
       return <LongformRoute kind={route.kind} />
-    case 'calculator':
-      return <LostLeadCalculator />
+    case 'blog-topic':
+    case 'author':
+      return <LongformRoute kind={route.kind} slug={route.slug} />
+    case 'growth-audit':
+      return <GrowthAudit />
+    case 'teardown':
+      return <Teardown />
+    case 'elevated':
+      return <ElevatedCaseStudy />
+    case 'compare':
+      return <ComparePage />
     case 'lost-leads':
       return <LostLeadAnalysis />
     case 'free-setup':
@@ -98,10 +109,6 @@ function renderRoute(route) {
       return <BuildYourPackage />
     case 'website-upgrade':
       return <WebsiteUpgrade />
-    case 'one-dollar':
-      return <OneDollarWebsite />
-    case 'fifteen-off':
-      return <FifteenOff />
     case 'rep-referral':
       return <RepReferral />
     case 'website-plan':
@@ -114,8 +121,6 @@ function renderRoute(route) {
       return <NewYear />
     case 'one-dollar-terms':
       return <OneDollarTerms />
-    case 'one-dollar-template':
-      return <OneDollarTemplate slug={route.slug} />
     case 'locations':
       return <LongformRoute kind={route.kind} />
     case 'platform':

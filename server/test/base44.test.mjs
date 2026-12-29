@@ -279,10 +279,10 @@ test('leaving the text box unticked stores no permission and no wording', () => 
 test('a repeat enquiry can add permission to text, and never takes it away', async () => {
   // "No" is the CRM's default for anyone who never ticked the box, so it does
   // not stand in the way of a new tick.
-  const rows = [{ id: 'lead-1', email: 'ada@example.com', sms_consent: false, created_date: daysAgo(2) }]
+  const rows = [{ id: 'lead-1', email: 'ada@example.com', phone: '(941) 555-0123', sms_consent: false, created_date: daysAgo(2) }]
   const withConsent = fakeBase44(rows)
   await saveLead(
-    normalizeLead({ email: 'ada@example.com', sms_consent: 'yes', sms_consent_version: SERVICE, page: '/contact/' }),
+    normalizeLead({ email: 'ada@example.com', phone: '941 555 0123', sms_consent: 'yes', sms_consent_version: SERVICE, page: '/contact/' }),
     dupeConfig,
     withConsent.fetchImpl,
   )
@@ -295,6 +295,33 @@ test('a repeat enquiry can add permission to text, and never takes it away', asy
   await saveLead(normalizeLead({ email: 'ada@example.com', message: 'One more thing' }), dupeConfig, without.fetchImpl)
   const second = without.calls.find((call) => call.method === 'PUT')
   assert.equal('sms_consent' in second.body, false, 'not ticking again leaves the earlier permission alone')
+})
+
+test('permission to text never lands on a number the person did not type', async () => {
+  for (const [phone, says] of [['941 555 9999', /not the one on this record/], ['', /typed no phone number/]]) {
+    const crm = fakeBase44([{ id: 'lead-1', email: 'ada@example.com', phone: '(941) 555-0123', created_date: daysAgo(2) }])
+    await saveLead(
+      normalizeLead({ email: 'ada@example.com', phone, sms_consent: 'yes', sms_consent_version: SERVICE, page: '/growth-audit/' }),
+      dupeConfig,
+      crm.fetchImpl,
+    )
+    const put = crm.calls.find((call) => call.method === 'PUT')
+    assert.equal('sms_consent' in put.body, false)
+    assert.equal('sms_consent_text' in put.body, false)
+    assert.match(put.body.notes, says)
+  }
+})
+
+test('a CRM that hangs on the checks still gets the lead', async () => {
+  const crm = fakeBase44([])
+  const slow = (url, options) =>
+    options.method === 'POST'
+      ? crm.fetchImpl(url, options)
+      : new Promise((_, reject) => options.signal.addEventListener('abort', () => reject(Object.assign(new Error('aborted'), { name: 'AbortError' }))))
+  const started = Date.now()
+  const saved = await saveLead(normalizeLead({ email: 'ada@example.com' }), { ...dupeConfig, base44TimeoutMs: 5000, base44ChecksMs: 60 }, slow)
+  assert.equal(saved.merged, false)
+  assert.ok(Date.now() - started < 1000)
 })
 
 test('a web form never switches texting back on after a STOP', async () => {

@@ -34,7 +34,8 @@ export default function ServiceVideo({ src, poster, title, caption, bakedPoster 
     const watcher = new IntersectionObserver(
       ([entry]) => {
         if (manual.current) return
-        if (entry.isIntersecting && !blocked()) {
+        // The clip's play button goes away when it starts, so it waits while somebody is on it.
+        if (entry.isIntersecting && !blocked() && !node.contains(document.activeElement)) {
           media.muted = true
           media
             .play()
@@ -60,11 +61,13 @@ export default function ServiceVideo({ src, poster, title, caption, bakedPoster 
     setMuted(false)
     setStarted(true)
     media.play().catch(() => setStarted(false))
+    requestAnimationFrame(() => media.focus({ preventScroll: true }))
   }
   const unmute = () => {
     manual.current = true
     video.current.muted = false
     setMuted(false)
+    video.current.focus({ preventScroll: true })
   }
 
   return (
