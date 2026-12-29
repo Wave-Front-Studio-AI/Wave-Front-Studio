@@ -78,6 +78,8 @@ const sitePolicy = {
     'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com',
     'https://*.g.doubleclick.net', 'https://*.google.com',
     aiTeammate,
+    // The trade show page (/lost-leads/) sends its answers to the studio's app.
+    'https://wavefrontstudiostaff.com',
   ],
   'media-src': ["'self'"],
   // The pixel posts larger events through a hidden form into an iframe.
