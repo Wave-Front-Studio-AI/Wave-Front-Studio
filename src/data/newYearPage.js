@@ -61,9 +61,9 @@ export const NEW_YEAR_GROUPS = GROUPS.map((group) => {
 export const NEW_YEAR_COVERS = `${NEW_YEAR_PCT}% off setup and one-time prices, and ${NEW_YEAR_PCT}% off monthly fees for your first ${NEW_YEAR_MONTHS} months`
 
 export const NEW_YEAR_STEPS = [
-  'Tell us what you want. A few sentences is plenty.',
+  `Tell us what you want by ${NEW_YEAR_WINDOW.endsShort}. A few sentences is plenty.`,
   `We reply within 4 business hours with a quote at ${NEW_YEAR_PCT}% off.`,
-  `Accept it by ${NEW_YEAR_WINDOW.endsShort} to keep the price. We start in January.`,
+  'Say yes to the quote and we start in January.',
 ]
 
 export const NEW_YEAR_FAQ = [
@@ -77,11 +77,11 @@ export const NEW_YEAR_FAQ = [
   ],
   [
     'What counts as booking?',
-    `Your quote is accepted by 11:59 PM Eastern on ${NEW_YEAR_WINDOW.endsShort}. We write it at 20% off and the price holds when you accept in time.`,
+    `Send the form by 11:59 PM Eastern on ${NEW_YEAR_WINDOW.endsShort}. Your quote is at 20% off even if our reply reaches you after that.`,
   ],
   [
     'Can the work start later?',
-    'Yes. You book in December and we start in January, so the price is locked before the year ends.',
+    'Yes. Send the form in December and we start in January.',
   ],
   [
     'Not sure which package fits?',

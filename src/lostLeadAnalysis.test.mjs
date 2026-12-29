@@ -74,3 +74,12 @@ test('a dropped connection or a non-JSON reply gives a plain retry message', asy
   const html = async () => new Response('<html>Bad gateway</html>', { status: 502 })
   await assert.rejects(callCalculator({}, html), /Please try again/)
 })
+
+// The page's security rule has to allow the address the form sends to, or the
+// browser blocks every send and the visitor's answers are lost.
+test('the site allows the address the trade show form sends to', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const prerender = await readFile(new URL('../scripts/prerender.mjs', import.meta.url), 'utf8')
+  const connect = prerender.slice(prerender.indexOf("'connect-src': ["), prerender.indexOf("'media-src'"))
+  assert.ok(connect.includes(`'${new URL(LOST_LEAD_ENDPOINT).origin}'`))
+})
