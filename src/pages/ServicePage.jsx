@@ -336,7 +336,8 @@ function Band({ band, service, tone }) {
           <h2 className="wf-title">{band.title}</h2>
           <div>
             <p className="wf-lede">{band.lede}</p>
-            <Links links={[band.link]} />
+            {band.more ? <p className="wf-body sp-more">{band.more}</p> : null}
+            <Links links={band.links} />
           </div>
         </div>
       </section>

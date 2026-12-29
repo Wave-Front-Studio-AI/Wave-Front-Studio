@@ -1002,5 +1002,7 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
 .plan-price dd .deal-was { margin-right: 10px; }
 .plan-price dd small { display: block; margin-top: 8px; color: var(--text); font-size: 1rem; font-weight: 400; line-height: 1.45; }
 .plan-book { margin-top: 20px; }
+.ny-how .plan-book { max-width: 46rem; margin-top: 40px; color: var(--text); font-size: 1.125rem; line-height: 1.5; }
+.ny-how .plan-book a { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
 /* Short follow-on block: ended offers and the custom work hub. */
