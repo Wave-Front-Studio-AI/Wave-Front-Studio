@@ -266,3 +266,31 @@ export function auditFields(a, result, share = 'quarter') {
     ['Route', result.route],
   ].filter(([, value]) => value)
 }
+
+// The worked example under the tool ("How the sums work"). The numbers are made
+// up, but the answers come from the same sums a visitor gets, so typing these in
+// always gives what the page says.
+export const EXAMPLE = Object.freeze({
+  ...EMPTY_ANSWERS,
+  trade: 'Roofing',
+  inquiries: '40',
+  customers: '8',
+  value: '2500',
+  missed: '12',
+  speed: 'same_day',
+  followUps: '2-3',
+  source: 'google',
+  capacity: 'yes',
+  start: 'soon',
+})
+
+export function exampleSums() {
+  const { inquiries, customers, missed, value, closeRate, ceiling, extraCustomerYear } = computeAudit(EXAMPLE)
+  const rate = percentWords(closeRate)
+  return [
+    ['Your close rate', 'Customers ÷ the inquiries that got an answer', `${customers} ÷ (${inquiries} − ${missed}) = ${rate}`],
+    ['The most missed leads could cost a year', 'Missed × close rate × job value × 12, rounded down', `${missed} × ${rate} × ${money(value)} × 12 = about ${roughMoney(ceiling)}`],
+    ['If you win some back', 'That ceiling × the share you choose', `One in four is about ${roughMoney(scenario(ceiling, 'quarter'))}`],
+    ['One more customer a month', 'Job value × 12', `${money(value)} × 12 = ${money(extraCustomerYear)}`],
+  ]
+}

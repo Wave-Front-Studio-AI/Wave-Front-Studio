@@ -1,11 +1,12 @@
 import { existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { routes, staticPages } from '../src/routes.js'
 import { freeSetupFaqs, siteFaqs } from '../src/data/faqs.js'
 import { siteOrigin } from '../src/data/site.js'
 import { posts } from '../src/data/generated/posts.js'
+import { ELEVATED_PICTURES, showElevated } from '../src/lib/pending.js'
 
 const dist = resolve(import.meta.dirname, '../dist')
 const routePaths = new Set([...routes.map(({ path }) => path), ...staticPages])
@@ -158,6 +159,18 @@ if (/https?:\/\/wavefrontstudiollc\.com/.test(llms)) failures.push('llms.txt: li
 for (const { path, kind } of routes) {
   if (['service', 'custom-work', 'location', 'state', 'post', 'guide'].includes(kind) && !llms.includes(`(${siteOrigin}${path})`)) {
     failures.push(`llms.txt: missing ${path}`)
+  }
+}
+
+// Work waiting for a yes must leave no trace in a live build. To check one:
+//   VERCEL_ENV=production npm run build && VERCEL_ENV=production node scripts/site-audit.mjs
+if (!showElevated) {
+  for (const name of await readdir(dist, { recursive: true })) {
+    if (/^demos[\\/]/.test(name)) continue
+    if (name.includes(`work/${ELEVATED_PICTURES}`)) failures.push(`${name}: picture of work that is not approved yet`)
+    if (!/\.(html|js|json|xml|txt|css)$/.test(name)) continue
+    const text = await readFile(resolve(dist, name), 'utf8')
+    if (/elevated-case-study|work\/elevated-|Jason Lone|Elevated (Curb|Resin)/i.test(text)) failures.push(`${name}: mentions work that is not approved yet`)
   }
 }
 

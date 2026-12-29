@@ -20,6 +20,7 @@ import {
   TRADES,
   auditFields,
   computeAudit,
+  exampleSums,
   money,
   rateWords,
   percentWords,
@@ -515,12 +516,7 @@ function Result({ answers, result, share, setShare, onBack, onRestart }) {
 /* Below the tool: how it works                                      */
 /* ---------------------------------------------------------------- */
 
-const SUMS = [
-  ['Your close rate', 'Customers ÷ the inquiries that got an answer', '8 ÷ (40 − 12) = 29%'],
-  ['The most missed leads could cost a year', 'Missed × close rate × job value × 12', '12 × 29% × $2,500 × 12 = about $105,000'],
-  ['If you win some back', 'That ceiling × the share you choose', 'One in four is about $26,000'],
-  ['One more customer a month', 'Job value × 12', '$2,500 × 12 = $30,000'],
-]
+const SUMS = exampleSums()
 
 const FAQS = [
   ['Do I have to give my email to see the result?', 'No. The whole result shows on this page. You only type your details if you want us to email it or look at your website.'],

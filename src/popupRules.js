@@ -1,3 +1,5 @@
+import { showElevated } from './lib/pending.js'
+
 // Pages that must stay readable with nothing overlaying them. /platform/ is the
 // public app home page Google's OAuth reviewers open logged out, and Meta's
 // reviewers check /data-deletion/, so no dialog may cover either. The rest are
@@ -22,7 +24,7 @@ export const noPopupPaths = new Set([
   '/website-plan',
   '/marketing-help',
   '/resin-rock-case-study',
-  '/elevated-case-study',
+  ...(showElevated ? ['/elevated-case-study'] : []),
 ])
 // The $1 Website pages hold an intake form and full page previews.
 export const noPopupPrefixes = ['/1-dollar-website']

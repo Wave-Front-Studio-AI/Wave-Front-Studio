@@ -2,9 +2,11 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   EMPTY_ANSWERS,
+  EXAMPLE,
   auditFields,
   bottleneck,
   computeAudit,
+  exampleSums,
   leakBand,
   parseAmount,
   percentWords,
@@ -177,4 +179,14 @@ test('a rate never reads 0% or 100% unless it is', () => {
   assert.equal(percentWords(998 / 1000), 'over 99%')
   assert.equal(percentWords(1), '100%')
   assert.equal(percentWords(10 / 28), '36%')
+})
+
+test('the worked example on the page is what the tool answers', () => {
+  assert.equal(computeAudit(EXAMPLE).ok, true)
+  assert.deepEqual(exampleSums().map(([, , sum]) => sum), [
+    '8 ÷ (40 − 12) = 29%',
+    '12 × 29% × $2,500 × 12 = about $100,000',
+    'One in four is about $25,000',
+    '$2,500 × 12 = $30,000',
+  ])
 })

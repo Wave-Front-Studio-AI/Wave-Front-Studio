@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/react'
 import Home from './pages/Home.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { matchRoute } from './routes.js'
+import { showElevated } from './lib/pending.js'
 import { RouteContext } from './routeContext.js'
 
 const AboutPage = lazy(() => import('./pages/CompanyPages.jsx').then((module) => ({ default: module.AboutPage })))
@@ -21,7 +22,8 @@ const NewYear = lazy(() => import('./pages/NewYear.jsx'))
 const WebsitePlan = lazy(() => import('./pages/WebsitePlan.jsx'))
 const TradeRoute = lazy(() => import('./pages/TradeRoute.jsx'))
 const CaseStudy = lazy(() => import('./pages/CaseStudy.jsx'))
-const ElevatedCaseStudy = lazy(() => import('./pages/ElevatedCaseStudy.jsx'))
+// Null on the live site until it is approved, so its code is not built there either.
+const ElevatedCaseStudy = showElevated ? lazy(() => import('./pages/ElevatedCaseStudy.jsx')) : null
 const ComparePage = lazy(() => import('./pages/ComparePage.jsx'))
 const ServicesHubPage = lazy(() => import('./pages/HubPages.jsx').then((module) => ({ default: module.ServicesHubPage })))
 const CustomWorksHubPage = lazy(() => import('./pages/HubPages.jsx').then((module) => ({ default: module.CustomWorksHubPage })))

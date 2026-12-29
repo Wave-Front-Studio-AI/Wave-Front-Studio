@@ -1,10 +1,11 @@
 import { createHash } from 'node:crypto'
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import sharp from 'sharp'
 import { endedOffers, routes, staticPages } from '../src/routes.js'
 import { contact, siteOrigin } from '../src/data/site.js'
+import { ELEVATED_PICTURES, showElevated } from '../src/lib/pending.js'
 import { services } from '../src/data/services.js'
 import { postIndex as posts } from '../src/data/generated/split/index.js'
 import { blogSeo, postShareImage } from '../src/data/seo.js'
@@ -341,6 +342,14 @@ const llms = [
 await writeFile(resolve(dist, 'llms.txt'), llms)
 
 await rm(resolve(root, 'dist-ssr'), { recursive: true, force: true })
+
+// Vite copies everything in public/. Pictures of work still waiting for a yes
+// come back out of a live build (src/lib/pending.js).
+if (!showElevated) {
+  const work = resolve(dist, 'images/work')
+  const waiting = (await readdir(work)).filter((name) => name.startsWith(ELEVATED_PICTURES))
+  await Promise.all(waiting.map((name) => rm(resolve(work, name))))
+}
 
 // Offers that have ended (src/routes.js): the old address becomes a page that
 // forwards at once, kept out of search, so links in old emails still land.
