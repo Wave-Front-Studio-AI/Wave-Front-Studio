@@ -142,8 +142,8 @@ check('a browser with the ended flag (for example from the email link) sees norm
 check('provider stores the deadline, ends on pagehide and unmount, and survives blocked storage', /DEAL_KEYS\.deadline/.test(provider) && /'pagehide'/.test(provider) && /try \{[\s\S]*localStorage[\s\S]*catch/.test(provider) && /DEAL_KEYS\.over, '1'/.test(provider))
 check('server-rendered page has no deal: normal prices, no slash, no timer', !html.includes('deal-was') && !html.includes('deal-bar') && !html.includes('25% off'))
 check('regular price is a plain struck-out figure, no red anywhere in the deal', /\.deal-was \{[^}]*text-decoration: line-through/.test(styles) && !/deal-was::after|deal-pill|#d32f2f|#c62828/.test(styles))
-check('25% price is the hero: larger than the old price, dark ink, with the 6 month line on its own', /\.deal-now \{[^}]*color: #0b0f13[^}]*font-size: 1\.5rem/.test(styles) && !/deal-pill/.test(provider) && /deal-sub/.test(provider))
-check('timer gets a teal frame in the last 2 minutes, no flashing', /is-hot/.test(provider) && /\.deal-bar\.is-hot \{ box-shadow: inset 0 0 0 3px var\(--cyan\)/.test(styles) && !/animation|transition/.test(styles.slice(styles.indexOf('/* 25% page deal'), styles.indexOf('/* End-of-page strip'))))
+check('25% price is the hero: larger than the old price, dark ink, with the 6 month line on its own', /\.deal-now \{[^}]*color: var\(--ink\)[^}]*font-size: 1\.5rem/.test(styles) && /\.deal-was \{[^}]*font-size: 1rem/.test(styles) && !/deal-pill/.test(provider) && /deal-sub/.test(provider))
+check('timer gets a thin frame in the last 2 minutes, no flashing', /is-hot/.test(provider) && /\.deal-bar\.is-hot \{ box-shadow: inset 0 0 0 1px/.test(styles) && !/animation|transition/.test(styles.slice(styles.indexOf('/* 25% page deal'), styles.indexOf('/* End-of-page strip'))))
 check('bar copy and ended note', provider.includes('25% off if you upgrade in this visit. Ends in') && provider.includes('or when you leave this page.') && provider.includes('The 25% deal has ended. Prices are back to normal.'))
 check('leave note: desktop only, once, no browser dialog', provider.includes('Your 25% ends when you leave this page.') && /hover: hover/.test(provider) && /noteShown/.test(provider) && !/beforeunload/.test(provider))
 check('deal bar on the page top and in the picker', /<DealBar \/>/.test(page) && (picker.match(/<DealBar compact \/>/g) ?? []).length === 2 && /savingsText/.test(picker))
@@ -177,7 +177,7 @@ const packageFacts = {
 }
 const sectionStart = html.indexOf('id="your-package"')
 const heroEnd = html.indexOf('wu-basic')
-check('package video is in the hero (right column, under the hero text on phones), id your-package kept, above the upgrades', sectionStart > 0 && sectionStart < heroEnd && heroEnd < html.indexOf('What an upgrade adds') && html.includes('What your package includes') && html.indexOf('wu-hero-intro') < sectionStart && sectionStart < html.indexOf('wu-hero-details'))
+check('package video is in the opening (beside the text, under it on phones), id your-package kept, above the upgrades', sectionStart > 0 && sectionStart < heroEnd && heroEnd < html.indexOf('What an upgrade adds') && html.includes('What your package includes') && html.indexOf('<h1') > 0 && html.indexOf('<h1') < sectionStart)
 check('basic site phone demo moved to its own compact block below the hero, with the caption and See the demo link', html.indexOf('Your basic site') > heroEnd - 40 && html.indexOf(basicDemo.phone) > sectionStart && html.includes('A demo of the basic package site. Yours has your own logo, photos, words and towns.') && html.includes('See the demo'))
 check('package switch and ?brand= param (Rock by default)', /aria-pressed/.test(html) && /get\('brand'\)/.test(page) && /useState\('resin_rock'\)/.test(page) && html.includes('Resin Rock') && html.includes('Resin Rubber'))
 for (const [brand, v] of Object.entries(packageVideos)) {
