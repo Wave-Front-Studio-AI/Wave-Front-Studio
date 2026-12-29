@@ -1,16 +1,25 @@
 import { saveLead } from './base44.mjs'
+import { isMeetingEvent, isNewBooking } from './booking.mjs'
 import { emailLead, notifyLead } from './leadEmail.mjs'
 import { normalizeLead } from './normalizeLead.mjs'
+import { sendToPipeline } from './pipeline.mjs'
 import { alertRep } from './repAlert.mjs'
 
-// saveLead merges a repeat enquiry into the existing record rather than
-// creating a duplicate; either way the lead is stored.
-export async function processLead(body, config, saveLeadImpl = saveLead, emailLeadImpl = emailLead, notifyLeadImpl = notifyLead, alertRepImpl = alertRep) {
+// The studio's own leads go to the Pipeline app, which shows them in Wavefront Core. A client site that uses this
+// service for its own customers (config.leadNotify) stays where that client's leads have always been kept.
+export const storeLead = (lead, config, fetchImpl = fetch) =>
+  Object.hasOwn(config.leadNotify || {}, lead.source) ? saveLead(lead, config, fetchImpl) : sendToPipeline(lead, config, fetchImpl)
+
+export async function processLead(body, config, saveLeadImpl = storeLead, emailLeadImpl = emailLead, notifyLeadImpl = notifyLead, alertRepImpl = alertRep) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return { status: 400, payload: { ok: false, error: 'Invalid request.' } }
   }
 
   if (body._gotcha || body.website_url) {
+    return { status: 202, payload: { ok: true, stored: false } }
+  }
+
+  if (isMeetingEvent(body) && !isNewBooking(body)) {
     return { status: 202, payload: { ok: true, stored: false } }
   }
 
@@ -31,7 +40,7 @@ export async function processLead(body, config, saveLeadImpl = saveLead, emailLe
     if (saved?.merged) payload.merged = true
     return { status: saved?.merged ? 200 : 201, payload }
   } catch (error) {
-    console.error(JSON.stringify({ at: new Date().toISOString(), event: 'base44_lead_failed', message: error.message }))
+    console.error(JSON.stringify({ at: new Date().toISOString(), event: 'lead_save_failed', message: error.message }))
     const clientGotIt = await notified
     // The CRM could not take it. Email it to the studio, so the enquiry still arrives.
     if ((await emailLeadImpl(lead, config)) || clientGotIt) {

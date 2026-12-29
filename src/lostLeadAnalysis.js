@@ -9,6 +9,9 @@
 // point here instead, and this page sends the same request the app's page
 // sends. The function is public and CORS-open on purpose.
 //
+// The studio's own inbox is Wavefront Core, so the page also sends the visitor
+// there through the site's lead service, like every other form (sendToStudio).
+//
 // The questions mirror the app's src/pages/LostLeadCalculator.jsx. If the app
 // adds or renames a question, change STEPS to match.
 
@@ -133,4 +136,59 @@ export async function callCalculator(body, fetchImpl = fetch) {
     throw new Error((data && data.error) || 'Something went wrong working out your analysis. Please try again.')
   }
   return data
+}
+
+const dollars = (n) => `$${Math.round(Number(n) || 0).toLocaleString('en-US')}`
+const CONTACT_FIELDS = ['business_name', 'contact_name', 'email', 'phone', 'industry', 'location']
+
+/**
+ * The same visitor as a lead for the studio's own inbox (/api/lead/, like every other form on the site), with
+ * every answer and, when the calculator replied, what it worked out.
+ */
+export function studioLead({ form, result, ctx = {}, texts = false, offers = false }) {
+  const labelled = {}
+  for (const field of STEPS.flatMap((step) => step.fields)) {
+    const value = String(form[field.name] ?? '').trim()
+    if (!value || CONTACT_FIELDS.includes(field.name)) continue
+    labelled[field.label] = field.options ? field.options.find(([option]) => option === value)?.[1] || value : field.type === 'money' ? dollars(value) : value
+  }
+  if (form.industry) labelled.Industry = String(form.industry).trim()
+  if (form.location) labelled['Where they work'] = String(form.location).trim()
+  if (result) {
+    labelled['Could be missing'] = `${dollars(result.lost_revenue)} a month`
+    if (result.recommended_services?.length) labelled['Recommended services'] = result.recommended_services.join(', ')
+    if (result.offer_code) labelled['Show offer code'] = `${result.offer_code} (10% off)`
+  }
+  if (ctx.event) labelled['Trade show'] = ctx.event
+  if (ctx.rep) labelled['Rep on the QR code'] = ctx.rep
+  const ticked = [texts && 'texts about the report', offers && 'marketing texts'].filter(Boolean)
+  if (ticked.length) labelled['Said yes to'] = ticked.join(' and ')
+  return {
+    source: 'lost-leads',
+    subject: result ? `Lost lead analysis, about ${dollars(result.lost_revenue)} a month being missed` : 'Lost lead analysis',
+    page: '/lost-leads/',
+    name: form.contact_name,
+    company: form.business_name,
+    email: form.email,
+    phone: form.phone,
+    industry: form.industry,
+    location: form.location,
+    labelled: { ...labelled, ...ctx.utm },
+  }
+}
+
+/** Never throws: the visitor's results do not wait for this, and do not depend on it. */
+export async function sendToStudio(lead, fetchImpl = fetch) {
+  try {
+    const response = await fetchImpl('/api/lead/', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify(lead),
+      keepalive: true,
+    })
+    const answer = await response.json()
+    return response.ok && answer.stored === true
+  } catch {
+    return false
+  }
 }

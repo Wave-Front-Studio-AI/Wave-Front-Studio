@@ -68,7 +68,9 @@ Run `npm run quote:test` to check PDF creation, pagination, and branding retries
 ## Forms
 
 Enquiries are delivered by `src/formSubmission.js` to `VITE_LEAD_ENDPOINT` (or
-`/api/lead` by default), which creates a `ProspectLead` in Base44. Only a JSON
+`/api/lead` by default), which sends them to the studio's Pipeline app; that app
+shows each one in Wavefront Core with a pop-up. The ad landing pages, the lost lead
+analysis, the live chat and booked calls use the same address. Only a JSON
 success reply counts as delivery. Forms do not send email and never open a
 visitor's email client.
 
@@ -77,7 +79,22 @@ deploys `api/lead.js` as the same-origin production endpoint. Other hosts must
 proxy the same path to the lead service or set `VITE_LEAD_ENDPOINT` to its
 public HTTPS URL.
 
-### Base44 lead storage
+### Where leads go
+
+`server/lib/enquiry.mjs` turns each submission into plain words: which form and
+page, what they asked about, their own message, every other answer, and how they
+found the site. `server/lib/pipeline.mjs` sends that to the Pipeline app's
+`receiveLead` function with the `x-lead-secret` header. Set `WEBSITE_LEAD_SECRET`
+on the host (the Pipeline app holds the same value); without it the form tells the
+visitor it could not be sent, and `GET /api/lead/` answers `"ok": false`.
+
+A form with a new `source` id should get a name in `FORM_NAMES`.
+
+### Client sites and earlier opt-outs (old CRM)
+
+A client site in `leadNotify` (`server/lib/config.mjs`) keeps its own customers'
+leads in the old CRM and is emailed each one. The old CRM's list of people who
+replied STOP is also checked before permission to text is recorded.
 
 Copy the required values from `server/.env.example` into the root `.env`, then
 provide the two values that must come from the Base44 builder/account:
