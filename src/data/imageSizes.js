@@ -8,7 +8,6 @@ const sizes = {
   '/images/Before-Visuilize.webp': [1200, 746],
   '/images/calc.webp': [1036, 528],
   '/images/work/resinrock-site.webp': [1440, 900],
-  '/images/work/resinrockleads-site.webp': [1440, 900],
   '/images/work/resinrock-search-results.webp': [1200, 754],
   '/images/work/resinrocksaudi-site.webp': [1440, 900],
   '/images/work/ss-salon-demo.webp': [1440, 900],

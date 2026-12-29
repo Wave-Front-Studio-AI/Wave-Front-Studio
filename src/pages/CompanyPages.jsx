@@ -50,7 +50,7 @@ export function AboutPage() {
           <h1 className="wf-display pf-display-small">You talk to the people doing the work</h1>
           <div className="wf-split pf-hero-split">
             <p className="wf-lede">
-              Wavefront Studio is a small web and SEO studio in Sarasota, Florida. We build websites, marketing and lead follow-up for local service businesses,
+              Wavefront Studio is a web and marketing studio in Sarasota, Florida. We build websites, marketing and lead follow-up for local service businesses,
               and we keep looking after them once they are live.
             </p>
             <TwoActions dark />
