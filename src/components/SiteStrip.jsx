@@ -75,7 +75,7 @@ export default function SiteStrip({ sites, label = 'Websites we built' }) {
   return (
     <div className="st">
       <ul className="st-row" ref={row} tabIndex={0} aria-label={label} onKeyDown={keys} onPointerDown={press} onPointerMove={move} onPointerUp={release} onPointerCancel={release}>
-        {sites.map((site, index) => (
+        {sites.map((site) => (
           <li key={site.name}>
             <figure>
               <img
@@ -87,8 +87,7 @@ export default function SiteStrip({ sites, label = 'Websites we built' }) {
                 alt={site.alt}
                 draggable="false"
                 decoding="async"
-                loading={index < 2 ? 'eager' : 'lazy'}
-                fetchPriority={index === 0 ? 'high' : undefined}
+                loading="lazy"
               />
               <figcaption>
                 <a href={site.href} data-cta={site.cta || `Open ${site.name}`} rel={site.href.startsWith('http') ? 'noopener' : undefined}>

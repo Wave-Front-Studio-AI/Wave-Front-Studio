@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import Navigation from './Navigation.jsx'
+import StudioHeader from './StudioHeader.jsx'
 import SiteFooter from './SiteFooter.jsx'
 import SitePopups from './SitePopups.jsx'
 import { siteOrigin } from '../data/site.js'
@@ -58,7 +59,10 @@ export function useSeo({ title, description, canonical, schema }) {
   }, [title, description, canonical, schema])
 }
 
-export default function Layout({ children, className = '', seo = {} }) {
+// look="film" is the dark, full-screen look the owner picked on December 29, 2026
+// (DESIGN.md). The home page has it first. When the other pages move over, it
+// becomes the only look, and Navigation.jsx and this switch go.
+export default function Layout({ children, className = '', look = '', seo = {} }) {
   // A page without structured data of its own still describes itself as a page
   // of this site, so every URL carries the business entity.
   const page = seo.schema !== undefined || !seo.canonical
@@ -69,17 +73,18 @@ export default function Layout({ children, className = '', seo = {} }) {
   // into the static <head>. In the browser useSeo does the same job via effects.
   if (typeof window === 'undefined') ssrSeo.current = page
   useSeo(page)
+  const film = look === 'film'
   return (
-    <>
+    <div className={film ? 'look-film' : undefined}>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Navigation />
+      {film ? <StudioHeader /> : <Navigation />}
       <main className={`site-main ${className}`} id="main">
         {children}
       </main>
       <SiteFooter />
       <SitePopups />
-    </>
+    </div>
   )
 }

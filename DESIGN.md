@@ -5,10 +5,49 @@ or an AI tool) starts from the same decisions. Values live in `:root` in
 `src/styles.css`. Shared layout classes live in `src/styles/system.css`. What
 the studio sells and to whom is in `PRODUCT.md`.
 
-Rewritten on December 29, 2026 for the Gallery look, which the owner picked
-because the earlier version felt cheap and machine-made.
+**There are two looks right now.** On December 29, 2026 the owner turned down the
+grey Gallery look and picked a dark one, close to how a car maker presents one
+car at a time. The home page has it (`<Layout look="film">`, styles in
+`src/styles/film.css`). The other pages are still Gallery and move over once the
+home page is approved. When the last one has moved, delete the Gallery parts of
+this file, `Navigation.jsx` and the `look` switch. The rules under Pictures,
+Proof, Asking, Copy and Checks hold for both looks.
 
-## The idea
+## The film look
+
+- **One idea per screen.** The page opens on four full-screen films: a promise,
+  the website, the marketing, the follow-up. Each has a name, one line and one
+  white button. Quieter sections come after, white and near-black in turn.
+- **Show marketing at work.** This studio sells marketing, so the subject of a
+  film is a website, a reel or a new request on a screen. Never stone, tools or
+  a job site.
+- **What is on a screen is real.** Pages and reels come from sites and accounts
+  the studio runs, with a small line in the corner saying whose they are. The
+  alert on the phone is a plain email alert, because that is what gets sent. No
+  app of ours appears, because we do not sell one.
+- **Type is Jost**, 300 for headings and 400 for text, 500 at most. Names of
+  things are thin wide capitals (0.08em). Third-level headings are sentence case.
+- **Black, white and near-black.** Teal is only in the logo and in the light
+  inside the films. Corners are square. Buttons are pills. Lines are 1px.
+- **The header** is clear over a film and solid once they have gone by: Menu on
+  the left, logo in the middle, one action on the right (Growth Audit, or Call us
+  on a phone). Menu opens every page of the site on one dark screen. There is no
+  bar at the bottom of a phone.
+- **Scrolling** goes one film at a time. Touch screens use scroll snapping, a
+  mouse or keyboard uses `src/lib/settleOnFilms.js`. It never takes over the
+  wheel, and below the films the page scrolls normally.
+- **Films** (`src/components/Films.jsx`) are silent loops of about six seconds in
+  `public/videos/film/`, with a still in `public/images/film/`. The still loads
+  first and stays for anyone who asked for less motion or less data. One Pause
+  button stops all of them; a film that moves for more than five seconds has to
+  have it.
+- **Words over a film** sit on the dark side of the frame, with a shade under
+  them. Measure contrast on real frames, at several moments, before shipping one.
+- **Making a film:** real screens are recorded with a browser, played on a phone
+  or laptop built in Blender, on black leather with one cold light. The scene
+  files live with the studio's work files (`Work/Wavefront/film-source`), not here.
+
+## The Gallery look: the idea
 
 **A gallery wall.** A cool light grey page, very large plain lettering, and the
 websites the studio built, shown as big as the screen allows. The work is the

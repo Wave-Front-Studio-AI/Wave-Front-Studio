@@ -24,7 +24,7 @@
 .wf-band.is-ink :is(h1, h2, h3, h4, strong) { color: var(--white); }
 
 /* White panels swap them back, wherever they hang. */
-.wf-panel, .booking-panel, .enquiry-form, .claim-form, .audit-form, .sp-record, .sp-scroll, .sp-tier, .sp-plan, .hm-tile {
+.wf-panel, .booking-panel, .enquiry-form, .claim-form, .audit-form, .sp-record, .sp-scroll, .sp-tier, .sp-plan {
   --text: #323b43; --muted: #4a545d; --line: rgba(11, 15, 19, 0.14); --line-strong: rgba(11, 15, 19, 0.24);
   --brand: var(--cyan-deep); --brand-deep: var(--cyan-deep); --btn: var(--ink); --btn-text: var(--white); --focus-ring: var(--ink);
 }

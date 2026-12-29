@@ -195,6 +195,8 @@ for (const route of routes) {
         : `<link rel="canonical" href="${siteOrigin}${canonical}" />${buildHead({ ...seo, title, description, canonical })}`,
     )
     .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`)
+    // Pages in the film look are set in Jost, so that is the font worth fetching early.
+    .replace('/fonts/host-grotesk-latin-variable.woff2" as="font"', (link) => (html.includes('class="look-film"') ? link.replace('host-grotesk', 'jost') : link))
 
   const target = route.path === '/' ? resolve(dist, 'index.html') : resolve(dist, `.${route.path}index.html`)
   await mkdir(dirname(target), { recursive: true })

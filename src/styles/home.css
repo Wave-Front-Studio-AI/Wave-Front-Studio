@@ -1,11 +1,5 @@
-/* The home page (hm-), the row of sites (st-) and the four sample homepages (cx-).
-   Bands and type sizes are in system.css. */
-
-/* Opening ---------------------------------------------------------------- */
-.hm-hero.wf-band { padding-block: clamp(30px, 4.2vw, 68px) 0; }
-.hm-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; margin-top: clamp(24px, 2.6vw, 40px); }
-.hm-foot .wf-lede { max-width: 46ch; margin: 0 auto 0 0; }
-.hm-foot .wf-actions { gap: 10px; margin: 0; }
+/* The row of sites (st-) and the four sample homepages (cx-). The rest of the home
+   page is in film.css; bands and type sizes are in system.css. */
 
 /* The row of sites: real homepages, side by side, as large as they fit. Drag it,
    swipe it, use the arrow keys or the two buttons under it. */
@@ -33,63 +27,6 @@
   .st-turn button:not([aria-disabled='true']):hover { background: var(--cyan); }
 }
 @media (pointer: coarse) { .st-row { scroll-snap-type: x proximity; } .st-row > li { scroll-snap-align: center; } }
-/* The row arrives once, from the right, in about a second. */
-@media (prefers-reduced-motion: no-preference) {
-  .hm-hero .st-row > li { animation: st-in 1.1s var(--ease-out) both; }
-  @keyframes st-in { from { transform: translateX(9vw); } to { transform: none; } }
-}
-
-/* One real lead ----------------------------------------------------------- */
-.hm-trip.wf-band { margin-top: var(--band); padding-block: 0; }
-.hm-trip-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); }
-.hm-trip-words { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(48px, 6vw, 110px) clamp(28px, 4vw, 64px) clamp(48px, 5vw, 80px) max(var(--gutter), calc((100vw - 1640px) / 2)); }
-.hm-trip-words .wf-lede { max-width: 38ch; margin-bottom: 40px; }
-.hm-trip-words .kinetic-button { margin-top: auto; }
-/* The finder on a big screen, and the same form on a phone in front of it. */
-.hm-trip-shots { position: relative; display: flex; align-items: flex-end; overflow: hidden; min-height: min(84vh, 860px); padding-top: clamp(28px, 6vw, 110px); background: var(--sky); }
-.hm-trip-shots > div { width: 112%; flex: none; margin-left: clamp(150px, 18.4vw, 300px); }
-.hm-trip-shots img { display: block; height: auto; }
-.hm-trip-wide { width: 100%; border-radius: var(--r-md) 0 0 0; }
-.hm-trip-phone { position: absolute; bottom: -9%; left: clamp(20px, 3vw, 48px); width: clamp(130px, 17vw, 270px); border-radius: clamp(16px, 1.6vw, 26px); box-shadow: 0 24px 70px rgba(11, 15, 19, 0.28); }
-.hm-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 72px); margin: 0 auto; padding-block: clamp(48px, 5vw, 88px) clamp(56px, 6vw, 104px); list-style: none; }
-.hm-steps p { max-width: 36ch; margin-top: 14px; font-size: 1.125rem; line-height: 1.5; }
-
-/* The first question of the audit ------------------------------------------ */
-.hm-ask .wf-display { max-width: 12em; }
-.hm-ask .wf-lede { margin-top: clamp(20px, 2vw, 32px); }
-.hm-ask-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px clamp(20px, 3vw, 48px); margin-top: clamp(32px, 4vw, 64px); padding: var(--tile); border-radius: var(--r-lg); background: var(--white); }
-.hm-ask-row label { grid-column: 1 / -1; color: var(--text); font-size: 1.0625rem; font-weight: 500; }
-.hm-ask-row input {
-  width: 100%; min-width: 0; min-height: 0; padding: 0 0 0.04em; border: 0; border-radius: 0; color: var(--ink); background: none; box-shadow: none;
-  font-size: clamp(4rem, 13vw, 12.5rem); font-weight: 500; letter-spacing: -0.05em; line-height: 0.95; appearance: textfield; -moz-appearance: textfield;
-}
-.hm-ask-row input::-webkit-inner-spin-button, .hm-ask-row input::-webkit-outer-spin-button { margin: 0; -webkit-appearance: none; }
-.hm-ask-row input::placeholder { color: #75808a; opacity: 1; }
-.hm-ask-row input:focus { border: 0; box-shadow: none; }
-.hm-ask-row:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
-
-/* What we do, and what it costs -------------------------------------------- */
-.hm-tiles { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); margin: clamp(36px, 4vw, 64px) 0 0; padding: 0; list-style: none; }
-.hm-tiles > li:first-child { grid-row: span 2; }
-.hm-tile { display: flex; flex-direction: column; height: 100%; min-height: 300px; padding: var(--tile); border-radius: var(--r-lg); color: var(--ink); background: var(--white); }
-.hm-tiles > li:first-child .hm-tile { position: relative; overflow: hidden; min-height: 620px; background: var(--cyan); }
-/* A real phone page, standing in the tile that is about phones. */
-.hm-tile img { position: absolute; top: 34%; right: var(--tile); width: min(36%, 300px); height: auto; border-radius: clamp(18px, 1.8vw, 28px); }
-.hm-tiles > li:last-child .hm-tile { color: var(--white); background: var(--ink); --focus-ring: var(--ink); }
-.hm-tile h3 { color: inherit; font-size: clamp(1.75rem, 3vw, 3rem); letter-spacing: -0.03em; line-height: 1.02; }
-.hm-tiles > li:first-child h3 { font-size: clamp(2.25rem, 5.4vw, 5.5rem); letter-spacing: -0.04em; line-height: 0.96; }
-.hm-tile p { max-width: 36ch; margin-top: 14px; font-size: 1.125rem; line-height: 1.45; }
-.hm-tile .hm-price { max-width: none; margin-top: auto; padding-top: 32px; font-size: 1.25rem; font-weight: 500; }
-.hm-tile .text-link { margin-top: 6px; }
-@media (hover: hover) and (pointer: fine) { .hm-tile:hover .text-link { text-decoration-color: currentColor; } }
-.hm-after { margin-top: 24px; }
-.hm-after a { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
-
-/* Close --------------------------------------------------------------------- */
-.hm-close-grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 96px); align-items: start; margin-top: clamp(36px, 4vw, 64px); }
-.hm-teardown { display: grid; justify-items: start; gap: 20px; }
-.hm-teardown p { max-width: 46ch; }
-.hm-teardown .kinetic-button { margin-top: 6px; }
 
 /* Four sample homepages (components/ConceptHomepages.jsx) -------------------- */
 /* Large names on the left; the picture beside them belongs to the one you are on. */
@@ -105,25 +42,9 @@
   .cx-list .is-on figure { visibility: visible; opacity: 1; transition-delay: 0ms; }
 }
 @media (max-width: 860px) {
-  .hm-trip-top, .hm-close-grid { grid-template-columns: minmax(0, 1fr); }
-  .hm-trip-words { padding-right: var(--gutter); }
-  .hm-trip-shots { min-height: 0; padding-top: 40px; }
-  .hm-trip-shots > div { width: 150%; margin-left: 36vw; }
-  .hm-trip-phone { width: 34vw; left: var(--gutter); }
-  .hm-tiles { grid-template-columns: minmax(0, 1fr); }
-  .hm-tile { min-height: 260px; }
-  .hm-tiles > li:first-child .hm-tile { min-height: 500px; }
-  .hm-tile img { top: 38%; width: min(40%, 230px); }
-  .hm-tile:has(img) .hm-price { max-width: 48%; }
-  .hm-ask-row { grid-template-columns: minmax(0, 1fr); }
   .st-row > li { flex-basis: 86vw; }
   .st-turn { display: none; }
   .cx-list { min-height: 0; gap: 44px; }
   .cx-list > li { width: 100%; }
   .cx-name { padding: 0 0 14px; }
-}
-@media (max-width: 620px) { .hm-steps { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
-@media (max-width: 520px) {
-  .hm-foot .wf-actions { width: 100%; }
-  .hm-ask-row .kinetic-button { width: 100%; }
 }

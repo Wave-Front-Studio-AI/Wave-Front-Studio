@@ -1,7 +1,55 @@
 import { startingPrices } from './startingPrices.js'
 
-// Words for the home page.
+// Words for the home page. The four films are in public/videos/film/ with a still
+// of each in public/images/film/; how they were made is in DESIGN.md.
 const from = (id, key) => `$${startingPrices[id][key].toLocaleString('en-US')}`
+
+export const films = [
+  {
+    id: 'opening',
+    film: 'alert',
+    title: ['Be the one', 'they call'],
+    copy: 'Websites, marketing and lead follow\u2011up for local service businesses',
+    href: '/growth-audit/',
+    label: 'Run my Growth Audit',
+    cta: 'Run my Growth Audit',
+    note: 'Based in Sarasota, Florida',
+    alt: 'A phone on black leather in low light. Its screen says a new quote request has just come in from the website.',
+  },
+  {
+    id: 'website',
+    film: 'site',
+    title: ['The website'],
+    copy: 'Loads fast on a phone and gets a call, a message or a booking.',
+    href: '/web-development/',
+    label: 'See websites',
+    cta: 'The website',
+    note: 'On screen: Resin Rubber, our related company',
+    alt: 'The Resin Rubber website scrolling on a phone, close up',
+  },
+  {
+    id: 'marketing',
+    film: 'row',
+    title: ['The', 'marketing'],
+    copy: 'Get found by people who already want the job done.',
+    href: '/digital-marketing/',
+    label: 'See marketing',
+    cta: 'The marketing',
+    note: 'On screen: Resin Rock, our sister company, and related companies',
+    alt: 'A row of phones standing in the dark, playing short videos and showing websites',
+  },
+  {
+    id: 'follow-up',
+    film: 'follow',
+    title: ['The', 'follow\u2011up'],
+    copy: 'Every form lands in one place and alerts the right person.',
+    href: '/lead-capture/',
+    label: 'See follow\u2011up',
+    cta: 'The follow-up',
+    note: 'On screen: the request form on resinrock.com, our sister company',
+    alt: 'A request form open on a laptop, with a phone in front of it showing the new request',
+  },
+]
 
 export const homeTrip = {
   title: 'Several websites. One system that sorts the leads.',
@@ -16,23 +64,18 @@ export const homeTrip = {
 export const engineParts = [
   {
     name: 'The website',
-    copy: 'Loads fast on a phone and gets a call, a message or a booking.',
     price: `From ${from('web', 's')}, one time`,
     href: '/web-development/',
     label: 'What is in a website',
-    image: '/images/work/rubber-m.webp',
-    alt: 'The Resin Rubber homepage on a phone',
   },
   {
     name: 'The marketing',
-    copy: 'Search first, because those people already want the job done.',
     price: `From ${from('seo', 'm')} a month`,
     href: '/seo-service/',
     label: 'How we do SEO',
   },
   {
     name: 'The follow-up',
-    copy: 'Every form lands in one place and alerts the right person.',
     price: `${from('lead', 's')} to set up, then ${from('lead', 'm')} a month`,
     href: '/lead-capture/',
     label: 'How lead capture works',
