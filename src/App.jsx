@@ -18,6 +18,7 @@ const WebsiteUpgrade = lazy(() => import('./pages/WebsiteUpgrade.jsx'))
 const BuildYourPackage = lazy(() => import('./pages/BuildYourPackage.jsx'))
 const OneDollarTerms = lazy(() => import('./pages/OneDollarTerms.jsx'))
 const RepReferral = lazy(() => import('./pages/RepReferral.jsx'))
+const FreeAds = lazy(() => import('./pages/FreeAds.jsx'))
 const NewYear = lazy(() => import('./pages/NewYear.jsx'))
 const WebsitePlan = lazy(() => import('./pages/WebsitePlan.jsx'))
 const TradeRoute = lazy(() => import('./pages/TradeRoute.jsx'))
@@ -111,6 +112,8 @@ function renderRoute(route) {
       return <WebsiteUpgrade />
     case 'rep-referral':
       return <RepReferral />
+    case 'free-ads':
+      return <FreeAds />
     case 'website-plan':
       return <WebsitePlan />
     case 'trade':
