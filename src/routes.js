@@ -105,6 +105,7 @@ const postSlugs = [
   'website-maintenance-basics',
   'a-marketing-budget-without-a-percentage',
   'why-a-page-is-not-on-google',
+  'how-many-town-pages-is-too-many',
 ]
 
 // One list of every URL the site answers on. The router and the prerenderer
