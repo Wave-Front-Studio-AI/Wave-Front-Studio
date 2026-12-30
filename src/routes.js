@@ -142,6 +142,8 @@ export const routes = [
   { path: '/1-dollar-website/terms/', kind: 'one-dollar-terms' },
   // Sent by Resin Rock reps with ?ref=james or ?ref=joe (src/pages/RepReferral.jsx). For people who were sent the link, so out of search and the sitemap.
   { path: '/marketing-help/', kind: 'rep-referral', noindex: true },
+  // 90 days of free ad management. The studio sends the link to people it has spoken to, so out of search and the sitemap.
+  { path: '/free-ads/', kind: 'free-ads', noindex: true },
   // New Year 20% off, book by Dec 31, 2026. The first build after it ends turns the page into a forward (endedOffers).
   ...(newYearEnded() ? [] : [{ path: '/new-year/', kind: 'new-year' }]),
   // The $199 a month website. Indexed from Dec 22, 2026 (Danny). The list of what it includes is still marked as proposed in src/data/websitePlan.js.

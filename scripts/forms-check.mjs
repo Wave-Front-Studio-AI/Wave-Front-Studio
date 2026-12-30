@@ -22,6 +22,33 @@ const forms = [
   { name: 'free setup', path: '/free-setup/', form: 'form.claim-form' },
   { name: 'new year', path: '/new-year/', form: 'form.ny-form' },
   { name: 'marketing help', path: '/marketing-help/?ref=james', form: 'main form.enquiry-form' },
+  {
+    name: 'free ads',
+    path: '/free-ads/',
+    form: 'form.fa-form',
+    // Three steps are answered on the way in; the last box is the one still to tick.
+    open: async (page) => {
+      const form = page.locator('form.fa-form')
+      const box = (name) => form.locator(`[name="${name}"]`)
+      const next = () => form.locator('button[type=submit]').click()
+      for (const name of ['name', 'company', 'email', 'phone']) await box(name).fill(visitor[name])
+      await box('location').fill('Sarasota, FL')
+      await box('no_facebook_page').check()
+      await next()
+      await box('work').fill('Testing')
+      await box('place_entry').fill('Bradenton, FL')
+      await box('radius').selectOption({ index: 1 })
+      await box('monthly_budget').selectOption({ index: 1 })
+      await next()
+      await box('option').first().check()
+      await box('destination').nth(1).check()
+      await box('lead_delivery').first().check()
+      await box('lead_caller').fill(visitor.name)
+      await next()
+      await box('agree').waitFor()
+    },
+    fill: (form) => form.locator('[name=agree]').check(),
+  },
   { name: 'service page', path: '/web-development/', form: '#service-form form' },
   {
     name: 'package builder',
@@ -127,7 +154,7 @@ async function run(browser, origin, item, answer) {
       await send.click()
       check(`${label}: an empty form is not sent`, sent.length === 0)
     }
-    await fill(form)
+    await (item.fill ?? fill)(form)
     await send.click()
     // Wait for what should happen, however slow the machine, then a little longer for a second send that should not.
     const wanted = answer === 200 ? /thank|got it|we have your|is on its way|received/i : /could not|did not send|didn.t send|not sent/i

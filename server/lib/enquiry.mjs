@@ -23,6 +23,7 @@ const FORM_NAMES = {
   'fifteen-off': '15% off offer',
   'new year 20%': 'New Year 20% off offer',
   'rep-referral': 'Marketing help page',
+  'free-ads': '90 days of free ad management',
 }
 
 // Forms whose message box is filled in by the page, so it is not the person's own words.
@@ -44,6 +45,7 @@ const INTERESTS_BY_SOURCE = {
   'social-media-strategy': ['Social Media Management'],
   'graphic-design': ['Graphic Design & Branding'],
   'digital-marketing': ['Digital Marketing & Paid Ads'],
+  'free-ads': ['Digital Marketing & Paid Ads'],
   'live-visualizer': ['Live Visualizer Tool'],
   'custom-calculators': ['Custom Calculators'],
   'ai-chatbot': ['AI Chatbot Integration'],

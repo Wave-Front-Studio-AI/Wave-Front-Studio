@@ -1,4 +1,5 @@
 import { consentWording, emailConsentWording } from '../../src/data/smsConsent.js'
+import { adSignupFrom } from './adSignup.mjs'
 import { attributionFrom } from './attribution.mjs'
 import { bookingAnswers, isMeetingEvent } from './booking.mjs'
 import { describeEnquiry } from './enquiry.mjs'
@@ -109,6 +110,8 @@ export function normalizeLead(input = {}) {
     enquiry: describeEnquiry({ body, source, page, labelled, message, attribution, rep, submittedAt }),
     consentNote,
     submissionId,
+    // A free ad sign-up, for the ad team's chat (server/lib/adSignup.mjs). Undefined on every other form.
+    adSignup: adSignupFrom(source, body.ad_signup),
     ...(rep
       ? {
           // The CRM's own referral fields: lead source Referral, and who sent it. Command Center holds it for the owner.

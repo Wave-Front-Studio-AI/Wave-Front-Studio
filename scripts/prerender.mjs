@@ -81,6 +81,8 @@ const sitePolicy = {
     aiTeammate,
     // The trade show page (/lost-leads/) sends its answers to the studio's app.
     'https://wavefrontstudiostaff.com',
+    // Job photos on /free-ads/ go to the ad team's file store (src/lib/adFiles.js).
+    'https://resinrockpro.app',
     // Teardown requests also go to the studio's Google Sheet (src/formSubmission.js).
     'https://script.google.com',
     'https://script.googleusercontent.com',

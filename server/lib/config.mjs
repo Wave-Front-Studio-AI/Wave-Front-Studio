@@ -1,3 +1,5 @@
+import { AD_FILES_URL } from '../../src/data/freeAds.js'
+
 function number(value, fallback) {
   const parsed = Number(value)
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback
@@ -52,6 +54,8 @@ export function loadConfig(env = process.env) {
     // Tells a Resin Rock rep, in Resin Rock Pro, that their referral came in (server/lib/repAlert.mjs). Needs the shared secret.
     repAlertUrl: env.REP_ALERT_URL || 'https://resinrockpro.app/functions/wf-referral-alert',
     repAlertSecret: env.WF_REFERRAL_SECRET || '',
+    // The ad team's private chat for free ad sign-ups, reached through Resin Rock Pro's public form (server/lib/adSignup.mjs).
+    adSignupUrl: env.AD_SIGNUP_URL || AD_FILES_URL,
     // Safety net: when the CRM cannot take a lead, it is emailed to the studio instead.
     emailProvider: (env.EMAIL_PROVIDER || '').toLowerCase(),
     emailFrom: env.EMAIL_FROM || '',

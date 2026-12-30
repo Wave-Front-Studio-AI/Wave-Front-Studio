@@ -13,6 +13,7 @@ import './styles/proof.css'
 import './styles/upgrade.css'
 import './styles/search.css'
 import './styles/blog.css'
+import './styles/free-ads.css'
 
 // Scroll reveals only hide content once JavaScript is running, so the
 // prerendered HTML stays readable if the bundle never loads.
