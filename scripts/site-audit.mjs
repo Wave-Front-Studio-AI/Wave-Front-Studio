@@ -1,3 +1,4 @@
+import './build-time.mjs'
 import { existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { readFile, readdir } from 'node:fs/promises'

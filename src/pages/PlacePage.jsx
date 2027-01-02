@@ -231,6 +231,8 @@ export function LocationPage({ location }) {
     .sort((a, b) => a.rank - b.rank || a.order - b.order)
     .slice(0, 11)
     .map(({ item }) => ({ slug: item.slug, name: placeName(item.title) }))
+  // Each city points up to its own state guide once that guide is live.
+  const guide = liveStates.find((item) => item.state === state)
 
   return (
     <PlaceLayout
@@ -251,7 +253,11 @@ export function LocationPage({ location }) {
     >
       <PlaceLinks
         title="Other places we work"
-        items={[...others, { slug: 'locations', name: 'See every location' }]}
+        items={[
+          ...others,
+          ...(guide ? [{ slug: guide.slug, name: `Web design across ${state}` }] : []),
+          { slug: 'locations', name: 'See every location' },
+        ]}
       />
     </PlaceLayout>
   )

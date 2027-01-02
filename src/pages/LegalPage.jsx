@@ -7,6 +7,9 @@ function Prose({ html }) {
   return <div className="longform" dangerouslySetInnerHTML={{ __html: html }} />
 }
 
+// The offer is closed, but people who signed up must still be able to find what they agreed to.
+const oldOfferTerms = '<p>Signed up for the $1 Website? Your terms are in the <a href="/1-dollar-website/terms/">$1 Website Agreement</a>.</p>'
+
 /* ------------------------------------------------------------------ */
 /* Legal                                                               */
 /* ------------------------------------------------------------------ */
@@ -25,7 +28,7 @@ export function LegalPage({ page }) {
 
       <section className="chapter">
         <div className="page-frame">
-          <Prose html={page.content.replace(/<h1>[\s\S]*?<\/h1>/, '')} />
+          <Prose html={page.content.replace(/<h1>[\s\S]*?<\/h1>/, '') + (page.slug === 'terms-of-use' ? oldOfferTerms : '')} />
         </div>
       </section>
     </Layout>

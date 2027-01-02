@@ -9,11 +9,10 @@ export const films = [
     id: 'opening',
     film: 'alert',
     title: ['Be the one', 'they call'],
-    copy: 'Websites, marketing and lead follow\u2011up for local service businesses',
+    copy: 'Wavefront Studio builds websites, runs marketing and sets up lead follow\u2011up for local service businesses, from Sarasota, Florida.',
     href: '/growth-audit/',
     label: 'Run my Growth Audit',
     cta: 'Run my Growth Audit',
-    note: 'Wavefront Studio is a web design, SEO and marketing studio in Sarasota, Florida',
     alt: 'A phone on black leather in low light. Its screen says a new quote request has just come in from the website.',
   },
   {

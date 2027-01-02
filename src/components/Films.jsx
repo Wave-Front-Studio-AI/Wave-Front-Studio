@@ -83,7 +83,7 @@ function Film({ item, first, held, onPlay }) {
           {item.label}
         </ActionLink>
       </div>
-      <p className="fm-note">{item.note}</p>
+      {item.note ? <p className="fm-note">{item.note}</p> : null}
     </section>
   )
 }

@@ -1,4 +1,5 @@
 import { Breadcrumbs } from './shared.jsx'
+import { pictureAlt } from '../data/pagePictures.js'
 
 // The first screen of every page but the home page: one picture edge to edge,
 // the page's name, its answer and one button. The picture is a still from the
@@ -17,7 +18,7 @@ export default function PageOpen({ picture = 'leather', trail, title, side, note
     <section className={`po wf-band is-ink ${short ? 'is-short' : ''} ${side ? 'has-side' : ''} ${className}`.replace(/\s+/g, ' ').trim()} data-place="hero">
       <picture>
         <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcSet={`${still(true, 720)}, ${still(true, 1080)}`} sizes="100vw" width="1080" height="1920" />
-        <img src={`/images/film/${picture}-1440.webp`} srcSet={`${still(false, 1440)}, ${still(false, 2560)}`} sizes="100vw" width="2560" height="1440" alt="" fetchPriority="high" decoding="async" />
+        <img src={`/images/film/${picture}-1440.webp`} srcSet={`${still(false, 1440)}, ${still(false, 2560)}`} sizes="100vw" width="2560" height="1440" alt={pictureAlt[picture] ?? ''} fetchPriority="high" decoding="async" />
       </picture>
       <div className="po-shade" />
       <div className="po-top" data-open />

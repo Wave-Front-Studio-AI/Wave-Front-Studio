@@ -1,4 +1,4 @@
-// Resin Rock case study. The page stays out of search (routes.js, noindex).
+// Resin Rock case study.
 //
 // The words come from `projects` in site.js and from the live public sites
 // (resinrock.com, resinrockleads.com, resinrocksaudi.com). Add nothing you

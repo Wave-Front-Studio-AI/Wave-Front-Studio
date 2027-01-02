@@ -152,8 +152,8 @@ export const routes = [
   { path: '/website-plan/', kind: 'website-plan' },
   // Landing pages for one kind of business each (src/data/tradePages.js).
   ...tradeSlugs.map((slug) => ({ path: `/${slug}/`, kind: 'trade', slug })),
-  // Draft case study. Out of search and unlinked until Tony supplies the facts listed in src/data/caseStudy.js.
-  { path: '/resin-rock-case-study/', kind: 'case-study', noindex: true },
+  // In search since January 2027. Result figures and quotes stay off the page until somebody approves them (src/data/caseStudy.js).
+  { path: '/resin-rock-case-study/', kind: 'case-study' },
   ...(showElevated ? [{ path: '/elevated-case-study/', kind: 'elevated' }] : []),
   { path: '/compare/agency-freelancer-or-website-builder/', kind: 'compare' },
   { path: '/locations/', kind: 'locations' },

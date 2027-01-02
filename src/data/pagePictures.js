@@ -30,3 +30,26 @@ export const pagePictures = {
   article: { picture: 'leather' },
   author: { picture: 'mark' },
 }
+
+// What each picture shows, for people who cannot see it and for image search.
+// Plain leather says nothing, so it stays empty and screen readers skip it.
+export const pictureAlt = {
+  leather: '',
+  alert: 'A phone on black leather. Its screen says someone just sent a quote request from the website.',
+  calculator: 'A phone showing a material calculator with boxes for area, depth and waste',
+  cards: 'Black business cards, with the Resin Rock logo on the one in front',
+  chat: 'A phone showing a sample website chat about a leaking flat roof',
+  edge: 'A phone showing the first question of the Growth Audit: what do you do, and where?',
+  find: 'A laptop showing the page on resinrock.com where homeowners look for an installer near them',
+  follow: 'A laptop, and in front of it a phone with a new quote request on the screen',
+  laptop: 'A laptop showing the resinrock.com home page',
+  mark: 'The Wavefront Studio wave logo in metal on black leather',
+  post: 'A phone showing a Wavefront Studio blog article about owning your domain',
+  reel: 'A phone playing a Resin Rock reel of a resin-bound driveway',
+  row: 'Three phones in a row, showing a pool project, the Glow Rock page and a reel',
+  rubber: 'Laptops showing three websites, with resin-rubber.com in front',
+  saudi: 'A laptop showing the Resin Rock Saudi Arabia home page',
+  site: 'A phone showing the resin-rubber.com home page',
+  tools: 'Three phones showing the Growth Audit, the surface visualizer and the material calculator',
+  visualizer: 'A laptop showing the same path before and after a new surface',
+}
