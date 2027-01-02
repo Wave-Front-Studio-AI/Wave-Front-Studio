@@ -5,10 +5,12 @@
 // here, and every other outside address is refused. The site is served with the
 // headers from vercel.json and its own security policy, so a policy that blocks
 // a form's address fails here and not in front of a customer.
+import './build-time.mjs'
 import http from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { extname, resolve } from 'node:path'
 import { chromium } from 'playwright'
+import { endedOffers } from '../src/routes.js'
 
 const root = resolve(import.meta.dirname, '..')
 const dist = resolve(root, 'dist')
@@ -71,7 +73,7 @@ const forms = [
       await page.waitForFunction(() => document.activeElement?.name === 'name')
     },
   },
-]
+].filter(({ path }) => !endedOffers().some((offer) => offer.path === path))
 
 const serve = () =>
   new Promise((ready) => {
